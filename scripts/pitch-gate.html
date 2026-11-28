@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>The AIOS · Private deck</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%222%22 y=%222%22 width=%2228%22 height=%2228%22 rx=%224%22 fill=%22%23ffffff%22 stroke=%22%23ff5d4d%22 stroke-width=%222.5%22/%3E%3Crect x=%2216%22 y=%224%22 width=%2210%22 height=%2210%22 rx=%222%22 fill=%22%23ff5d4d%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+  :root{ --canvas:#f7f7f5; --surface:#ffffff; --hair:#e3e3de; --ink:#0c0c0d; --muted:#4c4c54; --subtle:#86868d; --coral:#ff5d4d; --coral-text:#d6402c; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ height:100%; }
+  body{ font-family:"Inter",-apple-system,system-ui,sans-serif; font-feature-settings:"cv11","ss01","ss03"; color:var(--ink);
+    background:
+      radial-gradient(48% 62% at 92% 4%, rgba(255,93,77,.10), transparent 62%),
+      linear-gradient(rgba(227,227,222,.55) 1px, transparent 1px) 0 0/50px 50px,
+      linear-gradient(90deg, rgba(227,227,222,.55) 1px, transparent 1px) 0 0/50px 50px,
+      var(--canvas);
+    display:flex; align-items:center; justify-content:center; padding:24px max(16px, env(safe-area-inset-left)) 24px max(16px, env(safe-area-inset-right)); }
+  body::after{ content:""; position:fixed; left:0; right:0; bottom:0; height:4px; background:var(--coral); }
+  .card{ width:100%; max-width:440px; }
+  .mark{ display:flex; align-items:center; gap:10px; margin-bottom:34px; }
+  .mark svg{ width:30px; height:30px; } .mark b{ font-weight:800; font-size:17px; letter-spacing:-.02em; }
+  .ey{ font-family:"JetBrains Mono",monospace; font-weight:600; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--coral-text); margin-bottom:12px; }
+  h1{ font-weight:800; font-size:clamp(28px,6vw,38px); letter-spacing:-.035em; line-height:1.06; margin-bottom:12px; }
+  h1 span{ color:var(--coral-text); }
+  p.sub{ color:var(--muted); font-size:15px; line-height:1.55; margin-bottom:26px; }
+  form{ display:flex; gap:8px; }
+  input{ flex:1; min-width:0; background:var(--surface); border:1px solid var(--hair); border-radius:10px; color:var(--ink);
+    font-family:"JetBrains Mono",monospace; font-size:16px; padding:13px 15px; outline:none; transition:border-color .15s; }
+  input:focus{ border-color:var(--coral); }
+  button{ background:var(--coral); color:#fff; border:0; border-radius:10px; font-family:"Inter",sans-serif; font-weight:700; font-size:15px; padding:13px 20px; cursor:pointer; transition:opacity .15s; }
+  button:disabled{ opacity:.6; cursor:default; }
+  .msg{ min-height:20px; margin-top:12px; font-family:"JetBrains Mono",monospace; font-size:12.5px; color:var(--coral-text); }
+  .msg.wait{ color:var(--subtle); }
+  .foot{ margin-top:38px; font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--subtle); letter-spacing:.04em; }
+  noscript{ display:block; margin-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="4" fill="#fff" stroke="#ff5d4d" stroke-width="2.5"/><rect x="16" y="4" width="10" height="10" rx="2" fill="#ff5d4d"/></svg><b>The AIOS</b></div>
+  <div class="ey" id="t-ey">Private deck</div>
+  <h1 id="t-h">Enter the keyword <span>you were given.</span></h1>
+  <p class="sub" id="t-sub">It opens on this device only. Nothing is stored on our side.</p>
+  <form id="gate" autocomplete="off">
+    <input id="kw" type="password" placeholder="keyword" aria-label="keyword" autofocus spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go">
+    <button type="submit" id="go">Open</button>
+  </form>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  <noscript>This deck needs JavaScript to open.</noscript>
+  <div class="foot">the-aios.com</div>
+</main>
+<script>
+(function(){
+  var SALT="__SALT__", IV="__IV__", ITER=__ITER__, CT="__CT__";
+  var es = /[?&]lang=es/.test(location.search) || /^es\b/i.test(navigator.language || "");
+  var T = es ? { ey:"Deck privado", h:'Escribe la palabra clave <span>que te dieron.</span>', sub:"Se abre solo en este dispositivo. No guardamos nada de nuestro lado.", ph:"palabra clave", go:"Abrir", wait:"abriendo…", bad:"Esa palabra clave no lo abre.", old:"Este navegador no puede abrirlo. Prueba con uno actualizado." }
+                 : { ey:"Private deck", h:'Enter the keyword <span>you were given.</span>', sub:"It opens on this device only. Nothing is stored on our side.", ph:"keyword", go:"Open", wait:"opening…", bad:"That keyword doesn’t open it.", old:"This browser can’t open it. Try an up-to-date one." };
+  document.getElementById("t-ey").textContent = T.ey; document.getElementById("t-h").innerHTML = T.h; document.getElementById("t-sub").textContent = T.sub;
+  var form = document.getElementById("gate"), input = document.getElementById("kw"), btn = document.getElementById("go"), msg = document.getElementById("msg");
+  input.placeholder = T.ph; btn.textContent = T.go;
+  var ok = !!(window.crypto && crypto.subtle && window.DecompressionStream);
+  if(!ok){ msg.textContent = T.old; btn.disabled = true; return; }
+  function u8(b64){ var s = atob(b64), a = new Uint8Array(s.length); for(var i=0;i<s.length;i++) a[i] = s.charCodeAt(i); return a; }
+  function norm(s){ return s.normalize("NFC").toLowerCase().replace(/[\s.,;:!¡?¿'"`´_-]+/g, ""); }
+  async function open(word){
+    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(norm(word)), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey({ name:"PBKDF2", hash:"SHA-256", salt:u8(SALT), iterations:ITER }, base, { name:"AES-GCM", length:256 }, false, ["decrypt"]);
+    var gz = await crypto.subtle.decrypt({ name:"AES-GCM", iv:u8(IV) }, key, u8(CT));
+    var stream = new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"));
+    return await new Response(stream).text();
+  }
+  function show(html, word){
+    try{ sessionStorage.setItem("aios-deck-k", word); }catch(_){}
+    document.open(); document.write(html); document.close();
+  }
+  async function attempt(word, quiet){
+    if(!word) return false;
+    btn.disabled = true; if(!quiet){ msg.className = "msg wait"; msg.textContent = T.wait; }
+    try{ var html = await open(word); show(html, word); return true; }
+    catch(e){ btn.disabled = false; if(!quiet){ msg.className = "msg"; msg.textContent = T.bad; input.select(); } return false; }
+  }
+  form.addEventListener("submit", function(e){ e.preventDefault(); attempt(input.value, false); });
+  /* same tab, already opened (a reload, or the phone turned sideways): open again without asking */
+  var kw = null; try{ kw = sessionStorage.getItem("aios-deck-k"); }catch(_){}
+  if(kw) attempt(kw, true);
+})();
+</script>
+</body>
+</html>
