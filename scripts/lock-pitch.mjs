@@ -19,7 +19,7 @@ const [,, SRC, OUT] = process.argv;
 const KW = process.env.DECK_KEYWORD;
 if (!KW || !SRC || !OUT) { console.error("usage: DECK_KEYWORD=<word> node scripts/lock-pitch.mjs <deck.html> public/pitch.html"); process.exit(1); }
 const ITER = 600000;
-const norm = (s) => s.normalize("NFC").toLowerCase().replace(/[\s.,;:!¡?¿'"`´]+/g, "");
+const norm = (s) => s.normalize("NFC").toLowerCase().replace(/[\s.,;:!¡?¿'"`´_-]+/g, "");
 const html = readFileSync(SRC, "utf8");
 const enc = new TextEncoder();
 async function key(word, salt){
