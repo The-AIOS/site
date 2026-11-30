@@ -135,14 +135,15 @@ export type Content = {
   /* Act 5 — Manual: the Step 0 / Step 1 setup story. */
   setup: {
     eyebrow: string; h: H; intro: string;
-    /* Setup is a fork, not a checklist: two doors onto the same system. The
-       prerequisites list is gone — it duplicated what each door already states,
-       and the guided conversation asks for what it needs anyway. */
-    pathsLabel: string;
-    /* Both doors take the same three beats — who it's for, how it works, and the
-       action itself — a coral panel that copies the line, or one that downloads the
-       app. There is no separate CTA button: the panel IS the call to action. */
-    paths: { pill?: string; q: string; b: string; cmd?: { copy: string; copied: string }; note?: string; dl?: string; href?: string }[];
+    /* One front door, the App (#25). Everything else sits under one "other ways to run it"
+       row: Glass for people who live in an editor, and the one line for people who already
+       use Claude Code. The versions each card names come from RELEASED in downloads.ts. */
+    front: { pill: string; q: string; b: string };
+    otherLabel: string;
+    others: {
+      editor: { q: string; b: string; link: string };
+      terminal: { q: string; b: string; copy: string; copied: string };
+    };
     learnable: string;
   };
   hero: {
@@ -161,6 +162,9 @@ export type Content = {
        suggestion shown when nothing matches (Entrepreneur, always), so the list never
        says "no results". The chip row that used to close the hero is gone. */
     field: { placeholder: string; go: string; label: string; fallbackNote: string };
+    /* One quiet line under the buttons, to the "other ways to run it" row in section 06.
+       The App is the one way in on the first screen; nothing else competes with it. */
+    otherWays: { pre: string; link: string };
   };
   /* Section 00, before 01. See RolesContent above. */
   roles: RolesContent;
@@ -344,22 +348,14 @@ const en: Content = {
   },
   setup: {
     eyebrow: "Set it up",
-    h: ["Two ways in, ", "one AIOS", "."],
-    intro: "The whole setup is a guided conversation. Pick the door that matches how you work — the system on the other side is the same.",
-    pathsLabel: "Pick your door",
-    paths: [
-      {
-        q: "Already familiar with an IDE like VSCode?",
-        b: "Copy this into any Claude Code session. It clones the framework, installs everything you need including the AIOS Glass extension, and asks your consent at every step.",
-        cmd: { copy: "Copy", copied: "Copied ✓" },
-        href: "https://open-vsx.org/extension/the-aios/aios-glass",
-      },
-      {
-        pill: "Recommended",
-        q: "Already familiar with AI apps like Claude.app?",
-        b: "Download the app and follow its four guided steps, including the “Set up my AI-OS from https://github.com/The-AIOS/aios” done for you. Same powerful terminals, less intimidating.",
-      },
-    ],
+    h: ["One way in: ", "the app", "."],
+    intro: "Download the AIOS App and press four buttons. It installs what’s missing, signs you in to Claude and runs the whole setup with you, asking before it changes anything.",
+    front: { pill: "Start here", q: "Download it, press four buttons", b: "For macOS, Windows and Linux. No terminal, no editor: each step checks itself, and any step can call Claude for help. Once you’re set up, it keeps itself up to date." },
+    otherLabel: "Other ways to run it",
+    others: {
+      editor: { q: "In your editor: AIOS Glass", b: "If your day already happens in an editor, Glass docks the same panel beside your code. The one-line setup installs it for you; once the AIOS is set up, you can also add it from Open VSX in Antigravity, Cursor, Windsurf or VSCodium.", link: "AIOS Glass on Open VSX ↗" },
+      terminal: { q: "In a terminal: one line to Claude Code", b: "Already use Claude Code? Paste this into any session. It clones the framework, sets up your private vault and asks your consent at every step.", copy: "Copy", copied: "Copied ✓" },
+    },
     learnable: "Everything else is learnable from inside — ask your AIOS what it can do, and it shows you.",
   },
   hero: {
@@ -376,6 +372,7 @@ const en: Content = {
     tagline: "9 out of 10 people still prompt by hand. Stop prompting. Start orchestrating.",
     ctaPrimary: "Get the app", ctaGithub: "View on GitHub ↗",
     field: { placeholder: "I’m a… dentist, abogada, professora", go: "Show me my AIOS", label: "Type your trade to find your AIOS", fallbackNote: "the closest fit" },
+    otherWays: { pre: "Already work in an editor or Claude Code? ", link: "Other ways to run it ↓" },
   },
   roles: {
     eyebrow: "Your AIOS",
@@ -901,7 +898,7 @@ const en: Content = {
     codeComment: "# the entire setup, in one line",
     consent: "~5 min guided setup · ~5 min opening conversation · every step asks your consent.",
     steps: [
-      { e: "Step 1 · ~5 min", t: "Claude-driven setup", b: "You say one sentence. Claude reads SETUP.md, clones the framework, configures your private vault and wires up your tools — then hands off. It never asks which services you use." },
+      { e: "Step 1 · ~5 min", t: "Claude-driven setup", b: "In the app it’s one button; in a terminal, one sentence. Claude reads SETUP.md, clones the framework, configures your private vault and wires up your tools — then hands off. It never asks which services you use." },
       { e: "Step 2 · ~5 min", t: "Opening conversation", b: "Identity, how you work, and a trust contract — then your first daily plan, on your real day. Connectors come after that, one at a time. The full tour whenever you want it." },
       { e: "Day 1 onward", t: "The rhythm", b: "/aios:today morning · /aios:close-day evening. That’s it. The system compounds from there." },
     ],
@@ -998,22 +995,14 @@ const es: Content = {
   },
   setup: {
     eyebrow: "Configúralo",
-    h: ["Dos puertas, ", "un mismo AIOS", "."],
-    intro: "Toda la configuración es una conversación guiada. Elige la puerta que va con tu forma de trabajar — el sistema del otro lado es el mismo.",
-    pathsLabel: "Elige tu puerta",
-    paths: [
-      {
-        q: "¿Ya conoces un IDE como VSCode?",
-        b: "Copia esto en cualquier sesión de Claude Code. Clona el framework, instala todo lo que necesitas incluyendo la extensión AIOS Glass, y pide tu consentimiento en cada paso.",
-        cmd: { copy: "Copiar", copied: "Copiado ✓" },
-        href: "https://open-vsx.org/extension/the-aios/aios-glass",
-      },
-      {
-        pill: "Recomendado",
-        q: "¿Ya conoces apps de IA como Claude.app?",
-        b: "Descarga la app y sigue sus cuatro pasos guiados, incluyendo el “Set up my AI-OS from https://github.com/The-AIOS/aios” que hace por ti. Las mismas terminales potentes, menos intimidantes.",
-      },
-    ],
+    h: ["Una sola entrada: ", "la app", "."],
+    intro: "Descarga la AIOS App y presiona cuatro botones. Instala lo que falta, inicia tu sesión en Claude y hace todo el setup contigo, pidiéndote permiso antes de cambiar algo.",
+    front: { pill: "Empieza aquí", q: "Descárgala y presiona cuatro botones", b: "Para macOS, Windows y Linux. Sin terminal ni editor: cada paso se verifica solo, y en cualquiera puedes pedirle ayuda a Claude. Una vez configurada, se mantiene al día sola." },
+    otherLabel: "Otras formas de usarlo",
+    others: {
+      editor: { q: "En tu editor: AIOS Glass", b: "Si tu día ya transcurre en un editor, Glass acopla el mismo panel junto a tu código. El setup de una línea lo instala por ti; con el AIOS ya configurado, también puedes añadirlo desde Open VSX en Antigravity, Cursor, Windsurf o VSCodium.", link: "AIOS Glass en Open VSX ↗" },
+      terminal: { q: "En una terminal: una línea a Claude Code", b: "¿Ya usas Claude Code? Pega esto en cualquier sesión. Clona el framework, configura tu vault privado y pide tu consentimiento en cada paso.", copy: "Copiar", copied: "Copiado ✓" },
+    },
     learnable: "Todo lo demás se aprende desde adentro — pregúntale a tu AIOS qué puede hacer, y te lo muestra.",
   },
   hero: {
@@ -1030,6 +1019,7 @@ const es: Content = {
     tagline: "Gana ancho de banda. Vuélvete agéntico.",
     ctaPrimary: "Descargar la app", ctaGithub: "Ver en GitHub ↗",
     field: { placeholder: "Soy… dentista, lawyer, professora", go: "Muéstrame mi AIOS", label: "Escribe tu oficio para encontrar tu AIOS", fallbackNote: "lo más cercano" },
+    otherWays: { pre: "¿Ya trabajas en un editor o en Claude Code? ", link: "Otras formas de usarlo ↓" },
   },
   roles: {
     eyebrow: "Tu AIOS",
@@ -1539,7 +1529,7 @@ const es: Content = {
     codeComment: "# todo el setup, en una línea",
     consent: "~5 min de setup guiado · ~5 min de conversación inicial · cada paso pide tu consentimiento.",
     steps: [
-      { e: "Paso 1 · ~5 min", t: "Setup dirigido por Claude", b: "Escribes una sola frase. Claude lee SETUP.md, clona el framework, configura tu vault privado y conecta tus herramientas — y luego te entrega la conversación. Nunca te pregunta qué servicios usas." },
+      { e: "Paso 1 · ~5 min", t: "Setup dirigido por Claude", b: "En la app es un botón; en una terminal, una frase. Claude lee SETUP.md, clona el framework, configura tu vault privado y conecta tus herramientas — y luego te entrega la conversación. Nunca te pregunta qué servicios usas." },
       { e: "Paso 2 · ~5 min", t: "Conversación inicial", b: "Identidad, cómo trabajas y un contrato de confianza — y luego tu primer plan diario, sobre tu día real. Los conectores vienen después, uno por uno. El recorrido completo cuando quieras." },
       { e: "Día 1 en adelante", t: "El ritmo", b: "/aios:today por la mañana · /aios:close-day por la noche. Eso es todo. El sistema capitaliza desde ahí." },
     ],
@@ -1636,22 +1626,14 @@ const pt: Content = {
   },
   setup: {
     eyebrow: "Configure",
-    h: ["Duas portas, ", "um mesmo AIOS", "."],
-    intro: "Toda a configuração é uma conversa guiada. Escolha a porta que combina com o seu jeito de trabalhar — o sistema do outro lado é o mesmo.",
-    pathsLabel: "Escolha sua porta",
-    paths: [
-      {
-        q: "Já conhece um IDE como o VSCode?",
-        b: "Copie isto em qualquer sessão do Claude Code. Ele clona o framework, instala tudo o que você precisa incluindo a extensão AIOS Glass, e pede seu consentimento em cada passo.",
-        cmd: { copy: "Copiar", copied: "Copiado ✓" },
-        href: "https://open-vsx.org/extension/the-aios/aios-glass",
-      },
-      {
-        pill: "Recomendado",
-        q: "Já conhece apps de IA como o Claude.app?",
-        b: "Baixe o app e siga seus quatro passos guiados, incluindo o “Set up my AI-OS from https://github.com/The-AIOS/aios” que ele faz por você. Os mesmos terminais poderosos, menos intimidadores.",
-      },
-    ],
+    h: ["Uma só entrada: ", "o app", "."],
+    intro: "Baixe o AIOS App e aperte quatro botões. Ele instala o que falta, faz seu login no Claude e conduz todo o setup com você, pedindo permissão antes de mudar qualquer coisa.",
+    front: { pill: "Comece aqui", q: "Baixe e aperte quatro botões", b: "Para macOS, Windows e Linux. Sem terminal, sem editor: cada passo se verifica sozinho, e em qualquer um você pode pedir ajuda ao Claude. Depois de configurado, ele se mantém atualizado sozinho." },
+    otherLabel: "Outras formas de usar",
+    others: {
+      editor: { q: "No seu editor: AIOS Glass", b: "Se o seu dia já acontece num editor, o Glass acopla o mesmo painel ao lado do seu código. O setup de uma linha instala ele para você; com o AIOS já configurado, você também pode adicioná-lo pelo Open VSX no Antigravity, Cursor, Windsurf ou VSCodium.", link: "AIOS Glass no Open VSX ↗" },
+      terminal: { q: "No terminal: uma linha para o Claude Code", b: "Já usa o Claude Code? Cole isto em qualquer sessão. Ele clona o framework, configura seu vault privado e pede seu consentimento em cada passo.", copy: "Copiar", copied: "Copiado ✓" },
+    },
     learnable: "Todo o resto se aprende por dentro — pergunte ao seu AIOS o que ele pode fazer, e ele te mostra.",
   },
   hero: {
@@ -1668,6 +1650,7 @@ const pt: Content = {
     tagline: "Ganhe banda. Vá agêntico.",
     ctaPrimary: "Baixar o app", ctaGithub: "Ver no GitHub ↗",
     field: { placeholder: "Eu sou… dentista, lawyer, maestra", go: "Me mostre o meu AIOS", label: "Digite sua profissão para encontrar o seu AIOS", fallbackNote: "o mais próximo" },
+    otherWays: { pre: "Já trabalha num editor ou no Claude Code? ", link: "Outras formas de usar ↓" },
   },
   roles: {
     eyebrow: "Seu AIOS",
@@ -2177,7 +2160,7 @@ const pt: Content = {
     codeComment: "# o setup inteiro, em uma linha",
     consent: "~5 min de setup guiado · ~5 min de conversa inicial · cada passo pede seu consentimento.",
     steps: [
-      { e: "Passo 1 · ~5 min", t: "Setup conduzido pelo Claude", b: "Você escreve uma única frase. O Claude lê o SETUP.md, clona o framework, configura seu vault privado e conecta suas ferramentas — e então passa a palavra. Ele nunca pergunta quais serviços você usa." },
+      { e: "Passo 1 · ~5 min", t: "Setup conduzido pelo Claude", b: "No app é um botão; no terminal, uma frase. O Claude lê o SETUP.md, clona o framework, configura seu vault privado e conecta suas ferramentas — e então passa a palavra. Ele nunca pergunta quais serviços você usa." },
       { e: "Passo 2 · ~5 min", t: "Conversa inicial", b: "Identidade, como você trabalha e um contrato de confiança — e depois seu primeiro plano diário, no seu dia real. Os conectores vêm depois, um por um. O tour completo quando você quiser." },
       { e: "Dia 1 em diante", t: "O ritmo", b: "/aios:today de manhã · /aios:close-day à noite. É isso. O sistema capitaliza a partir daí." },
     ],
