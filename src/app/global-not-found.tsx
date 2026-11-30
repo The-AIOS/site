@@ -15,7 +15,7 @@ import { NotFoundBody } from "@/components/NotFoundBody";
 import { LOCALE_HTML_LANG } from "@/messages";
 
 export const metadata: Metadata = {
-  title: "404 — not found · The-AIOS",
+  title: "404 — not found · The AIOS",
   description: "The page you were looking for doesn't exist on the-aios.com.",
 };
 
