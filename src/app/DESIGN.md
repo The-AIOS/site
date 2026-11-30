@@ -4,7 +4,7 @@ name: The AIOS
 description: Coral on black, Inter throughout, one accent spent sparingly. Dark-first on the product, light-first on social and print. Every value mirrors src/app/globals.css, which stays the source of truth.
 colors:
   primary: "#ff5d4d"
-  on-primary: "#ffffff"
+  on-primary: "#0c0c0d"
   canvas: "#0a0a0a"
   surface-1: "#111111"
   surface-2: "#181818"
@@ -12,7 +12,7 @@ colors:
   hairline: "#262626"
   ink: "#fafafa"
   ink-muted: "#c4c4c4"
-  ink-subtle: "#707070"
+  ink-subtle: "#7f7f7f"
   accent: "#ff5d4d"
   accent-glow: "rgba(255, 93, 77, 0.18)"
   accent-soft: "#ffb3a8"
@@ -25,10 +25,10 @@ colors:
   hairline-light: "#e3e3de"
   ink-light: "#0c0c0d"
   ink-muted-light: "#4c4c54"
-  ink-subtle-light: "#86868d"
+  ink-subtle-light: "#6b6b72"
   accent-light: "#ff5d4d"
   accent-glow-light: "rgba(255, 93, 77, 0.12)"
-  accent-soft-light: "#d6402c"
+  accent-soft-light: "#c03621"
   header-bg-light: "rgba(255, 255, 255, 0.82)"
   glow-light: "rgba(255, 93, 77, 0.10)"
 typography:
@@ -270,7 +270,7 @@ components:
     padding: 0.1875rem 0.5rem
   ribbon-built-light:
     backgroundColor: "{colors.accent-glow-light}"
-    textColor: "{colors.accent-light}"
+    textColor: "{colors.accent-soft-light}"
     typography: "{typography.ribbon}"
     rounded: "{rounded.full}"
     padding: 0.1875rem 0.5rem
@@ -290,23 +290,23 @@ The product (this site, the App, Glass) is **dark-first**, with a light theme th
 
 One chromatic accent and two neutral ladders, one per theme.
 
-- **Coral (`accent`, #ff5d4d):** the only colour. It means "there is something here for you": the main action, one live element, the mark, a highlight in a headline. Use it **3 to 5 times per page**. Spending it on decoration is what makes a page look templated. `primary` is the same coral, named for tools that expect a primary colour.
+- **Coral (`accent`, #ff5d4d):** the only colour. It means "there is something here for you": the main action, one live element, the mark, a highlight in a headline. Use it **3 to 5 times per page**. Spending it on decoration is what makes a page look templated. `primary` is the same coral, named for tools that expect a primary colour; `on-primary` (#0c0c0d, the dark ink) is the text on a coral fill, in both themes.
 - **Surfaces (`canvas` → `surface-3`, `hairline`):** deep black steps on dark (#0a0a0a → #1f1f1f), warm near-white steps on light (#f7f7f5 → #e9e9e5). Depth comes from stepping up this ladder, never from a new hue.
 - **Ink (`ink`, `ink-muted`, `ink-subtle`):** headings and key text, body text, quiet labels.
-- **Coral as text on light (`accent-soft-light`, #d6402c):** coral words on a light background use this deeper coral. #ff5d4d stays for fills, the mark and dark backgrounds.
+- **Coral as text on light (`accent-soft-light`, #c03621):** coral words on a light background use this deeper coral, including the text of the "built" ribbon. #ff5d4d stays for fills, the mark and dark backgrounds.
 
 The light theme is a flip of the same names: `html[data-theme="light"]` in the CSS, the `-light` tokens here. Never give a colour its only definition inside one theme.
 
 **There are no success, warning or error colours,** on purpose. A green, amber, red set would break the one-accent rule. Status is shown by shape instead (see Components).
 
-**Contrast, measured (WCAG 2.x).** Ink on canvas is 18:1 in both themes; `ink-muted` is 11:1 on dark and 7.9:1 on light; coral on the dark canvas is 6.5:1. Three pairs fall below AA for small text:
+**Contrast, measured (WCAG 2.x).** Every small-text pair meets AA (4.5:1 or better). Ink on canvas is 19:1 on dark and 18:1 on light; `ink-muted` is 11:1 on dark and 7.9:1 on light; coral on the dark canvas is 6.5:1. The pairs that fell short, and what they measure now:
 
-- White on coral (`button-primary`, `nav-cta`, `ribbon-live`): **3.0:1**. It passes for large text only.
-- `accent-soft-light` #d6402c on the light canvas: **4.2:1**. On a white card it reaches 4.5:1 and passes.
-- `ink-subtle` captions and labels: **4.0:1** on dark, **3.4:1** on light.
-- The dashed-coral "built" ribbon on light: coral on its pale glow is **2.7:1**. On dark it is 4.9:1.
+- Text on coral (`button-primary`, `nav-cta`, `ribbon-live`): `on-primary` is the dark ink, **6.4:1** on coral in both themes. White measured 3.0:1.
+- `accent-soft-light` #c03621 on the light canvas: **5.2:1**; 5.5:1 on a white card. #d6402c measured 4.2:1.
+- `ink-subtle` captions and labels: **4.9:1** on dark (#7f7f7f; #707070 measured 4.0:1) and **4.9:1** on light (#6b6b72; #86868d measured 3.4:1).
+- The dashed-coral "built" ribbon on light: its text is `accent-soft-light`, **4.9:1** on its glow over a white card; the full coral measured 2.7:1 there. On dark the text stays coral, 5.3:1.
 
-Translucent fills (the glows, the ribbon backgrounds) are measured here over the surface they sit on; a linter that reads them without that surface reports lower numbers than a reader sees. Until the CSS changes, keep coral text on light inside white cards, and keep `ink-subtle` for labels that repeat information shown elsewhere.
+Translucent fills (the glows, the ribbon backgrounds) are measured here over the surface they sit on; a linter that reads them without that surface reports lower numbers than a reader sees. `ink-subtle` is still the quietest ink: keep it for labels that repeat information shown elsewhere.
 
 ## Typography
 
@@ -342,7 +342,7 @@ The product is dark-first, so depth is **surface contrast plus hairline borders*
 
 The site's own classes. Reuse them before inventing new ones.
 
-- **Buttons:** `.btn-primary` is coral with white text and lifts 1px on hover. `.btn-secondary` is transparent with a hairline border that turns coral on hover. `.nav-cta` is the coral header pill. `.icon-btn` is a 36px square.
+- **Buttons:** `.btn-primary` is coral with dark-ink text (`on-primary`) and lifts 1px on hover. `.btn-secondary` is transparent with a hairline border that turns coral on hover. `.nav-cta` is the coral header pill. `.icon-btn` is a 36px square.
 - **Cards:** `.card` is `surface-1`, a hairline border and 8px corners; on hover the border turns coral and the fill steps to `surface-2`. `.card-eyebrow` is the coral uppercase label at the top.
 - **Code:** `.mono` (inline, coral on `surface-2`), `.code-block`, `.code-chip`, and `.terminal`.
 - **Editorial:** `.pullquote` (2px coral left rule), `.accent-rule` (a 64×2px coral line), `.hairline`, `.section-label` with a coral mono number, `.stat` (800-weight numerals).

@@ -8,15 +8,20 @@
   --color-surface-3: #1f1f1f;
   --color-hairline: #262626;
 
-  /* Ink — neutral white range */
+  /* Ink — neutral white range. ink-subtle is 4.9:1 on the canvas, AA for small
+     text; #707070 measured 4.0:1. */
   --color-ink: #fafafa;
   --color-ink-muted: #c4c4c4;
-  --color-ink-subtle: #707070;
+  --color-ink-subtle: #7f7f7f;
 
   /* Single chromatic accent — coral (vivid, modern, used sparingly 3-5× per page) */
   --color-accent: #ff5d4d;
   --color-accent-glow: rgba(255, 93, 77, 0.18);
   --color-accent-soft: #ffb3a8;
+  /* Text on a coral fill (.btn-primary, .nav-cta, .rm-ribbon-live): the dark ink,
+     6.4:1 on coral in both themes, since coral does not flip. White measured 3.0:1.
+     DESIGN.md names it on-primary. */
+  --color-on-primary: #0c0c0d;
 
   /* Type system — Inter for everything (display + body + labels via weights).
      JetBrains Mono for code + technical accents. Linear/Vercel/Cursor playbook. */
@@ -47,14 +52,16 @@ html[data-theme="light"] {
   --color-surface-2: #f1f1ee;
   --color-surface-3: #e9e9e5;
   --color-hairline: #e3e3de;
-  /* Ink — near-black range */
+  /* Ink — near-black range. ink-subtle is 4.9:1 on the canvas; #86868d measured 3.4:1. */
   --color-ink: #0c0c0d;
   --color-ink-muted: #4c4c54;
-  --color-ink-subtle: #86868d;
-  /* Accent stays coral; soft variant darkens for legible links on white */
+  --color-ink-subtle: #6b6b72;
+  /* Accent stays coral; the soft variant is the coral for text on light: 5.2:1 on
+     the canvas, 4.9:1 on the "built" ribbon's glow over a card. #d6402c measured
+     4.2:1 and 4.0:1. */
   --color-accent: #ff5d4d;
   --color-accent-glow: rgba(255, 93, 77, 0.12);
-  --color-accent-soft: #d6402c;
+  --color-accent-soft: #c03621;
   /* Theming helpers */
   --header-bg: rgba(255, 255, 255, 0.82);
   --glow-color: rgba(255, 93, 77, 0.10);
@@ -219,7 +226,7 @@ img, svg { max-width: 100%; height: auto; }
   letter-spacing: -0.005em;
   padding: 0.6875rem 1.25rem;
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-primary);
   border-radius: 6px;
   text-decoration: none;
   transition: opacity 0.15s ease, transform 0.15s ease;
@@ -255,7 +262,7 @@ img, svg { max-width: 100%; height: auto; }
   letter-spacing: -0.005em;
   padding: 0.4375rem 0.875rem;
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-primary);
   border-radius: 6px;
   text-decoration: none;
   white-space: nowrap;
@@ -269,9 +276,9 @@ img, svg { max-width: 100%; height: auto; }
   font-size: 0.9375rem;
   padding: 0.625rem 1.125rem;
   margin-top: 1rem;
-  color: #fff;
+  color: var(--color-on-primary);
 }
-.mobile-menu-overlay nav a.nav-cta:hover { color: #fff; opacity: 0.92; }
+.mobile-menu-overlay nav a.nav-cta:hover { color: var(--color-on-primary); opacity: 0.92; }
 
 .link-inline {
   color: var(--color-accent-soft);
@@ -1388,7 +1395,7 @@ a.rm-card:hover { border-color: var(--color-accent); transform: translateY(-2px)
   white-space: nowrap;
 }
 /* Filled: it exists, you can have it today. */
-.rm-ribbon-live { background: var(--color-accent); color: #fff; }
+.rm-ribbon-live { background: var(--color-accent); color: var(--color-on-primary); }
 /* Outlined: built, but not yet yours — the difference is deliberately visible
    at a glance, so no one downloads a promise. */
 .rm-ribbon-soon {
@@ -1396,6 +1403,9 @@ a.rm-card:hover { border-color: var(--color-accent); transform: translateY(-2px)
   color: var(--color-accent);
   background: var(--color-accent-glow);
 }
+/* On light, coral on its pale glow measured 2.7:1; the text takes the coral for
+   text on light (accent-soft), 4.9:1 over a card. The dashed edge stays coral. */
+html[data-theme="light"] .rm-ribbon-soon { color: var(--color-accent-soft); }
 /* Greyed: being built in the open. Not coral at all — coral on this page means
    "there is something here for you", and there isn't one yet. */
 .rm-ribbon-wip {
