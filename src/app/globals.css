@@ -1663,6 +1663,16 @@ a.rm-card:hover .rm-link { text-decoration: underline; text-underline-offset: 2p
 .hero-other-ways { margin: 1.25rem 0 0; font-size: 0.875rem; color: var(--color-ink-muted); }
 .hero-other-ways a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-hairline); text-underline-offset: 3px; }
 .hero-other-ways a:hover { text-decoration-color: currentColor; }
+/* On a phone the two hero lines run long, so the call to action moves up between them and
+   "Get the app" stays on the first screen. Only the visual order changes. */
+@media (max-width: 640px) {
+  .hero-stack { display: flex; flex-direction: column; }
+  .hero-stack > .hero-cta { order: 1; margin: 0.5rem 0 1.5rem; }
+  .hero-stack > .hero-line-2, .hero-stack > .hero-tagline, .hero-stack > .hero-other-ways { order: 2; }
+  /* !important: these margins are inline on the hero markup. */
+  .hero-stack { padding-top: 2rem !important; }
+  .hero-stack > .eyebrow, .hero-stack > h1, .hero-stack > .accent-rule { margin-bottom: 1.25rem !important; }
+}
 
 /* Discord: an outline icon beside the coral GitHub square (two coral squares would
    compete), turning Discord blurple on hover. */

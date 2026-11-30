@@ -231,7 +231,9 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
           {/* 3rem, not 6: the launch strip took the header from 60px to 99px, so the
               original padding was measuring from a bar that no longer exists and the
               headline sat 96px below the chrome. Half of that reads as intended. */}
-          <div className="container" style={{ paddingTop: "3rem", paddingBottom: "6rem", maxWidth: 980 }}>
+          {/* hero-stack: on a phone the call to action moves up between the two lines, so "Get the app"
+              is on the first screen (#25). Desktop keeps the reading order below. */}
+          <div className="container hero-stack" style={{ paddingTop: "3rem", paddingBottom: "6rem", maxWidth: 980 }}>
             <div className="eyebrow" style={{ marginBottom: "1.75rem" }}>
               {c.hero.eyebrowPre} <span className="accent">{c.hero.eyebrowAccent}</span> {c.hero.eyebrowPost}
             </div>
@@ -240,12 +242,12 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
             </h1>
             <div className="accent-rule" style={{ marginBottom: "1.75rem" }} />
             {/* The README's two lines (#25): what it is, what it does. */}
-            {c.hero.lines.map((l) => (
-              <p key={l.k} className="lede hero-line" style={{ maxWidth: "60ch", marginBottom: "1rem" }}>
+            {c.hero.lines.map((l, i) => (
+              <p key={l.k} className={i === 0 ? "lede hero-line" : "lede hero-line hero-line-2"} style={{ maxWidth: "60ch", marginBottom: "1rem" }}>
                 <strong style={{ ...INK, fontWeight: 600 }}>{l.k}</strong> {l.t}
               </p>
             ))}
-            <p className="mono" style={{ background: "transparent", border: 0, padding: 0, color: "var(--color-accent)", fontSize: "0.9375rem", marginBottom: "2rem" }}>
+            <p className="mono hero-tagline" style={{ background: "transparent", border: 0, padding: 0, color: "var(--color-accent)", fontSize: "0.9375rem", marginBottom: "2rem" }}>
               {c.hero.tagline}
             </p>
 
@@ -253,7 +255,7 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
                 their trade, suggestions appear as they type, Enter or a click opens that
                 role in section 00 and writes #<role> into the URL. The old vocabulary
                 chip row is gone. */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "stretch" }}>
+            <div className="hero-cta" style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "stretch" }}>
               {/* The primary button is the App download, platform-aware. Wrapped so the Windows
                   "unsigned" note DownloadPill renders sits under the button, not as a row item. */}
               <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
