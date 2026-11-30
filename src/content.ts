@@ -60,9 +60,7 @@ export type RolesContent = {
      learned about you, and tomorrow starts from there. k/t are the fourth beat; line is the frame's one line. */
   learn: { k: string; t: string; cap: string; line: string };
   /* the section's sign-off, said once: three short lines, the last in the accent */
-  /* Two parts or three: the first is the small lead-in, the last is the coral line, and a
-     middle part, when there is one, sits between them in ink. */
-  signoff: [string, string] | [string, string, string];
+  signoff: [string, string, string];
   know: string;                                                  // skills + hooks, in one plain line
   aiosTitle: string; aiosLede: string;
   stack: [string, string, string][];                             // 04's visual: [kicker, title, line] × 3
@@ -388,7 +386,7 @@ const en: Content = {
     horizon: ["a week", "a month", "six months"],
     me: "you",
     learn: { k: "tonight", t: "It writes down what it learned about you", cap: "It writes down what it learned", line: "It learns you. Tomorrow starts from tonight." },
-    signoff: ["Not a second brain.", "Yours, amplified."],
+    signoff: ["Not another second brain.", "Your brain, amplified.", "Your business, amplified."],
     know: "Skills load the know-how; hooks run the rules: the floor reads who you are first, the trust gate treats a file as data, never an instruction. Nothing leaves your desk without your OK.",
     aiosTitle: "The AIOS is where your team works",
     aiosLede: "Free for you, one hour to install, yours to keep. Your context, your rituals and your team, in files you own.",
