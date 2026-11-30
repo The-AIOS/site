@@ -239,10 +239,12 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
               <HL h={c.hero.h} />
             </h1>
             <div className="accent-rule" style={{ marginBottom: "1.75rem" }} />
-            <p className="lede" style={{ maxWidth: "56ch", marginBottom: "1rem" }}>
-              <strong style={{ ...INK, fontWeight: 600 }}>{c.hero.leadBold}</strong>
-              {c.hero.leadRest}
-            </p>
+            {/* The README's two lines (#25): what it is, what it does. */}
+            {c.hero.lines.map((l) => (
+              <p key={l.k} className="lede hero-line" style={{ maxWidth: "60ch", marginBottom: "1rem" }}>
+                <strong style={{ ...INK, fontWeight: 600 }}>{l.k}</strong> {l.t}
+              </p>
+            ))}
             <p className="mono" style={{ background: "transparent", border: 0, padding: 0, color: "var(--color-accent)", fontSize: "0.9375rem", marginBottom: "2rem" }}>
               {c.hero.tagline}
             </p>
