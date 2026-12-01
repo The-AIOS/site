@@ -680,7 +680,7 @@ const en: Content = {
         teamLede: "Two layers of context, written governance, and a concierge for every new member.",
         team: [
           ["Shared context", "/company", "What the team knows together, kept apart from what each person keeps."],
-          ["Governance", "INTENT.md", "Who may do what, written down, enforced where the agents run."],
+          ["Governance", "INTENT.md", "Who may do what, written down for every agent to read; the hard limits are the permissions Claude Code enforces."],
           ["A concierge for every new member", "onboarding-aios", "Orients each person, checks the install, answers “am I on the latest?”"],
           ["A way to report what is off", "aios-feedback", "A bug, a papercut, a doc that said one thing while the system did another."],
           ["Everyone’s own team", "each member", "The same agents, each under its owner’s mandate, none above it."],
@@ -1321,7 +1321,7 @@ const es: Content = {
         teamLede: "Dos capas de contexto, gobernanza por escrito y un concierge para cada nuevo miembro.",
         team: [
           ["Contexto compartido", "/company", "Lo que el equipo sabe en conjunto, separado de lo que cada persona guarda."],
-          ["Gobernanza", "INTENT.md", "Quién puede hacer qué, por escrito, aplicado donde corren los agentes."],
+          ["Gobernanza", "INTENT.md", "Quién puede hacer qué, por escrito para que cada agente lo lea; los límites firmes son los permisos que Claude Code hace cumplir."],
           ["Un concierge para cada nuevo miembro", "onboarding-aios", "Orienta a cada persona, revisa la instalación, responde “¿estoy en la última versión?”"],
           ["Una forma de reportar lo que falla", "aios-feedback", "Un bug, una molestia, un doc que decía una cosa mientras el sistema hacía otra."],
           ["El equipo propio de cada quien", "cada miembro", "Los mismos agentes, cada uno bajo el mandato de su dueño, ninguno por encima."],
@@ -1954,7 +1954,7 @@ const pt: Content = {
         teamLede: "Duas camadas de contexto, governança por escrito e um concierge para cada novo membro.",
         team: [
           ["Contexto compartilhado", "/company", "O que o time sabe em conjunto, separado do que cada pessoa guarda."],
-          ["Governança", "INTENT.md", "Quem pode fazer o quê, por escrito, aplicado onde os agentes rodam."],
+          ["Governança", "INTENT.md", "Quem pode fazer o quê, por escrito para cada agente ler; os limites firmes são as permissões que o Claude Code aplica."],
           ["Um concierge para cada novo membro", "onboarding-aios", "Orienta cada pessoa, confere a instalação, responde “estou na versão mais recente?”"],
           ["Um jeito de reportar o que está errado", "aios-feedback", "Um bug, um incômodo, um doc que dizia uma coisa enquanto o sistema fazia outra."],
           ["O time próprio de cada um", "cada membro", "Os mesmos agentes, cada um sob o mandato do seu dono, nenhum acima dele."],
