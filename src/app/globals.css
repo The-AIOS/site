@@ -18,9 +18,11 @@
   --color-accent: #ff5d4d;
   --color-accent-glow: rgba(255, 93, 77, 0.18);
   --color-accent-soft: #ffb3a8;
-  /* Text on a coral fill (.btn-primary, .nav-cta, .rm-ribbon-live): the dark ink,
-     6.4:1 on coral in both themes, since coral does not flip. White measured 3.0:1.
-     DESIGN.md names it on-primary. */
+  /* A coral FILL (.btn-primary, .nav-cta, .rm-ribbon-live, the GitHub square, the
+     active setup step) and the text on it. Dark theme: the brand coral with the dark
+     ink, 6.4:1 (white measured 3.0:1). The light theme deepens the fill so white
+     passes; see below. DESIGN.md names them primary and on-primary (-light on light). */
+  --color-primary-fill: #ff5d4d;
   --color-on-primary: #0c0c0d;
 
   /* Type system — Inter for everything (display + body + labels via weights).
@@ -62,6 +64,11 @@ html[data-theme="light"] {
   --color-accent: #ff5d4d;
   --color-accent-glow: rgba(255, 93, 77, 0.12);
   --color-accent-soft: #c03621;
+  /* Coral fills on light take white text, on a deeper coral: white on #d23c2d is
+     4.8:1. Dark ink on the brand coral (6.4:1) read wrong on a light page. Coral
+     text and the headline accent keep --color-accent. */
+  --color-primary-fill: #d23c2d;
+  --color-on-primary: #ffffff;
   /* Theming helpers */
   --header-bg: rgba(255, 255, 255, 0.82);
   --glow-color: rgba(255, 93, 77, 0.10);
@@ -225,7 +232,7 @@ img, svg { max-width: 100%; height: auto; }
   font-size: 0.875rem;
   letter-spacing: -0.005em;
   padding: 0.6875rem 1.25rem;
-  background: var(--color-accent);
+  background: var(--color-primary-fill);
   color: var(--color-on-primary);
   border-radius: 6px;
   text-decoration: none;
@@ -261,7 +268,7 @@ img, svg { max-width: 100%; height: auto; }
   font-size: 0.8125rem;
   letter-spacing: -0.005em;
   padding: 0.4375rem 0.875rem;
-  background: var(--color-accent);
+  background: var(--color-primary-fill);
   color: var(--color-on-primary);
   border-radius: 6px;
   text-decoration: none;
@@ -1202,7 +1209,7 @@ html[data-theme="light"] .hero-constellation { opacity: 0.7; }
   width: 100%;
   min-height: 38px;
   padding: 0.375rem 1rem;
-  background: var(--color-accent);
+  background: var(--color-primary-fill);
   color: #fff;
   text-decoration: none;
   font-family: var(--font-label);
@@ -1253,7 +1260,7 @@ html[data-theme="light"] .hero-constellation { opacity: 0.7; }
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: var(--color-accent);
+  background: var(--color-primary-fill);
   color: #fff;
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
@@ -1311,7 +1318,7 @@ html[data-theme="light"] .hero-constellation { opacity: 0.7; }
   padding: 0.625rem 0.875rem 0.875rem;
   border: 0;
   border-radius: 10px;
-  background: var(--color-accent);
+  background: var(--color-primary-fill);
   color: #fff;
   font-family: inherit;
   text-align: left;
@@ -1395,7 +1402,7 @@ a.rm-card:hover { border-color: var(--color-accent); transform: translateY(-2px)
   white-space: nowrap;
 }
 /* Filled: it exists, you can have it today. */
-.rm-ribbon-live { background: var(--color-accent); color: var(--color-on-primary); }
+.rm-ribbon-live { background: var(--color-primary-fill); color: var(--color-on-primary); }
 /* Outlined: built, but not yet yours — the difference is deliberately visible
    at a glance, so no one downloads a promise. */
 .rm-ribbon-soon {
@@ -1489,7 +1496,7 @@ a.rm-card:hover .rm-link { text-decoration: underline; text-underline-offset: 2p
 
 /* Intro phases. */
 .teams-band[data-phase="2"] .teams-link-1, .teams-band[data-phase="3"] .teams-link-1, .teams-band[data-phase="4"] .teams-link-1 { transform: scaleX(1); }
-.teams-band[data-phase="2"] .teams-approve, .teams-band[data-phase="3"] .teams-approve, .teams-band[data-phase="4"] .teams-approve { background: var(--color-accent); color: #fff; box-shadow: 0 0 0 7px var(--color-accent-glow); }
+.teams-band[data-phase="2"] .teams-approve, .teams-band[data-phase="3"] .teams-approve, .teams-band[data-phase="4"] .teams-approve { background: var(--color-primary-fill); color: #fff; box-shadow: 0 0 0 7px var(--color-accent-glow); }
 .teams-band[data-phase="3"] .teams-link-2, .teams-band[data-phase="4"] .teams-link-2 { transform: scaleX(1); }
 .teams-band[data-phase="3"] .teams-team, .teams-band[data-phase="4"] .teams-team { opacity: 1; transform: none; }
 
@@ -1630,7 +1637,7 @@ a.rm-card:hover .rm-link { text-decoration: underline; text-underline-offset: 2p
 .dw-steps li.active { color: var(--color-ink); font-weight: 600; }
 .dw-step-mark { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.6875rem; font-weight: 700; border: 1px solid var(--color-hairline); background: var(--color-surface-2); }
 .dw-steps li.done .dw-step-mark { color: #3fb950; border-color: color-mix(in srgb, #3fb950 45%, var(--color-hairline)); }
-.dw-steps li.active .dw-step-mark { color: #fff; background: var(--color-accent); border-color: var(--color-accent); }
+.dw-steps li.active .dw-step-mark { color: var(--color-on-primary); background: var(--color-primary-fill); border-color: var(--color-primary-fill); }
 .dw-progress { height: 4px; border-radius: 999px; background: var(--color-surface-3); overflow: hidden; margin-bottom: 0.4rem; }
 .dw-progress span { display: block; height: 100%; width: 78%; background: var(--color-accent); border-radius: inherit; }
 .dw-small { font-size: 0.6875rem; }

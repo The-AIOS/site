@@ -5,6 +5,8 @@ description: Coral on black, Inter throughout, one accent spent sparingly. Dark-
 colors:
   primary: "#ff5d4d"
   on-primary: "#0c0c0d"
+  primary-light: "#d23c2d"
+  on-primary-light: "#ffffff"
   canvas: "#0a0a0a"
   surface-1: "#111111"
   surface-2: "#181818"
@@ -192,8 +194,14 @@ components:
     rounded: "{rounded.full}"
     height: 4px
   button-primary:
-    backgroundColor: "{colors.accent}"
+    backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
+    typography: "{typography.button}"
+    rounded: "{rounded.sm}"
+    padding: 0.6875rem 1.25rem
+  button-primary-light:
+    backgroundColor: "{colors.primary-light}"
+    textColor: "{colors.on-primary-light}"
     typography: "{typography.button}"
     rounded: "{rounded.sm}"
     padding: 0.6875rem 1.25rem
@@ -206,8 +214,13 @@ components:
   button-secondary-hover:
     textColor: "{colors.accent}"
   nav-cta:
-    backgroundColor: "{colors.accent}"
+    backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
+    rounded: "{rounded.sm}"
+    padding: 0.4375rem 0.875rem
+  nav-cta-light:
+    backgroundColor: "{colors.primary-light}"
+    textColor: "{colors.on-primary-light}"
     rounded: "{rounded.sm}"
     padding: 0.4375rem 0.875rem
   icon-button:
@@ -263,8 +276,8 @@ components:
   card-light-hover:
     backgroundColor: "{colors.surface-2-light}"
   ribbon-live-light:
-    backgroundColor: "{colors.accent-light}"
-    textColor: "{colors.on-primary}"
+    backgroundColor: "{colors.primary-light}"
+    textColor: "{colors.on-primary-light}"
     typography: "{typography.ribbon}"
     rounded: "{rounded.full}"
     padding: 0.1875rem 0.5rem
@@ -290,7 +303,7 @@ The product (this site, the App, Glass) is **dark-first**, with a light theme th
 
 One chromatic accent and two neutral ladders, one per theme.
 
-- **Coral (`accent`, #ff5d4d):** the only colour. It means "there is something here for you": the main action, one live element, the mark, a highlight in a headline. Use it **3 to 5 times per page**. Spending it on decoration is what makes a page look templated. `primary` is the same coral, named for tools that expect a primary colour; `on-primary` (#0c0c0d, the dark ink) is the text on a coral fill, in both themes.
+- **Coral (`accent`, #ff5d4d):** the only colour. It means "there is something here for you": the main action, one live element, the mark, a highlight in a headline. Use it **3 to 5 times per page**. Spending it on decoration is what makes a page look templated. `primary` is the coral of a filled control (buttons, the header pill, the live ribbon, the GitHub square), named for tools that expect a primary colour, and `on-primary` is the text on it. On dark they are the brand coral and the dark ink (#0c0c0d). On light the fill deepens to `primary-light` (#d23c2d) and the text is white, because dark ink on coral read wrong on a light page; coral text and headline accents stay #ff5d4d.
 - **Surfaces (`canvas` → `surface-3`, `hairline`):** deep black steps on dark (#0a0a0a → #1f1f1f), warm near-white steps on light (#f7f7f5 → #e9e9e5). Depth comes from stepping up this ladder, never from a new hue.
 - **Ink (`ink`, `ink-muted`, `ink-subtle`):** headings and key text, body text, quiet labels.
 - **Coral as text on light (`accent-soft-light`, #c03621):** coral words on a light background use this deeper coral, including the text of the "built" ribbon. #ff5d4d stays for fills, the mark and dark backgrounds.
@@ -301,7 +314,7 @@ The light theme is a flip of the same names: `html[data-theme="light"]` in the C
 
 **Contrast, measured (WCAG 2.x).** Every small-text pair meets AA (4.5:1 or better). Ink on canvas is 19:1 on dark and 18:1 on light; `ink-muted` is 11:1 on dark and 7.9:1 on light; coral on the dark canvas is 6.5:1. The pairs that fell short, and what they measure now:
 
-- Text on coral (`button-primary`, `nav-cta`, `ribbon-live`): `on-primary` is the dark ink, **6.4:1** on coral in both themes. White measured 3.0:1.
+- Text on a coral fill (`button-primary`, `nav-cta`, `ribbon-live`): on dark, the dark ink on #ff5d4d, **6.4:1**; on light, white on #d23c2d, **4.8:1**. White on #ff5d4d measured 3.0:1.
 - `accent-soft-light` #c03621 on the light canvas: **5.2:1**; 5.5:1 on a white card. #d6402c measured 4.2:1.
 - `ink-subtle` captions and labels: **4.9:1** on dark (#7f7f7f; #707070 measured 4.0:1) and **4.9:1** on light (#6b6b72; #86868d measured 3.4:1).
 - The dashed-coral "built" ribbon on light: its text is `accent-soft-light`, **4.9:1** on its glow over a white card; the full coral measured 2.7:1 there. On dark the text stays coral, 5.3:1.
@@ -342,7 +355,7 @@ The product is dark-first, so depth is **surface contrast plus hairline borders*
 
 The site's own classes. Reuse them before inventing new ones.
 
-- **Buttons:** `.btn-primary` is coral with dark-ink text (`on-primary`) and lifts 1px on hover. `.btn-secondary` is transparent with a hairline border that turns coral on hover. `.nav-cta` is the coral header pill. `.icon-btn` is a 36px square.
+- **Buttons:** `.btn-primary` is a coral fill (`primary`) with `on-primary` text (dark ink on dark; white on the deeper coral on light) and lifts 1px on hover. `.btn-secondary` is transparent with a hairline border that turns coral on hover. `.nav-cta` is the coral header pill. `.icon-btn` is a 36px square.
 - **Cards:** `.card` is `surface-1`, a hairline border and 8px corners; on hover the border turns coral and the fill steps to `surface-2`. `.card-eyebrow` is the coral uppercase label at the top.
 - **Code:** `.mono` (inline, coral on `surface-2`), `.code-block`, `.code-chip`, and `.terminal`.
 - **Editorial:** `.pullquote` (2px coral left rule), `.accent-rule` (a 64×2px coral line), `.hairline`, `.section-label` with a coral mono number, `.stat` (800-weight numerals).
@@ -360,5 +373,5 @@ The site's own classes. Reuse them before inventing new ones.
 - Don't add a second accent, a gradient palette, or green, amber and red states.
 - Don't add a second typeface. JetBrains Mono is for code and technical labels only.
 - Don't recolour, stretch, rotate, outline or add effects to the mark, and don't place it on coral or on a busy photo.
-- Don't use coral #ff5d4d for small text on a light background; use #d6402c on a white card.
+- Don't use coral #ff5d4d for small text on a light background; use `accent-soft-light` #c03621. And don't put white text on #ff5d4d (3.0:1): on light, fill with #d23c2d; on dark, use the dark ink.
 - Don't use drop shadows for depth on the product; step up the surface ladder instead.
