@@ -1423,6 +1423,13 @@ html[data-theme="light"] .rm-ribbon-soon { color: var(--color-accent-soft); }
   color: var(--color-ink-muted);
   background: rgba(127, 127, 127, 0.12);
 }
+/* Planned: decided, not yet being built. Quieter than wip: no fill, a dotted
+   edge, so it still reads as a ribbon but promises the least of the four. */
+.rm-ribbon-planned {
+  border: 1px dotted var(--color-ink-subtle);
+  color: var(--color-ink-muted);
+  background: transparent;
+}
 .rm-link {
   margin-top: 0.875rem;
   font-family: var(--font-mono);
