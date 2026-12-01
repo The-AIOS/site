@@ -371,7 +371,7 @@ const en: Content = {
     h: ["Giving everyone a ", "team of agents.", ""],
     lines: [
       { k: "What it is.", t: "A nature-inspired learning system your AI works inside: your context, your rules, your rituals, built to understand how you think, work and want to succeed. It remembers and never stops learning about you and your business. Not a second brain. Yours, amplified." },
-      { k: "What it does.", t: "It turns AI from a chat you prompt into an agentic team of A-players you orchestrate: many sessions side by side, each loading the right context, working by one culture, taking initiative, and cryptographically contained within your rules." },
+      { k: "What it does.", t: "It turns AI from a chat you prompt into an agentic team of A-players you orchestrate: many sessions side by side, each loading the right context, working by one culture, taking initiative, and contained by the rules you set and the permissions Claude Code enforces." },
     ],
     tagline: "9 out of 10 people still prompt by hand. Stop prompting. Start orchestrating.",
     ctaPrimary: "Get the app", ctaGithub: "View on GitHub ↗",
@@ -1020,7 +1020,7 @@ const es: Content = {
     h: ["Dale a cada persona un ", "equipo de agentes.", ""],
     lines: [
       { k: "Qué es.", t: "Un sistema que aprende, inspirado en la naturaleza, dentro del cual trabaja tu IA: tu contexto, tus reglas, tus rituales, hecho para entender cómo piensas, trabajas y quieres tener éxito. Recuerda y nunca deja de aprender de ti y de tu negocio. No es un segundo cerebro. Es el tuyo, amplificado." },
-      { k: "Qué hace.", t: "Convierte la IA de un chat al que le escribes prompts en un equipo agéntico de jugadores A que tú orquestas: muchas sesiones lado a lado, cada una cargando el contexto correcto, trabajando con una misma cultura, tomando la iniciativa y contenida criptográficamente dentro de tus reglas." },
+      { k: "Qué hace.", t: "Convierte la IA de un chat al que le escribes prompts en un equipo agéntico de jugadores A que tú orquestas: muchas sesiones lado a lado, cada una cargando el contexto correcto, trabajando con una misma cultura, tomando la iniciativa y contenida por las reglas que tú fijas y los permisos que Claude Code hace cumplir." },
     ],
     tagline: "Gana ancho de banda. Vuélvete agéntico.",
     ctaPrimary: "Descargar la app", ctaGithub: "Ver en GitHub ↗",
@@ -1653,7 +1653,7 @@ const pt: Content = {
     h: ["Dando a cada pessoa um ", "time de agentes.", ""],
     lines: [
       { k: "O que é.", t: "Um sistema que aprende, inspirado na natureza, dentro do qual a sua IA trabalha: seu contexto, suas regras, seus rituais, feito para entender como você pensa, trabalha e quer ter sucesso. Ele lembra e nunca para de aprender sobre você e o seu negócio. Não é um segundo cérebro. É o seu, amplificado." },
-      { k: "O que faz.", t: "Transforma a IA de um chat em que você escreve prompts em um time agêntico de A-players que você orquestra: muitas sessões lado a lado, cada uma carregando o contexto certo, trabalhando com uma só cultura, tomando a iniciativa e contida criptograficamente dentro das suas regras." },
+      { k: "O que faz.", t: "Transforma a IA de um chat em que você escreve prompts em um time agêntico de A-players que você orquestra: muitas sessões lado a lado, cada uma carregando o contexto certo, trabalhando com uma só cultura, tomando a iniciativa e contida pelas regras que você define e pelas permissões que o Claude Code aplica." },
     ],
     tagline: "Ganhe banda. Vá agêntico.",
     ctaPrimary: "Baixar o app", ctaGithub: "Ver no GitHub ↗",
