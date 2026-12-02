@@ -1,4 +1,4 @@
-/* YourAios — section 00, before "01 · What". It opens on the sign-off ("Not another second brain…") and
+/* YourAios — section 00, before "01 · What". It opens on the sign-off ("Not a second brain. Yours, amplified.") and
  * a quiet role switcher; the story runs horizontally, seven frames per role (the pain →
  * your day → your team → the AIOS → Forum → the proof pair → compounding), a line or two
  * of text per frame and a small animated SVG that carries it.
@@ -465,9 +465,8 @@ export function YourAios({ c, num = "00", beat, after }: { c: RolesContent; num?
           <span className="eyebrow">{c.eyebrow}</span>
         </div>
         <h2 className="yo-signoff yo-head">
-          <span>{c.signoff[0]}</span>
-          <strong>{c.signoff[1]}</strong>{" "}
-          <em>{c.signoff[2]}</em>
+          <span>{c.signoff[0]}</span>{" "}
+          <strong>{c.signoff[1]}</strong>
         </h2>
 
         {/* the quiet switcher */}

@@ -59,8 +59,8 @@ export type RolesContent = {
   /* 02 closes the observed-context loop: after the evening close the AIOS writes down what it
      learned about you, and tomorrow starts from there. k/t are the fourth beat; line is the frame's one line. */
   learn: { k: string; t: string; cap: string; line: string };
-  /* the section's sign-off, said once: three short lines, the last in the accent */
-  signoff: [string, string, string];
+  /* the section's sign-off, said once, on one line: the claim it denies, then the claim it makes */
+  signoff: [string, string];
   know: string;                                                  // skills + hooks, in one plain line
   aiosTitle: string; aiosLede: string;
   stack: [string, string, string][];                             // 04's visual: [kicker, title, line] × 3
@@ -391,7 +391,7 @@ const en: Content = {
     horizon: ["a week", "a month", "six months"],
     me: "you",
     learn: { k: "tonight", t: "It writes down what it learned about you", cap: "It writes down what it learned", line: "It learns you. Tomorrow starts from tonight." },
-    signoff: ["Not another second brain.", "Your brain, amplified.", "Your business, amplified."],
+    signoff: ["Not a second brain.", "Yours, amplified."],
     know: "Skills load the know-how; hooks run the rules: the floor reads who you are first, the trust gate marks a file as data, not an instruction. By default, nothing is sent or published without your OK.",
     aiosTitle: "The AIOS is where your team works",
     aiosLede: "Free for you, one hour to install, yours to keep. Your context, your rituals and your team, in files you own.",
@@ -1040,7 +1040,7 @@ const es: Content = {
     horizon: ["una semana", "un mes", "seis meses"],
     me: "tú",
     learn: { k: "esta noche", t: "Escribe lo que aprendió de ti", cap: "Escribe lo que aprendió de ti", line: "Te aprende. Mañana empieza desde esta noche." },
-    signoff: ["No es otro segundo cerebro.", "Tu cerebro, amplificado.", "Tu negocio, amplificado."],
+    signoff: ["No es un segundo cerebro.", "Es el tuyo, amplificado."],
     know: "Los skills cargan el saber hacer; los hooks aplican las reglas: el piso lee primero quién eres, la puerta de confianza marca un archivo como datos, no como instrucción. De forma predeterminada, nada se envía ni se publica sin tu visto bueno.",
     aiosTitle: "El AIOS es donde trabaja tu equipo",
     aiosLede: "Gratis para ti, una hora para instalarlo, tuyo para siempre. Tu contexto, tus rituales y tu equipo, en archivos que son tuyos.",
@@ -1673,7 +1673,7 @@ const pt: Content = {
     horizon: ["uma semana", "um mês", "seis meses"],
     me: "você",
     learn: { k: "hoje à noite", t: "Ele anota o que aprendeu sobre você", cap: "Ele anota o que aprendeu sobre você", line: "Ele aprende você. Amanhã começa de hoje à noite." },
-    signoff: ["Não é outro segundo cérebro.", "Seu cérebro, amplificado.", "Seu negócio, amplificado."],
+    signoff: ["Não é um segundo cérebro.", "É o seu, amplificado."],
     know: "Skills carregam o know-how; hooks aplicam as regras: o piso lê primeiro quem você é, o portão de confiança marca um arquivo como dado, não como instrução. Por padrão, nada é enviado nem publicado sem o seu OK.",
     aiosTitle: "O AIOS é onde o seu time trabalha",
     aiosLede: "Grátis para você, uma hora para instalar, seu para sempre. Seu contexto, seus rituais e seu time, em arquivos que são seus.",
