@@ -154,9 +154,9 @@ export type Content = {
        destination baked into per-locale copy would silently outrank the detection. */
     banner: { badge: string; text: string; rest: string; cta: string };
     eyebrowPre: string; eyebrowAccent: string; eyebrowPost: string;
-    /* The two lines the README and the org profile carry (#25), verbatim in English:
-       k is the bold lead-in ("What it is."), t the sentence after it. */
-    h: H; lines: [{ k: string; t: string }, { k: string; t: string }]; tagline: string;
+    /* The lede: a bold lead and the sentence after it. The README's two definition lines
+       sit in `define`, the section right after the hero. */
+    h: H; leadBold: string; leadRest: string; tagline: string;
     /* ctaPrimary is the App download (platform-aware, via DownloadPill). */
     ctaPrimary: string; ctaGithub: string;
     /* The type-and-find field beside "View on GitHub": the visitor types their trade,
@@ -169,6 +169,10 @@ export type Content = {
        The App is the one way in on the first screen; nothing else competes with it. */
     otherWays: { pre: string; link: string };
   };
+  /* The definition, right after the hero and before 00: the two lines the README and the org
+     profile carry, verbatim in English (k is the bold lead-in, "What it is."; t the sentence
+     after it), beside the harness drawing. No section number: it comes before 00. */
+  define: { eyebrow: string; lines: [{ k: string; t: string }, { k: string; t: string }] };
   /* Section 00, before 01. See RolesContent above. */
   roles: RolesContent;
   what: {
@@ -370,14 +374,19 @@ const en: Content = {
     },
     eyebrowPre: "The AI Operating System", eyebrowAccent: "·", eyebrowPost: "Open source",
     h: ["Giving everyone a ", "team of agents.", ""],
-    lines: [
-      { k: "What it is.", t: "A nature-inspired learning system your AI works inside: your context, your rules, your rituals, built to understand how you think, work and want to succeed. It remembers and never stops learning about you and your business. Not a second brain. Yours, amplified." },
-      { k: "What it does.", t: "It turns AI from a chat you prompt into an agentic team of A-players you orchestrate: many sessions side by side, each loading the right context, working by one culture, taking initiative, and contained by the rules you set and the permissions Claude Code enforces." },
-    ],
+    leadBold: "AI as a team, not a tool.",
+    leadRest: " The AIOS turns AI into co-workers — a legal you, an accountant you, a marketing you, an engineering you. Orchestrated by you, governed by your intent, compounding every day.",
     tagline: "9 out of 10 people still prompt by hand. Stop prompting. Start orchestrating.",
     ctaPrimary: "Get the app", ctaGithub: "View on GitHub ↗",
     field: { placeholder: "I’m a… dentist, abogada, professora", go: "Show me my AIOS", label: "Type your trade to find your AIOS", fallbackNote: "the closest fit" },
     otherWays: { pre: "Already work in an editor or Claude Code? ", link: "Other ways to run it ↓" },
+  },
+  define: {
+    eyebrow: "define: AIOS",
+    lines: [
+      { k: "What it is.", t: "A nature-inspired learning system your AI works inside: your context, your rules, your rituals, built to understand how you think, work and want to succeed. It remembers and never stops learning about you and your business. Not a second brain. Yours, amplified." },
+      { k: "What it does.", t: "It turns AI from a chat you prompt into an agentic team of A-players you orchestrate: many sessions side by side, each loading the right context, working by one culture, taking initiative, and contained by the rules you set and the permissions Claude Code enforces." },
+    ],
   },
   roles: {
     eyebrow: "Your AIOS",
@@ -1019,14 +1028,19 @@ const es: Content = {
     },
     eyebrowPre: "El sistema operativo de IA", eyebrowAccent: "·", eyebrowPost: "Código abierto",
     h: ["Dale a cada persona un ", "equipo de agentes.", ""],
-    lines: [
-      { k: "Qué es.", t: "Un sistema que aprende, inspirado en la naturaleza, dentro del cual trabaja tu IA: tu contexto, tus reglas, tus rituales, hecho para entender cómo piensas, trabajas y quieres tener éxito. Recuerda y nunca deja de aprender de ti y de tu negocio. No es un segundo cerebro. Es el tuyo, amplificado." },
-      { k: "Qué hace.", t: "Convierte la IA de un chat al que le escribes prompts en un equipo agéntico de jugadores A que tú orquestas: muchas sesiones lado a lado, cada una cargando el contexto correcto, trabajando con una misma cultura, tomando la iniciativa y contenida por las reglas que tú fijas y los permisos que Claude Code hace cumplir." },
-    ],
+    leadBold: "IA como un equipo, no una herramienta.",
+    leadRest: " The AIOS convierte la IA en compañeros de trabajo — un tú legal, un tú contable, un tú de marketing, un tú de ingeniería. Orquestados por ti, gobernados por tu intención, capitalizando cada día.",
     tagline: "Gana ancho de banda. Vuélvete agéntico.",
     ctaPrimary: "Descargar la app", ctaGithub: "Ver en GitHub ↗",
     field: { placeholder: "Soy… dentista, lawyer, professora", go: "Muéstrame mi AIOS", label: "Escribe tu oficio para encontrar tu AIOS", fallbackNote: "lo más cercano" },
     otherWays: { pre: "¿Ya trabajas en un editor o en Claude Code? ", link: "Otras formas de usarlo ↓" },
+  },
+  define: {
+    eyebrow: "definir: AIOS",
+    lines: [
+      { k: "Qué es.", t: "Un sistema que aprende, inspirado en la naturaleza, dentro del cual trabaja tu IA: tu contexto, tus reglas, tus rituales, hecho para entender cómo piensas, trabajas y quieres tener éxito. Recuerda y nunca deja de aprender de ti y de tu negocio. No es un segundo cerebro. Es el tuyo, amplificado." },
+      { k: "Qué hace.", t: "Convierte la IA de un chat al que le escribes prompts en un equipo agéntico de jugadores A que tú orquestas: muchas sesiones lado a lado, cada una cargando el contexto correcto, trabajando con una misma cultura, tomando la iniciativa y contenida por las reglas que tú fijas y los permisos que Claude Code hace cumplir." },
+    ],
   },
   roles: {
     eyebrow: "Tu AIOS",
@@ -1652,14 +1666,19 @@ const pt: Content = {
     },
     eyebrowPre: "O sistema operacional de IA", eyebrowAccent: "·", eyebrowPost: "Código aberto",
     h: ["Dando a cada pessoa um ", "time de agentes.", ""],
-    lines: [
-      { k: "O que é.", t: "Um sistema que aprende, inspirado na natureza, dentro do qual a sua IA trabalha: seu contexto, suas regras, seus rituais, feito para entender como você pensa, trabalha e quer ter sucesso. Ele lembra e nunca para de aprender sobre você e o seu negócio. Não é um segundo cérebro. É o seu, amplificado." },
-      { k: "O que faz.", t: "Transforma a IA de um chat em que você escreve prompts em um time agêntico de A-players que você orquestra: muitas sessões lado a lado, cada uma carregando o contexto certo, trabalhando com uma só cultura, tomando a iniciativa e contida pelas regras que você define e pelas permissões que o Claude Code aplica." },
-    ],
+    leadBold: "IA como um time, não uma ferramenta.",
+    leadRest: " The AIOS transforma a IA em colegas de trabalho — um você jurídico, um você contador, um você de marketing, um você de engenharia. Orquestrados por você, governados pela sua intenção, capitalizando todos os dias.",
     tagline: "Ganhe banda. Vá agêntico.",
     ctaPrimary: "Baixar o app", ctaGithub: "Ver no GitHub ↗",
     field: { placeholder: "Eu sou… dentista, lawyer, maestra", go: "Me mostre o meu AIOS", label: "Digite sua profissão para encontrar o seu AIOS", fallbackNote: "o mais próximo" },
     otherWays: { pre: "Já trabalha num editor ou no Claude Code? ", link: "Outras formas de usar ↓" },
+  },
+  define: {
+    eyebrow: "definir: AIOS",
+    lines: [
+      { k: "O que é.", t: "Um sistema que aprende, inspirado na natureza, dentro do qual a sua IA trabalha: seu contexto, suas regras, seus rituais, feito para entender como você pensa, trabalha e quer ter sucesso. Ele lembra e nunca para de aprender sobre você e o seu negócio. Não é um segundo cérebro. É o seu, amplificado." },
+      { k: "O que faz.", t: "Transforma a IA de um chat em que você escreve prompts em um time agêntico de A-players que você orquestra: muitas sessões lado a lado, cada uma carregando o contexto certo, trabalhando com uma só cultura, tomando a iniciativa e contida pelas regras que você define e pelas permissões que o Claude Code aplica." },
+    ],
   },
   roles: {
     eyebrow: "Seu AIOS",
