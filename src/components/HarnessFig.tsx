@@ -1,15 +1,17 @@
 import type { Locale } from "@/messages";
+import "./harness.css";
 
 /* The harness as a technical drawing, hanging on its rope — carved from the
  * workshop deck's "define: AIOS" slide (aios.html) so the page and the room
- * show the same object. Pure SVG + CSS sway; honours prefers-reduced-motion. */
+ * show the same object. Pure SVG + CSS sway (harness.css); honours prefers-reduced-motion.
+ * `className` says where it hangs: sk-hang on /climb, def-hang in the home page's definition. */
 const CAPTION: Record<Locale, string> = { en: "fig. 1 — harness", es: "fig. 1 — arnés", pt: "fig. 1 — arnês" };
 
 const TWIST = Array.from({ length: 25 }, (_, i) => 6.2 + i * 5);
 
-export function HarnessFig({ locale }: { locale: Locale }) {
+export function HarnessFig({ locale, className = "sk-hang" }: { locale: Locale; className?: string }) {
   return (
-    <svg className="sk-hang" viewBox="0 0 120 330" aria-hidden="true">
+    <svg className={`hh-svg ${className}`} viewBox="0 0 120 330" aria-hidden="true">
       <g className="hh-rope">
         <line x1="57.8" y1="-4" x2="57.8" y2="130" />
         <line x1="62.2" y1="-4" x2="62.2" y2="130" />

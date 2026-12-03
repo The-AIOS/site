@@ -22,6 +22,7 @@ import { SetupDoors } from "@/components/SetupDoors";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TeamsBand } from "@/components/TeamsBand";
 import { SecuritySection } from "@/components/security/SecuritySection";
+import { HarnessFig } from "@/components/HarnessFig";
 
 const SECURITY_LABEL = { en: "Security", es: "Seguridad", pt: "Segurança" } as const;
 const SECURITY_FOOTER = { en: "Security", es: "Seguridad", pt: "Segurança" } as const;
@@ -231,7 +232,7 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
           {/* 3rem, not 6: the launch strip took the header from 60px to 99px, so the
               original padding was measuring from a bar that no longer exists and the
               headline sat 96px below the chrome. Half of that reads as intended. */}
-          {/* hero-stack: on a phone the call to action moves up between the two lines, so "Get the app"
+          {/* hero-stack: on a phone the call to action moves up under the lede, so "Get the app"
               is on the first screen (#25). Desktop keeps the reading order below. */}
           <div className="container hero-stack" style={{ paddingTop: "3rem", paddingBottom: "6rem", maxWidth: 980 }}>
             <div className="eyebrow" style={{ marginBottom: "1.75rem" }}>
@@ -241,12 +242,10 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
               <HL h={c.hero.h} />
             </h1>
             <div className="accent-rule" style={{ marginBottom: "1.75rem" }} />
-            {/* The README's two lines (#25): what it is, what it does. */}
-            {c.hero.lines.map((l, i) => (
-              <p key={l.k} className={i === 0 ? "lede hero-line" : "lede hero-line hero-line-2"} style={{ maxWidth: "60ch", marginBottom: "1rem" }}>
-                <strong style={{ ...INK, fontWeight: 600 }}>{l.k}</strong> {l.t}
-              </p>
-            ))}
+            <p className="lede hero-line" style={{ maxWidth: "56ch", marginBottom: "1rem" }}>
+              <strong style={{ ...INK, fontWeight: 600 }}>{c.hero.leadBold}</strong>
+              {c.hero.leadRest}
+            </p>
             <p className="mono hero-tagline" style={{ background: "transparent", border: 0, padding: 0, color: "var(--color-accent)", fontSize: "0.9375rem", marginBottom: "2rem" }}>
               {c.hero.tagline}
             </p>
@@ -269,6 +268,25 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
             <p className="hero-other-ways">
               {c.hero.otherWays.pre}<a href="#other-ways">{c.hero.otherWays.link}</a>
             </p>
+          </div>
+        </section>
+
+        {/* ============ Define: what it is, what it does ============ */}
+        {/* The README's and org profile's two lines (#25), beside the harness from the workshop
+            deck's "define: AIOS" slide. No section number: it comes before 00. */}
+        <section id="define" className="section def-section" aria-labelledby="define-h">
+          <div className="container def-grid">
+            <div className="def-text">
+              <h2 id="define-h" className="eyebrow def-eyebrow">{c.define.eyebrow}</h2>
+              {c.define.lines.map((l) => (
+                <p key={l.k} className="lede def-line">
+                  <strong style={{ ...INK, fontWeight: 600 }}>{l.k}</strong> {l.t}
+                </p>
+              ))}
+            </div>
+            <div className="def-fig">
+              <HarnessFig locale={locale} className="def-hang" />
+            </div>
           </div>
         </section>
 
