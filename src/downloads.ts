@@ -22,8 +22,10 @@ export const RELEASES_PAGE = `${BASE}/latest`;
 export const RELEASED = { framework: "v0.8.22", app: "0.18.1", glass: "0.5.19" } as const;
 
 export const ARTIFACTS = {
-  /** macOS, Apple silicon. Signed + notarized. */
-  mac: { file: "AIOS-arm64.dmg", href: `${BASE}/latest/download/AIOS-arm64.dmg` },
+  /** macOS, one universal build for Apple silicon and Intel (aios-app#303). Signed + notarized.
+   *  Up to App 0.18.1 this was AIOS-arm64.dmg; releases from the universal one on also attach the
+   *  same file under that old name, so old links keep working — but this table names the real one. */
+  mac: { file: "AIOS-universal.dmg", href: `${BASE}/latest/download/AIOS-universal.dmg` },
   /** Linux x86_64. Self-updating (electron-updater drives AppImage). */
   linux: { file: "AIOS-x86_64.AppImage", href: `${BASE}/latest/download/AIOS-x86_64.AppImage` },
   /** Linux Debian/Ubuntu. Installs cleanly, but electron-updater has no deb updater —

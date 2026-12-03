@@ -50,7 +50,7 @@ const en: InstallCopy = {
     { t: "A paid Claude plan — Pro or Max", b: "Required. The AIOS runs on Claude Code, which needs a paid Claude subscription." },
     {
       t: "A laptop — a Mac first",
-      b: "The App is built for Mac (Apple Silicon), signed and notarized. Linux (x64) and Windows (x64) builds exist too; on Windows, expect a warning, because that build isn’t code-signed yet.",
+      b: "The App is built for Mac (Apple Silicon or Intel, one installer for both), signed and notarized. Linux (x64) and Windows (x64) builds exist too; on Windows, expect a warning, because that build isn’t code-signed yet.",
     },
   ],
   pathsTitle: "Pick your door",
@@ -97,7 +97,7 @@ const es: InstallCopy = {
     { t: "Un plan de pago de Claude — Pro o Max", b: "Obligatorio. The AIOS corre sobre Claude Code, que requiere una suscripción de pago de Claude." },
     {
       t: "Una laptop — de preferencia Mac",
-      b: "La App está hecha para Mac (Apple Silicon), firmada y notarizada. También hay versiones para Linux (x64) y Windows (x64); en Windows vas a ver una advertencia, porque esa versión todavía no está firmada.",
+      b: "La App está hecha para Mac (Apple Silicon o Intel, un solo instalador para los dos), firmada y notarizada. También hay versiones para Linux (x64) y Windows (x64); en Windows vas a ver una advertencia, porque esa versión todavía no está firmada.",
     },
   ],
   pathsTitle: "Elige tu puerta",
@@ -144,7 +144,7 @@ const pt: InstallCopy = {
     { t: "Um plano pago do Claude — Pro ou Max", b: "Obrigatório. O The AIOS roda sobre o Claude Code, que exige uma assinatura paga do Claude." },
     {
       t: "Um notebook — de preferência Mac",
-      b: "O App é feito para Mac (Apple Silicon), assinado e notarizado. Também há versões para Linux (x64) e Windows (x64); no Windows você vai ver um aviso, porque essa versão ainda não é assinada.",
+      b: "O App é feito para Mac (Apple Silicon ou Intel, um só instalador para os dois), assinado e notarizado. Também há versões para Linux (x64) e Windows (x64); no Windows você vai ver um aviso, porque essa versão ainda não é assinada.",
     },
   ],
   pathsTitle: "Escolha sua porta",
