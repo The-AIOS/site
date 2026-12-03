@@ -20,7 +20,7 @@
 .in-step-num {
   display: inline-flex; align-items: center; justify-content: center;
   width: 1.75rem; height: 1.75rem; border-radius: 50%;
-  border: 1.5px solid var(--color-accent); color: var(--color-accent);
+  border: 1.5px solid var(--color-accent); color: var(--color-accent-text);
   font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 600;
 }
 .in-step-body { min-width: 0; }

@@ -206,7 +206,8 @@ export function LaunchStrip({
 
 /* The three doors inside the panel. `DOOR_SOON` is gone with the "Windows (soon)" text it dimmed
    — as of 2026-08-17 every door is a real link, so there is no third state to style. */
-const DOOR: React.CSSProperties = { color: "#fff", textDecoration: "underline", textUnderlineOffset: "3px" };
+/* Text on the coral fill: on-primary (dark ink on dark, white on light, #35), never a fixed white. */
+const DOOR: React.CSSProperties = { color: "var(--color-on-primary)", textDecoration: "underline", textUnderlineOffset: "3px" };
 const SEP = <span aria-hidden="true" style={{ opacity: 0.45 }}>{"  ·  "}</span>;
 
 export function DownloadPanel({ copy }: { copy: DownloadCopy }) {
