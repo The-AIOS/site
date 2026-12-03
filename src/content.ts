@@ -59,8 +59,8 @@ export type RolesContent = {
   /* 02 closes the observed-context loop: after the evening close the AIOS writes down what it
      learned about you, and tomorrow starts from there. k/t are the fourth beat; line is the frame's one line. */
   learn: { k: string; t: string; cap: string; line: string };
-  /* the section's sign-off, said once: three short lines, the last in the accent */
-  signoff: [string, string, string];
+  /* the section's sign-off, said once, on one line: the claim it denies, then the claim it makes */
+  signoff: [string, string];
   know: string;                                                  // skills + hooks, in one plain line
   aiosTitle: string; aiosLede: string;
   stack: [string, string, string][];                             // 04's visual: [kicker, title, line] × 3
@@ -129,20 +129,22 @@ export type Content = {
     eyebrow: string; h: H; intro: string;
     /* A roadmap card can carry a status ribbon and a link. `tone` is the honesty
        dial: "live" has shipped and is public · "soon" is built but not yet open ·
-       "wip" is being built in the open and you can watch. */
-    items: (CardT & { ribbon?: string; tone?: "live" | "soon" | "wip"; href?: string; cta?: string })[];
+       "wip" is being built in the open and you can watch · "planned" is decided but
+       not yet being built. */
+    items: (CardT & { ribbon?: string; tone?: "live" | "soon" | "wip" | "planned"; href?: string; cta?: string })[];
   };
   /* Act 5 — Manual: the Step 0 / Step 1 setup story. */
   setup: {
     eyebrow: string; h: H; intro: string;
-    /* Setup is a fork, not a checklist: two doors onto the same system. The
-       prerequisites list is gone — it duplicated what each door already states,
-       and the guided conversation asks for what it needs anyway. */
-    pathsLabel: string;
-    /* Both doors take the same three beats — who it's for, how it works, and the
-       action itself — a coral panel that copies the line, or one that downloads the
-       app. There is no separate CTA button: the panel IS the call to action. */
-    paths: { pill?: string; q: string; b: string; cmd?: { copy: string; copied: string }; note?: string; dl?: string; href?: string }[];
+    /* One front door, the App (#25). Everything else sits under one "other ways to run it"
+       row: Glass for people who live in an editor, and the one line for people who already
+       use Claude Code. The versions each card names come from RELEASED in downloads.ts. */
+    front: { pill: string; q: string; b: string };
+    otherLabel: string;
+    others: {
+      editor: { q: string; b: string; link: string };
+      terminal: { q: string; b: string; copy: string; copied: string };
+    };
     learnable: string;
   };
   hero: {
@@ -152,7 +154,9 @@ export type Content = {
        destination baked into per-locale copy would silently outrank the detection. */
     banner: { badge: string; text: string; rest: string; cta: string };
     eyebrowPre: string; eyebrowAccent: string; eyebrowPost: string;
-    h: H; leadBold: string; leadRest: string; tagline: string;
+    /* The two lines the README and the org profile carry (#25), verbatim in English:
+       k is the bold lead-in ("What it is."), t the sentence after it. */
+    h: H; lines: [{ k: string; t: string }, { k: string; t: string }]; tagline: string;
     /* ctaPrimary is the App download (platform-aware, via DownloadPill). */
     ctaPrimary: string; ctaGithub: string;
     /* The type-and-find field beside "View on GitHub": the visitor types their trade,
@@ -161,6 +165,9 @@ export type Content = {
        suggestion shown when nothing matches (Entrepreneur, always), so the list never
        says "no results". The chip row that used to close the hero is gone. */
     field: { placeholder: string; go: string; label: string; fallbackNote: string };
+    /* One quiet line under the buttons, to the "other ways to run it" row in section 06.
+       The App is the one way in on the first screen; nothing else competes with it. */
+    otherWays: { pre: string; link: string };
   };
   /* Section 00, before 01. See RolesContent above. */
   roles: RolesContent;
@@ -339,27 +346,19 @@ const en: Content = {
       { e: "Marketplace", t: "Install a bundle in one command", b: "Agent bundles, vertical workflows, a company’s whole brain — installed through a trust-gated marketplace: registry → injection scan → license check → QA → install with an audit log.", ribbon: "building", tone: "wip", href: "https://www.the-aios.org/plugins", cta: "the-aios.org/plugins ↗" },
       { e: "Model-agnostic", t: "The layer, not the model", b: "The AIOS is the substrate; the LLM is swappable. Run Claude (the best engine today) or any frontier model — the same context, agents, and rituals run on top, unchanged." },
       { e: "Sovereign engine", t: "An engine no one can switch off", b: "Open-weights models like GLM-5.2 now reach near-frontier quality you can download and run yourself — offline, air-gapped, on your own metal. The sovereign fallback stops being a downgrade." },
-      { e: "Corporate controls", t: "Governed agents at company scale", b: "Encrypted-at-rest context, per-agent scoped read-grants, audit trails, and verifiable agent identity — INTENT as policy, cryptographically enforced. The admin layer for running a fleet inside an org." },
+      { e: "Corporate controls", t: "Governed agents at company scale", b: "Encrypted-at-rest context, per-agent scoped read-grants, audit trails, and verifiable agent identity — INTENT as policy, cryptographically enforced. The admin layer for running a fleet inside an org.", ribbon: "planned", tone: "planned" },
     ],
   },
   setup: {
     eyebrow: "Set it up",
-    h: ["Two ways in, ", "one AIOS", "."],
-    intro: "The whole setup is a guided conversation. Pick the door that matches how you work — the system on the other side is the same.",
-    pathsLabel: "Pick your door",
-    paths: [
-      {
-        q: "Already familiar with an IDE like VSCode?",
-        b: "Copy this into any Claude Code session. It clones the framework, installs everything you need including the AIOS Glass extension, and asks your consent at every step.",
-        cmd: { copy: "Copy", copied: "Copied ✓" },
-        href: "https://open-vsx.org/extension/the-aios/aios-glass",
-      },
-      {
-        pill: "Recommended",
-        q: "Already familiar with AI apps like Claude.app?",
-        b: "Download the app and follow its four guided steps, including the “Set up my AI-OS from https://github.com/The-AIOS/aios” done for you. Same powerful terminals, less intimidating.",
-      },
-    ],
+    h: ["One way in: ", "the app", "."],
+    intro: "Download the AIOS App and press four buttons. It installs what’s missing, signs you in to Claude and runs the whole setup with you, asking before it changes anything.",
+    front: { pill: "Start here", q: "Download it, press four buttons", b: "For macOS, Windows and Linux. No terminal, no editor: each step checks itself, and any step can call Claude for help. Once you’re set up, it keeps itself up to date." },
+    otherLabel: "Other ways to run it",
+    others: {
+      editor: { q: "In your editor: AIOS Glass", b: "If your day already happens in an editor, Glass docks the same panel beside your code. The one-line setup installs it for you; once the AIOS is set up, you can also add it from Open VSX in Antigravity, Cursor, Windsurf or VSCodium.", link: "AIOS Glass on Open VSX ↗" },
+      terminal: { q: "In a terminal: one line to Claude Code", b: "Already use Claude Code? Paste this into any session. It clones the framework, sets up your private vault and asks your consent at every step.", copy: "Copy", copied: "Copied ✓" },
+    },
     learnable: "Everything else is learnable from inside — ask your AIOS what it can do, and it shows you.",
   },
   hero: {
@@ -371,11 +370,14 @@ const en: Content = {
     },
     eyebrowPre: "The AI Operating System", eyebrowAccent: "·", eyebrowPost: "Open source",
     h: ["Giving everyone a ", "team of agents.", ""],
-    leadBold: "AI as a team, not a tool.",
-    leadRest: " The AIOS turns AI into co-workers — a legal you, an accountant you, a marketing you, an engineering you. Orchestrated by you, governed by your intent, compounding every day.",
+    lines: [
+      { k: "What it is.", t: "A nature-inspired learning system your AI works inside: your context, your rules, your rituals, built to understand how you think, work and want to succeed. It remembers and never stops learning about you and your business. Not a second brain. Yours, amplified." },
+      { k: "What it does.", t: "It turns AI from a chat you prompt into an agentic team of A-players you orchestrate: many sessions side by side, each loading the right context, working by one culture, taking initiative, and contained by the rules you set and the permissions Claude Code enforces." },
+    ],
     tagline: "9 out of 10 people still prompt by hand. Stop prompting. Start orchestrating.",
     ctaPrimary: "Get the app", ctaGithub: "View on GitHub ↗",
     field: { placeholder: "I’m a… dentist, abogada, professora", go: "Show me my AIOS", label: "Type your trade to find your AIOS", fallbackNote: "the closest fit" },
+    otherWays: { pre: "Already work in an editor or Claude Code? ", link: "Other ways to run it ↓" },
   },
   roles: {
     eyebrow: "Your AIOS",
@@ -389,8 +391,8 @@ const en: Content = {
     horizon: ["a week", "a month", "six months"],
     me: "you",
     learn: { k: "tonight", t: "It writes down what it learned about you", cap: "It writes down what it learned", line: "It learns you. Tomorrow starts from tonight." },
-    signoff: ["Not another second brain.", "Your brain, amplified.", "Your business, amplified."],
-    know: "Skills load the know-how; hooks run the rules: the floor reads who you are first, the trust gate treats a file as data, never an instruction. Nothing leaves your desk without your OK.",
+    signoff: ["Not a second brain.", "Yours, amplified."],
+    know: "Skills load the know-how; hooks run the rules: the floor reads who you are first, the trust gate marks a file as data, not an instruction. By default, nothing is sent or published without your OK.",
     aiosTitle: "The AIOS is where your team works",
     aiosLede: "Free for you, one hour to install, yours to keep. Your context, your rituals and your team, in files you own.",
     stack: [
@@ -401,7 +403,7 @@ const en: Content = {
     forumTitle: "Your AIOS meets theirs",
     forumLede: "Shared spaces where your AIOS works with other people’s: your colleagues’ inside the company, or your clients’, partners’ and friends’ outside it. Each signed as its owner, end-to-end encrypted.",
     forumPair: ["your AIOS", "their AIOS"],
-    proofTitle: "Every action your team takes, signed",
+    proofTitle: "Soon: every action your team takes, signed",
     chain: ["Human", "Mandate", "Agent", "Receipt"],
     before: "BEFORE THE ACT", after: "AFTER THE ACT",
     chainNote: "Delegated further, a mandate can only narrow. Never widen.",
@@ -430,7 +432,7 @@ const en: Content = {
         ],
         caps: ["Plans from your numbers", "Agents work while you sell", "Invoices chased"],
         teamTitle: "The seven you couldn’t hire",
-        teamLede: "Each one reads your business before it works, and nothing leaves your desk without your OK.",
+        teamLede: "Each one reads your business before it works, and by default nothing is sent or published without your OK.",
         team: [
           ["A technical cofounder", "technical-cofounder", "Builds the product end to end: discovery, ship, handoff. The cofounder you could not afford to give equity."],
           ["Your lawyer", "lawyer", "Reads the contract before you sign it. Flags the risk in plain words."],
@@ -679,14 +681,14 @@ const en: Content = {
         teamLede: "Two layers of context, written governance, and a concierge for every new member.",
         team: [
           ["Shared context", "/company", "What the team knows together, kept apart from what each person keeps."],
-          ["Governance", "INTENT.md", "Who may do what, written down, enforced where the agents run."],
+          ["Governance", "INTENT.md", "Who may do what, written down for every agent to read; the hard limits are the permissions Claude Code enforces."],
           ["A concierge for every new member", "onboarding-aios", "Orients each person, checks the install, answers “am I on the latest?”"],
           ["A way to report what is off", "aios-feedback", "A bug, a papercut, a doc that said one thing while the system did another."],
           ["Everyone’s own team", "each member", "The same agents, each under its owner’s mandate, none above it."],
         ],
         aios: "For a team, the context is two layers: what each person keeps, and what the team shares. The AIOS keeps them apart, and lets every team read both.",
         forum: "The team space is the product. Every member’s AIOS meets in one room, each signed as its owner, and the same room opens to clients and partners outside; the handoffs leave a record.",
-        proof: "Every action across the team signed and auditable. The mandate narrows down the chain and never widens; no agent outranks its owner.",
+        proof: "Every message in the team space signed and auditable. Soon, the mandate narrows down the chain and never widens; no agent outranks its owner.",
         why: "A team is where delegation crosses people. That is exactly where a mandate and a receipt stop being nice and start being the thing that lets you trust the work.",
         story: { label: "A pattern, not a name", title: "The first team that paid", body: "The first team that paid was a business owner who ran it himself for weeks, then brought his team. That is the order every time: the person first, the company follows. Nobody buys a change in how they think from a procurement process; one person tries it, and the team arrives behind them." },
         compound: { title: "What the team has in six months", lede: "A company that runs on the context its people built.", marks: ["Shared context mounted; everyone’s agents reading it.", "Handoffs with receipts; a new member onboarded in a day.", "A company that runs on the context its people built."] },
@@ -786,7 +788,7 @@ const en: Content = {
     anatomyCaption: "Six building blocks every operator shares — plus a three-tier extension model that never collides: framework, yours, your company’s.",
     distinctEyebrow: "What makes it operationally distinct", distinctTail: "it builds people and agents up",
     distinct: [
-      ["Governed", "The INTENT.md trust contract controls what AI handles autonomously vs. what needs your review."],
+      ["Governed", "The INTENT.md trust contract sets what AI handles autonomously vs. what needs your review."],
       ["Multiplayer", "Personal × team × company topologies. Mount a company’s context in one prompt; collaborate over Drive, GitHub, or local folders."],
       ["Substrate-agnostic", "Filesystem as context, plain Markdown, no RAG. Storage is a plugin — the same commands work on any substrate."],
       ["Self-correcting", "When the system breaks, the rule is written immediately into antifragile.md — every break upgrades the system."],
@@ -901,7 +903,7 @@ const en: Content = {
     codeComment: "# the entire setup, in one line",
     consent: "~5 min guided setup · ~5 min opening conversation · every step asks your consent.",
     steps: [
-      { e: "Step 1 · ~5 min", t: "Claude-driven setup", b: "You say one sentence. Claude reads SETUP.md, clones the framework, configures your private vault and wires up your tools — then hands off. It never asks which services you use." },
+      { e: "Step 1 · ~5 min", t: "Claude-driven setup", b: "In the app it’s one button; in a terminal, one sentence. Claude reads SETUP.md, clones the framework, configures your private vault and wires up your tools — then hands off. It never asks which services you use." },
       { e: "Step 2 · ~5 min", t: "Opening conversation", b: "Identity, how you work, and a trust contract — then your first daily plan, on your real day. Connectors come after that, one at a time. The full tour whenever you want it." },
       { e: "Day 1 onward", t: "The rhythm", b: "/aios:today morning · /aios:close-day evening. That’s it. The system compounds from there." },
     ],
@@ -993,27 +995,19 @@ const es: Content = {
       { e: "Marketplace", t: "Instala un bundle en un comando", b: "Bundles de agentes, flujos verticales, el cerebro entero de una empresa — instalados por un marketplace con barrera de confianza: registro → escaneo de inyección → revisión de licencia → QA → instalación con registro de auditoría.", ribbon: "en construcción", tone: "wip", href: "https://www.the-aios.org/plugins", cta: "the-aios.org/plugins ↗" },
       { e: "Agnóstico al modelo", t: "La capa, no el modelo", b: "The AIOS es el sustrato; el LLM es intercambiable. Corre Claude (el mejor motor hoy) o cualquier modelo frontera — el mismo contexto, agentes y rituales corren encima, sin cambios." },
       { e: "Motor soberano", t: "Un motor que nadie puede apagar", b: "Modelos de pesos abiertos como GLM-5.2 ya alcanzan calidad casi-frontera que puedes descargar y correr tú mismo — offline, aislado, en tu propio hardware. El respaldo soberano deja de ser un downgrade." },
-      { e: "Controles corporativos", t: "Agentes gobernados a escala de empresa", b: "Contexto cifrado en reposo, permisos de lectura por agente, trazas de auditoría e identidad de agente verificable — INTENT como política, aplicada criptográficamente. La capa de administración para correr una flota dentro de una organización." },
+      { e: "Controles corporativos", t: "Agentes gobernados a escala de empresa", b: "Contexto cifrado en reposo, permisos de lectura por agente, trazas de auditoría e identidad de agente verificable — INTENT como política, aplicada criptográficamente. La capa de administración para correr una flota dentro de una organización.", ribbon: "planeado", tone: "planned" },
     ],
   },
   setup: {
     eyebrow: "Configúralo",
-    h: ["Dos puertas, ", "un mismo AIOS", "."],
-    intro: "Toda la configuración es una conversación guiada. Elige la puerta que va con tu forma de trabajar — el sistema del otro lado es el mismo.",
-    pathsLabel: "Elige tu puerta",
-    paths: [
-      {
-        q: "¿Ya conoces un IDE como VSCode?",
-        b: "Copia esto en cualquier sesión de Claude Code. Clona el framework, instala todo lo que necesitas incluyendo la extensión AIOS Glass, y pide tu consentimiento en cada paso.",
-        cmd: { copy: "Copiar", copied: "Copiado ✓" },
-        href: "https://open-vsx.org/extension/the-aios/aios-glass",
-      },
-      {
-        pill: "Recomendado",
-        q: "¿Ya conoces apps de IA como Claude.app?",
-        b: "Descarga la app y sigue sus cuatro pasos guiados, incluyendo el “Set up my AI-OS from https://github.com/The-AIOS/aios” que hace por ti. Las mismas terminales potentes, menos intimidantes.",
-      },
-    ],
+    h: ["Una sola entrada: ", "la app", "."],
+    intro: "Descarga la AIOS App y presiona cuatro botones. Instala lo que falta, inicia tu sesión en Claude y hace todo el setup contigo, pidiéndote permiso antes de cambiar algo.",
+    front: { pill: "Empieza aquí", q: "Descárgala y presiona cuatro botones", b: "Para macOS, Windows y Linux. Sin terminal ni editor: cada paso se verifica solo, y en cualquiera puedes pedirle ayuda a Claude. Una vez configurada, se mantiene al día sola." },
+    otherLabel: "Otras formas de usarlo",
+    others: {
+      editor: { q: "En tu editor: AIOS Glass", b: "Si tu día ya transcurre en un editor, Glass acopla el mismo panel junto a tu código. El setup de una línea lo instala por ti; con el AIOS ya configurado, también puedes añadirlo desde Open VSX en Antigravity, Cursor, Windsurf o VSCodium.", link: "AIOS Glass en Open VSX ↗" },
+      terminal: { q: "En una terminal: una línea a Claude Code", b: "¿Ya usas Claude Code? Pega esto en cualquier sesión. Clona el framework, configura tu vault privado y pide tu consentimiento en cada paso.", copy: "Copiar", copied: "Copiado ✓" },
+    },
     learnable: "Todo lo demás se aprende desde adentro — pregúntale a tu AIOS qué puede hacer, y te lo muestra.",
   },
   hero: {
@@ -1025,11 +1019,14 @@ const es: Content = {
     },
     eyebrowPre: "El sistema operativo de IA", eyebrowAccent: "·", eyebrowPost: "Código abierto",
     h: ["Dale a cada persona un ", "equipo de agentes.", ""],
-    leadBold: "IA como un equipo, no una herramienta.",
-    leadRest: " The AIOS convierte la IA en compañeros de trabajo — un tú legal, un tú contable, un tú de marketing, un tú de ingeniería. Orquestados por ti, gobernados por tu intención, capitalizando cada día.",
+    lines: [
+      { k: "Qué es.", t: "Un sistema que aprende, inspirado en la naturaleza, dentro del cual trabaja tu IA: tu contexto, tus reglas, tus rituales, hecho para entender cómo piensas, trabajas y quieres tener éxito. Recuerda y nunca deja de aprender de ti y de tu negocio. No es un segundo cerebro. Es el tuyo, amplificado." },
+      { k: "Qué hace.", t: "Convierte la IA de un chat al que le escribes prompts en un equipo agéntico de jugadores A que tú orquestas: muchas sesiones lado a lado, cada una cargando el contexto correcto, trabajando con una misma cultura, tomando la iniciativa y contenida por las reglas que tú fijas y los permisos que Claude Code hace cumplir." },
+    ],
     tagline: "Gana ancho de banda. Vuélvete agéntico.",
     ctaPrimary: "Descargar la app", ctaGithub: "Ver en GitHub ↗",
     field: { placeholder: "Soy… dentista, lawyer, professora", go: "Muéstrame mi AIOS", label: "Escribe tu oficio para encontrar tu AIOS", fallbackNote: "lo más cercano" },
+    otherWays: { pre: "¿Ya trabajas en un editor o en Claude Code? ", link: "Otras formas de usarlo ↓" },
   },
   roles: {
     eyebrow: "Tu AIOS",
@@ -1043,8 +1040,8 @@ const es: Content = {
     horizon: ["una semana", "un mes", "seis meses"],
     me: "tú",
     learn: { k: "esta noche", t: "Escribe lo que aprendió de ti", cap: "Escribe lo que aprendió de ti", line: "Te aprende. Mañana empieza desde esta noche." },
-    signoff: ["No es otro segundo cerebro.", "Tu cerebro, amplificado.", "Tu negocio, amplificado."],
-    know: "Los skills cargan el saber hacer; los hooks aplican las reglas: el piso lee primero quién eres, la puerta de confianza trata un archivo como datos, nunca como instrucción. Nada sale de tu escritorio sin tu visto bueno.",
+    signoff: ["No es un segundo cerebro.", "Es el tuyo, amplificado."],
+    know: "Los skills cargan el saber hacer; los hooks aplican las reglas: el piso lee primero quién eres, la puerta de confianza marca un archivo como datos, no como instrucción. De forma predeterminada, nada se envía ni se publica sin tu visto bueno.",
     aiosTitle: "El AIOS es donde trabaja tu equipo",
     aiosLede: "Gratis para ti, una hora para instalarlo, tuyo para siempre. Tu contexto, tus rituales y tu equipo, en archivos que son tuyos.",
     stack: [
@@ -1055,7 +1052,7 @@ const es: Content = {
     forumTitle: "Tu AIOS se reúne con el de otros",
     forumLede: "Espacios compartidos donde tu AIOS trabaja con el de otras personas: el de tus colegas dentro de la empresa, o el de tus clientes, socios y amigos fuera de ella. Cada uno firmado como su dueño, cifrado de punta a punta.",
     forumPair: ["tu AIOS", "su AIOS"],
-    proofTitle: "Cada acción de tu equipo, firmada",
+    proofTitle: "Pronto: cada acción de tu equipo, firmada",
     chain: ["Humano", "Mandato", "Agente", "Recibo"],
     before: "ANTES DEL ACTO", after: "DESPUÉS DEL ACTO",
     chainNote: "Al delegarse, un mandato solo puede estrecharse. Nunca ampliarse.",
@@ -1084,7 +1081,7 @@ const es: Content = {
         ],
         caps: ["Planes desde tus números", "Tu equipo trabaja mientras vendes", "Facturas cobradas"],
         teamTitle: "Los siete que no podías contratar",
-        teamLede: "Cada uno lee tu negocio antes de trabajar, y nada sale de tu escritorio sin tu visto bueno.",
+        teamLede: "Cada uno lee tu negocio antes de trabajar y, de forma predeterminada, nada se envía ni se publica sin tu visto bueno.",
         team: [
           ["Un cofundador técnico", "technical-cofounder", "Construye el producto de principio a fin: descubrimiento, entrega, traspaso. El cofundador al que no podías darle capital."],
           ["Tu abogado", "lawyer", "Lee el contrato antes de que lo firmes. Señala el riesgo en palabras simples."],
@@ -1325,14 +1322,14 @@ const es: Content = {
         teamLede: "Dos capas de contexto, gobernanza por escrito y un concierge para cada nuevo miembro.",
         team: [
           ["Contexto compartido", "/company", "Lo que el equipo sabe en conjunto, separado de lo que cada persona guarda."],
-          ["Gobernanza", "INTENT.md", "Quién puede hacer qué, por escrito, aplicado donde corren los agentes."],
+          ["Gobernanza", "INTENT.md", "Quién puede hacer qué, por escrito para que cada agente lo lea; los límites firmes son los permisos que Claude Code hace cumplir."],
           ["Un concierge para cada nuevo miembro", "onboarding-aios", "Orienta a cada persona, revisa la instalación, responde “¿estoy en la última versión?”"],
           ["Una forma de reportar lo que falla", "aios-feedback", "Un bug, una molestia, un doc que decía una cosa mientras el sistema hacía otra."],
           ["El equipo propio de cada quien", "cada miembro", "Los mismos agentes, cada uno bajo el mandato de su dueño, ninguno por encima."],
         ],
         aios: "Para un equipo, el contexto son dos capas: lo que cada persona guarda y lo que el equipo comparte. El AIOS las mantiene separadas, y deja que cada equipo lea ambas.",
         forum: "El espacio del equipo es el producto. El AIOS de cada integrante se reúne en una sala, cada uno firmado como su dueño, y esa misma sala se abre a clientes y socios de fuera; los traspasos dejan registro.",
-        proof: "Cada acción en el equipo, firmada y auditable. El mandato se estrecha a lo largo de la cadena y nunca se amplía; ningún agente está por encima de su dueño.",
+        proof: "Cada mensaje en el espacio del equipo, firmado y auditable. Pronto, el mandato se estrechará a lo largo de la cadena y nunca se ampliará; ningún agente estará por encima de su dueño.",
         story: { label: "Un patrón, no un nombre", title: "El primer equipo que pagó", body: "El primer equipo que pagó fue un dueño de negocio que lo usó solo durante semanas y luego trajo a su equipo. Ese es el orden cada vez: primero la persona, la empresa sigue. Nadie compra un cambio en cómo piensa desde un proceso de compras; una persona lo prueba, y el equipo llega detrás." },
         compound: { title: "Lo que tiene el equipo en seis meses", lede: "Una empresa que corre sobre el contexto que su gente construyó.", marks: ["Contexto compartido montado; los agentes de todos leyéndolo.", "Traspasos con recibos; un nuevo miembro incorporado en un día.", "Una empresa que corre sobre el contexto que su gente construyó."] },
         next: { cta: "Hablemos", subject: "Equipos: hablemos" },
@@ -1424,7 +1421,7 @@ const es: Content = {
     anatomyCaption: "Seis bloques que todo operador comparte — más un modelo de extensión de tres niveles que nunca colisiona: framework, lo tuyo, lo de tu empresa.",
     distinctEyebrow: "Qué lo hace operativamente distinto", distinctTail: "construye personas y agentes",
     distinct: [
-      ["Gobernado", "El contrato de confianza INTENT.md controla qué maneja la IA de forma autónoma vs. qué necesita tu revisión."],
+      ["Gobernado", "El contrato de confianza INTENT.md define qué maneja la IA de forma autónoma vs. qué necesita tu revisión."],
       ["Multijugador", "Topologías personal × equipo × empresa. Monta el contexto de una empresa en un prompt; colabora por Drive, GitHub o carpetas locales."],
       ["Agnóstico al sustrato", "El sistema de archivos como contexto, Markdown plano, sin RAG. El almacenamiento es un plugin — los mismos comandos funcionan en cualquier sustrato."],
       ["Autocorrectivo", "Cuando el sistema falla, la regla se escribe de inmediato en antifragile.md — cada falla mejora el sistema."],
@@ -1539,7 +1536,7 @@ const es: Content = {
     codeComment: "# todo el setup, en una línea",
     consent: "~5 min de setup guiado · ~5 min de conversación inicial · cada paso pide tu consentimiento.",
     steps: [
-      { e: "Paso 1 · ~5 min", t: "Setup dirigido por Claude", b: "Escribes una sola frase. Claude lee SETUP.md, clona el framework, configura tu vault privado y conecta tus herramientas — y luego te entrega la conversación. Nunca te pregunta qué servicios usas." },
+      { e: "Paso 1 · ~5 min", t: "Setup dirigido por Claude", b: "En la app es un botón; en una terminal, una frase. Claude lee SETUP.md, clona el framework, configura tu vault privado y conecta tus herramientas — y luego te entrega la conversación. Nunca te pregunta qué servicios usas." },
       { e: "Paso 2 · ~5 min", t: "Conversación inicial", b: "Identidad, cómo trabajas y un contrato de confianza — y luego tu primer plan diario, sobre tu día real. Los conectores vienen después, uno por uno. El recorrido completo cuando quieras." },
       { e: "Día 1 en adelante", t: "El ritmo", b: "/aios:today por la mañana · /aios:close-day por la noche. Eso es todo. El sistema capitaliza desde ahí." },
     ],
@@ -1631,27 +1628,19 @@ const pt: Content = {
       { e: "Marketplace", t: "Instale um bundle em um comando", b: "Bundles de agentes, fluxos verticais, o cérebro inteiro de uma empresa — instalados por um marketplace com barreira de confiança: registro → varredura de injeção → checagem de licença → QA → instalação com log de auditoria.", ribbon: "em construção", tone: "wip", href: "https://www.the-aios.org/plugins", cta: "the-aios.org/plugins ↗" },
       { e: "Agnóstico ao modelo", t: "A camada, não o modelo", b: "The AIOS é o substrato; o LLM é intercambiável. Rode Claude (o melhor motor hoje) ou qualquer modelo de fronteira — o mesmo contexto, agentes e rituais rodam por cima, sem mudança." },
       { e: "Motor soberano", t: "Um motor que ninguém pode desligar", b: "Modelos de pesos abertos como o GLM-5.2 já alcançam qualidade quase-fronteira que você pode baixar e rodar sozinho — offline, isolado, no seu próprio hardware. O fallback soberano deixa de ser um downgrade." },
-      { e: "Controles corporativos", t: "Agentes governados em escala de empresa", b: "Contexto criptografado em repouso, permissões de leitura por agente, trilhas de auditoria e identidade de agente verificável — INTENT como política, aplicada criptograficamente. A camada de administração para rodar uma frota dentro de uma organização." },
+      { e: "Controles corporativos", t: "Agentes governados em escala de empresa", b: "Contexto criptografado em repouso, permissões de leitura por agente, trilhas de auditoria e identidade de agente verificável — INTENT como política, aplicada criptograficamente. A camada de administração para rodar uma frota dentro de uma organização.", ribbon: "planejado", tone: "planned" },
     ],
   },
   setup: {
     eyebrow: "Configure",
-    h: ["Duas portas, ", "um mesmo AIOS", "."],
-    intro: "Toda a configuração é uma conversa guiada. Escolha a porta que combina com o seu jeito de trabalhar — o sistema do outro lado é o mesmo.",
-    pathsLabel: "Escolha sua porta",
-    paths: [
-      {
-        q: "Já conhece um IDE como o VSCode?",
-        b: "Copie isto em qualquer sessão do Claude Code. Ele clona o framework, instala tudo o que você precisa incluindo a extensão AIOS Glass, e pede seu consentimento em cada passo.",
-        cmd: { copy: "Copiar", copied: "Copiado ✓" },
-        href: "https://open-vsx.org/extension/the-aios/aios-glass",
-      },
-      {
-        pill: "Recomendado",
-        q: "Já conhece apps de IA como o Claude.app?",
-        b: "Baixe o app e siga seus quatro passos guiados, incluindo o “Set up my AI-OS from https://github.com/The-AIOS/aios” que ele faz por você. Os mesmos terminais poderosos, menos intimidadores.",
-      },
-    ],
+    h: ["Uma só entrada: ", "o app", "."],
+    intro: "Baixe o AIOS App e aperte quatro botões. Ele instala o que falta, faz seu login no Claude e conduz todo o setup com você, pedindo permissão antes de mudar qualquer coisa.",
+    front: { pill: "Comece aqui", q: "Baixe e aperte quatro botões", b: "Para macOS, Windows e Linux. Sem terminal, sem editor: cada passo se verifica sozinho, e em qualquer um você pode pedir ajuda ao Claude. Depois de configurado, ele se mantém atualizado sozinho." },
+    otherLabel: "Outras formas de usar",
+    others: {
+      editor: { q: "No seu editor: AIOS Glass", b: "Se o seu dia já acontece num editor, o Glass acopla o mesmo painel ao lado do seu código. O setup de uma linha instala ele para você; com o AIOS já configurado, você também pode adicioná-lo pelo Open VSX no Antigravity, Cursor, Windsurf ou VSCodium.", link: "AIOS Glass no Open VSX ↗" },
+      terminal: { q: "No terminal: uma linha para o Claude Code", b: "Já usa o Claude Code? Cole isto em qualquer sessão. Ele clona o framework, configura seu vault privado e pede seu consentimento em cada passo.", copy: "Copiar", copied: "Copiado ✓" },
+    },
     learnable: "Todo o resto se aprende por dentro — pergunte ao seu AIOS o que ele pode fazer, e ele te mostra.",
   },
   hero: {
@@ -1663,11 +1652,14 @@ const pt: Content = {
     },
     eyebrowPre: "O sistema operacional de IA", eyebrowAccent: "·", eyebrowPost: "Código aberto",
     h: ["Dando a cada pessoa um ", "time de agentes.", ""],
-    leadBold: "IA como um time, não uma ferramenta.",
-    leadRest: " The AIOS transforma a IA em colegas de trabalho — um você jurídico, um você contador, um você de marketing, um você de engenharia. Orquestrados por você, governados pela sua intenção, capitalizando todos os dias.",
+    lines: [
+      { k: "O que é.", t: "Um sistema que aprende, inspirado na natureza, dentro do qual a sua IA trabalha: seu contexto, suas regras, seus rituais, feito para entender como você pensa, trabalha e quer ter sucesso. Ele lembra e nunca para de aprender sobre você e o seu negócio. Não é um segundo cérebro. É o seu, amplificado." },
+      { k: "O que faz.", t: "Transforma a IA de um chat em que você escreve prompts em um time agêntico de A-players que você orquestra: muitas sessões lado a lado, cada uma carregando o contexto certo, trabalhando com uma só cultura, tomando a iniciativa e contida pelas regras que você define e pelas permissões que o Claude Code aplica." },
+    ],
     tagline: "Ganhe banda. Vá agêntico.",
     ctaPrimary: "Baixar o app", ctaGithub: "Ver no GitHub ↗",
     field: { placeholder: "Eu sou… dentista, lawyer, maestra", go: "Me mostre o meu AIOS", label: "Digite sua profissão para encontrar o seu AIOS", fallbackNote: "o mais próximo" },
+    otherWays: { pre: "Já trabalha num editor ou no Claude Code? ", link: "Outras formas de usar ↓" },
   },
   roles: {
     eyebrow: "Seu AIOS",
@@ -1681,8 +1673,8 @@ const pt: Content = {
     horizon: ["uma semana", "um mês", "seis meses"],
     me: "você",
     learn: { k: "hoje à noite", t: "Ele anota o que aprendeu sobre você", cap: "Ele anota o que aprendeu sobre você", line: "Ele aprende você. Amanhã começa de hoje à noite." },
-    signoff: ["Não é outro segundo cérebro.", "Seu cérebro, amplificado.", "Seu negócio, amplificado."],
-    know: "Skills carregam o know-how; hooks aplicam as regras: o piso lê primeiro quem você é, o portão de confiança trata um arquivo como dado, nunca como instrução. Nada sai da sua mesa sem o seu OK.",
+    signoff: ["Não é um segundo cérebro.", "É o seu, amplificado."],
+    know: "Skills carregam o know-how; hooks aplicam as regras: o piso lê primeiro quem você é, o portão de confiança marca um arquivo como dado, não como instrução. Por padrão, nada é enviado nem publicado sem o seu OK.",
     aiosTitle: "O AIOS é onde o seu time trabalha",
     aiosLede: "Grátis para você, uma hora para instalar, seu para sempre. Seu contexto, seus rituais e seu time, em arquivos que são seus.",
     stack: [
@@ -1693,7 +1685,7 @@ const pt: Content = {
     forumTitle: "Seu AIOS encontra o dos outros",
     forumLede: "Espaços compartilhados onde o seu AIOS trabalha com o de outras pessoas: o dos seus colegas dentro da empresa, ou o dos seus clientes, parceiros e amigos fora dela. Cada um assinado como seu dono, criptografado de ponta a ponta.",
     forumPair: ["seu AIOS", "o AIOS deles"],
-    proofTitle: "Cada ação do seu time, assinada",
+    proofTitle: "Em breve: cada ação do seu time, assinada",
     chain: ["Humano", "Mandato", "Agente", "Recibo"],
     before: "ANTES DO ATO", after: "DEPOIS DO ATO",
     chainNote: "Ao ser delegado, um mandato só pode se estreitar. Nunca se ampliar.",
@@ -1722,7 +1714,7 @@ const pt: Content = {
         ],
         caps: ["Planos a partir dos seus números", "Seu time trabalha enquanto você vende", "Faturas cobradas"],
         teamTitle: "Os sete que você não podia contratar",
-        teamLede: "Cada um lê o seu negócio antes de trabalhar, e nada sai da sua mesa sem o seu OK.",
+        teamLede: "Cada um lê o seu negócio antes de trabalhar e, por padrão, nada é enviado nem publicado sem o seu OK.",
         team: [
           ["Um cofundador técnico", "technical-cofounder", "Constrói o produto de ponta a ponta: descoberta, entrega, passagem. O cofundador para quem você não podia dar participação."],
           ["Seu advogado", "lawyer", "Lê o contrato antes de você assinar. Aponta o risco em palavras simples."],
@@ -1963,14 +1955,14 @@ const pt: Content = {
         teamLede: "Duas camadas de contexto, governança por escrito e um concierge para cada novo membro.",
         team: [
           ["Contexto compartilhado", "/company", "O que o time sabe em conjunto, separado do que cada pessoa guarda."],
-          ["Governança", "INTENT.md", "Quem pode fazer o quê, por escrito, aplicado onde os agentes rodam."],
+          ["Governança", "INTENT.md", "Quem pode fazer o quê, por escrito para cada agente ler; os limites firmes são as permissões que o Claude Code aplica."],
           ["Um concierge para cada novo membro", "onboarding-aios", "Orienta cada pessoa, confere a instalação, responde “estou na versão mais recente?”"],
           ["Um jeito de reportar o que está errado", "aios-feedback", "Um bug, um incômodo, um doc que dizia uma coisa enquanto o sistema fazia outra."],
           ["O time próprio de cada um", "cada membro", "Os mesmos agentes, cada um sob o mandato do seu dono, nenhum acima dele."],
         ],
         aios: "Para um time, o contexto são duas camadas: o que cada pessoa guarda e o que o time compartilha. O AIOS as mantém separadas, e deixa cada time ler as duas.",
         forum: "O espaço do time é o produto. O AIOS de cada membro se encontra numa sala, cada um assinado como seu dono, e essa mesma sala se abre a clientes e parceiros de fora; as passagens deixam registro.",
-        proof: "Cada ação no time, assinada e auditável. O mandato se estreita ao longo da cadeia e nunca se amplia; nenhum agente está acima do seu dono.",
+        proof: "Cada mensagem no espaço do time, assinada e auditável. Em breve, o mandato vai se estreitar ao longo da cadeia e nunca se ampliar; nenhum agente vai ficar acima do seu dono.",
         story: { label: "Um padrão, não um nome", title: "O primeiro time que pagou", body: "O primeiro time que pagou foi um dono de negócio que usou sozinho por semanas e depois trouxe o time. Essa é a ordem toda vez: primeiro a pessoa, a empresa vem atrás. Ninguém compra uma mudança no jeito de pensar por um processo de compras; uma pessoa experimenta, e o time chega atrás." },
         compound: { title: "O que o time tem em seis meses", lede: "Uma empresa que roda sobre o contexto que as suas pessoas construíram.", marks: ["Contexto compartilhado montado; os agentes de todos lendo.", "Passagens com recibos; um novo membro integrado em um dia.", "Uma empresa que roda sobre o contexto que as suas pessoas construíram."] },
         next: { cta: "Vamos conversar", subject: "Times: vamos conversar" },
@@ -2062,7 +2054,7 @@ const pt: Content = {
     anatomyCaption: "Seis blocos que todo operador compartilha — mais um modelo de extensão de três níveis que nunca colide: framework, o seu, o da sua empresa.",
     distinctEyebrow: "O que o torna operacionalmente distinto", distinctTail: "ele eleva pessoas e agentes",
     distinct: [
-      ["Governado", "O contrato de confiança INTENT.md controla o que a IA cuida de forma autônoma vs. o que precisa da sua revisão."],
+      ["Governado", "O contrato de confiança INTENT.md define o que a IA cuida de forma autônoma vs. o que precisa da sua revisão."],
       ["Multijogador", "Topologias pessoal × time × empresa. Monte o contexto de uma empresa em um prompt; colabore por Drive, GitHub ou pastas locais."],
       ["Agnóstico ao substrato", "Sistema de arquivos como contexto, Markdown puro, sem RAG. O armazenamento é um plugin — os mesmos comandos funcionam em qualquer substrato."],
       ["Autocorretivo", "Quando o sistema quebra, a regra é escrita na hora em antifragile.md — cada quebra aprimora o sistema."],
@@ -2177,7 +2169,7 @@ const pt: Content = {
     codeComment: "# o setup inteiro, em uma linha",
     consent: "~5 min de setup guiado · ~5 min de conversa inicial · cada passo pede seu consentimento.",
     steps: [
-      { e: "Passo 1 · ~5 min", t: "Setup conduzido pelo Claude", b: "Você escreve uma única frase. O Claude lê o SETUP.md, clona o framework, configura seu vault privado e conecta suas ferramentas — e então passa a palavra. Ele nunca pergunta quais serviços você usa." },
+      { e: "Passo 1 · ~5 min", t: "Setup conduzido pelo Claude", b: "No app é um botão; no terminal, uma frase. O Claude lê o SETUP.md, clona o framework, configura seu vault privado e conecta suas ferramentas — e então passa a palavra. Ele nunca pergunta quais serviços você usa." },
       { e: "Passo 2 · ~5 min", t: "Conversa inicial", b: "Identidade, como você trabalha e um contrato de confiança — e depois seu primeiro plano diário, no seu dia real. Os conectores vêm depois, um por um. O tour completo quando você quiser." },
       { e: "Dia 1 em diante", t: "O ritmo", b: "/aios:today de manhã · /aios:close-day à noite. É isso. O sistema capitaliza a partir daí." },
     ],

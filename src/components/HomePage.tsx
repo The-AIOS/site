@@ -59,7 +59,7 @@ const DATE_LOCALE: Record<Locale, string> = { en: "en-US", es: "es-MX", pt: "pt-
 /* Download URLs live in src/downloads.ts — one table, imported by every surface. This used to be
    a .dmg literal here plus twelve more across three locales in content.ts, which is how you end
    up shipping a Linux button that serves a mac dmg in Portuguese. */
-/* The one-line install, verbatim. Shown in the hero and in the setup card, and it is
+/* The one-line install, verbatim. Shown in the setup section's terminal card, and it is
    exactly what the copy button writes — no `›` prompt character, which would break the
    paste. One constant, so the shown text and the copied text cannot drift apart.
    Exported for the unlisted /install page, which must show the same line byte for byte. */
@@ -231,7 +231,9 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
           {/* 3rem, not 6: the launch strip took the header from 60px to 99px, so the
               original padding was measuring from a bar that no longer exists and the
               headline sat 96px below the chrome. Half of that reads as intended. */}
-          <div className="container" style={{ paddingTop: "3rem", paddingBottom: "6rem", maxWidth: 980 }}>
+          {/* hero-stack: on a phone the call to action moves up between the two lines, so "Get the app"
+              is on the first screen (#25). Desktop keeps the reading order below. */}
+          <div className="container hero-stack" style={{ paddingTop: "3rem", paddingBottom: "6rem", maxWidth: 980 }}>
             <div className="eyebrow" style={{ marginBottom: "1.75rem" }}>
               {c.hero.eyebrowPre} <span className="accent">{c.hero.eyebrowAccent}</span> {c.hero.eyebrowPost}
             </div>
@@ -239,28 +241,21 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
               <HL h={c.hero.h} />
             </h1>
             <div className="accent-rule" style={{ marginBottom: "1.75rem" }} />
-            <p className="lede" style={{ maxWidth: "56ch", marginBottom: "1rem" }}>
-              <strong style={{ ...INK, fontWeight: 600 }}>{c.hero.leadBold}</strong>
-              {c.hero.leadRest}
-            </p>
-            <p className="mono" style={{ background: "transparent", border: 0, padding: 0, color: "var(--color-accent)", fontSize: "0.9375rem", marginBottom: "2rem" }}>
+            {/* The README's two lines (#25): what it is, what it does. */}
+            {c.hero.lines.map((l, i) => (
+              <p key={l.k} className={i === 0 ? "lede hero-line" : "lede hero-line hero-line-2"} style={{ maxWidth: "60ch", marginBottom: "1rem" }}>
+                <strong style={{ ...INK, fontWeight: 600 }}>{l.k}</strong> {l.t}
+              </p>
+            ))}
+            <p className="mono hero-tagline" style={{ background: "transparent", border: 0, padding: 0, color: "var(--color-accent)", fontSize: "0.9375rem", marginBottom: "2rem" }}>
               {c.hero.tagline}
             </p>
-
-            {/* Animated install one-liner — the real CTA (command stays English). */}
-            <div className="terminal" style={{ marginBottom: "1.75rem" }}>
-              <span className="t-comment"># already in Claude Code? tell it:</span>
-              <span className="t-cmdline">
-                <span className="t-prompt">›</span>
-                <span className="t-typed">{SETUP_LINE}</span>
-              </span>
-            </div>
 
             {/* Two buttons and, beside them, the type-and-find field: the visitor types
                 their trade, suggestions appear as they type, Enter or a click opens that
                 role in section 00 and writes #<role> into the URL. The old vocabulary
                 chip row is gone. */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "stretch" }}>
+            <div className="hero-cta" style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "stretch" }}>
               {/* The primary button is the App download, platform-aware. Wrapped so the Windows
                   "unsigned" note DownloadPill renders sits under the button, not as a row item. */}
               <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
@@ -269,6 +264,11 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
               <GitHubLink href={REPO} surface="hero-primary" className="btn-secondary">{c.hero.ctaGithub}</GitHubLink>
               <RoleField copy={c.hero.field} labels={roleLabels} />
             </div>
+            {/* The App is the one way in on the first screen (#25). The one line and Glass are a
+                quiet link down to "other ways to run it" in section 06, not a second call to action. */}
+            <p className="hero-other-ways">
+              {c.hero.otherWays.pre}<a href="#other-ways">{c.hero.otherWays.link}</a>
+            </p>
           </div>
         </section>
 
@@ -691,31 +691,21 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
             <h2 className="display-lg" style={{ marginBottom: "1.5rem", maxWidth: "18ch" }}><HL h={c.setup.h} /></h2>
             <p className="body-text" style={{ maxWidth: "64ch", marginBottom: "2.5rem" }}>{c.setup.intro}</p>
 
-            {/* Setup is a fork, not a checklist. The one-line install lives inside
-                the developer card because it IS the developer path — telling
-                everyone to "tell Claude in a terminal" contradicts the app,
-                whose whole point is that you never open one. */}
-            <div className="path-fork" aria-hidden="true"><span /><span className="path-fork-label">{c.setup.pathsLabel}</span><span /></div>
-
+            {/* One front door, the App, then one row of other ways to run it (#25). The one-line
+                install lives in the terminal card because it IS the terminal path. */}
             <Reveal className="reveal-cards" style={{ marginBottom: "2.5rem" }}>
-              <SetupDoors locale={locale} paths={c.setup.paths} line={SETUP_LINE} downloads={c.downloads} />
+              <SetupDoors locale={locale} setup={c.setup} getStarted={c.getStarted} line={SETUP_LINE} downloads={c.downloads} />
             </Reveal>
-
 
             {/* the question a visitor has right here: is it safe to give it access? */}
             <SafeByConstruction c={c.safe} />
             <WhyGit c={c.whyGit} />
 
-            <Reveal className="grid-3 reveal-cards" style={{ marginBottom: "2rem" }}>
+            <Reveal className="grid-3 reveal-cards" style={{ marginBottom: "3.5rem" }}>
               {c.getStarted.steps.map((s) => (
                 <Card key={s.t} eyebrow={s.e} title={s.t}>{s.b}</Card>
               ))}
             </Reveal>
-
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "1.5rem", alignItems: "center", marginBottom: "3.5rem" }}>
-              <GitHubLink href={`${REPO}/blob/main/SETUP.md`} surface="get-started-primary" className="btn-primary">{c.getStarted.setupBtn}</GitHubLink>
-              <GitHubLink href={`${REPO}/blob/main/SETUP.md#prerequisites`} surface="get-started-secondary" className="repo-link-inline">{c.getStarted.prereqBtn}</GitHubLink>
-            </div>
 
             <p className="pullquote-lg" style={{ marginBottom: "2.5rem" }}>{c.setup.learnable}</p>
             {/* Right after install: the place to ask and to show what you built. */}

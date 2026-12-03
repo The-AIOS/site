@@ -1423,6 +1423,13 @@ html[data-theme="light"] .rm-ribbon-soon { color: var(--color-accent-soft); }
   color: var(--color-ink-muted);
   background: rgba(127, 127, 127, 0.12);
 }
+/* Planned: decided, not yet being built. Quieter than wip: no fill, a dotted
+   edge, so it still reads as a ribbon but promises the least of the four. */
+.rm-ribbon-planned {
+  border: 1px dotted var(--color-ink-subtle);
+  color: var(--color-ink-muted);
+  background: transparent;
+}
 .rm-link {
   margin-top: 0.875rem;
   font-family: var(--font-mono);
@@ -1643,6 +1650,36 @@ a.rm-card:hover .rm-link { text-decoration: underline; text-underline-offset: 2p
 .dw-small { font-size: 0.6875rem; }
 @media (prefers-reduced-motion: reduce) { .dw-caret { animation: none; } }
 @media (max-width: 720px) { .door-pill-spacer { display: none; } .door-stage { height: 196px; } }
+
+/* One front door (#25): the App card runs full width, picture beside the words, and the other
+   ways in sit under one label as two quieter cards with no picture. */
+.front-door { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+.front-door .door-stage { height: auto; min-height: 236px; align-items: flex-end; padding: 2rem 1.5rem 0; }
+.front-door-main { display: flex; flex-direction: column; }
+.front-door .door-text { padding-top: 1.75rem; }
+.front-door .path-q { font-size: 1.375rem; }
+@media (max-width: 760px) {
+  .front-door { grid-template-columns: 1fr; }
+  .front-door .door-stage { min-height: 0; height: 196px; align-items: flex-start; padding-top: 1.5rem; }
+}
+.door-version { margin: 0 0 0.625rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-ink-muted); }
+.other-ways { margin-top: 2.5rem; scroll-margin-top: 7rem; }
+.other-ways .path-fork-label { margin: 0; line-height: 1.4; }
+.door-quiet .door-text { padding-top: 1.5rem; }
+.door-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding: 0 1.5rem 1.5rem; margin-top: -0.5rem; }
+.hero-other-ways { margin: 1.25rem 0 0; font-size: 0.875rem; color: var(--color-ink-muted); }
+.hero-other-ways a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-hairline); text-underline-offset: 3px; }
+.hero-other-ways a:hover { text-decoration-color: currentColor; }
+/* On a phone the two hero lines run long, so the call to action moves up between them and
+   "Get the app" stays on the first screen. Only the visual order changes. */
+@media (max-width: 640px) {
+  .hero-stack { display: flex; flex-direction: column; }
+  .hero-stack > .hero-cta { order: 1; margin: 0.5rem 0 1.5rem; }
+  .hero-stack > .hero-line-2, .hero-stack > .hero-tagline, .hero-stack > .hero-other-ways { order: 2; }
+  /* !important: these margins are inline on the hero markup. */
+  .hero-stack { padding-top: 2rem !important; }
+  .hero-stack > .eyebrow, .hero-stack > h1, .hero-stack > .accent-rule { margin-bottom: 1.25rem !important; }
+}
 
 /* Discord: an outline icon beside the coral GitHub square (two coral squares would
    compete), turning Discord blurple on hover. */

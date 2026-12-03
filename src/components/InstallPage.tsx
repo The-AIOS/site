@@ -21,8 +21,8 @@ export function InstallPage({ locale }: { locale: Locale }) {
   const baseCamp = SKILLS[locale].cards.name.paste;
 
   const paths = [
-    { id: "app", name: c.app.name, pill: site.setup.paths[1].pill, steps: c.app.steps },
-    { id: "cli", name: c.cli.name, pill: site.setup.paths[0].pill, steps: c.cli.steps },
+    { id: "app", name: c.app.name, pill: site.setup.front.pill, steps: c.app.steps },
+    { id: "cli", name: c.cli.name, pill: undefined, steps: c.cli.steps },
   ] as const;
 
   return (

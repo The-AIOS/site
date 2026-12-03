@@ -268,6 +268,12 @@ components:
     typography: "{typography.ribbon}"
     rounded: "{rounded.full}"
     padding: 0.1875rem 0.5rem
+  ribbon-planned:
+    backgroundColor: transparent
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.ribbon}"
+    rounded: "{rounded.full}"
+    padding: 0.1875rem 0.5rem
   card-light:
     backgroundColor: "{colors.surface-1-light}"
     textColor: "{colors.ink-muted-light}"
@@ -359,15 +365,16 @@ The site's own classes. Reuse them before inventing new ones.
 - **Cards:** `.card` is `surface-1`, a hairline border and 8px corners; on hover the border turns coral and the fill steps to `surface-2`. `.card-eyebrow` is the coral uppercase label at the top.
 - **Code:** `.mono` (inline, coral on `surface-2`), `.code-block`, `.code-chip`, and `.terminal`.
 - **Editorial:** `.pullquote` (2px coral left rule), `.accent-rule` (a 64×2px coral line), `.hairline`, `.section-label` with a coral mono number, `.stat` (800-weight numerals).
-- **Status, without colour:** the `.rm-ribbon` trio and `.tag-pill`.
+- **Status, without colour:** the four `.rm-ribbon` tones and `.tag-pill`.
   - **Filled coral** (`ribbon-live`): it exists and you can have it today.
   - **Dashed coral** (`ribbon-built`): built, not yet yours.
   - **Dashed neutral** (`ribbon-in-progress`): being built in the open. Not coral at all, because there is nothing here for you yet.
+  - **Dotted neutral, no fill** (`ribbon-planned`): decided, not yet being built. The quietest of the four, so it promises the least. Its text is `ink-muted`, 8.5:1 on a light card and 10.8:1 on a dark one.
 
 ## Do's and Don'ts
 
 - Do spend coral 3–5 times per page, on what the reader should act on or notice.
-- Do show status with filled, dashed-coral and dashed-neutral shapes.
+- Do show status with filled, dashed-coral, dashed-neutral and dotted-neutral shapes.
 - Do keep the headline-tracking relationship: bigger type, tighter spacing.
 - Do style both themes for anything you add, and give every animation a reduced-motion off switch.
 - Don't add a second accent, a gradient palette, or green, amber and red states.
