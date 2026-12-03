@@ -21,6 +21,9 @@
   /* Coral as TEXT. On dark it is the brand coral (6.5:1 on the canvas); the light theme
      swaps it for the deeper coral below. Fills, borders and marks keep --color-accent. */
   --color-accent-text: #ff5d4d;
+  /* Coral for LARGE display text (the accent words in h1/h2 headlines). On dark it is the
+     brand coral; the light theme keeps a brighter coral here than for small text. */
+  --color-accent-display: #ff5d4d;
   /* A coral FILL (.btn-primary, .nav-cta, .rm-ribbon-live, the GitHub square, the
      active setup step) and the text on it. Dark theme: the brand coral with the dark
      ink, 6.4:1 (white measured 3.0:1). The light theme deepens the fill so white
@@ -70,6 +73,10 @@ html[data-theme="light"] {
   /* Coral text on light (#35): the brand coral measures 2.8:1 on the canvas and 2.7:1 on
      surface-2, so text takes the soft coral, 5.2:1 and 4.9:1. Fills stay coral. */
   --color-accent-text: #c03621;
+  /* Headline accents on light (#35): large text needs 3:1, and #c03621 reads brick red
+     where the brand is coral. #ec4636 is 3.6:1 on the canvas, 3.8:1 on a white card and
+     3.1:1 on surface-3. Small text never takes it. */
+  --color-accent-display: #ec4636;
   /* Coral fills on light take white text, on a deeper coral: white on #d23c2d is
      4.8:1. Dark ink on the brand coral (6.4:1) read wrong on a light page. Coral
      text, the headline accent included, uses --color-accent-text above. */
@@ -138,6 +145,9 @@ img, svg { max-width: 100%; height: auto; }
 }
 .eyebrow .accent { color: var(--color-accent-text); }
 .accent { color: var(--color-accent-text); }
+/* The accent word of a headline is large text: it takes the display coral. Eyebrows inside a
+   heading keep the text coral (.eyebrow .accent is more specific). */
+:is(h1, h2) :is(.accent, .sk-accent) { color: var(--color-accent-display); }
 
 .display-xl {
   font-family: var(--font-display);
