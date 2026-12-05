@@ -348,7 +348,7 @@ const en: Content = {
       { e: "The desktop app", t: "AIOS, for everyone", b: "A free, installable app — the panel, real terminals, vault explorer, one-click rituals — with native viewers for markdown, HTML, and PDFs.", ribbon: "public", tone: "live", href: RELEASES_PAGE, cta: "Get the app ↗" },
       { e: "Agentic contact book", t: "ID and mandates for agents", b: "A directory where your agents carry a verifiable identity and the mandates that scope it — what each one may do, and which slice of your vault it may speak from — so they inherit the right access and can interact securely with other people’s agents on your behalf.", ribbon: "releasing", tone: "soon", href: "https://forum.the-aios.com", cta: "forum.the-aios.com ↗" },
       { e: "Marketplace", t: "Install a bundle in one command", b: "Agent bundles, vertical workflows, a company’s whole brain — installed through a trust-gated marketplace: registry → injection scan → license check → QA → install with an audit log.", ribbon: "building", tone: "wip", href: "https://www.the-aios.org/plugins", cta: "the-aios.org/plugins ↗" },
-      { e: "Model-agnostic", t: "The layer, not the model", b: "The AIOS is the substrate; the LLM is swappable. Run Claude (the best engine today) or any frontier model — the same context, agents, and rituals run on top, unchanged." },
+      { e: "Model-agnostic", t: "The layer, not the model", b: "The AIOS is the substrate; the LLM becomes swappable. Claude (the best engine today) or any frontier model, with the same context, agents, and rituals on top, unchanged.", ribbon: "planned", tone: "planned" },
       { e: "Sovereign engine", t: "An engine no one can switch off", b: "Open-weights models like GLM-5.2 now reach near-frontier quality you can download and run yourself — offline, air-gapped, on your own metal. The sovereign fallback stops being a downgrade." },
       { e: "Corporate controls", t: "Governed agents at company scale", b: "Encrypted-at-rest context, per-agent scoped read-grants, audit trails, and verifiable agent identity — INTENT as policy, cryptographically enforced. The admin layer for running a fleet inside an org.", ribbon: "planned", tone: "planned" },
     ],
@@ -716,7 +716,7 @@ const en: Content = {
        Quotes: anonymized by Chuy's decision (2026-10-30); several were said under EO forum
        confidentiality, so never add a name, company, chapter or city to them. */
     numbers: [
-      { n: "3,500+", label: "AIOS App downloads, zero marketing", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
+      { n: "5,000+", label: "AIOS App downloads, zero marketing", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
     ],
     numberLocale: "en-US",
     quotes: [
@@ -766,7 +766,7 @@ const en: Content = {
       { t: "Amplify intelligence, not artificial", b: "Human + AI beats human alone or AI alone." },
       { t: "Context, not prompts", b: "Prompts are the artifact most people optimize. Context is the substrate that determines what those prompts can do." },
       { t: "Trust earned over time", b: "Autonomy compounds with judgment — like a good A-player on a real team." },
-      { t: "Portable, not proprietary", b: "The AIOS is the layer; the LLM is interchangeable. Plug Claude (recommended), Gemini, or your best model." },
+      { t: "Portable, not proprietary", b: "The AIOS is the layer, built to outlast any one model. Today it runs on Claude Code; your context, agents and rituals are plain files that stay yours." },
     ],
     pull: ["Everyone is building an AIOS now. ", "So we built The AIOS.", ""],
   },
@@ -1002,7 +1002,7 @@ const es: Content = {
       { e: "La app de escritorio", t: "AIOS, para todos", b: "Una app gratis e instalable — el panel, terminales reales, explorador del vault, rituales a un clic — con visores nativos para Markdown, HTML y PDFs.", ribbon: "público", tone: "live", href: RELEASES_PAGE, cta: "Descargar la app ↗" },
       { e: "Agenda agéntica", t: "ID y mandatos para agentes", b: "Un directorio donde tus agentes portan una identidad verificable y los mandatos que la delimitan — qué puede hacer cada uno y desde qué parte de tu vault puede hablar — así heredan el acceso correcto y pueden interactuar de forma segura con los agentes de otras personas en tu nombre.", ribbon: "por liberarse", tone: "soon", href: "https://forum.the-aios.com", cta: "forum.the-aios.com ↗" },
       { e: "Marketplace", t: "Instala un bundle en un comando", b: "Bundles de agentes, flujos verticales, el cerebro entero de una empresa — instalados por un marketplace con barrera de confianza: registro → escaneo de inyección → revisión de licencia → QA → instalación con registro de auditoría.", ribbon: "en construcción", tone: "wip", href: "https://www.the-aios.org/plugins", cta: "the-aios.org/plugins ↗" },
-      { e: "Agnóstico al modelo", t: "La capa, no el modelo", b: "The AIOS es el sustrato; el LLM es intercambiable. Corre Claude (el mejor motor hoy) o cualquier modelo frontera — el mismo contexto, agentes y rituales corren encima, sin cambios." },
+      { e: "Agnóstico al modelo", t: "La capa, no el modelo", b: "The AIOS es el sustrato; el LLM se vuelve intercambiable. Claude (el mejor motor hoy) o cualquier modelo frontera, con el mismo contexto, agentes y rituales encima, sin cambios.", ribbon: "planeado", tone: "planned" },
       { e: "Motor soberano", t: "Un motor que nadie puede apagar", b: "Modelos de pesos abiertos como GLM-5.2 ya alcanzan calidad casi-frontera que puedes descargar y correr tú mismo — offline, aislado, en tu propio hardware. El respaldo soberano deja de ser un downgrade." },
       { e: "Controles corporativos", t: "Agentes gobernados a escala de empresa", b: "Contexto cifrado en reposo, permisos de lectura por agente, trazas de auditoría e identidad de agente verificable — INTENT como política, aplicada criptográficamente. La capa de administración para correr una flota dentro de una organización.", ribbon: "planeado", tone: "planned" },
     ],
@@ -1354,7 +1354,7 @@ const es: Content = {
   people: {
     eyebrow: "Prueba desde la gente",
     numbers: [
-      { n: "3,500+", label: "descargas de la AIOS App, sin marketing", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
+      { n: "5,000+", label: "descargas de la AIOS App, sin marketing", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
     ],
     numberLocale: "es-MX",
     quotes: [
@@ -1404,7 +1404,7 @@ const es: Content = {
       { t: "Amplifica la inteligencia, no lo artificial", b: "Humano + IA supera al humano solo o a la IA sola." },
       { t: "Contexto, no prompts", b: "El prompt es lo que casi todos optimizan. El contexto es el sustrato que determina qué pueden lograr esos prompts." },
       { t: "Confianza ganada con el tiempo", b: "La autonomía capitaliza con criterio — como un buen A-player en un equipo real." },
-      { t: "Portable, no propietario", b: "The AIOS es la capa; el LLM es intercambiable. Conecta Claude (recomendado), Gemini o tu mejor modelo." },
+      { t: "Portable, no propietario", b: "The AIOS es la capa, hecha para durar más que cualquier modelo. Hoy corre sobre Claude Code; tu contexto, tus agentes y tus rituales son archivos de texto que siguen siendo tuyos." },
     ],
     pull: ["Todos están construyendo un AIOS ahora. ", "Por eso construimos The AIOS.", ""],
   },
@@ -1640,7 +1640,7 @@ const pt: Content = {
       { e: "O app de desktop", t: "AIOS, para todos", b: "Um app grátis e instalável — o painel, terminais reais, explorador do vault, rituais a um clique — com visualizadores nativos para Markdown, HTML e PDFs.", ribbon: "público", tone: "live", href: RELEASES_PAGE, cta: "Baixar o app ↗" },
       { e: "Agenda agêntica", t: "ID e mandatos para agentes", b: "Um diretório onde seus agentes carregam uma identidade verificável e os mandatos que a delimitam — o que cada um pode fazer e de que parte do seu vault pode falar — então eles herdam o acesso certo e podem interagir com segurança com os agentes de outras pessoas em seu nome.", ribbon: "em liberação", tone: "soon", href: "https://forum.the-aios.com", cta: "forum.the-aios.com ↗" },
       { e: "Marketplace", t: "Instale um bundle em um comando", b: "Bundles de agentes, fluxos verticais, o cérebro inteiro de uma empresa — instalados por um marketplace com barreira de confiança: registro → varredura de injeção → checagem de licença → QA → instalação com log de auditoria.", ribbon: "em construção", tone: "wip", href: "https://www.the-aios.org/plugins", cta: "the-aios.org/plugins ↗" },
-      { e: "Agnóstico ao modelo", t: "A camada, não o modelo", b: "The AIOS é o substrato; o LLM é intercambiável. Rode Claude (o melhor motor hoje) ou qualquer modelo de fronteira — o mesmo contexto, agentes e rituais rodam por cima, sem mudança." },
+      { e: "Agnóstico ao modelo", t: "A camada, não o modelo", b: "The AIOS é o substrato; o LLM se torna intercambiável. Claude (o melhor motor hoje) ou qualquer modelo de fronteira, com o mesmo contexto, agentes e rituais por cima, sem mudança.", ribbon: "planejado", tone: "planned" },
       { e: "Motor soberano", t: "Um motor que ninguém pode desligar", b: "Modelos de pesos abertos como o GLM-5.2 já alcançam qualidade quase-fronteira que você pode baixar e rodar sozinho — offline, isolado, no seu próprio hardware. O fallback soberano deixa de ser um downgrade." },
       { e: "Controles corporativos", t: "Agentes governados em escala de empresa", b: "Contexto criptografado em repouso, permissões de leitura por agente, trilhas de auditoria e identidade de agente verificável — INTENT como política, aplicada criptograficamente. A camada de administração para rodar uma frota dentro de uma organização.", ribbon: "planejado", tone: "planned" },
     ],
@@ -1992,7 +1992,7 @@ const pt: Content = {
   people: {
     eyebrow: "Prova vinda de pessoas",
     numbers: [
-      { n: "3.500+", label: "downloads do AIOS App, sem marketing", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
+      { n: "5.000+", label: "downloads do AIOS App, sem marketing", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
     ],
     numberLocale: "pt-BR",
     quotes: [
@@ -2042,7 +2042,7 @@ const pt: Content = {
       { t: "Amplifique a inteligência, não o artificial", b: "Humano + IA supera o humano sozinho ou a IA sozinha." },
       { t: "Contexto, não prompts", b: "O prompt é o que quase todos otimizam. O contexto é o substrato que determina o que esses prompts conseguem fazer." },
       { t: "Confiança conquistada com o tempo", b: "A autonomia capitaliza com critério — como um bom A-player num time de verdade." },
-      { t: "Portável, não proprietário", b: "The AIOS é a camada; o LLM é intercambiável. Conecte Claude (recomendado), Gemini ou seu melhor modelo." },
+      { t: "Portável, não proprietário", b: "The AIOS é a camada, feita para durar mais que qualquer modelo. Hoje roda sobre o Claude Code; seu contexto, seus agentes e seus rituais são arquivos de texto que continuam seus." },
     ],
     pull: ["Todo mundo está construindo um AIOS agora. ", "Por isso construímos The AIOS.", ""],
   },
