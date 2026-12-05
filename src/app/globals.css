@@ -25,11 +25,12 @@
      brand coral; the light theme keeps a brighter coral here than for small text. */
   --color-accent-display: #ff5d4d;
   /* A coral FILL (.btn-primary, .nav-cta, .rm-ribbon-live, the GitHub square, the
-     active setup step) and the text on it. Dark theme: the brand coral with the dark
-     ink, 6.4:1 (white measured 3.0:1). The light theme deepens the fill so white
-     passes; see below. DESIGN.md names them primary and on-primary (-light on light). */
-  --color-primary-fill: #ff5d4d;
-  --color-on-primary: #0c0c0d;
+     active setup step) and the text on it: white on a deeper coral, the same in both
+     themes. White on #d23c2d is 4.8:1; white on the brand coral measured 3.0:1, and
+     dark ink on it (6.4:1) read wrong. The fill is 4.2:1 against the dark canvas.
+     DESIGN.md names them primary and on-primary. */
+  --color-primary-fill: #d23c2d;
+  --color-on-primary: #ffffff;
 
   /* Type system — Inter for everything (display + body + labels via weights).
      JetBrains Mono for code + technical accents. Linear/Vercel/Cursor playbook. */
@@ -77,9 +78,8 @@ html[data-theme="light"] {
      where the brand is coral. #ec4636 is 3.6:1 on the canvas, 3.8:1 on a white card and
      3.1:1 on surface-3. Small text never takes it. */
   --color-accent-display: #ec4636;
-  /* Coral fills on light take white text, on a deeper coral: white on #d23c2d is
-     4.8:1. Dark ink on the brand coral (6.4:1) read wrong on a light page. Coral
-     text, the headline accent included, uses --color-accent-text above. */
+  /* Coral fills keep the same white on #d23c2d as dark (4.8:1). Coral text, the
+     headline accent included, uses --color-accent-text above. */
   --color-primary-fill: #d23c2d;
   --color-on-primary: #ffffff;
   /* Theming helpers */

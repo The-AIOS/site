@@ -3,8 +3,8 @@ version: alpha
 name: The AIOS
 description: Coral on black, Inter throughout, one accent spent sparingly. Dark-first on the product, light-first on social and print. Every value mirrors src/app/globals.css, which stays the source of truth.
 colors:
-  primary: "#ff5d4d"
-  on-primary: "#0c0c0d"
+  primary: "#d23c2d"
+  on-primary: "#ffffff"
   primary-light: "#d23c2d"
   on-primary-light: "#ffffff"
   canvas: "#0a0a0a"
@@ -255,7 +255,7 @@ components:
     rounded: "{rounded.md}"
     padding: 1.25rem 1.5rem
   ribbon-live:
-    backgroundColor: "{colors.accent}"
+    backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     typography: "{typography.ribbon}"
     rounded: "{rounded.full}"
@@ -313,7 +313,7 @@ The product (this site, the App, Glass) is **dark-first**, with a light theme th
 
 One chromatic accent and two neutral ladders, one per theme.
 
-- **Coral (`accent`, #ff5d4d):** the only colour. It means "there is something here for you": the main action, one live element, the mark, a highlight in a headline. Use it **3 to 5 times per page**. Spending it on decoration is what makes a page look templated. `primary` is the coral of a filled control (buttons, the header pill, the live ribbon, the GitHub square), named for tools that expect a primary colour, and `on-primary` is the text on it. On dark they are the brand coral and the dark ink (#0c0c0d). On light the fill deepens to `primary-light` (#d23c2d) and the text is white, because dark ink on coral read wrong on a light page. Any text on a coral fill takes `on-primary`, never a fixed white; a small label on the fill (the download panel's "Download" pill) inverts: `on-primary` as its background, the fill as its text.
+- **Coral (`accent`, #ff5d4d):** the only colour. It means "there is something here for you": the main action, one live element, the mark, a highlight in a headline. Use it **3 to 5 times per page**. Spending it on decoration is what makes a page look templated. `primary` is the coral of a filled control (buttons, the header pill, the live ribbon, the GitHub square), named for tools that expect a primary colour, and `on-primary` is the text on it. In both themes the fill is a deeper coral (#d23c2d) and the text is white: white on the brand coral fails contrast, and dark ink on it read wrong. The `-light` names carry the same values. Any text on a coral fill takes `on-primary`, never a fixed white; a small label on the fill (the download panel's "Download" pill) inverts: `on-primary` as its background, the fill as its text.
 - **Surfaces (`canvas` → `surface-3`, `hairline`):** deep black steps on dark (#0a0a0a → #1f1f1f), warm near-white steps on light (#f7f7f5 → #e9e9e5). Depth comes from stepping up this ladder, never from a new hue.
 - **Ink (`ink`, `ink-muted`, `ink-subtle`):** headings and key text, body text, quiet labels.
 - **Coral as text (`accent-text`, `accent-display`):** every coral word uses `accent-text`: on dark the brand coral, on light `accent-text-light` #c03621, the same deeper coral as `accent-soft-light`. The accent word of an h1 or h2 headline is large text and uses `accent-display` instead: on light `accent-display-light` #ec4636, brighter, because #c03621 reads brick red at display size where the brand is coral. Small text never takes `accent-display`. #ff5d4d stays for fills, borders, dots, the mark and drawings.
@@ -325,13 +325,13 @@ The light theme is a flip of the same names: `html[data-theme="light"]` in the C
 
 **Contrast, measured (WCAG 2.x).** Every text element meets AA (4.5:1, or 3:1 for large text): measured on `/`, `/es`, `/standards`, `/disruption-index`, `/install` and `/climb` at 1280px and 390px in both themes, none falls short (#35). Ink on canvas is 19:1 on dark and 18:1 on light; `ink-muted` is 11:1 on dark and 7.9:1 on light; coral on the dark canvas is 6.5:1. The pairs that fell short, and what they measure now:
 
-- Text on a coral fill (`button-primary`, `nav-cta`, `ribbon-live`): on dark, the dark ink on #ff5d4d, **6.4:1**; on light, white on #d23c2d, **4.8:1**. White on #ff5d4d measured 3.0:1.
+- Text on a coral fill (`button-primary`, `nav-cta`, `ribbon-live`): white on #d23c2d, **4.8:1**, in both themes. White on #ff5d4d measured 3.0:1; the dark ink on it (6.4:1) passed but read wrong. The fill against the dark canvas is 4.2:1.
 - `accent-soft-light` #c03621 on the light canvas: **5.2:1**; 5.5:1 on a white card. #d6402c measured 4.2:1.
 - `ink-subtle` captions and labels: on dark #888888, **5.6:1** on the canvas and **5.0:1** on surface-2 (#7f7f7f measured 4.4:1 on surface-2); on light #6b6b72, **4.9:1** (#86868d measured 3.4:1).
 - `accent-text` on light (#c03621): **5.2:1** on the canvas, **5.5:1** on a white card, **4.9:1** on surface-2. The brand coral measured 2.8:1, 3.0:1 and 2.7:1 there.
 - `accent-display` on light (#ec4636), headline accents only, all 24px or larger: **3.6:1** on the canvas, **3.8:1** on a white card, **3.1:1** on surface-3, AA for large text (3:1). The brand coral measured 2.8:1 on the canvas.
 - The Disruption Index status text on light: **5.9:1** or more on each tinted badge (the full colours measured 1.7 to 2.7:1).
-- The download panel's "Download" pill: **6.5:1** on dark, **4.8:1** on light (a white wash under white text measured 2.4:1 and 3.4:1).
+- The download panel's "Download" pill: **4.8:1** in both themes (a white wash under white text measured 2.4:1 and 3.4:1).
 - The dashed-coral "built" ribbon on light: its text is `accent-soft-light`, **4.9:1** on its glow over a white card; the full coral measured 2.7:1 there. On dark the text stays coral, 5.3:1.
 
 Translucent fills (the glows, the ribbon backgrounds) are measured here over the surface they sit on; a linter that reads them without that surface reports lower numbers than a reader sees. `ink-subtle` is still the quietest ink: keep it for labels that repeat information shown elsewhere.
@@ -370,7 +370,7 @@ The product is dark-first, so depth is **surface contrast plus hairline borders*
 
 The site's own classes. Reuse them before inventing new ones.
 
-- **Buttons:** `.btn-primary` is a coral fill (`primary`) with `on-primary` text (dark ink on dark; white on the deeper coral on light) and lifts 1px on hover. `.btn-secondary` is transparent with a hairline border that turns coral on hover. `.nav-cta` is the coral header pill. `.icon-btn` is a 36px square.
+- **Buttons:** `.btn-primary` is a coral fill (`primary`) with `on-primary` text (white on the deeper coral, in both themes) and lifts 1px on hover. `.btn-secondary` is transparent with a hairline border that turns coral on hover. `.nav-cta` is the coral header pill. `.icon-btn` is a 36px square.
 - **Cards:** `.card` is `surface-1`, a hairline border and 8px corners; on hover the border turns coral and the fill steps to `surface-2`. `.card-eyebrow` is the coral uppercase label at the top.
 - **Code:** `.mono` (inline, coral on `surface-2`), `.code-block`, `.code-chip`, and `.terminal`.
 - **Editorial:** `.pullquote` (2px coral left rule), `.accent-rule` (a 64×2px coral line), `.hairline`, `.section-label` with a coral mono number, `.stat` (800-weight numerals).
@@ -389,5 +389,5 @@ The site's own classes. Reuse them before inventing new ones.
 - Don't add a second accent, a gradient palette, or green, amber and red states.
 - Don't add a second typeface. JetBrains Mono is for code and technical labels only.
 - Don't recolour, stretch, rotate, outline or add effects to the mark, and don't place it on coral or on a busy photo.
-- Don't use coral #ff5d4d as text on a light background; use `accent-text` (#c03621 on light). And don't put white text on #ff5d4d (3.0:1): on light, fill with #d23c2d; on dark, use the dark ink.
+- Don't use coral #ff5d4d as text on a light background; use `accent-text` (#c03621 on light). And don't put white text on #ff5d4d (3.0:1): fill with #d23c2d instead.
 - Don't use drop shadows for depth on the product; step up the surface ladder instead.
