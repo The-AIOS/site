@@ -246,7 +246,7 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
               <strong style={{ ...INK, fontWeight: 600 }}>{c.hero.leadBold}</strong>
               {c.hero.leadRest}
             </p>
-            <p className="mono hero-tagline" style={{ background: "transparent", border: 0, padding: 0, color: "var(--color-accent)", fontSize: "0.9375rem", marginBottom: "2rem" }}>
+            <p className="mono hero-tagline" style={{ background: "transparent", border: 0, padding: 0, color: "var(--color-accent-text)", fontSize: "0.9375rem", marginBottom: "2rem" }}>
               {c.hero.tagline}
             </p>
 
@@ -380,13 +380,13 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
               <div className="hero-glow" style={{ borderRadius: 10, border: "1px solid var(--color-hairline)", background: "var(--color-canvas)", padding: "1.5rem", display: "flex", flexDirection: "column", gap: "0.625rem" }}>
                 {/* counts read from the data, so the card never disagrees with the index */}
                 {([
-                  ["gone", "var(--color-accent)"],
+                  ["gone", "var(--color-accent-text)"],
                   ["on-the-clock", "var(--color-ink-muted)"],
                   ["reinventing", "var(--color-ink-muted)"],
                   ["insulated", "var(--color-ink-subtle)"],
                 ] as const).map(([speed, color]) => [speed, DI_COPY[locale].speed[speed].label.toLowerCase(), color] as const).map(([speed, label, color]) => (
                   <div key={label} style={{ display: "flex", alignItems: "center", gap: "0.625rem", fontFamily: "var(--font-mono)", fontSize: "0.8125rem", color }}>
-                    <span style={{ width: 8, height: 8, borderRadius: "50%", background: color, flex: "0 0 auto" }} />
+                    <span style={{ width: 8, height: 8, borderRadius: "50%", background: color === "var(--color-accent-text)" ? "var(--color-accent)" : color, flex: "0 0 auto" }} />
                     {label}
                     <span style={{ marginLeft: "auto", color: "var(--color-ink-subtle)" }}>{countBySpeed(speed)}</span>
                   </div>
@@ -410,10 +410,10 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
               <div className="hero-glow" style={{ borderRadius: 10, border: "1px solid var(--color-hairline)", background: "var(--color-canvas)", padding: "1.5rem", display: "flex", flexDirection: "column", gap: "0.625rem" }}>
                 {/* one row per lane, counted from the data; the zero-knowledge lane takes the accent */}
                 {(Object.keys(LANE_META) as Lane[]).filter((l) => l !== "framing").map((lane) => {
-                  const color = lane === "zk" ? "var(--color-accent)" : "var(--color-ink-muted)";
+                  const color = lane === "zk" ? "var(--color-accent-text)" : "var(--color-ink-muted)";
                   return (
                     <div key={lane} style={{ display: "flex", alignItems: "center", gap: "0.625rem", fontFamily: "var(--font-mono)", fontSize: "0.8125rem", color }}>
-                      <span style={{ width: 8, height: 8, borderRadius: "50%", background: color, flex: "0 0 auto" }} />
+                      <span style={{ width: 8, height: 8, borderRadius: "50%", background: color === "var(--color-accent-text)" ? "var(--color-accent)" : color, flex: "0 0 auto" }} />
                       {STANDARDS_COPY[locale].scene.lanes[lane].label.toLowerCase()}
                       <span style={{ marginLeft: "auto", color: "var(--color-ink-subtle)" }}>{countByLane(lane)}</span>
                     </div>
@@ -434,7 +434,7 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
               </div>
               <div className="hero-glow" style={{ borderRadius: 10, border: "1px solid var(--color-hairline)", background: "var(--color-canvas)", padding: "1.5rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
                 <p style={{ margin: 0, display: "flex", gap: "0.625rem", alignItems: "baseline", flexWrap: "wrap", fontFamily: "var(--font-display)", fontSize: "1.25rem", fontWeight: 700, letterSpacing: "-0.02em", color: "var(--color-ink)" }}>
-                  <span>{c.why.ppPair[0]}</span><span aria-hidden="true" style={{ color: "var(--color-accent)", fontWeight: 500 }}>→</span><span>{c.why.ppPair[1]}</span>
+                  <span>{c.why.ppPair[0]}</span><span aria-hidden="true" style={{ color: "var(--color-accent-text)", fontWeight: 500 }}>→</span><span>{c.why.ppPair[1]}</span>
                 </p>
                 <ProofViz chain={c.roles.chain} before={c.roles.before} after={c.roles.after} alt={c.roles.alts.proof} />
                 <span className="repo-link-inline" style={{ marginTop: "0.25rem" }}>{c.why.ppLink}</span>
@@ -467,11 +467,11 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
             <div className="content-grid" style={{ marginBottom: "1.5rem" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
                 <div className="card">
-                  <div className="card-mono" style={{ marginTop: 0, color: "var(--color-accent)", marginBottom: "0.375rem" }}>{c.mentalModel.spawnCmd}</div>
+                  <div className="card-mono" style={{ marginTop: 0, color: "var(--color-accent-text)", marginBottom: "0.375rem" }}>{c.mentalModel.spawnCmd}</div>
                   <p style={{ fontSize: "0.9375rem", lineHeight: 1.55, color: "var(--color-ink-muted)", margin: 0 }}>{c.mentalModel.spawnBody}</p>
                 </div>
                 <div className="card">
-                  <div className="card-mono" style={{ marginTop: 0, color: "var(--color-accent)", marginBottom: "0.375rem" }}>{c.mentalModel.hatCmd}</div>
+                  <div className="card-mono" style={{ marginTop: 0, color: "var(--color-accent-text)", marginBottom: "0.375rem" }}>{c.mentalModel.hatCmd}</div>
                   <p style={{ fontSize: "0.9375rem", lineHeight: 1.55, color: "var(--color-ink-muted)", margin: 0 }}>{c.mentalModel.hatBody}</p>
                 </div>
               </div>
@@ -661,7 +661,7 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
               read <code>SETUP.md</code> and <code>CLAUDE.md</code> end-to-end at{" "}
               <code>github.com/The-AIOS/aios</code>. Nothing runs that can&rsquo;t be read
               first. Structured machine-readable surface at{" "}
-              <a href="/llms.txt" style={{ color: "var(--color-accent)" }}>/llms.txt</a>.
+              <a href="/llms.txt" style={{ color: "var(--color-accent-text)" }}>/llms.txt</a>.
             </div>
 
           </div>
@@ -780,7 +780,7 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
             </Reveal>
 
             {/* Movement 2 — the command bus */}
-            <div className="eyebrow" style={{ marginBottom: "1rem", color: "var(--color-accent)" }}>{c.glass.busEyebrow}</div>
+            <div className="eyebrow" style={{ marginBottom: "1rem", color: "var(--color-accent-text)" }}>{c.glass.busEyebrow}</div>
             <h3 className="display-md" style={{ marginBottom: "1.25rem", maxWidth: "22ch" }}><HL h={c.glass.busH} /></h3>
             <p className="body-text" style={{ maxWidth: "64ch", marginBottom: "2.5rem" }}>{c.glass.busLead}</p>
             <Reveal className="graphic-frame" style={{ marginBottom: "2.5rem" }}>

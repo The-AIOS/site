@@ -80,7 +80,7 @@
   text-underline-offset: 3px;
   text-decoration-color: var(--color-hairline);
 }
-.di-root .di-reset:hover { color: var(--color-accent); }
+.di-root .di-reset:hover { color: var(--color-accent-text); }
 
 /* ---------- Results ---------- */
 .di-root .di-results { padding: 2.5rem 0 4rem; }
@@ -185,6 +185,12 @@
   border: 1px solid color-mix(in srgb, var(--speed-color) 35%, transparent);
 }
 .di-root .di-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--speed-color); }
+/* Status colour as TEXT on light (#35): the four speed colours measure 1.7–2.7:1 on a light
+   surface, so the badge text and the coloured stat numbers take each status darkened by half
+   (5.3:1 or more on its tinted badge). Fills, dots and bars keep the full colour. */
+.di-root .di-stat .n-speed { color: var(--speed-color); }
+html[data-theme="light"] .di-root .di-badge,
+html[data-theme="light"] .di-root .di-stat .n-speed { color: color-mix(in srgb, var(--speed-color) 50%, #000); }
 
 .di-root .di-card .di-story {
   font-family: var(--font-body);
@@ -305,13 +311,13 @@
   letter-spacing: 0.04em;
 }
 .di-root .di-sources summary::-webkit-details-marker { display: none; }
-.di-root .di-sources summary::before { content: "+ "; color: var(--color-accent); }
+.di-root .di-sources summary::before { content: "+ "; color: var(--color-accent-text); }
 .di-root .di-sources[open] summary::before { content: "− "; }
 .di-root .di-sources summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 3px; }
 .di-root .di-sources ul { margin: 0.5rem 0 0; padding-left: 1rem; }
 .di-root .di-sources li { margin: 0.2rem 0; }
 .di-root .di-sources a { color: var(--color-ink-muted); text-underline-offset: 2px; }
-.di-root .di-sources a:hover { color: var(--color-accent); }
+.di-root .di-sources a:hover { color: var(--color-accent-text); }
 .di-root .di-card:target { border-color: var(--color-accent); }
 
 /* ---------- Changelog strip ---------- */
@@ -325,7 +331,7 @@
 .di-root .di-changelog time {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   margin-right: 0.5rem;
 }
 .di-root .di-changelog li + li { color: var(--color-ink-subtle); }
@@ -434,7 +440,7 @@
   font-size: 0.6875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 .di-root .dq-tip dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.75rem; }
 .di-root .dq-tip dt { color: var(--color-ink-subtle); font-size: 0.75rem; }
@@ -447,7 +453,7 @@
 .di-root .eo a { color: var(--color-ink-muted); text-underline-offset: 2px; }
 .di-root .dq-tip a:hover,
 .di-root .dq-table a:hover,
-.di-root .eo a:hover { color: var(--color-accent); }
+.di-root .eo a:hover { color: var(--color-accent-text); }
 .di-root .dq-tip-card { display: inline-block; margin-top: 0.5rem; font-size: 0.75rem; font-weight: 600; }
 .di-root .dq-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1rem; font-size: 0.8125rem; color: var(--color-ink-muted); }
 .di-root .dq-legend-item { display: inline-flex; align-items: center; gap: 0.45rem; }
@@ -497,7 +503,7 @@
   flex-direction: column;
 }
 .di-root .eo-card-head { display: flex; justify-content: space-between; align-items: center; }
-.di-root .eo-n { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-accent); }
+.di-root .eo-n { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-accent-text); }
 .di-root .eo-verdict {
   font-family: var(--font-label, var(--font-display));
   font-size: 0.625rem;
@@ -534,7 +540,7 @@
   align-self: flex-start;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   text-decoration: none;
 }
 .di-root .eo .eo-ours:hover { text-decoration: underline; }
@@ -788,13 +794,13 @@
   cursor: pointer;
 }
 .di-root .di-fb-chip span { color: var(--color-ink-subtle); font-size: 0.9375rem; line-height: 1; }
-.di-root .di-fb-chip:hover span { color: var(--color-accent); }
+.di-root .di-fb-chip:hover span { color: var(--color-accent-text); }
 .di-root .di-linkbtn {
   background: none;
   border: 0;
   padding: 0;
   font: inherit;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   text-decoration: underline;
   cursor: pointer;
 }
@@ -808,7 +814,7 @@
   color: var(--color-ink-muted);
   cursor: pointer;
 }
-.di-root .dq-tip-card:hover { color: var(--color-accent); }
+.di-root .dq-tip-card:hover { color: var(--color-accent-text); }
 
 /* Phone: search + one "Filters" button; the rest folds into a panel */
 @media (max-width: 720px) {
@@ -831,7 +837,7 @@
   .di-root .di-fb-toggle .di-count {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
-    color: var(--color-accent);
+    color: var(--color-accent-text);
   }
   .di-root .di-fb-more { display: none; width: 100%; }
   .di-root .di-fb-more[data-open="true"] { display: flex; flex-direction: column; align-items: stretch; }

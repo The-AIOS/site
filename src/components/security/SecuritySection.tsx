@@ -140,7 +140,7 @@ export function SecuritySection({ locale, label }: { locale: Locale; label: Reac
       <div className="container">
         {label}
         <h2 className="display-lg" style={{ marginBottom: "0.75rem" }}>{t.h1}</h2>
-        <p className="display-md" style={{ color: "var(--color-accent)", marginBottom: "1.25rem" }}>{t.sub}</p>
+        <p className="display-md" style={{ color: "var(--color-accent-text)", marginBottom: "1.25rem" }}>{t.sub}</p>
         <p className="body-text" style={{ maxWidth: "64ch", marginBottom: "2rem" }}>{t.intro}</p>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))", gap: "0.75rem", marginBottom: "2rem" }}>
