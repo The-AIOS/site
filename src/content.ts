@@ -716,7 +716,7 @@ const en: Content = {
        Quotes: anonymized by Chuy's decision (2026-10-30); several were said under EO forum
        confidentiality, so never add a name, company, chapter or city to them. */
     numbers: [
-      { n: "3,500+", label: "AIOS App downloads, zero marketing", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
+      { n: "5,000+", label: "AIOS App downloads, zero marketing", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
     ],
     numberLocale: "en-US",
     quotes: [
@@ -1354,7 +1354,7 @@ const es: Content = {
   people: {
     eyebrow: "Prueba desde la gente",
     numbers: [
-      { n: "3,500+", label: "descargas de la AIOS App, sin marketing", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
+      { n: "5,000+", label: "descargas de la AIOS App, sin marketing", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
     ],
     numberLocale: "es-MX",
     quotes: [
@@ -1992,7 +1992,7 @@ const pt: Content = {
   people: {
     eyebrow: "Prova vinda de pessoas",
     numbers: [
-      { n: "3.500+", label: "downloads do AIOS App, sem marketing", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
+      { n: "5.000+", label: "downloads do AIOS App, sem marketing", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
     ],
     numberLocale: "pt-BR",
     quotes: [
