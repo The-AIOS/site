@@ -19,7 +19,7 @@ export const RELEASES_PAGE = `${BASE}/latest`;
 /** The release pairing the site names on its install doors (#25): the shipped framework, App and
  *  Glass, all released together. Bump all three on release day, never one alone. The download
  *  links above stay on /latest, so a stale string here is the only thing a release can leave behind. */
-export const RELEASED = { framework: "v0.8.22", app: "0.18.1", glass: "0.5.19" } as const;
+export const RELEASED = { framework: "v0.8.23", app: "0.18.2", glass: "0.5.20" } as const;
 
 export const ARTIFACTS = {
   /** macOS, Apple silicon. Signed + notarized. */
