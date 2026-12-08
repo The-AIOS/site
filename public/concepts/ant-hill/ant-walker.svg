@@ -1,0 +1,8 @@
+<!-- The tiny walking ant: three rounded blocks (abdomen, thorax, head), head pointing +x. Made to ride a path (SVG animateMotion rotate="auto" or CSS offset-path). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -2 8 4" width="80" height="40" role="img" aria-label="An ant">
+  <g fill="#ff5d4d">
+    <rect x="-3.3" y="-1.2" width="2.4" height="2.4" rx="0.5"/>
+    <rect x="-0.6" y="-0.7" width="1.4" height="1.4" rx="0.3"/>
+    <rect x="1.1" y="-1" width="2" height="2" rx="0.45"/>
+  </g>
+</svg>

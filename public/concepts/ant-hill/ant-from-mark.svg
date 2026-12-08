@@ -1,0 +1,21 @@
+<!-- The mark IS an ant head: the coral corner block is its eye. Body extends to the left in negative x. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-21 -6 40 25" width="320" height="200" role="img" aria-label="The AIOS mark revealed as an ant">
+  <g fill="none" stroke="#ff5d4d" stroke-linecap="round">
+    <rect x="1" y="1" width="16" height="16" rx="2" stroke-width="1.5"/>
+    <path d="M 11.5 1 C 12 -1.5, 13.5 -3, 15.5 -3.5" stroke-width="1.2"/>
+    <path d="M 7 1 C 7 -2, 8.3 -3.7, 10.3 -4.3" stroke-width="1.2"/>
+    <line x1="-1" y1="9" x2="1" y2="9" stroke-width="1.5"/>
+    <rect x="-8" y="6" width="7" height="6" rx="1" stroke-width="1.5"/>
+    <line x1="-9.8" y1="9" x2="-8" y2="9" stroke-width="1.5"/>
+    <rect x="-19.5" y="4.6" width="10.4" height="8.8" rx="1.5" stroke-width="1.5"/>
+    <path d="M -3 12 C -2.9 14, -2.6 15.4, -2 16.6" stroke-width="1.2"/>
+    <path d="M -5.5 12 C -5.8 14.2, -6.6 15.6, -8 16.4" stroke-width="1.2"/>
+    <path d="M -12.3 13.3 C -12.6 15, -13.4 16.2, -14.8 17" stroke-width="1.2"/>
+    <path d="M -16 13 C -16.7 14.9, -17.7 16.1, -19 16.9" stroke-width="1.2"/>
+  </g>
+  <g fill="#ff5d4d">
+    <rect x="9" y="2" width="6" height="6" rx="1"/>
+    <circle cx="15.9" cy="-3.6" r="1"/>
+    <circle cx="10.7" cy="-4.4" r="1"/>
+  </g>
+</svg>

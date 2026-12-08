@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The AIOS</title>
+<meta name="description" content="One chat is one ant. It forgets when the conversation ends. A colony remembers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="shots/hill-surface.webp" fetchpriority="high">
+<style>
+:root{
+  --canvas:#f7f7f5; --surface:#ffffff; --hair:#e3e3de;
+  --ink:#0c0c0d; --ink2:#4c4c54; --ink3:#86868d;
+  --coral:#ff5d4d; --coral-t:#d6402c;
+  --gut:80px;
+  --dot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Ccircle cx='7' cy='7' r='4.5' fill='%23ff5d4d'/%3E%3C/svg%3E") 7 7, auto;
+}
+*{box-sizing:border-box}
+html{background:var(--canvas);-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink);
+  font:400 16px/1.6 Inter,system-ui,-apple-system,sans-serif;
+  font-feature-settings:"cv11","ss01","ss03";
+  -webkit-font-smoothing:antialiased;
+  background-color:var(--canvas);
+  background-image:
+    linear-gradient(rgba(12,12,13,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(12,12,13,.045) 1px,transparent 1px);
+  background-size:50px 50px;
+}
+@media (pointer:fine){ *, *::before, *::after{cursor:var(--dot) !important} }
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+
+#page{position:relative;overflow:hidden}
+#hill{position:absolute;left:0;top:0;z-index:0;pointer-events:none;display:block}
+
+.layer{position:relative;z-index:1;padding:170px var(--gut) 150px}
+.in{max-width:1280px;margin:0 auto;position:relative}
+
+/* the words */
+.lbl{margin:0 0 18px;font:500 13px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+h1,h2{margin:0;font-weight:800;color:var(--ink);font-size:clamp(56px,4.6vw,72px);line-height:1.02;letter-spacing:-.028em;text-wrap:balance}
+.sub{margin:22px 0 0;font:500 22px/1.42 Inter,sans-serif;color:var(--ink2);max-width:640px;text-wrap:pretty}
+.sub2{margin:14px 0 0;font:600 20px/1.45 Inter,sans-serif;color:var(--ink);max-width:620px;text-wrap:pretty}
+
+/* windows into the hill: real screens */
+.chamber{position:relative}
+.win{margin:0;position:relative;border-radius:10px;overflow:hidden;background:#0c0c0c;box-shadow:0 0 0 1px var(--ink)}
+/* .crop: --cx --cy --cw --ch are the region of the shot (fractions of the frame) a window shows when cropped; --ar its ratio */
+.win img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:left top}
+.js .win img{opacity:0;transition:opacity .9s ease}
+.js .win.seen img{opacity:1}
+.js .win.now img{opacity:1;transition:none}
+
+/* the download */
+.cta{margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:8px;border:0;
+  background:var(--coral);color:var(--ink);font:700 17px/1 Inter,sans-serif;letter-spacing:-.01em;text-decoration:none;
+  transition:transform .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn .ok{display:none}
+.btn.copied .ok{display:inline}
+.phone-line{display:none;margin:12px 0 0;font:600 15px/1.4 Inter,sans-serif;color:var(--ink)}
+.is-phone .phone-line{display:block}
+.alt-os{margin:10px 0 0;font:500 13px/1.4 Inter,sans-serif;color:var(--ink2)}
+.alt-os a{color:var(--ink2)}
+.fine{list-style:none;margin:16px 0 0;padding:0;font:500 14px/1.6 Inter,sans-serif;color:var(--ink2)}
+
+/* the surface */
+.l-surface{padding-top:36px;padding-bottom:120px}
+.mark-top{width:150px;height:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) min(600px,46%);grid-template-areas:"txt txt" "cta win";column-gap:60px;margin-top:84px}
+.hero .txt{grid-area:txt;max-width:900px}
+.hero .cta{grid-area:cta;margin-top:36px;align-self:start}
+.hero .chamber{grid-area:win;margin-top:120px}
+
+/* layers with words on the right, screen on the left; and the reverse */
+.tl .txt{width:min(800px,64%)}
+.tl .chamber.solo{margin-left:auto;width:min(820px,64%);margin-top:110px}
+.tr .txt{margin-left:auto;width:min(760px,60%)}
+.tr .chamber.solo{margin-right:auto;width:min(820px,64%);margin-top:110px}
+.l-wayout .chamber.solo{margin-right:110px}
+.l-trails .chamber.solo{margin-left:130px}
+.l-rules{padding-top:230px;padding-bottom:210px}
+.l-rules .chamber.solo{width:min(760px,60%)}
+
+.row{display:flex;gap:84px;margin-top:120px;align-items:flex-start}
+.row .chamber{flex:1 1 0;min-width:0}
+.row .chamber:nth-child(2){margin-top:96px}
+.row .chamber:nth-child(3){margin-top:36px}
+
+.chip{position:absolute;left:0;bottom:-40px;display:inline-block;padding:5px 12px;border-radius:999px;border:1px dashed var(--coral);background:var(--surface);
+  font:500 12px/1.3 "JetBrains Mono",monospace;letter-spacing:.04em;color:var(--coral-t)}
+.l-wayout .chamber.solo{margin-bottom:40px}
+
+/* the surface again */
+.l-again{padding-top:200px;padding-bottom:72px}
+.quotes{list-style:none;margin:56px 0 0;padding:0;max-width:880px}
+.quotes li{margin:0 0 26px;padding-left:22px;border-left:1px solid var(--ink);font:500 24px/1.42 Inter,sans-serif;color:var(--ink);letter-spacing:-.01em;text-wrap:pretty}
+.l-again .cta{margin-top:64px}
+.close{display:flex;align-items:center;gap:16px;margin-top:120px;padding-top:28px}
+.close img{width:44px;height:44px}
+.close p span{white-space:nowrap}
+.close p{margin:0;font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--ink2)}
+
+@media (min-width:1000px) and (max-width:1359px){.hero .chamber{margin-top:190px}}
+
+@media (min-width:1000px){.row .crop{aspect-ratio:var(--ar)}.row .crop img{position:absolute;max-width:none;width:calc(100% / var(--cw));height:auto;left:calc(-100% * var(--cx) / var(--cw));top:calc(-100% * var(--cy) / var(--ch))}}
+@media (max-width:999px){.crop{aspect-ratio:var(--ar)}.crop img{position:absolute;max-width:none;width:calc(100% / var(--cw));height:auto;left:calc(-100% * var(--cx) / var(--cw));top:calc(-100% * var(--cy) / var(--ch))}}
+
+/* the thin bar (phone) */
+.bar{display:none}
+
+/* ants */
+#hill .ant{transform-box:view-box;transform-origin:0 0}
+#hill .ant.go{transition:transform 3s cubic-bezier(.22,.61,.25,1)}
+
+/* ---------- phone and narrow: one column, the hill becomes a margin ---------- */
+@media (max-width:999px){
+  :root{--gut:20px}
+  .layer{padding:96px 20px 64px 46px}
+  .l-surface{padding-top:18px;padding-bottom:56px}
+  .mark-top{width:128px}
+  h1,h2{font-size:clamp(38px,10.4vw,56px);line-height:1.03}
+  .sub{font-size:18px;margin-top:14px}
+  .sub2{font-size:16px;margin-top:10px}
+  .hero{display:block;margin-top:30px}
+  .hero .chamber{margin-top:22px}
+  .hero .cta{margin-top:20px}
+  .tl .txt,.tr .txt,.l-rules .chamber.solo{width:auto;margin-left:0}
+  .tl .chamber.solo,.tr .chamber.solo,.l-wayout .chamber.solo,.l-trails .chamber.solo{width:auto;margin:30px 0 0}
+  .l-wayout .chamber.solo{margin-bottom:46px}
+  .l-rules{padding-top:110px;padding-bottom:80px}
+  .row{display:block;margin-top:30px}
+  .row .chamber,.row .chamber:nth-child(n){margin:0 0 18px}
+  .quotes{margin-top:34px}
+  .quotes li{font-size:19px;padding-left:16px}
+  .l-again{padding-top:110px}
+  .l-again .cta{margin-top:40px}
+  .btn{height:52px}
+  .close{margin-top:72px}
+}
+@media (max-width:820px){
+  body{padding-bottom:64px}
+  .bar{display:flex;position:fixed;z-index:5;left:0;right:0;bottom:0;height:64px;padding:0 14px 0 16px;padding-bottom:env(safe-area-inset-bottom);
+    align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.94);border-top:1px solid var(--hair);
+    transition:transform .25s ease}
+  .bar.away{transform:translateY(100%)}
+  .bar p{margin:0;font:600 13px/1.3 Inter,sans-serif;color:var(--ink);display:none}
+  .is-phone .bar p{display:block}
+  .bar .btn{height:44px;padding:0 18px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .win img{opacity:1;transition:none}
+  #hill .ant.go{transition:none}
+  .btn,.bar{transition:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div id="page">
+<svg id="hill" aria-hidden="true" focusable="false"></svg>
+
+<main>
+<section class="layer l-surface" data-layer="surface" aria-labelledby="h-surface">
+  <div class="in">
+    <img class="mark-top" src="aios-wordmark-light.svg" width="1149" height="256" alt="The AIOS">
+    <div class="hero">
+      <div class="txt">
+        <p class="lbl">The surface</p>
+        <h1 id="h-surface">One chat is one ant.</h1>
+        <p class="sub">It forgets when the conversation ends. A colony remembers.</p>
+        <p class="sub2">The AIOS is the colony: your team of agents, on your machine, in files you own.</p>
+      </div>
+      <div class="chamber" data-chamber="surface">
+        <figure class="win crop now" style="--cx:0.2313;--cy:0.1500;--cw:0.5813;--ch:0.7250;--ar:1.2828"><img src="shots/hill-surface.webp" width="2560" height="1600" fetchpriority="high" alt="The AIOS App open on its home screen, showing today's plan."></figure>
+      </div>
+      <div class="cta" data-cta>
+        <a class="btn" data-get href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-arm64.dmg"><span class="ok" aria-hidden="true">&#10003;</span><span class="t">Get the app</span></a>
+        <p class="phone-line">Open this on your computer.</p>
+        <p class="alt-os" hidden><a href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-x64.exe">Windows</a> · <a href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-x86_64.AppImage">Linux</a></p>
+        <ul class="fine"><li>Free.</li><li>Four buttons, ten minutes.</li><li>Runs on your own Claude account, on your machine.</li><li>It asks before it changes anything.</li><li>No AIOS server, no subscription.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="layer tr l-trails" data-layer="trails" aria-labelledby="h-trails">
+  <div class="in">
+    <div class="txt">
+      <p class="lbl">The trails</p>
+      <h2 id="h-trails">The trails are what it knows about you.</h2>
+      <p class="sub">Your files, your calendar, what you told it, what it noticed.</p>
+    </div>
+    <div class="chamber solo" data-chamber="trails">
+      <figure class="win crop" style="--cx:0.2344;--cy:0.0500;--cw:0.7656;--ch:0.7500;--ar:1.6333"><img src="shots/hill-trails.webp" width="2560" height="1600" loading="lazy" alt="The App's file explorer open on the context folder: the files that hold what it knows about the business."></figure>
+    </div>
+  </div>
+</section>
+
+<section class="layer tl l-chambers" data-layer="chambers" aria-labelledby="h-chambers">
+  <div class="in">
+    <div class="txt">
+      <p class="lbl">The chambers</p>
+      <h2 id="h-chambers">Each chamber is a specialist at work.</h2>
+      <p class="sub">The lawyer reads the contract. The accountant closes the month. The writer drafts in your voice.</p>
+    </div>
+    <div class="row">
+      <div class="chamber" data-chamber="c1"><figure class="win crop" style="--cx:0.2305;--cy:0.1000;--cw:0.5820;--ch:0.5687;--ar:1.6374"><img src="shots/hill-chamber-lawyer.webp" width="2560" height="1600" loading="lazy" alt="The lawyer agent at work in the App, with a contract file open."></figure></div>
+      <div class="chamber" data-chamber="c2"><figure class="win crop" style="--cx:0.2305;--cy:0.6238;--cw:0.5820;--ch:0.3713;--ar:2.5084"><img src="shots/hill-chamber-accountant.webp" width="2560" height="1600" loading="lazy" alt="The accountant agent at work in the App, with the month's folder open."></figure></div>
+      <div class="chamber" data-chamber="c3"><figure class="win crop" style="--cx:0.2305;--cy:0.1625;--cw:0.5820;--ch:0.5825;--ar:1.5987"><img src="shots/hill-chamber-writer.webp" width="2560" height="1600" loading="lazy" alt="The writer agent at work in the App, with a draft open."></figure></div>
+    </div>
+  </div>
+</section>
+
+<section class="layer tr l-rules" data-layer="rules" aria-labelledby="h-rules">
+  <div class="in">
+    <div class="txt">
+      <p class="lbl">The deepest room</p>
+      <h2 id="h-rules">The rules live in one file you can read.</h2>
+      <p class="sub">What it does alone. What it drafts. What it always asks first.</p>
+    </div>
+    <div class="chamber solo" data-chamber="rules">
+      <figure class="win crop" style="--cx:0.2344;--cy:0.1725;--cw:0.5781;--ch:0.5150;--ar:1.7961"><img src="shots/hill-rules.webp" width="2560" height="1600" loading="lazy" alt="The trust file open in the App's viewer, with its three lines: what it does alone, what it drafts, what it asks first."></figure>
+    </div>
+  </div>
+</section>
+
+<section class="layer tl l-wayout" data-layer="wayout" aria-labelledby="h-wayout">
+  <div class="in">
+    <div class="txt">
+      <p class="lbl">The way out</p>
+      <h2 id="h-wayout">What leaves the hill carries a receipt.</h2>
+      <p class="sub">Who did it, under what authority. The Send stays yours.</p>
+    </div>
+    <div class="chamber solo" data-chamber="wayout">
+      <figure class="win crop" style="--cx:0.2344;--cy:0.1625;--cw:0.5781;--ch:0.4625;--ar:2.0000"><img src="shots/hill-wayout.webp" width="2560" height="1600" loading="lazy" alt="A drafted email open as a file in the App's viewer, not sent, waiting for you."></figure>
+      <span class="chip">receipts: next</span>
+    </div>
+  </div>
+</section>
+
+<section class="layer tr l-night" data-layer="night" aria-labelledby="h-night">
+  <div class="in">
+    <div class="txt">
+      <p class="lbl">The night</p>
+      <h2 id="h-night">At night the colony learns.</h2>
+      <p class="sub">It writes down what it noticed about you. Tomorrow's ant reads it.</p>
+    </div>
+    <div class="chamber solo" data-chamber="night">
+      <figure class="win crop" style="--cx:0.2344;--cy:0.4000;--cw:0.5781;--ch:0.4250;--ar:2.1765"><img src="shots/hill-night.webp" width="2560" height="1600" loading="lazy" alt="The close-the-day ritual writing what it noticed into the observed-context file."></figure>
+    </div>
+  </div>
+</section>
+
+<section class="layer l-again" data-layer="again" aria-labelledby="h-again">
+  <div class="in">
+    <p class="lbl">The surface again</p>
+    <h2 id="h-again">5,000+ downloads, zero marketing</h2>
+    <ul class="quotes">
+      <li>“It took me two minutes, and I’d gone three years without managing it.”</li>
+      <li>“In June, only drafts. From this month, I have a large amount of emails sent directly from the AIOS.”</li>
+      <li>“It built something I didn’t ask for, and it’s amazing.”</li>
+    </ul>
+    <div class="cta" data-cta>
+      <a class="btn" data-get href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-arm64.dmg"><span class="ok" aria-hidden="true">&#10003;</span><span class="t">Get the app</span></a>
+      <p class="phone-line">Open this on your computer.</p>
+      <p class="alt-os" hidden><a href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-x64.exe">Windows</a> · <a href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-x86_64.AppImage">Linux</a></p>
+      <ul class="fine"><li>Free.</li><li>Four buttons, ten minutes.</li><li>Runs on your own Claude account, on your machine.</li><li>It asks before it changes anything.</li><li>No AIOS server, no subscription.</li></ul>
+    </div>
+    <footer class="close">
+      <img src="aios-mark-light.svg" width="256" height="256" alt="The AIOS mark">
+      <p><span>The AIOS</span> · <span>the-aios.com</span> · <span>open source</span></p>
+    </footer>
+  </div>
+</section>
+</main>
+</div>
+
+<div class="bar" aria-label="Download">
+  <p>Open this on your computer.</p>
+  <a class="btn" data-get href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-arm64.dmg"><span class="ok" aria-hidden="true">&#10003;</span><span class="t">Get the app</span></a>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ---------------- the download: one button that knows the machine ---------------- */
+var REL='https://github.com/The-AIOS/aios-app/releases/latest/download/';
+var LINK={mac:REL+'AIOS-arm64.dmg',win:REL+'AIOS-x64.exe',linux:REL+'AIOS-x86_64.AppImage'};
+var ua=navigator.userAgent||'';
+var plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||ua;
+var touchMac=/Mac/i.test(plat)&&navigator.maxTouchPoints>1;
+var phone=/iPhone|iPad|iPod|Android/i.test(ua)||touchMac||(matchMedia('(pointer:coarse)').matches&&innerWidth<820);
+var os=/mac/i.test(plat)?'mac':/win/i.test(plat)?'win':(/linux/i.test(plat)&&!/android/i.test(ua))?'linux':'';
+if(phone) document.documentElement.classList.add('is-phone');
+document.querySelectorAll('[data-get]').forEach(function(b){
+  if(phone){
+    b.querySelector('.t').textContent='Copy the link';
+    b.setAttribute('href','https://the-aios.com');
+    b.addEventListener('click',function(e){
+      e.preventDefault();
+      var done=function(){b.classList.add('copied');setTimeout(function(){b.classList.remove('copied')},1800)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('https://the-aios.com').then(done,done)}else{done()}
+    });
+  }else{
+    b.setAttribute('href',LINK[os]||LINK.mac);
+  }
+});
+if(!phone&&!os){document.querySelectorAll('.alt-os').forEach(function(p){p.hidden=false})}
+
+/* the thin bar steps aside while a full button is on screen */
+var bar=document.querySelector('.bar');
+if('IntersectionObserver' in window){
+  var seenCta=new Set();
+  var io0=new IntersectionObserver(function(es){
+    es.forEach(function(e){e.isIntersecting?seenCta.add(e.target):seenCta.delete(e.target)});
+    bar.classList.toggle('away',seenCta.size>0);
+  },{threshold:.6});
+  document.querySelectorAll('[data-cta] .btn').forEach(function(b){io0.observe(b)});
+}
+
+/* ---------------- the hill ---------------- */
+var NS='http://www.w3.org/2000/svg';
+var svg=document.getElementById('hill'), page=document.getElementById('page');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var CANVAS='#f7f7f5', INK='#0c0c0d', CORAL='#ff5d4d';
+var TONE={surface:'#f2f2ef',trails:'#f2f2ef',chambers:'#ecece8',rules:'#e6e6e1',wayout:'#ecece8',night:'#f2f2ef'};
+var entered={}; /* layer -> true once it has come into view */
+var ants=[];   /* {layer, el, from, to, still} */
+
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function box(el){var r=el.getBoundingClientRect(),p=page.getBoundingClientRect();return{x:r.left-p.left,y:r.top-p.top,w:r.width,h:r.height,r:r.right-p.left,b:r.bottom-p.top}}
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function f(n){return Math.round(n*10)/10}
+/* a smooth curve through points (Catmull-Rom as cubic Béziers) */
+function curve(pts,closed,start){
+  var n=pts.length,d=(start||'M')+f(pts[0][0])+' '+f(pts[0][1]);
+  var get=function(i){if(closed)return pts[(i+n)%n];return pts[Math.max(0,Math.min(n-1,i))]};
+  var last=closed?n:n-1;
+  for(var i=0;i<last;i++){
+    var p0=get(i-1),p1=get(i),p2=get(i+1),p3=get(i+2);
+    d+=' C'+f(p1[0]+(p2[0]-p0[0])/6)+' '+f(p1[1]+(p2[1]-p0[1])/6)+' '+f(p2[0]-(p3[0]-p1[0])/6)+' '+f(p2[1]-(p3[1]-p1[1])/6)+' '+f(p2[0])+' '+f(p2[1]);
+  }
+  return d+(closed?' Z':'');
+}
+/* a gently uneven line across the page */
+function wave(y0,W,seed,amp){
+  var R=rng(seed),a1=R()*6,a2=R()*6,k1=.004+R()*.003,k2=.011+R()*.006,pts=[];
+  for(var x=-40;x<=W+40;x+=60)pts.push([x,y0+amp*Math.sin(x*k1+a1)+amp*.45*Math.sin(x*k2+a2)]);
+  return pts;
+}
+/* a chamber: a soft cavity around a screen, with a flat floor */
+function chamberPts(b,pad,seed){
+  var R=rng(seed),j=function(a){return(R()-.5)*a};
+  var x0=b.x-pad.l,x1=b.r+pad.r,y0=b.y-pad.t,y1=b.b+pad.b,w=x1-x0,h=y1-y0;
+  return [
+    [x0+16+j(6),y0+18+j(6)],[x0+w*.34+j(30),y0-6+j(10)],[x0+w*.68+j(30),y0+2+j(10)],
+    [x1-16+j(6),y0+16+j(6)],[x1+8+j(6),y0+h*.5+j(30)],[x1-12,y1-12],
+    [x0+w*.64,y1],[x0+w*.34,y1],[x0+12,y1-12],[x0-8+j(6),y0+h*.5+j(30)]
+  ];
+}
+/* a meandering trail between two points */
+function trailPts(a,b,seed,amp){
+  var R=rng(seed),pts=[],n=6,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L;
+  for(var i=0;i<=n;i++){var t=i/n,o=(i===0||i===n)?0:Math.sin(t*Math.PI*(1.3+R()))*amp*(R()-.3);pts.push([a[0]+dx*t+nx*o,a[1]+dy*t+ny*o])}
+  return pts;
+}
+/* a shaft from one chamber's floor to the next chamber's roof: a short gallery, then down */
+function shaftPts(a,b,elbowY,seed){
+  var R=rng(seed),j=function(v){return(R()-.5)*v};
+  if(Math.abs(a[0]-b[0])<40){return [a,[a[0]+j(14),a[1]+(b[1]-a[1])*.35],[b[0]+j(14),a[1]+(b[1]-a[1])*.7],b]}
+  var dir=b[0]>a[0]?1:-1;
+  return [a,[a[0]+dir*8,elbowY-26],[(a[0]+b[0])/2+j(20),elbowY+j(10)],[b[0]-dir*10,elbowY+30],[b[0]+j(10),elbowY+(b[1]-elbowY)*.55],b];
+}
+
+function antDefs(defs){
+  /* the kit's walking ant (ant-walker.svg), in ink */
+  var w=el('g',{id:'aw'},defs);
+  [[-3.3,-1.2,2.4,2.4,.5],[-.6,-.7,1.4,1.4,.3],[1.1,-1,2,2,.45]].forEach(function(r){el('rect',{x:r[0]*3.8,y:r[1]*3.8,width:r[2]*3.8,height:r[3]*3.8,rx:r[4]*3.8,fill:INK},w)});
+  /* the same ant carrying a small coral dot */
+  var c=el('g',{id:'awd'},defs);el('use',{href:'#aw'},c);el('circle',{cx:4.55*3.8,cy:0,r:2.9,fill:CORAL},c);
+  /* the kit's full ant (ant-from-mark.svg), in hairline ink */
+  var m=el('g',{id:'am'},defs),s=1.5;
+  var g=el('g',{transform:'scale('+s+')',fill:'none',stroke:INK,'stroke-linecap':'round'},m);
+  var line=function(tag,a){a['vector-effect']='non-scaling-stroke';a['stroke-width']=tag==='path'?'1.1':'1.35';el(tag,a,g)};
+  line('rect',{x:1,y:1,width:16,height:16,rx:2});
+  line('path',{d:'M 11.5 1 C 12 -1.5, 13.5 -3, 15.5 -3.5'});line('path',{d:'M 7 1 C 7 -2, 8.3 -3.7, 10.3 -4.3'});
+  line('line',{x1:-1,y1:9,x2:1,y2:9});line('rect',{x:-8,y:6,width:7,height:6,rx:1});line('line',{x1:-9.8,y1:9,x2:-8,y2:9});
+  line('rect',{x:-19.5,y:4.6,width:10.4,height:8.8,rx:1.5});
+  ['M -3 12 C -2.9 14, -2.6 15.4, -2 16.6','M -5.5 12 C -5.8 14.2, -6.6 15.6, -8 16.4','M -12.3 13.3 C -12.6 15, -13.4 16.2, -14.8 17','M -16 13 C -16.7 14.9, -17.7 16.1, -19 16.9'].forEach(function(d){line('path',{d:d})});
+  var gf=el('g',{transform:'scale('+s+')',fill:INK},m);
+  el('rect',{x:9,y:2,width:6,height:6,rx:1},gf);el('circle',{cx:15.9,cy:-3.6,r:1},gf);el('circle',{cx:10.7,cy:-4.4,r:1},gf);
+}
+function T(p){return 'translate('+f(p[0])+'px,'+f(p[1])+'px) rotate('+f(p[2])+'deg)'}
+function placeAnt(layer,sym,from,to,still){
+  var g=el('g',{'class':'ant'},antLayer);el('use',{href:'#'+sym},g);
+  /* unwrap the angle so the turn is the short one */
+  if(from){while(from[2]-to[2]>180)from[2]-=360;while(to[2]-from[2]>180)from[2]+=360}
+  var a={layer:layer,el:g,from:from||to,to:to,still:still||!from};
+  g.style.transform=T((entered[layer]||reduce||a.still)?a.to:a.from);
+  ants.push(a);
+}
+function onPath(d,t){ /* point + heading at fraction t of a path */
+  var p=el('path',{d:d},scratch),L=p.getTotalLength(),l=Math.max(1,Math.min(L-1,L*t));
+  var A=p.getPointAtLength(l-1),B=p.getPointAtLength(l+1),P=p.getPointAtLength(l);
+  return [P.x,P.y,Math.atan2(B.y-A.y,B.x-A.x)*180/Math.PI];
+}
+var antLayer,scratch;
+
+function draw(){
+  ants=[];
+  while(svg.firstChild)svg.removeChild(svg.firstChild);
+  var W=page.clientWidth,H=page.scrollHeight;
+  svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  var defs=el('defs',{},svg);antDefs(defs);
+  scratch=el('g',{visibility:'hidden'},svg);
+  var L={};document.querySelectorAll('[data-layer]').forEach(function(s){L[s.dataset.layer]=s});
+  var C={};document.querySelectorAll('[data-chamber]').forEach(function(c){C[c.dataset.chamber]=box(c)});
+  var top=function(n){return box(L[n]).y};
+  if(W>=1000)drawHill(W,H,defs,L,C,top);else drawStrip(W,H,L,top);
+}
+
+/* ---------- the full cross-section (wide screens) ---------- */
+function drawHill(W,H,defs,L,C,top){
+  var hero=C.surface, ctaB=box(document.querySelector('.l-surface [data-cta]'));
+  var txtB=box(document.querySelector('.hero .txt'));
+  var pad={t:40,r:34,b:40,l:34};
+  /* the mound: the hill above ground, holding the first screen under its entrance */
+  var gy=Math.max(ctaB.b+70,hero.y+hero.h*.18);
+  var cx=hero.x+hero.w*.42, need=gy-(hero.y-pad.t-22);
+  var xL=Math.max(ctaB.x+330,ctaB.x+ctaB.w*.55)+40; /* the flank rises past the short download lines */
+  xL=Math.min(xL,hero.x-pad.l-120);
+  var aL=cx-xL, C0=.64, N=2.5, prof=function(u){return Math.exp(-Math.pow(Math.abs(u)/C0,N))};
+  var uL=(cx-(hero.x-pad.l))/aL, h=Math.max(150,need/prof(uL)+24);
+  var cy=gy-h;
+  var textRight=0;document.querySelectorAll('.hero .txt > *').forEach(function(n){var r=document.createRange();r.selectNodeContents(n);var b=r.getBoundingClientRect();textRight=Math.max(textRight,b.right-page.getBoundingClientRect().left)});
+  var h1B=box(document.querySelector('.hero h1'));
+  var minTop=(cx-150<textRight)?txtB.b+64:h1B.b+40; if(cy<minTop){cy=minTop;h=gy-cy}
+  var q=Math.min(.97,need/h), uMax=C0*Math.pow(-Math.log(q),1/N), aR=Math.max(aL*1.2,((hero.r+pad.r)-cx)/uMax*1.05);
+  var R3=rng(3),a1=R3()*6,a2=R3()*6,surfacePts=[];
+  for(var x=-40;x<=W+40;x+=16){var u=(x-cx)/(x<cx?aL:aR);surfacePts.push([x,gy+3*Math.sin(x*.005+a1)+1.4*Math.sin(x*.013+a2)-h*prof(u)])}
+  var surfY=function(x){for(var i=1;i<surfacePts.length;i++){var a=surfacePts[i-1],b=surfacePts[i];if(x<=b[0]){return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}}return gy};
+  cy=surfY(cx);
+
+  /* layer boundaries */
+  var order=['trails','chambers','rules','wayout','night'];
+  var bounds={};order.forEach(function(n,i){bounds[n]=wave(top(n)+(n==='trails'?40:0),W,10+i,9)});
+  var endPts=wave(top('again')+30,W,31,7);
+  var endD=curve(endPts);
+
+  var earth=el('g',{},svg);
+  var surfD=curve(surfacePts);
+  /* earth region = below the surface, above the last surface */
+  var revEnd=endPts.slice().reverse();
+  var earthD=surfD+' L'+(W+40)+' '+f(surfY(W+40)+1)+' '+curve(revEnd,false,'L')+' Z';
+  var clip=el('clipPath',{id:'earth'},defs);el('path',{d:earthD},clip);
+  el('path',{d:surfD+' L'+(W+40)+' '+H+' L-40 '+H+' Z',fill:TONE.surface},earth);
+  order.forEach(function(n){
+    el('path',{d:curve(bounds[n])+' L'+(W+40)+' '+H+' L-40 '+H+' Z',fill:TONE[n]},earth);
+  });
+  /* below the night: the surface again, open canvas */
+  el('path',{d:endD+' L'+(W+40)+' '+H+' L-40 '+H+' Z',fill:CANVAS},earth);
+  /* faint strata */
+  var strata=el('g',{fill:'none',stroke:INK,'stroke-opacity':.07,'stroke-width':1,'clip-path':'url(#earth)'},earth);
+  var bandTops=[gy].concat(order.map(top)),bandBots=order.map(top).concat([top('again')]);
+  bandTops.forEach(function(t,i){var b=bandBots[i];[.36,.72].forEach(function(k,j){el('path',{d:curve(wave(t+(b-t)*k,W,50+i*7+j,14))},strata)})});
+  /* layer seams, a touch stronger */
+  var seams=el('g',{fill:'none',stroke:INK,'stroke-opacity':.16,'stroke-width':1},earth);
+  order.forEach(function(n){el('path',{d:curve(bounds[n])},seams)});
+
+  /* ---- the cavities: chambers and tunnels ---- */
+  var cav={tunnels:[],rooms:[]};
+  var room=function(key,p,seed){var b=C[key];var pts=chamberPts(b,p,seed);cav.rooms.push(curve(pts,true));return{x0:b.x-p.l,x1:b.r+p.r,y0:b.y-p.t,y1:b.b+p.b,b:b}};
+  var R0=room('surface',pad,7);
+  var Rt=room('trails',pad,8);
+  var Rc1=room('c1',{t:34,r:28,b:38,l:28},9),Rc2=room('c2',{t:34,r:28,b:38,l:28},11),Rc3=room('c3',{t:34,r:28,b:38,l:28},12);
+  var Rr=room('rules',{t:56,r:150,b:48,l:44},13);
+  var Rw=room('wayout',{t:40,r:34,b:64,l:34},14);
+  var Rn=room('night',pad,15);
+  var tun=function(pts,w){var d=curve(pts);cav.tunnels.push({d:d,w:w});return d};
+  /* the entrance neck */
+  tun([[cx,cy-14],[cx-5,cy+(R0.y0-cy)*.45],[cx+4,cy+(R0.y0-cy)*.8],[cx+2,R0.y0+14]],16);
+  var floorAt=function(R,k){return[R.x0+(R.x1-R.x0)*k,R.y1-10]};
+  var roofAt=function(R,k){return[R.x0+(R.x1-R.x0)*k,R.y0+12]};
+  /* the main shaft, chamber to chamber, always on the side away from the words */
+  tun(shaftPts(floorAt(R0,.12),roofAt(Rt,.3),R0.y1+70,21),18);
+  tun(shaftPts(floorAt(Rt,.86),roofAt(Rc3,.62),Rt.y1+80,22),18);
+  tun([[Rc3.x0+10,(Rc3.y0+Rc3.y1)/2+18],[(Rc3.x0+Rc2.x1)/2,(Rc3.y0+Rc3.y1)/2+34],[Rc2.x1-10,(Rc2.y0+Rc2.y1)/2+20]],14);
+  tun([[Rc2.x0+10,(Rc2.y0+Rc2.y1)/2+12],[(Rc2.x0+Rc1.x1)/2,(Rc2.y0+Rc1.y1)/2+6],[Rc1.x1-10,(Rc1.y0+Rc1.y1)/2+20]],14);
+  tun(shaftPts(floorAt(Rc1,.3),roofAt(Rr,.3),Rc1.y1+80,23),18);
+  tun(shaftPts(floorAt(Rr,.9),roofAt(Rw,.84),Rr.y1+80,24),18);
+  tun(shaftPts(floorAt(Rw,.16),roofAt(Rn,.36),Rw.y1+70,25),18);
+  tun([floorAt(Rn,.6),[Rn.x0+(Rn.x1-Rn.x0)*.62,(Rn.y1+top('again'))/2],[Rn.x0+(Rn.x1-Rn.x0)*.6,top('again')+60]],18);
+  /* the trails: what it knows, coming in from every side */
+  var tY=function(k){return Rt.b.y+Rt.b.h*k};
+  var tr1=tun(trailPts([-30,tY(.16)],[Rt.x0+12,tY(.28)],41,26),11);
+  var tr2=tun(trailPts([-30,tY(.84)],[Rt.x0+12,tY(.7)],42,30),11);
+  var tr3=tun(trailPts([Rt.x1-12,tY(.34)],[W+30,tY(.2)],43,26),11);
+  var tr4=tun(trailPts([Rt.x1-12,tY(.78)],[W+30,tY(.92)],44,34),11);
+  /* the way out: a tunnel climbing up and out of the hill */
+  var outD=tun([[Rw.x1-14,Rw.y0+70],[Rw.x1+40,Rw.y0+20],[Rw.x1+(W-Rw.x1)*.55,Rw.y0-90],[W+40,Rw.y0-190]],16);
+  /* the night trails: the colony coming home */
+  var nY=function(k){return Rn.b.y+Rn.b.h*k};
+  var nt1=tun(trailPts([W+30,nY(.12)],[Rn.x1-12,nY(.24)],51,28),11);
+  var nt2=tun(trailPts([W+30,nY(.6)],[Rn.x1-12,nY(.56)],52,30),11);
+  var nt3=tun(trailPts([W+30,nY(1.02)],[Rn.x1-12,nY(.86)],53,30),11);
+
+  var ink=el('g',{'clip-path':'url(#earth)',opacity:.5},svg);
+  cav.tunnels.forEach(function(t){el('path',{d:t.d,fill:'none',stroke:INK,'stroke-width':t.w+2,'stroke-linecap':'round','stroke-linejoin':'round'},ink)});
+  cav.rooms.forEach(function(d){el('path',{d:d,fill:INK,stroke:INK,'stroke-width':2},ink)});
+  var hol=el('g',{'clip-path':'url(#earth)'},svg);
+  cav.tunnels.forEach(function(t){el('path',{d:t.d,fill:'none',stroke:CANVAS,'stroke-width':t.w,'stroke-linecap':'round','stroke-linejoin':'round'},hol)});
+  cav.rooms.forEach(function(d){el('path',{d:d,fill:CANVAS},hol)});
+
+  /* the surface line, broken at the entrance, and the last surface */
+  var lines=el('g',{fill:'none',stroke:INK,'stroke-opacity':.62,'stroke-width':1.1},svg);
+  el('path',{d:surfD},lines);el('path',{d:endD},lines);
+  el("rect",{x:cx-8,y:cy-8,width:16,height:16,fill:CANVAS},svg);
+  var lastX=Rn.x0+(Rn.x1-Rn.x0)*.6, lastY=top('again')+30;
+  el('rect',{x:lastX-9,y:lastY-14,width:18,height:22,fill:CANVAS},svg);
+
+  /* ---- the ants ---- */
+  antLayer=el('g',{},svg);
+  /* the surface: one ant at the entrance */
+  var ax=cx-44,ang=function(x){return Math.atan2(surfY(x+2)-surfY(x-2),4)*180/Math.PI};
+  var to=[ax,surfY(ax),ang(ax)],fx=ax-150,from=[fx,surfY(fx),ang(fx)];
+  var lift=function(p){var r=p[2]*Math.PI/180;return[p[0]+Math.sin(r)*17*1.5,p[1]-Math.cos(r)*17*1.5,p[2]]};
+  placeAnt('surface','am',lift(from),lift(to));
+  /* the trails: three ants, still */
+  placeAnt('trails','aw',null,onPath(tr1,.42),true);
+  placeAnt('trails','aw',null,onPath(tr3,.58),true);
+  placeAnt('trails','aw',null,onPath(tr4,.3),true);
+  /* the chambers: one ant arrives in each */
+  [Rc1,Rc2,Rc3].forEach(function(R,i){var k=[.7,.32,.58][i],x=R.x0+(R.x1-R.x0)*k,y=R.y1-8;placeAnt('chambers','aw',[x-90,y,0],[x,y,0])});
+  /* the deepest room: one ant, still, beside the file */
+  placeAnt('rules','aw',null,[Rr.b.r+70,Rr.y1-8,180],true);
+  /* the way out: one ant climbing out with a small dot */
+  placeAnt('wayout','awd',onPath(outD,.12),onPath(outD,.42));
+  /* the night: the ants come home along the trails */
+  [[nt1,.62],[nt2,.4],[nt3,.72]].forEach(function(a,i){placeAnt('night','aw',onPath(a[0],a[1]-.3),onPath(a[0],a[1]))});
+}
+
+/* ---------- the hill as a thin margin (narrow screens) ---------- */
+function drawStrip(W,H,L,top){
+  var X=20, names=['surface','trails','chambers','rules','wayout','night'];
+  var g=el('g',{},svg);
+  var hero=box(document.querySelector('.l-surface .lbl'));
+  var y0=hero.y-14, yEnd=top('again')+40;
+  var ys=[y0].concat(names.slice(1).map(top),[yEnd]);
+  var edge=function(a,b,seed){var R=rng(seed),pts=[];for(var y=a;y<=b;y+=46)pts.push([X+(R()-.5)*3.2,y]);pts.push([X,b]);return pts};
+  names.forEach(function(n,i){
+    var e=edge(ys[i],ys[i+1],60+i);
+    el('path',{d:'M-2 '+f(ys[i])+' '+curve(e,false,'L')+' L-2 '+f(ys[i+1])+' Z',fill:TONE[n]},g);
+  });
+  var ln=el('g',{fill:'none',stroke:INK,'stroke-opacity':.55,'stroke-width':1},svg);
+  el('path',{d:curve(edge(y0,yEnd,77))},ln);
+  el('path',{d:'M-2 '+f(y0)+' H'+(X+16)},ln);
+  el('path',{d:'M-2 '+f(yEnd)+' H'+(X+16)},ln);
+  var seam=el('g',{stroke:INK,'stroke-opacity':.2,'stroke-width':1},svg);
+  ys.slice(1,-1).forEach(function(y){el('path',{d:'M-2 '+f(y)+' H'+X},seam)});
+  /* a hairline shaft down the margin */
+  var sh=el('g',{fill:'none',stroke:INK,'stroke-opacity':.22,'stroke-width':1,'stroke-dasharray':'2 5'},svg);
+  el('path',{d:'M'+(X/2)+' '+f(y0+8)+' V'+f(yEnd-8)},sh);
+  antLayer=el('g',{},svg);
+  var at=function(n){return box(L[n].querySelector('.lbl')).y+8};
+  var cxs=X/2;
+  placeAnt('surface','aw',[cxs,y0-40,90],[cxs,y0+14,90]);
+  placeAnt('trails','aw',null,[cxs,at('trails'),90],true);
+  placeAnt('chambers','aw',[cxs,at('chambers')-70,90],[cxs,at('chambers'),90]);
+  placeAnt('rules','aw',null,[cxs,at('rules'),90],true);
+  placeAnt('wayout','awd',[cxs,at('wayout')+70,-90],[cxs,at('wayout'),-90]);
+  placeAnt('night','aw',[cxs,at('night')+70,-90],[cxs,at('night'),-90]);
+}
+
+/* ---------- motion: ants move only while their layer is entering ---------- */
+function enter(layer){
+  if(entered[layer])return;entered[layer]=true;
+  ants.forEach(function(a){
+    if(a.layer!==layer||a.still||reduce)return;
+    a.el.getBoundingClientRect();
+    a.el.classList.add('go');
+    requestAnimationFrame(function(){a.el.style.transform=T(a.to)});
+    setTimeout(function(){a.el.classList.remove('go')},3100);
+  });
+}
+/* the headline never exceeds two lines: step every h2 down together until all fit */
+function fitHeads(){
+  var hs=[].slice.call(document.querySelectorAll('h1,h2'));
+  hs.forEach(function(h){h.style.fontSize=''});
+  [hs.slice(0,1),hs.slice(1)].forEach(function(group){
+    var s=parseFloat(getComputedStyle(group[0]).fontSize);
+    var over=function(){return group.some(function(h){var lh=parseFloat(getComputedStyle(h).lineHeight)||s*1.03;return h.getBoundingClientRect().height>lh*2.5})};
+    while(over()&&s>24){s-=1;group.forEach(function(h){h.style.fontSize=s+'px'})}
+  });
+}
+function render(){fitHeads();draw()}
+var rt;
+function redraw(){clearTimeout(rt);rt=setTimeout(render,120)}
+render();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
+addEventListener('load',render);
+addEventListener('resize',function(){var w=innerWidth;if(w!==redraw.w){redraw.w=w;redraw()}});
+redraw.w=innerWidth;
+
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){enter(e.target.dataset.layer);io.unobserve(e.target)}})},{rootMargin:'0px 0px -25% 0px',threshold:0});
+  document.querySelectorAll('[data-layer]').forEach(function(s){io.observe(s)});
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io2.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.win:not(.now)').forEach(function(w){io2.observe(w)});
+}else{
+  document.querySelectorAll('.win').forEach(function(w){w.classList.add('seen')});
+  ['surface','trails','chambers','rules','wayout','night'].forEach(enter);
+}
+})();
+</script>
+</body>
+</html>
