@@ -923,7 +923,7 @@ const en: Content = {
     lede: "This isn’t a productivity hack. It’s compounding self-awareness — an operating system that actually remembers, and a team that gets better every session.",
   },
   footer: {
-    tagline: "Amplify yourself — with AI co-workers.", license: "Open source. GPL-2.0-or-later.",
+    tagline: "Amplify yourself with AI co-workers.", license: "Open source. GPL-2.0-or-later.",
     repo: "Repository", narrative: "Narrative", forAi: "For AI agents",
     amplifier: "The Amplifier: AIOS", agenticCulture: "The Agentic Culture", manualLink: "Operating Manual",
     copyright: "© 2026 The AIOS · Built with Claude on Claude Code.",

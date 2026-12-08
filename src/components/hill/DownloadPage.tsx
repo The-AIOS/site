@@ -26,7 +26,7 @@ export function DownloadPage() {
               <p className="h-sub">{d.sub}</p>
               <DownloadButton />
             </div>
-            <figure className="h-win d-shot">
+            <figure className="h-win now d-shot">
               <img src={d.shot.src} width={d.shot.w} height={d.shot.h} alt={d.shot.alt} fetchPriority="high" decoding="async" />
             </figure>
           </section>
