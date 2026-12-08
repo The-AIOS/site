@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The AIOS · Your team was up before you.</title>
+<meta name="description" content="The AIOS. Your team of agents, on your machine, in files you own.">
+<meta name="theme-color" content="#0a0c13">
+<link rel="icon" href="aios-mark-dark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="shots/day-0650-1.webp">
+<style>
+:root{
+  --coral:#ff5d4d;
+  --canvas:#0a0a0a; --surface:#111111; --hair:#262626;
+  --ink:#fafafa; --ink-2:#c4c4c4; --ink-3:#707070; --ink-small:#9a9a9a;
+  --rail-x:40px; --rail-top:104px; --rail-bot:44px;
+  --pad-l:128px; --pad-r:56px;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--canvas);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- the day's light: each hour its own black, blended at the seams ---------- */
+.move{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;
+  padding:88px var(--pad-r) 88px var(--pad-l);
+  background:linear-gradient(to bottom,var(--from) 0%,var(--c) 22%,var(--c) 78%,var(--to) 100%)}
+#h0650{--c:#0a0c14;--from:#0a0c14;--to:#0a0c12}
+#h0730{--c:#0b0c11;--from:#0a0c12;--to:#0b0c10}
+#h0900{--c:#0b0b0e;--from:#0b0c10;--to:#0b0b0d}
+#h1100{--c:#0b0b0c;--from:#0b0b0d;--to:#0a0a0b}
+#h1400{--c:#0a0a0a;--from:#0a0a0b;--to:#0d0b0a}
+#h1800{--c:#110c0a;--from:#0d0b0a;--to:#0a0807}
+#h2300{--c:#050505;--from:#0a0807;--to:#050505}
+#last{--c:#040404;--from:#050505;--to:#040404}
+
+/* ---------- one move = one hour, one sentence, one real screen ---------- */
+.grid{width:100%;max-width:1400px;display:grid;
+  grid-template-columns:1fr 2fr;column-gap:56px;row-gap:36px;
+  grid-template-areas:"h h" "s shot";align-items:start}
+.hour{display:none}
+.headline{grid-area:h;margin:0;font-weight:800;font-size:clamp(64px,5vw,80px);line-height:1.0;letter-spacing:-0.028em;max-width:15.5em;text-wrap:balance}
+.side{grid-area:s;padding-top:6px}
+.sub{margin:0;font-weight:500;font-size:clamp(22px,1.7vw,26px);line-height:1.35;color:var(--ink-2);letter-spacing:-0.011em;max-width:19em;text-wrap:pretty}
+.shot{grid-area:shot;margin:0;position:relative}
+.frame{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#111;
+  box-shadow:0 0 0 1px var(--hair),0 40px 120px -40px rgba(0,0,0,.9)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.seq .frame img{opacity:0;transition:opacity .7s ease}
+.seq .frame img.on{opacity:1}
+.cap,.play{display:none}
+
+/* the download */
+.cta{margin-top:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border:0;border-radius:10px;
+  background:var(--coral);color:#0a0a0a;font:700 17px/1 var(--sans);letter-spacing:-0.005em;text-decoration:none;cursor:pointer;
+  transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px);background:#ff6e60}
+.btn:focus-visible,.alt a:focus-visible,.play:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn svg{width:18px;height:18px;flex:none}
+.onphone{display:none;margin:12px 0 0;font-size:15px;font-weight:600;color:var(--ink)}
+.alt{display:none;margin:12px 0 0;font:500 13px/1.4 var(--mono);color:var(--ink-small)}
+.alt a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ink-3)}
+.terms{list-style:none;margin:18px 0 0;padding:0;font-size:14px;line-height:1.6;color:var(--ink-small)}
+.terms li:first-child{color:var(--ink-2);font-weight:600}
+html.phone .onphone,html.unknown .alt{display:block}
+
+/* ---------- the rail: the clock, the only line that runs the whole page ---------- */
+.rail{position:fixed;left:var(--rail-x);top:var(--rail-top);bottom:var(--rail-bot);width:1px;z-index:20;pointer-events:none}
+.rail::before{content:"";position:absolute;inset:0;background:var(--coral);opacity:.55}
+.tick{position:absolute;left:0;height:0}
+.tick::before{content:"";position:absolute;left:-3px;top:0;width:7px;height:1px;background:var(--coral);opacity:.55}
+.tick span{position:absolute;left:14px;top:-8px;font:500 12px/16px var(--mono);color:var(--ink-3);letter-spacing:.02em;white-space:nowrap;transition:color .25s ease}
+.tick.on span{color:var(--coral);font-weight:600}
+.dot{position:absolute;left:-4.5px;top:-4.5px;width:10px;height:10px;border-radius:50%;background:var(--coral);
+  box-shadow:0 0 0 4px rgba(255,93,77,.16);will-change:transform}
+.ant{position:absolute;left:0;top:0;width:0;height:0;opacity:0;will-change:transform}
+.ant .body{position:absolute;left:-38px;top:-31.5px;width:42px;height:27px;transform:rotate(90deg)}
+.ant svg{display:block;width:100%;height:100%}
+.brand{position:absolute;left:32px;top:30px;z-index:5}
+.brand img{width:148px;height:auto}
+
+/* ---------- the last light ---------- */
+#last{background:
+  radial-gradient(70% 55% at 38% 112%,rgba(255,93,77,.16),rgba(255,93,77,.05) 45%,transparent 72%),
+  linear-gradient(to bottom,var(--from),var(--c) 22%)}
+#last .wrap{width:100%;max-width:1400px}
+.proof{margin:0;font-weight:800;font-size:clamp(64px,5vw,80px);line-height:1;letter-spacing:-0.028em}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:56px 0 0;padding:0;list-style:none}
+.quotes blockquote{margin:0;padding-top:20px;border-top:1px solid var(--hair);font-weight:500;font-size:21px;line-height:1.42;letter-spacing:-0.012em;color:var(--ink);text-wrap:pretty}
+#last .cta{margin-top:64px}
+.close{display:flex;align-items:center;gap:16px;margin-top:72px}
+.close img{width:44px;height:44px}
+.close p{margin:0;font:500 13px/1.4 var(--mono);color:var(--ink-small);letter-spacing:.02em}
+
+/* ---------- text arrives once, 200 ms ---------- */
+html.js .reveal{opacity:0;transition:opacity .2s ease}
+html.js .in .reveal{opacity:1}
+
+/* ---------- the bottom bar (phone) ---------- */
+.bar{display:none}
+
+/* ---------- desktop, shorter screens ---------- */
+@media (min-width:761px) and (max-height:820px){
+  .move{padding-top:72px;padding-bottom:72px}
+  .grid{row-gap:28px}
+  .cta{margin-top:28px}
+}
+@media (min-width:761px) and (max-width:1100px){
+  :root{--pad-l:112px;--pad-r:40px}
+  .grid{grid-template-columns:1fr 1.7fr;column-gap:36px}
+  .sub{font-size:21px}
+  .cta{margin-top:28px}
+  .terms{font-size:13px}
+}
+
+/* ---------- phone: the same eight moves, stacked ---------- */
+@media (max-width:760px){
+  :root{--rail-x:14px;--rail-top:8px;--rail-bot:0px}
+  .move{display:block;min-height:0;padding:64px 18px 64px 34px}
+  #h0650{padding-top:84px;min-height:0}
+  .brand{left:34px;top:24px}
+  .brand img{width:124px}
+  .grid{display:flex;flex-direction:column;row-gap:0;align-items:stretch}
+  .hour{display:block;margin:0 0 12px;font:600 13px/1 var(--mono);color:var(--coral);letter-spacing:.04em}
+  .headline{font-size:clamp(34px,9.6vw,42px);line-height:1.02;letter-spacing:-0.024em}
+  .side{display:contents}
+  .sub{order:3;margin-top:14px;font-size:18px;line-height:1.4}
+  .headline{order:2}.hour{order:1}
+  .shot{order:4;margin-top:24px}
+  .cta{order:5;margin-top:24px}
+  /* phone: zoom into the part of the window the hour is about (--cx/--cy = centre as a fraction of the shot, --z = zoom) */
+  .frame img{inset:auto;width:calc(var(--z,2) * 100%);height:auto;max-width:none;
+    left:clamp(calc(100% - var(--z,2) * 100%), calc(50% - var(--cx,.5) * var(--z,2) * 100%), 0%);
+    top:clamp(calc(100% - var(--z,2) * 62.5%), calc(50% - var(--cy,.5) * var(--z,2) * 62.5%), 0%)}
+  .frame{aspect-ratio:1/1;border-radius:10px;box-shadow:0 0 0 1px var(--hair),0 18px 40px -24px rgba(0,0,0,.9)}
+  .btn{width:100%;height:52px}
+  .tick span,.tick::before{display:none}
+  .ant .body{left:-16px;top:-24px;width:32px;height:20.5px}
+  .rail{bottom:0}
+  .seq .cap{display:block;position:absolute;left:10px;bottom:10px;z-index:2;font:600 12px/1 var(--mono);color:var(--ink);background:rgba(8,8,8,.86);box-shadow:0 0 0 1px rgba(250,250,250,.16);padding:7px 9px;border-radius:6px;letter-spacing:.04em}
+  html.js .seq:not(.played) .play{display:flex}
+  .play{position:absolute;inset:0;z-index:3;align-items:flex-end;justify-content:flex-end;background:transparent;border:0;cursor:pointer;padding:0 10px 10px 0}
+  .play i{width:48px;height:48px;border-radius:50%;background:rgba(8,8,8,.88);box-shadow:0 0 0 1px rgba(250,250,250,.22),0 6px 20px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+  .play svg{width:16px;height:16px;margin-left:3px}
+  #last{padding-top:88px;padding-bottom:120px}
+  .proof{font-size:clamp(38px,10.5vw,46px);line-height:1.04;letter-spacing:-0.026em}
+  .quotes{grid-template-columns:1fr;gap:28px;margin-top:40px}
+  .quotes blockquote{font-size:19px}
+  #last .cta{margin-top:44px}
+  .close{margin-top:56px}
+  .close p{font-size:12px}
+  .bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom)) 34px;
+    background:rgba(8,8,8,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--hair);
+    transform:translateY(0);transition:transform .25s ease}
+  .bar .btn{height:46px;font-size:16px}
+  .bar.away{transform:translateY(110%)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  html.js .reveal{opacity:1}
+  .seq .frame img{opacity:0}
+  .seq .frame img.last{opacity:1}
+  .play{display:none!important}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="rail" aria-hidden="true">
+  <div class="tick" data-for="h0650"><span>06:50</span></div>
+  <div class="tick" data-for="h0730"><span>07:30</span></div>
+  <div class="tick" data-for="h0900"><span>09:00</span></div>
+  <div class="tick" data-for="h1100"><span>11:00</span></div>
+  <div class="tick" data-for="h1400"><span>14:00</span></div>
+  <div class="tick" data-for="h1800"><span>18:00</span></div>
+  <div class="tick" data-for="h2300"><span>23:00</span></div>
+  <div class="tick" data-for="last"></div>
+  <div class="ant"><div class="body"><svg viewBox="-3.6 -2.7 8.4 5.4" width="42" height="27">
+    <g fill="none" stroke="#ff5d4d" stroke-width=".2" stroke-linecap="round">
+      <path d="M.1-.5 -1.7-2.3M.2-.6 .2-2.6M.3-.5 1.8-2.2M.1 .5-1.7 2.3M.2 .6 .2 2.6M.3 .5 1.8 2.2"/>
+      <path d="M3 -.6C3.6-1.2 4-1.9 4.5-2.1M3 .6C3.6 1.2 4 1.9 4.5 2.1"/>
+    </g>
+    <g fill="#ff5d4d"><rect x="-3.3" y="-1.2" width="2.4" height="2.4" rx=".5"/><rect x="-.6" y="-.7" width="1.4" height="1.4" rx=".3"/><rect x="1.1" y="-1" width="2" height="2" rx=".45"/><circle class="trace" cx="3.85" cy="0" r=".42"/></g>
+  </svg></div></div>
+  <div class="dot"></div>
+</div>
+
+<main>
+
+<!-- 06:50 -->
+<section class="move in" id="h0650" aria-labelledby="t0650">
+  <a class="brand" href="https://the-aios.com" aria-label="The AIOS"><img src="aios-wordmark-dark.svg" alt="The AIOS" width="148" height="33"></a>
+  <div class="grid">
+    <p class="hour"><time>06:50</time></p>
+    <h1 class="headline reveal" id="t0650">Your team was up before you.</h1>
+    <div class="side">
+      <p class="sub reveal">The AIOS. Your team of agents, on your machine, in files you own.</p>
+      <div class="cta reveal" data-cta>
+        <a class="btn" data-dl href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-arm64.dmg"><span data-label>Get the app</span></a>
+        <p class="onphone">Open this on your computer.</p>
+        <p class="alt"><a href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-x64.exe">Windows</a> · <a href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-x86_64.AppImage">Linux</a></p>
+        <ul class="terms"><li>Free.</li><li>Four buttons, ten minutes.</li><li>Runs on your own Claude account, on your machine.</li><li>It asks before it changes anything.</li><li>No AIOS server, no subscription.</li></ul>
+      </div>
+    </div>
+    <figure class="shot seq" style="--cx:.52;--cy:.45;--z:1.85">
+      <div class="frame">
+        <img src="shots/day-0650-1.webp" width="2560" height="1600" fetchpriority="high" alt="The AIOS app’s home screen at the start of the day.">
+        <img src="shots/day-0650-2.webp" width="2560" height="1600" alt="The morning plan starting to run inside the app.">
+        <img class="last" src="shots/day-0650-3.webp" width="2560" height="1600" alt="The day’s plan being written, line by line.">
+        <span class="cap">06:50</span>
+        <button class="play" type="button" aria-label="Play 06:50"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15l13-7.5z" fill="#fafafa"/></svg></i></button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 07:30 -->
+<section class="move" id="h0730" aria-labelledby="t0730">
+  <div class="grid">
+    <p class="hour"><time>07:30</time></p>
+    <h2 class="headline reveal" id="t0730">The plan, from your own day.</h2>
+    <div class="side"><p class="sub reveal">It read your calendar, your notes and what you said yesterday, and wrote the day.</p></div>
+    <figure class="shot" style="--cx:.52;--cy:.55;--z:1.85">
+      <div class="frame"><img src="shots/day-0730.webp" width="2560" height="1600" loading="lazy" alt="Today’s finished plan open in the app: the calendar on the left, the tasks, and three named co-workers queued."></div>
+    </figure>
+  </div>
+</section>
+
+<!-- 09:00 -->
+<section class="move" id="h0900" aria-labelledby="t0900">
+  <div class="grid">
+    <p class="hour"><time>09:00</time></p>
+    <h2 class="headline reveal" id="t0900">One sentence. A whole team.</h2>
+    <div class="side"><p class="sub reveal">“Get the proposal to the client by Friday.” Approve the crew. They start.</p></div>
+    <figure class="shot seq" style="--cx:.525;--cy:.45;--z:1.8">
+      <div class="frame">
+        <img src="shots/day-0900-1.webp" width="2560" height="1600" loading="lazy" alt="The app answering “Get the proposal to the client by Friday” with the crew it proposes: a lead, a researcher and a writer.">
+        <img class="last" src="shots/day-0900-2.webp" width="2560" height="1600" loading="lazy" alt="Three tabs open in the app, one for each of the crew.">
+        <span class="cap">09:00</span>
+        <button class="play" type="button" aria-label="Play 09:00"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15l13-7.5z" fill="#fafafa"/></svg></i></button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 11:00 -->
+<section class="move" id="h1100" aria-labelledby="t1100">
+  <div class="grid">
+    <p class="hour"><time>11:00</time></p>
+    <h2 class="headline reveal" id="t1100">Nothing is done twice.</h2>
+    <div class="side"><p class="sub reveal">Each one leaves its work where the next one reads it.</p></div>
+    <figure class="shot" style="--cx:.52;--cy:.5;--z:1.8">
+      <div class="frame"><img src="shots/day-1100.webp" width="2560" height="1600" loading="lazy" alt="Two agents side by side in the app: the writer reading the researcher’s notes."></div>
+    </figure>
+  </div>
+</section>
+
+<!-- 14:00 -->
+<section class="move" id="h1400" aria-labelledby="t1400">
+  <div class="grid">
+    <p class="hour"><time>14:00</time></p>
+    <h2 class="headline reveal" id="t1400">They work while you’re in the room.</h2>
+    <div class="side"><p class="sub reveal">Drafts, numbers, the follow-up. Nothing is sent without you.</p></div>
+    <figure class="shot" style="--cx:.52;--cy:.42;--z:1.8">
+      <div class="frame"><img src="shots/day-1400.webp" width="2560" height="1600" loading="lazy" alt="Three agents at work in the app, and a drafted email open beside them, not sent."></div>
+    </figure>
+  </div>
+</section>
+
+<!-- 18:00 -->
+<section class="move" id="h1800" aria-labelledby="t1800">
+  <div class="grid">
+    <p class="hour"><time>18:00</time></p>
+    <h2 class="headline reveal" id="t1800">Everything it did, in one list.</h2>
+    <div class="side"><p class="sub reveal">What it did alone, what it drafted, what it asked first. You set that in one file.</p></div>
+    <figure class="shot" style="--cx:.52;--cy:.45;--z:1.8">
+      <div class="frame"><img src="shots/day-1800.webp" width="2560" height="1600" loading="lazy" alt="The day’s list of everything done, with the three trust lines visible: autonomous, draft, ask."></div>
+    </figure>
+  </div>
+</section>
+
+<!-- 23:00 -->
+<section class="move" id="h2300" aria-labelledby="t2300">
+  <div class="grid">
+    <p class="hour"><time>23:00</time></p>
+    <h2 class="headline reveal" id="t2300">Tonight it writes down what it learned about you.</h2>
+    <div class="side"><p class="sub reveal">Tomorrow starts from tonight.</p></div>
+    <figure class="shot" style="--cx:.52;--cy:.6;--z:1.85">
+      <div class="frame"><img src="shots/day-2300.webp" width="2560" height="1600" loading="lazy" alt="The close of the day: two new lines being written into the file of what it has learned."></div>
+    </figure>
+  </div>
+</section>
+
+<!-- the last light -->
+<section class="move" id="last" aria-labelledby="tlast">
+  <div class="wrap">
+    <h2 class="proof reveal" id="tlast">5,000+ downloads, zero marketing</h2>
+    <ul class="quotes reveal">
+      <li><blockquote>“It took me two minutes, and I’d gone three years without managing it.”</blockquote></li>
+      <li><blockquote>“In June, only drafts. From this month, I have a large amount of emails sent directly from the AIOS.”</blockquote></li>
+      <li><blockquote>“It built something I didn’t ask for, and it’s amazing.”</blockquote></li>
+    </ul>
+    <div class="cta reveal" data-cta>
+      <a class="btn" data-dl href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-arm64.dmg"><span data-label>Get the app</span></a>
+      <p class="onphone">Open this on your computer.</p>
+      <p class="alt"><a href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-x64.exe">Windows</a> · <a href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-x86_64.AppImage">Linux</a></p>
+      <ul class="terms"><li>Free.</li><li>Four buttons, ten minutes.</li><li>Runs on your own Claude account, on your machine.</li><li>It asks before it changes anything.</li><li>No AIOS server, no subscription.</li></ul>
+    </div>
+    <footer class="close reveal">
+      <img src="aios-mark-dark.svg" alt="" width="44" height="44">
+      <p>The AIOS · the-aios.com · open source</p>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<div class="bar" aria-label="Download">
+  <a class="btn" data-dl href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-arm64.dmg"><span data-label>Get the app</span></a>
+</div>
+<p class="sr" aria-live="polite" id="live"></p>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var narrow=matchMedia('(max-width: 760px)');
+
+  /* ---- the download button knows the machine ---- */
+  var REL='https://github.com/The-AIOS/aios-app/releases/latest/download/';
+  var ua=navigator.userAgent||'';
+  var plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||ua;
+  var qs=new URLSearchParams(location.search).get('os'); /* preview override: ?os=phone|mac|win|linux|unknown */
+  var phone=/iPhone|iPad|iPod|Android/i.test(ua)||(/Mac/i.test(plat)&&navigator.maxTouchPoints>1)||
+            (matchMedia('(pointer: coarse)').matches&&innerWidth<820);
+  var os=phone?'phone':/mac|iphone|ipad/i.test(plat)?'mac':/win/i.test(plat)?'win':(/linux/i.test(plat)&&!/android/i.test(ua))?'linux':'unknown';
+  if(qs)os=qs;
+  root.classList.add(os);
+  var file={mac:'AIOS-arm64.dmg',win:'AIOS-x64.exe',linux:'AIOS-x86_64.AppImage',unknown:'AIOS-arm64.dmg'};
+  var copyIcon='<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 6.5V4.8a1.3 1.3 0 0 0-1.3-1.3H4.8a1.3 1.3 0 0 0-1.3 1.3v7.4a1.3 1.3 0 0 0 1.3 1.3h1.7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  var tickIcon='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.querySelectorAll('[data-dl]').forEach(function(a){
+    if(os==='phone'){
+      a.setAttribute('href','https://the-aios.com');a.setAttribute('role','button');
+      a.innerHTML=copyIcon+'<span data-label>Copy the link</span>';
+      a.addEventListener('click',function(e){
+        e.preventDefault();
+        var done=function(){a.querySelector('svg').outerHTML=tickIcon;document.getElementById('live').textContent='https://the-aios.com';};
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('https://the-aios.com').then(done,function(){});}
+      });
+    }else{
+      a.setAttribute('href',REL+file[os]);
+    }
+  });
+
+  /* ---- sequences: crossfade once in place, hold the last frame ---- */
+  function playSeq(fig){
+    if(fig.dataset.played)return; fig.dataset.played='1'; fig.classList.add('played');
+    var imgs=[].slice.call(fig.querySelectorAll('.frame img'));
+    if(reduce){imgs.forEach(function(im,i){im.classList.toggle('on',i===imgs.length-1)});return;}
+    var i=0; imgs.forEach(function(im,k){im.classList.toggle('on',k===0)});
+    (function next(){
+      if(++i>=imgs.length)return;
+      var im=imgs[i];
+      var go=function(){setTimeout(function(){imgs.forEach(function(x,k){x.classList.toggle('on',k===i)});next();},1700)};
+      if(im.complete)go(); else {im.loading='eager';im.addEventListener('load',go,{once:true});im.addEventListener('error',go,{once:true});}
+    })();
+  }
+  var seqs=[].slice.call(document.querySelectorAll('.seq'));
+  seqs.forEach(function(fig){
+    var imgs=fig.querySelectorAll('.frame img');
+    if(reduce||narrow.matches){ imgs[imgs.length-1].classList.add('on'); }  /* poster = the end of the scene */
+    else { imgs[0].classList.add('on'); }
+    fig.querySelector('.play').addEventListener('click',function(){playSeq(fig)});
+  });
+  if(!reduce&&!narrow.matches&&'IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){playSeq(e.target);so.unobserve(e.target);}})},{threshold:.55});
+    seqs.forEach(function(f){so.observe(f)});
+  }
+
+  /* ---- text arrives once ---- */
+  var moves=[].slice.call(document.querySelectorAll('.move'));
+  if('IntersectionObserver' in window){
+    var to=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');to.unobserve(e.target);}})},{threshold:.18});
+    moves.forEach(function(m){to.observe(m)});
+  }else moves.forEach(function(m){m.classList.add('in')});
+
+  /* ---- the rail is the clock ---- */
+  var rail=document.querySelector('.rail'), dot=rail.querySelector('.dot'), ant=rail.querySelector('.ant');
+  var ticks=[].slice.call(rail.querySelectorAll('.tick')).map(function(t){return {el:t,sec:document.getElementById(t.dataset.for),y:0,p:0}});
+  var H=0,max=1;
+  function layout(){
+    H=rail.getBoundingClientRect().height;
+    max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+    ticks.forEach(function(t,i){
+      var top=t.sec.getBoundingClientRect().top+scrollY;
+      t.p=Math.min(1,top/max); t.y=t.p*H; t.el.style.transform='translateY('+t.y+'px)';
+    });
+    tick();
+  }
+  var ticking=false, cur=-1;
+  function tick(){
+    ticking=false;
+    var p=Math.min(1,Math.max(0,scrollY/max));
+    dot.style.transform='translateY('+(p*H)+'px)';
+    var n=0; ticks.forEach(function(t,i){if(p>=t.p-0.02)n=i});
+    if(n!==cur){cur=n;ticks.forEach(function(t,i){t.el.classList.toggle('on',i===n)});}
+    if(antHome!=null&&antDone)ant.style.transform='translateY('+ticks[3].y+'px)';
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(tick)}},{passive:true});
+  addEventListener('resize',layout);
+  addEventListener('load',layout);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+  layout();
+
+  /* ---- 11:00: the ant walks the rail once, from the hour above to this one, with the trace ---- */
+  var antHome=null, antDone=false;
+  var s11=document.getElementById('h1100');
+  if('IntersectionObserver' in window){
+    var ao=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return; ao.disconnect();
+      var a=ticks[2].y, b=ticks[3].y; antHome=a;
+      ant.style.opacity='1';
+      if(reduce||!ant.animate){antDone=true;ant.style.transform='translateY('+b+'px)';return;}
+      var anim=ant.animate([{transform:'translateY('+a+'px)'},{transform:'translateY('+b+'px)'}],
+        {duration:3000,easing:'cubic-bezier(.42,0,.3,1)',fill:'forwards'});
+      anim.onfinish=function(){antDone=true;ant.style.transform='translateY('+ticks[3].y+'px)';anim.cancel();};
+    })},{rootMargin:'0px 0px -45% 0px',threshold:0});
+    ao.observe(s11);
+  }
+
+  /* ---- phone: the bar steps aside while a big button is on screen ---- */
+  var bar=document.querySelector('.bar');
+  if('IntersectionObserver' in window){
+    var seen=new Set();
+    var bo=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});bar.classList.toggle('away',seen.size>0)},{threshold:.5});
+    document.querySelectorAll('[data-cta] .btn').forEach(function(b){bo.observe(b)});
+  }
+})();
+</script>
+</body>
+</html>
