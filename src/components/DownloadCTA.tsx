@@ -56,7 +56,7 @@ export function usePlatform(): Platform {
 /* ── the "not yet on your OS" modal ─────────────────────────────────────────────────────────────
    Rendered through a portal onto document.body: the launch strip lives inside a sticky header with
    its own stacking context, so a dialog rendered in place would be trapped underneath it. */
-function SoonModal({ copy, onClose }: { copy: DownloadCopy; onClose: () => void }) {
+export function SoonModal({ copy, onClose }: { copy: DownloadCopy; onClose: () => void }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   useEffect(() => {
