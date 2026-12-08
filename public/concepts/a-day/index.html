@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="shots/day-0650-1.webp">
+<link rel="preload" as="image" href="shots/day-0650-2.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="shots/day-0650-3.webp" media="(max-width: 760px)">
 <style>
 :root{
   --coral:#ff5d4d;
@@ -29,7 +30,7 @@ img{display:block;max-width:100%}
 
 /* ---------- the day's light: each hour its own black, blended at the seams ---------- */
 .move{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;
-  padding:88px var(--pad-r) 88px var(--pad-l);
+  padding:64px var(--pad-r) 64px var(--pad-l);
   background:linear-gradient(to bottom,var(--from) 0%,var(--c) 22%,var(--c) 78%,var(--to) 100%)}
 #h0650{--c:#0a0c14;--from:#0a0c14;--to:#0a0c12}
 #h0730{--c:#0b0c11;--from:#0a0c12;--to:#0b0c10}
@@ -42,7 +43,7 @@ img{display:block;max-width:100%}
 
 /* ---------- one move = one hour, one sentence, one real screen ---------- */
 .grid{width:100%;max-width:1400px;display:grid;
-  grid-template-columns:1fr 2fr;column-gap:56px;row-gap:36px;
+  grid-template-columns:minmax(240px,1fr) 940px;column-gap:48px;row-gap:32px;
   grid-template-areas:"h h" "s shot";align-items:start}
 .hour{display:none}
 .headline{grid-area:h;margin:0;font-weight:800;font-size:clamp(64px,5vw,80px);line-height:1.0;letter-spacing:-0.028em;max-width:15.5em;text-wrap:balance}
@@ -51,7 +52,10 @@ img{display:block;max-width:100%}
 .shot{grid-area:shot;margin:0;position:relative}
 .frame{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#111;
   box-shadow:0 0 0 1px var(--hair),0 40px 120px -40px rgba(0,0,0,.9)}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* desktop: crop to the pane the hour is about (--dcx/--dcy = centre as a fraction of the shot, --dz = zoom; 1 = whole window) */
+.frame img{position:absolute;max-width:none;height:auto;width:calc(var(--dz,1) * 100%);
+  left:clamp(calc(100% - var(--dz,1) * 100%), calc(50% - var(--dcx,.5) * var(--dz,1) * 100%), 0%);
+  top:clamp(calc(100% - var(--dz,1) * 100%), calc(50% - var(--dcy,.5) * var(--dz,1) * 100%), 0%)}
 .seq .frame img{opacity:0;transition:opacity .7s ease}
 .seq .frame img.on{opacity:1}
 .cap,.play{display:none}
@@ -112,12 +116,14 @@ html.js .in .reveal{opacity:1}
   .grid{row-gap:28px}
   .cta{margin-top:28px}
 }
-@media (min-width:761px) and (max-width:1100px){
+/* where the width is short: the headline and line above, the screen below at full width */
+@media (min-width:761px) and (max-width:1399px){
   :root{--pad-l:112px;--pad-r:40px}
-  .grid{grid-template-columns:1fr 1.7fr;column-gap:36px}
-  .sub{font-size:21px}
-  .cta{margin-top:28px}
-  .terms{font-size:13px}
+  .grid{grid-template-columns:1fr;grid-template-areas:"h" "s" "shot";row-gap:24px}
+  .shot{width:min(960px,100%)}
+  .sub{max-width:34em}
+  #h0650 .grid{grid-template-columns:minmax(240px,1fr) 2fr;grid-template-areas:"h h" "s shot";column-gap:40px;row-gap:32px}
+  #h0650 .shot{width:auto}
 }
 
 /* ---------- phone: the same eight moves, stacked ---------- */
@@ -160,6 +166,8 @@ html.js .in .reveal{opacity:1}
     background:rgba(8,8,8,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--hair);
     transform:translateY(0);transition:transform .25s ease}
   .bar .btn{height:46px;font-size:16px}
+  #h0650 .cta .btn{display:none}
+  #h0650 .onphone{margin-top:0}
   .bar.away{transform:translateY(110%)}
 }
 
@@ -167,7 +175,7 @@ html.js .in .reveal{opacity:1}
   *,*::before,*::after{transition:none!important;animation:none!important}
   html.js .reveal{opacity:1}
   .seq .frame img{opacity:0}
-  .seq .frame img.last{opacity:1}
+  .seq .frame img.rest{opacity:1}
   .play{display:none!important}
 }
 </style>
@@ -213,9 +221,8 @@ html.js .in .reveal{opacity:1}
     </div>
     <figure class="shot seq" style="--cx:.52;--cy:.45;--z:1.85">
       <div class="frame">
-        <img src="shots/day-0650-1.webp" width="2560" height="1600" fetchpriority="high" alt="The AIOS app’s home screen at the start of the day.">
-        <img src="shots/day-0650-2.webp" width="2560" height="1600" alt="The morning plan starting to run inside the app.">
-        <img class="last" src="shots/day-0650-3.webp" width="2560" height="1600" alt="The day’s plan being written, line by line.">
+        <img src="shots/day-0650-2.webp" width="2560" height="1600" fetchpriority="high" data-hold="2400" alt="The morning plan being written inside the app.">
+        <img class="rest" src="shots/day-0650-3.webp" width="2560" height="1600" fetchpriority="high" alt="The day’s plan, written: the schedule, three things to ship and the agents queued.">
         <span class="cap">06:50</span>
         <button class="play" type="button" aria-label="Play 06:50"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15l13-7.5z" fill="#fafafa"/></svg></i></button>
       </div>
@@ -229,7 +236,7 @@ html.js .in .reveal{opacity:1}
     <p class="hour"><time>07:30</time></p>
     <h2 class="headline reveal" id="t0730">The plan, from your own day.</h2>
     <div class="side"><p class="sub reveal">It read your calendar, your notes and what you said yesterday, and wrote the day.</p></div>
-    <figure class="shot" style="--cx:.52;--cy:.55;--z:1.85">
+    <figure class="shot" style="--cx:.52;--cy:.55;--z:1.85;--dcx:.519;--dcy:.5;--dz:1.7">
       <div class="frame"><img src="shots/day-0730.webp" width="2560" height="1600" loading="lazy" alt="Today’s finished plan open in the app: the calendar on the left, the tasks, and three named co-workers queued."></div>
     </figure>
   </div>
@@ -241,10 +248,10 @@ html.js .in .reveal{opacity:1}
     <p class="hour"><time>09:00</time></p>
     <h2 class="headline reveal" id="t0900">One sentence. A whole team.</h2>
     <div class="side"><p class="sub reveal">“Get the proposal to the client by Friday.” Approve the crew. They start.</p></div>
-    <figure class="shot seq" style="--cx:.525;--cy:.45;--z:1.8">
+    <figure class="shot seq" style="--cx:.525;--cy:.45;--z:1.8;--dcx:.519;--dz:1.7">
       <div class="frame">
-        <img src="shots/day-0900-1.webp" width="2560" height="1600" loading="lazy" alt="The app answering “Get the proposal to the client by Friday” with the crew it proposes: a lead, a researcher and a writer.">
-        <img class="last" src="shots/day-0900-2.webp" width="2560" height="1600" loading="lazy" alt="Three tabs open in the app, one for each of the crew.">
+        <img class="rest" style="--dcy:.47" src="shots/day-0900-1.webp" width="2560" height="1600" loading="lazy" data-hold="3800" alt="The app answering “Get the proposal to the client by Friday” with the crew it proposes: a lead, a researcher and a writer.">
+        <img style="--dcy:.42" src="shots/day-0900-2.webp" width="2560" height="1600" loading="lazy" alt="Three named tabs open in the app: the lead, the researcher and the writer.">
         <span class="cap">09:00</span>
         <button class="play" type="button" aria-label="Play 09:00"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15l13-7.5z" fill="#fafafa"/></svg></i></button>
       </div>
@@ -258,7 +265,7 @@ html.js .in .reveal{opacity:1}
     <p class="hour"><time>11:00</time></p>
     <h2 class="headline reveal" id="t1100">Nothing is done twice.</h2>
     <div class="side"><p class="sub reveal">Each one leaves its work where the next one reads it.</p></div>
-    <figure class="shot" style="--cx:.52;--cy:.5;--z:1.8">
+    <figure class="shot" style="--cx:.52;--cy:.5;--z:1.8;--dcx:.519;--dcy:.48;--dz:1.7">
       <div class="frame"><img src="shots/day-1100.webp" width="2560" height="1600" loading="lazy" alt="Two agents side by side in the app: the writer reading the researcher’s notes."></div>
     </figure>
   </div>
@@ -270,7 +277,7 @@ html.js .in .reveal{opacity:1}
     <p class="hour"><time>14:00</time></p>
     <h2 class="headline reveal" id="t1400">They work while you’re in the room.</h2>
     <div class="side"><p class="sub reveal">Drafts, numbers, the follow-up. Nothing is sent without you.</p></div>
-    <figure class="shot" style="--cx:.52;--cy:.42;--z:1.8">
+    <figure class="shot" style="--cx:.52;--cy:.42;--z:1.8;--dcx:.519;--dcy:.38;--dz:1.7">
       <div class="frame"><img src="shots/day-1400.webp" width="2560" height="1600" loading="lazy" alt="Three agents at work in the app, and a drafted email open beside them, not sent."></div>
     </figure>
   </div>
@@ -282,7 +289,7 @@ html.js .in .reveal{opacity:1}
     <p class="hour"><time>18:00</time></p>
     <h2 class="headline reveal" id="t1800">Everything it did, in one list.</h2>
     <div class="side"><p class="sub reveal">What it did alone, what it drafted, what it asked first. You set that in one file.</p></div>
-    <figure class="shot" style="--cx:.52;--cy:.45;--z:1.8">
+    <figure class="shot" style="--cx:.52;--cy:.45;--z:1.8;--dcx:.519;--dcy:.48;--dz:1.7">
       <div class="frame"><img src="shots/day-1800.webp" width="2560" height="1600" loading="lazy" alt="The day’s list of everything done, with the three trust lines visible: autonomous, draft, ask."></div>
     </figure>
   </div>
@@ -294,7 +301,7 @@ html.js .in .reveal{opacity:1}
     <p class="hour"><time>23:00</time></p>
     <h2 class="headline reveal" id="t2300">Tonight it writes down what it learned about you.</h2>
     <div class="side"><p class="sub reveal">Tomorrow starts from tonight.</p></div>
-    <figure class="shot" style="--cx:.52;--cy:.6;--z:1.85">
+    <figure class="shot" style="--cx:.52;--cy:.6;--z:1.85;--dcx:.519;--dcy:.55;--dz:1.7">
       <div class="frame"><img src="shots/day-2300.webp" width="2560" height="1600" loading="lazy" alt="The close of the day: two new lines being written into the file of what it has learned."></div>
     </figure>
   </div>
@@ -362,28 +369,33 @@ html.js .in .reveal{opacity:1}
     }
   });
 
-  /* ---- sequences: crossfade once in place, hold the last frame ---- */
+  /* ---- sequences: rest on the result; play once when centred; hold the last frame ---- */
+  function show(imgs,i){imgs.forEach(function(x,k){x.classList.toggle('on',k===i)})}
+  function ready(im,cb){if(im.complete)cb();else{im.loading='eager';im.addEventListener('load',cb,{once:true});im.addEventListener('error',cb,{once:true});}}
   function playSeq(fig){
     if(fig.dataset.played)return; fig.dataset.played='1'; fig.classList.add('played');
     var imgs=[].slice.call(fig.querySelectorAll('.frame img'));
-    if(reduce){imgs.forEach(function(im,i){im.classList.toggle('on',i===imgs.length-1)});return;}
-    var i=0; imgs.forEach(function(im,k){im.classList.toggle('on',k===0)});
-    (function next(){
-      if(++i>=imgs.length)return;
-      var im=imgs[i];
-      var go=function(){setTimeout(function(){imgs.forEach(function(x,k){x.classList.toggle('on',k===i)});next();},1700)};
-      if(im.complete)go(); else {im.loading='eager';im.addEventListener('load',go,{once:true});im.addEventListener('error',go,{once:true});}
-    })();
+    if(reduce)return;
+    var i=0;
+    ready(imgs[0],function(){show(imgs,0);step();});
+    function step(){
+      if(i>=imgs.length-1)return;
+      var hold=+imgs[i].dataset.hold||1800;
+      ready(imgs[i+1],function(){setTimeout(function(){i++;show(imgs,i);step();},hold)});
+    }
   }
   var seqs=[].slice.call(document.querySelectorAll('.seq'));
+  var bandTop=innerHeight*.3, bandBot=innerHeight*.7;
   seqs.forEach(function(fig){
-    var imgs=fig.querySelectorAll('.frame img');
-    if(reduce||narrow.matches){ imgs[imgs.length-1].classList.add('on'); }  /* poster = the end of the scene */
-    else { imgs[0].classList.add('on'); }
+    var imgs=[].slice.call(fig.querySelectorAll('.frame img'));
+    var rest=imgs.indexOf(fig.querySelector('img.rest'));
+    var r=fig.getBoundingClientRect();
+    var playsNow=!reduce&&!narrow.matches&&r.top<bandBot&&r.bottom>bandTop;
+    show(imgs,playsNow?0:rest);   /* rest on the result; the hero starts on the plan appearing */
     fig.querySelector('.play').addEventListener('click',function(){playSeq(fig)});
   });
   if(!reduce&&!narrow.matches&&'IntersectionObserver' in window){
-    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){playSeq(e.target);so.unobserve(e.target);}})},{threshold:.55});
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){playSeq(e.target);so.unobserve(e.target);}})},{rootMargin:'-30% 0px -30% 0px',threshold:0});
     seqs.forEach(function(f){so.observe(f)});
   }
 
@@ -438,12 +450,10 @@ html.js .in .reveal{opacity:1}
     ao.observe(s11);
   }
 
-  /* ---- phone: the bar steps aside while a big button is on screen ---- */
+  /* ---- phone: the bar is there from the first screen, and steps aside for the closing button ---- */
   var bar=document.querySelector('.bar');
   if('IntersectionObserver' in window){
-    var seen=new Set();
-    var bo=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});bar.classList.toggle('away',seen.size>0)},{threshold:.5});
-    document.querySelectorAll('[data-cta] .btn').forEach(function(b){bo.observe(b)});
+    new IntersectionObserver(function(es){bar.classList.toggle('away',es[0].isIntersecting)},{threshold:.5}).observe(document.querySelector('#last .btn'));
   }
 })();
 </script>
