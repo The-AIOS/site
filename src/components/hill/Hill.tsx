@@ -9,8 +9,8 @@
  * enters, then stands still. Reduced motion: every ant is already where it ends.
  *
  * Colours are the site's theme variables, so the hill re-themes with the page (dark is the site's
- * default). The gallery layer is drawn as a band only: its cards are pinned while it scrolls, and a
- * static drawing behind moving cards would slide against them. Its ant lives in Gallery. */
+ * default). The ten things run along one horizontal gallery cut across the page; its ant walks the
+ * gallery's floor and lives in Gallery. */
 
 import { useEffect } from "react";
 
@@ -19,10 +19,10 @@ const CANVAS = "var(--color-canvas)";
 const INK = "var(--color-ink)";
 const CORAL = "var(--color-accent)";
 const TONE: Record<string, string> = {
-  surface: "var(--hill-t0)", gallery: "var(--hill-t0)", why: "var(--hill-t0)", trails: "var(--hill-t0)",
-  chambers: "var(--hill-t1)", rules: "var(--hill-t2)", wayout: "var(--hill-t1)", night: "var(--hill-t0)",
+  surface: "var(--hill-t0)", trails: "var(--hill-t0)", chambers: "var(--hill-t1)", gallery: "var(--hill-t1)",
+  rules: "var(--hill-t2)", wayout: "var(--hill-t1)", night: "var(--hill-t0)",
 };
-const ORDER = ["gallery", "why", "trails", "chambers", "rules", "wayout", "night"];
+const ORDER = ["trails", "chambers", "gallery", "rules", "wayout", "night"];
 
 type Pt = [number, number];
 type Pose = [number, number, number]; // x, y, heading in degrees
@@ -189,7 +189,7 @@ export function Hill() {
       const ctaB = box(page!.querySelector(".h-surface [data-cta]")!), markB = { b: box(L.surface).y }; // the crest stays below the top of the surface layer
       /* every line of words on the surface: the hill may not rise into any of them */
       const lines: { l: number; r: number; b: number }[] = [];
-      page!.querySelectorAll(".h-hero .h-txt > *, .h-hero .h-cta .h-btn, .h-hero .h-cta li, .h-hero .h-cta .h-alt").forEach((n) => {
+      page!.querySelectorAll(".h-hero .h-txt > *, .h-hero .h-cta .h-btn, .h-hero .h-cta li, .h-hero .h-cta .h-dev").forEach((n) => {
         const rg = document.createRange();
         rg.selectNodeContents(n);
         const rs = n.classList.contains("h-btn") ? [n.getBoundingClientRect()] : Array.from(rg.getClientRects());
@@ -228,7 +228,7 @@ export function Hill() {
 
       /* layer boundaries */
       const bounds: Record<string, Pt[]> = {};
-      ORDER.forEach((n, i) => (bounds[n] = wave(top(n) + (n === "gallery" ? 40 : 0), W, 10 + i, 9)));
+      ORDER.forEach((n, i) => (bounds[n] = wave(top(n) + (n === "trails" ? 40 : 0), W, 10 + i, 9)));
       const endPts = wave(top("again") + 30, W, 31, 7), endD = curve(endPts);
 
       const earth = el("g", {}, svg!);
@@ -243,7 +243,6 @@ export function Hill() {
       const bandTops = [gy].concat(ORDER.map(top)), bandBots = ORDER.map(top).concat([top("again")]);
       bandTops.forEach((t, i) => {
         const b = bandBots[i];
-        if (ORDER[i - 1] === "gallery") return; // no strata behind the pinned cards (see the note at the top)
         [0.36, 0.72].forEach((k, j) => el("path", { d: curve(wave(t + (b - t) * k, W, 50 + i * 7 + j, 14)) }, strata));
       });
       const seams = el("g", { fill: "none", stroke: INK, "stroke-opacity": 0.16, "stroke-width": 1 }, earth);
@@ -269,15 +268,22 @@ export function Hill() {
       const floorAt = (R: Room, k: number): Pt => [at(R, k), R.y1 - 10], roofAt = (R: Room, k: number): Pt => [at(R, k), R.y0 + 12];
       /* the entrance */
       tun([[cx, cyE - 14], [cx - 5, cyE + (R0.y0 - cyE) * 0.45], [cx + 4, cyE + (R0.y0 - cyE) * 0.8], [cx + 2, R0.y0 + 14]], 16);
-      /* down from the surface chamber into the gallery, and out of the gallery's floor down to the trails */
-      const gTop = top("gallery") + 40, gBot = top("why");
-      const sx = at(R0, 0.1);
-      tun([floorAt(R0, 0.1), [sx + 6, (R0.y1 + gTop) / 2], [sx - 4, gTop + 30]], 18);
-      const whyD = tun(shaftPts([sx, gBot - 20], roofAt(Rt, 0.3), top("trails") + 20, 20), 18);
+      /* the main shaft, chamber to chamber, on the side away from the words */
+      tun(shaftPts(floorAt(R0, 0.1), roofAt(Rt, 0.3), R0.y1 + 64, 21), 18);
       tun(shaftPts(floorAt(Rt, 0.88), roofAt(Rc1, 0.74), Rt.y1 + 70, 22), 18);
       tun(shaftPts(floorAt(Rc1, 0.14), roofAt(Rc2, 0.72), (Rc1.y1 + Rc2.y0) / 2, 26), 18);
       tun(shaftPts(floorAt(Rc2, 0.86), roofAt(Rc3, 0.3), (Rc2.y1 + Rc3.y0) / 2, 27), 18);
-      tun(shaftPts(floorAt(Rc3, 0.08), roofAt(Rr, 0.3), Rc3.y1 + 70, 23), 18);
+      /* the gallery: one horizontal tunnel across the page, the ten things standing in it */
+      const gv = box(page!.querySelector(".g-view")!), gf = box(page!.querySelector(".g-floor")!);
+      const gy0 = gv.y - 8, gy1 = gf.y + 40, gR = rng(29);
+      const galPts: Pt[] = [[-60, gy0 + 10], [W * 0.25, gy0 - 4 + gR() * 8], [W * 0.5, gy0 + 6 * gR()], [W * 0.75, gy0 - 6 + gR() * 8], [W + 60, gy0 + 8],
+        [W + 60, gy1 - 6], [W * 0.75, gy1 + 2], [W * 0.5, gy1 - 4 + gR() * 6], [W * 0.25, gy1 + 4], [-60, gy1 - 8]];
+      cav.rooms.push(curve(galPts, true));
+      /* down into the gallery through the open ground between its words and its arrows */
+      const gTxt = box(page!.querySelector(".g-head > div")!), gNav = box(page!.querySelector(".g-nav")!);
+      const gx3 = Math.min(Math.max((gTxt.r + gNav.x) / 2, Rc3.x0 + 40), Rc3.x1 - 40), gxr = at(Rr, 0.3);
+      tun(shaftPts([gx3, Rc3.y1 - 10], [gx3 + 8, gy0 + 14], (Rc3.y1 + gy0) / 2, 23), 18);
+      tun(shaftPts([gxr - 20, gy1 - 14], roofAt(Rr, 0.3), (gy1 + Rr.y0) / 2, 28), 18);
       tun(shaftPts(floorAt(Rr, 0.9), roofAt(Rw, 0.84), Rr.y1 + 80, 24), 18);
       tun(shaftPts(floorAt(Rw, 0.16), roofAt(Rn, 0.36), Rw.y1 + 70, 25), 18);
       tun([floorAt(Rn, 0.5), [at(Rn, 0.52), (Rn.y1 + top("again")) / 2], [at(Rn, 0.5), top("again") + 60]], 18);
@@ -314,7 +320,6 @@ export function Hill() {
       const onSurf = (x: number): Pose => [x, surfY(x), slope(x)];
       const fl = (R: Room, k: number, dir: number): Pose => [at(R, k), R.y1 - 3, dir];
       placeAnt("surface", "hill-ant", onSurf(cx - 230), onSurf(cx - 44));                     // the entrance: the page's character
-      placeAnt("why", "hill-ant", onPath(whyD, 0.04), onPath(whyD, 0.3));                      // on its way down
       placeAnt("trails", "hill-ant", fl(Rt, 0.97, 180), fl(Rt, 0.72, 180));                     // in from the trails, along the floor
       placeAnt("chambers", "hill-ant", fl(Rc1, 0.62, 180), fl(Rc1, 0.36, 180));                 // into the first chamber
       placeAnt("rules", "hill-ant", [Rr.b.r + 150, Rr.y1 - 3, 180], [Rr.b.r + 82, Rr.y1 - 3, 180]); // beside the file
@@ -324,7 +329,7 @@ export function Hill() {
 
     /* ---------- the hill as a thin margin (narrow screens) ---------- */
     function drawStrip(W: number, L: Record<string, HTMLElement>, top: (n: string) => number) {
-      const X = 34, names = ["surface", "gallery", "why", "trails", "chambers", "rules", "wayout", "night"];
+      const X = 34, names = ["surface", "trails", "chambers", "gallery", "rules", "wayout", "night"];
       const g = el("g", {}, svg!);
       const hero = box(L.surface.querySelector(".h-lbl")!);
       const y0 = hero.y - 14, yEnd = top("again") + 40;
@@ -347,7 +352,7 @@ export function Hill() {
       /* heading down: the body lies to the right of the feet; heading up: to the left */
       const dn = (y: number): Pose => [3, y, 90], up = (y: number): Pose => [X - 3, y, -90];
       placeAnt("surface", "hill-ant", dn(y0 - 60), dn(y0 + 6));
-      ["why", "trails", "chambers", "rules"].forEach((n) => placeAnt(n, "hill-ant", dn(at(n) - 70), dn(at(n))));
+      ["trails", "chambers", "rules"].forEach((n) => placeAnt(n, "hill-ant", dn(at(n) - 70), dn(at(n))));
       placeAnt("wayout", "hill-antd", up(at("wayout") + 110), up(at("wayout") + 40));
       placeAnt("night", "hill-ant", up(at("night") + 110), up(at("night") + 40));
       void W;
@@ -399,7 +404,7 @@ export function Hill() {
       page.querySelectorAll(".h-win:not(.now)").forEach((w) => io2!.observe(w));
     } else {
       page.querySelectorAll(".h-win").forEach((w) => w.classList.add("seen"));
-      ["surface", "why", "trails", "chambers", "rules", "wayout", "night"].forEach(enter);
+      ["surface", "trails", "chambers", "rules", "wayout", "night"].forEach(enter);
     }
     return () => {
       removeEventListener("load", render);

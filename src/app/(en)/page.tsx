@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { HillLanding } from "@/components/hill/HillLanding";
-import { CONTENT } from "@/content";
-
-const { title: TITLE, description: DESCRIPTION } = CONTENT.en.meta;
+import { TITLE, SHARE as DESCRIPTION } from "@/data/hill";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -22,7 +20,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://www.the-aios.com/",
     locale: "en_US",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "The AIOS — the AI Operating System" }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "The AIOS" }],
   },
   twitter: {
     card: "summary_large_image",
