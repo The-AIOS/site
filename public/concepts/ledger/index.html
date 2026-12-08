@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The AIOS</title>
+<meta name="description" content="Ten things you rent today. Done by a team you own.">
+<link rel="icon" href="aios-mark-light.svg" type="image/svg+xml">
+<script>
+  (function (d) {
+    d.classList.add('js');
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+  })(document.documentElement);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="shots/row01-1.webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #f7f7f5;
+    --surface: #ffffff;
+    --hair: #e3e3de;
+    --ink: #0c0c0d;
+    --ink-2: #4c4c54;
+    --ink-3: #86868d;
+    --coral: #ff5d4d;
+    --coral-text: #d6402c;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --wrap: 1240px;
+    --pad: 40px;
+    --margin: 92px;     /* the ledger's margin column: index, tick, the ant's path */
+    --gap: 40px;        /* between the Before page and the After screen; the hinge sits in its middle */
+    --turn: 400ms;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-color: var(--canvas);
+    background-image:
+      linear-gradient(to right, rgba(12,12,13,.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(12,12,13,.045) 1px, transparent 1px);
+    background-size: 50px 50px;
+    color: var(--ink);
+    font: 400 16px/1.6 var(--sans);
+    font-feature-settings: "cv11", "ss01", "ss03";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  p, h1, h2, h3, figure, ul, ol, blockquote { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
+  img { display: block; max-width: 100%; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+  /* ---------- header ---------- */
+  .top { padding-top: 28px; }
+  .wordmark { display: block; width: 148px; height: auto; }
+  .head {
+    display: grid; grid-template-columns: minmax(0, 1fr) 345px; gap: 32px;
+    align-items: end; padding: 40px 0 40px;
+  }
+  h1 {
+    font-weight: 800; font-size: 64px; line-height: 1.02; letter-spacing: -0.028em;
+  }
+  h1 .l { display: block; }
+  @media (min-width: 1340px) { h1 .l, .lines span { white-space: nowrap; } }
+  .sub { margin-top: 20px; font-weight: 500; font-size: 24px; line-height: 1.35; color: var(--ink-2); max-width: 34ch; letter-spacing: -0.01em; }
+
+  /* ---------- download ---------- */
+  .get {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 52px; padding: 0 28px; border-radius: 10px;
+    background: var(--coral); color: var(--ink); text-decoration: none;
+    font: 700 18px/1 var(--sans); letter-spacing: -0.005em;
+    border: 0; cursor: pointer; transition: transform .15s ease, background-color .15s ease;
+  }
+  .get:hover { transform: translateY(-1px); background: #ff6f60; }
+  .get:active { transform: none; }
+  .get.done { background: var(--ink); color: #fff; }
+  .phone-note { display: none; margin-top: 10px; font: 500 14px/1.4 var(--sans); color: var(--ink); }
+  .is-phone .phone-note { display: block; }
+  .alts { margin-top: 10px; font: 500 13px/1.4 var(--mono); color: var(--ink-2); }
+  .alts a { text-underline-offset: 3px; }
+  .lines { margin-top: 14px; font: 400 13.5px/1.6 var(--sans); color: var(--ink-2); }
+  .lines span { display: block; }
+
+  /* ---------- the ledger ---------- */
+  .ledger {
+    position: relative;
+    background: var(--surface);
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+  }
+  .ledger::before {        /* the margin rule the ant walks along */
+    content: ""; position: absolute; top: 0; bottom: 0;
+    left: calc(max(0px, (100% - var(--wrap)) / 2) + var(--pad) + var(--margin) - 1px);
+    width: 1px; background: var(--hair);
+  }
+  .cols {
+    display: grid; grid-template-columns: var(--margin) 1fr 1fr; column-gap: var(--gap);
+    padding: 14px 0 13px; border-bottom: 1px solid var(--hair);
+    font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3);
+  }
+  .cols span:first-child { grid-column: 2; }
+  .rows { position: relative; }
+  .row { position: relative; border-bottom: 1px solid var(--hair); }
+  .row:last-child { border-bottom: 0; }
+  .row > .stage, .row > .foot { margin-left: calc(var(--margin) + var(--gap)); }
+  .row { padding: 32px 0 28px; }
+  .idx {
+    position: absolute; top: 32px; left: 0; width: var(--margin);
+    display: flex; align-items: center; gap: 8px; padding-left: 34px;
+    font: 500 13px/20px var(--mono); color: var(--ink-2);
+  }
+  .tick { fill: none; stroke: var(--coral); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; }
+  .row.ticked .num { color: var(--ink); }
+  .row.ticked .tick { stroke-dashoffset: 0; transition: stroke-dashoffset 220ms ease-out; }
+
+  .stage {
+    position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap);
+    perspective: 2400px;
+  }
+  .slot {
+    border: 1px solid var(--hair); border-radius: 8px;
+    background: repeating-linear-gradient(to bottom, transparent 0 31px, #f0f0ec 31px 32px);
+  }
+  .frame { position: relative; }
+  .screen {
+    position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px;
+    background: #1a1a1a; box-shadow: 0 0 0 1px rgba(12,12,13,.10);
+  }
+  .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .f2 { opacity: 0; transition: opacity 700ms ease; }
+  .screen img:not([src]) { visibility: hidden; }
+  .row.on2 .f2 { opacity: 1; }
+  .seq { position: absolute; left: 0; top: 100%; display: flex; gap: 6px; margin-top: 10px; }
+  .seq i { display: block; height: 2px; width: 22px; background: var(--hair); transition: background-color 400ms ease; }
+  .row.turned .seq i:first-child, .row.on2 .seq i { background: var(--ink); }
+
+  /* the Before page: lies on the After, turns over its hinge once, lands as the left page */
+  .cover {
+    position: absolute; top: 0; bottom: 0;
+    left: calc(50% + var(--gap) / 2); right: 0;
+    transform-origin: calc(var(--gap) / -2) 50%;
+    transform-style: preserve-3d;
+    transform: rotateY(-180deg);
+    pointer-events: none;
+  }
+  .js .row:not(.turned) .cover { transform: none; }
+  .js:not(.rm) .cover { transition: transform var(--turn) cubic-bezier(.45, 0, .2, 1); }
+  .face {
+    position: absolute; inset: 0; border-radius: 8px;
+    background: var(--surface);
+    background-image: repeating-linear-gradient(to bottom, transparent 0 31px, #f0f0ec 31px 32px);
+    border: 1px solid var(--hair);
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    padding: 35px 28px 20px;
+    display: flex; align-items: flex-start;
+  }
+  .face p { font: 500 22px/32px var(--sans); color: var(--ink-2); letter-spacing: -0.01em; max-width: 21ch; }
+  .back { transform: rotateY(180deg); }
+
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 34px; }
+  .line { font: 500 20px/1.4 var(--sans); letter-spacing: -0.01em; max-width: 46ch; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; flex: none; max-width: 48%; }
+  .chip {
+    display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px;
+    font: 600 12px/1 var(--mono); letter-spacing: .01em; white-space: nowrap;
+  }
+  .chip-live { background: var(--coral); color: var(--ink); border: 1px solid var(--coral); }
+  .chip-built { background: var(--surface); color: var(--coral-text); border: 1px dashed var(--coral); }
+
+  /* the bookkeeper */
+  .ant {
+    position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none;
+    transform: translate(var(--ax, 0px), var(--ay, 0px)) rotate(var(--ar, 90deg));
+    transition: transform var(--walk, 600ms) cubic-bezier(.4, 0, .4, 1);
+  }
+  .ant.turning { transition: none; }
+  .rm .ant { transition: none; }
+
+  /* ---------- the close ---------- */
+  .close { text-align: center; padding: 120px 0 64px; }
+  .close h2 { font-weight: 700; font-size: 32px; line-height: 1.3; letter-spacing: -0.018em; max-width: 30ch; margin: 0 auto; }
+  .count { margin-top: 36px; font: 600 18px/1.3 var(--sans); letter-spacing: -0.005em; color: var(--ink-2); }
+  .quotes {
+    display: grid; grid-template-columns: repeat(3, 1fr); margin: 56px auto 0; max-width: 1080px;
+    border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); background: var(--surface);
+  }
+  .quotes blockquote { padding: 32px 30px; text-align: left; font: 500 18px/1.5 var(--sans); letter-spacing: -0.005em; }
+  .quotes blockquote + blockquote { border-left: 1px solid var(--hair); }
+  .close .dl { margin: 72px auto 0; max-width: 420px; }
+  .end { padding: 72px 0 56px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .end img { width: 44px; height: 44px; }
+  .end p { font: 400 13px/1.4 var(--mono); color: var(--ink-2); }
+
+  .bar { display: none; }
+
+  /* ---------- phone ---------- */
+  @media (max-width: 819px) {
+    :root { --pad: 16px; --gap: 12px; }
+    .top { padding-top: 18px; }
+    .wordmark { width: 120px; }
+    .head { grid-template-columns: 1fr; gap: 18px; padding: 22px 0 22px; }
+    h1 .l { display: inline; }
+    h1 { font-size: 37px; line-height: 1.04; letter-spacing: -0.026em; }
+    .sub { font-size: 18px; margin-top: 12px; }
+    .get { min-height: 48px; font-size: 17px; width: 100%; }
+    .lines { margin-top: 10px; font-size: 13px; line-height: 1.45; }
+    .lines span { display: inline; }
+    .ledger::before { display: none; }
+    .ledger > .wrap { padding: 0; }
+    .cols { display: none; }
+    .row { padding: 18px var(--pad) 22px; }
+    .row > .stage, .row > .foot { margin-left: 0; }
+    .idx { position: static; width: auto; padding-left: 14px; margin-bottom: 10px; }
+    .stage { grid-template-columns: 1fr; grid-template-rows: var(--slip) auto; row-gap: var(--gap); --slip: 70px; perspective: 1400px; }
+    .face p { font-size: 17px; line-height: 24px; max-width: none; }
+    .face { padding: 11px 14px; background-image: none; }
+    .slot { background: none; }
+    /* on a phone the Before is a slip lying on the top of the screen; it turns up over its hinge into its own line */
+    .cover {
+      left: 0; right: 0; top: calc(var(--slip) + var(--gap)); bottom: auto; height: var(--slip);
+      transform-origin: 50% calc(var(--gap) / -2);
+      transform: rotateX(180deg);
+    }
+    .back { transform: rotateX(180deg); }
+    .frame { cursor: pointer; }
+    .screen { aspect-ratio: 4 / 3; }
+    .screen img { inset: auto; left: var(--il, 0); top: var(--it, 0); width: var(--iw, 100%); max-width: none; height: auto; object-fit: fill; }
+    .foot { display: block; margin-top: 28px; }
+    .line { font-size: 18px; }
+    .chips { justify-content: flex-start; max-width: none; margin-top: 12px; }
+    .close { padding: 72px 0 40px; }
+    .close h2 { font-size: 26px; }
+    .quotes { grid-template-columns: 1fr; margin-top: 36px; }
+    .quotes blockquote { padding: 22px var(--pad); font-size: 17px; }
+    .quotes blockquote + blockquote { border-left: 0; border-top: 1px solid var(--hair); }
+    .close .dl { margin-top: 48px; }
+    .end { padding: 48px 0 calc(40px + 72px); }
+    .bar {
+      display: flex; align-items: center; gap: 12px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+      padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,.94); border-top: 1px solid var(--hair);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      transform: translateY(110%); transition: transform 240ms ease;
+    }
+    .bar.show { transform: none; }
+    .bar .get { width: auto; flex: none; min-height: 44px; padding: 0 20px; font-size: 16px; }
+    .bar .phone-note { margin: 0; font-size: 13px; }
+    .bar .alts { margin: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <img class="wordmark" src="aios-wordmark-light.svg" width="1149" height="256" alt="The AIOS">
+      <div class="head">
+        <div>
+          <h1><span class="l">Ten things you rent today.</span> <span class="l">Done by a team you own.</span></h1>
+          <p class="sub">The AIOS: your team of agents, on your machine, in files you own, no subscription.</p>
+        </div>
+        <div class="dl" data-where="top">
+        <a class="get" href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-arm64.dmg">Get the app</a>
+        <p class="phone-note">Open this on your computer.</p>
+        <p class="alts" hidden><a href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-x64.exe">Windows</a> · <a href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-x86_64.AppImage">Linux</a></p>
+        <p class="lines"><span>Free.</span> <span>Four buttons, ten minutes.</span> <span>Runs on your own Claude account, on your machine.</span> <span>It asks before it changes anything.</span> <span>No AIOS server, no subscription.</span></p>
+      </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="ledger" aria-label="The ledger">
+      <div class="wrap">
+        <div class="cols" aria-hidden="true"><span>Before</span><span>After</span></div>
+        <div class="rows">
+          <svg class="ant" id="ant" viewBox="-6 -4 12 8" width="27" height="18" aria-hidden="true">
+      <g fill="none" stroke="#0c0c0d" stroke-width=".32" stroke-linecap="round">
+        <path d="M-1.6 0 L-2.4 -2.4 M-1.6 0 L-2.4 2.4 M0.1 0 L-0.3 -2.6 M0.1 0 L-0.3 2.6 M0.1 0 L1.2 -2.5 M0.1 0 L1.2 2.5"/>
+        <path d="M3 -.6 C3.7 -1.4 4.3 -1.9 5.1 -2 M3 .6 C3.7 1.4 4.3 1.9 5.1 2"/>
+      </g>
+      <g fill="#0c0c0d">
+        <rect x="-3.3" y="-1.2" width="2.4" height="2.4" rx=".5"/>
+        <rect x="-.6" y="-.7" width="1.4" height="1.4" rx=".3"/>
+        <rect x="1.1" y="-1" width="2" height="2" rx=".45"/>
+      </g>
+    </svg>
+          <ol>
+    <li class="row" id="row-01" data-row="01">
+      <h3 class="sr">01. A bookkeeping subscription and a Sunday.</h3>
+      <div class="idx" aria-hidden="true"><span class="num">01</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
+      <div class="stage">
+        <div class="slot" aria-hidden="true"></div>
+        <figure class="frame" tabindex="-1">
+          <div class="screen">
+            <img class="f1" style="--iw:200.00%;--il:-44.00%;--it:-16.67%" src="shots/row01-1.webp" width="2560" height="1600" fetchpriority="high" decoding="async" alt="The month’s bank exports dropped into the App, ready to sort.">
+            <img class="f2" style="--iw:172.41%;--il:-39.66%;--it:-14.37%" data-src="shots/row01-2.webp" width="2560" height="1600" decoding="async" alt="The accountant’s folder for the month, closed and sorted by category.">
+          </div>
+          <div class="seq" aria-hidden="true"><i></i><i></i></div>
+        </figure>
+        <div class="cover" aria-hidden="true">
+          <div class="face front"><p>A bookkeeping subscription and a Sunday.</p></div>
+          <div class="face back"><p>A bookkeeping subscription and a Sunday.</p></div>
+        </div>
+      </div>
+      <div class="foot">
+        <p class="line">Bank exports in, the accountant’s folder out. It remembers your categories.</p>
+        <div class="chips"><span class="chip chip-live">Today</span></div>
+      </div>
+    </li>
+    <li class="row" id="row-02" data-row="02">
+      <h3 class="sr">02. You, and twelve tabs.</h3>
+      <div class="idx" aria-hidden="true"><span class="num">02</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
+      <div class="stage">
+        <div class="slot" aria-hidden="true"></div>
+        <figure class="frame" tabindex="-1">
+          <div class="screen">
+            <img class="f1" style="--iw:178.57%;--il:-42.86%;--it:-23.81%" data-src="shots/row02-1.webp" width="2560" height="1600" loading="lazy" decoding="async" alt="One sentence describing the project, and the crew of agents proposed for it."><noscript><img class="f1" style="--iw:178.57%;--il:-42.86%;--it:-23.81%" src="shots/row02-1.webp" width="2560" height="1600" loading="lazy" alt="One sentence describing the project, and the crew of agents proposed for it."></noscript>
+            <img class="f2" style="--iw:172.41%;--il:-39.66%;--it:-14.37%" data-src="shots/row02-2.webp" width="2560" height="1600" decoding="async" alt="Go with agents pressed: three agents opening in three tabs.">
+          </div>
+          <div class="seq" aria-hidden="true"><i></i><i></i></div>
+        </figure>
+        <div class="cover" aria-hidden="true">
+          <div class="face front"><p>You, and twelve tabs.</p></div>
+          <div class="face back"><p>You, and twelve tabs.</p></div>
+        </div>
+      </div>
+      <div class="foot">
+        <p class="line">Describe the project. Approve the crew. They get to work.</p>
+        <div class="chips"><span class="chip chip-live">Today</span></div>
+      </div>
+    </li>
+    <li class="row" id="row-03" data-row="03">
+      <h3 class="sr">03. The work waits for the morning.</h3>
+      <div class="idx" aria-hidden="true"><span class="num">03</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
+      <div class="stage">
+        <div class="slot" aria-hidden="true"></div>
+        <figure class="frame" tabindex="-1">
+          <div class="screen">
+            <img class="f1" style="--iw:178.57%;--il:-41.07%;--it:-14.88%" data-src="shots/row03-1.webp" width="2560" height="1600" loading="lazy" decoding="async" alt="The night’s log of what the team did while you slept."><noscript><img class="f1" style="--iw:178.57%;--il:-41.07%;--it:-14.88%" src="shots/row03-1.webp" width="2560" height="1600" loading="lazy" alt="The night’s log of what the team did while you slept."></noscript>
+            <img class="f2" style="--iw:178.57%;--il:-41.07%;--it:-14.88%" data-src="shots/row03-2.webp" width="2560" height="1600" decoding="async" alt="The morning plan, written with what moved overnight.">
+          </div>
+          <div class="seq" aria-hidden="true"><i></i><i></i></div>
+        </figure>
+        <div class="cover" aria-hidden="true">
+          <div class="face front"><p>The work waits for the morning.</p></div>
+          <div class="face back"><p>The work waits for the morning.</p></div>
+        </div>
+      </div>
+      <div class="foot">
+        <p class="line">A second machine runs your team all night. The plan already knows what moved.</p>
+        <div class="chips"><span class="chip chip-live">Today, on your own machine</span><span class="chip chip-built">Hosted, with Pro</span></div>
+      </div>
+    </li>
+    <li class="row" id="row-04" data-row="04">
+      <h3 class="sr">04. A site builder, monthly.</h3>
+      <div class="idx" aria-hidden="true"><span class="num">04</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
+      <div class="stage">
+        <div class="slot" aria-hidden="true"></div>
+        <figure class="frame" tabindex="-1">
+          <div class="screen">
+            <img class="f1" style="--iw:172.41%;--il:-39.66%;--it:-14.37%" data-src="shots/row04-1.webp" width="2560" height="1600" loading="lazy" decoding="async" alt="The message to the agent asking for a change to the site."><noscript><img class="f1" style="--iw:172.41%;--il:-39.66%;--it:-14.37%" src="shots/row04-1.webp" width="2560" height="1600" loading="lazy" alt="The message to the agent asking for a change to the site."></noscript>
+            <img class="f2" style="--iw:172.41%;--il:-39.66%;--it:-14.37%" data-src="shots/row04-2.webp" width="2560" height="1600" decoding="async" alt="The published page with the change live.">
+          </div>
+          <div class="seq" aria-hidden="true"><i></i><i></i></div>
+        </figure>
+        <div class="cover" aria-hidden="true">
+          <div class="face front"><p>A site builder, monthly.</p></div>
+          <div class="face back"><p>A site builder, monthly.</p></div>
+        </div>
+      </div>
+      <div class="foot">
+        <p class="line">A site in your own files. An agent edits and publishes it when you tell it.</p>
+        <div class="chips"><span class="chip chip-live">Today, from the App</span><span class="chip chip-built">From your phone, with Pro</span></div>
+      </div>
+    </li>
+    <li class="row" id="row-05" data-row="05">
+      <h3 class="sr">05. A language app, monthly.</h3>
+      <div class="idx" aria-hidden="true"><span class="num">05</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
+      <div class="stage">
+        <div class="slot" aria-hidden="true"></div>
+        <figure class="frame" tabindex="-1">
+          <div class="screen">
+            <img class="f1" style="--iw:185.19%;--il:-45.37%;--it:-26.23%" data-src="shots/row05-1.webp" width="2560" height="1600" loading="lazy" decoding="async" alt="Yesterday’s language lesson, open in the App."><noscript><img class="f1" style="--iw:185.19%;--il:-45.37%;--it:-26.23%" src="shots/row05-1.webp" width="2560" height="1600" loading="lazy" alt="Yesterday’s language lesson, open in the App."></noscript>
+            <img class="f2" style="--iw:185.19%;--il:-45.37%;--it:-26.23%" data-src="shots/row05-2.webp" width="2560" height="1600" decoding="async" alt="Today’s lesson, built on yesterday’s.">
+          </div>
+          <div class="seq" aria-hidden="true"><i></i><i></i></div>
+        </figure>
+        <div class="cover" aria-hidden="true">
+          <div class="face front"><p>A language app, monthly.</p></div>
+          <div class="face back"><p>A language app, monthly.</p></div>
+        </div>
+      </div>
+      <div class="foot">
+        <p class="line">One agent per language, lessons in your files, the voices already on your machine.</p>
+        <div class="chips"><span class="chip chip-live">Today</span></div>
+      </div>
+    </li>
+    <li class="row" id="row-06" data-row="06">
+      <h3 class="sr">06. Thirty bookmarks and a summary app.</h3>
+      <div class="idx" aria-hidden="true"><span class="num">06</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
+      <div class="stage">
+        <div class="slot" aria-hidden="true"></div>
+        <figure class="frame" tabindex="-1">
+          <div class="screen">
+            <img class="f1" style="--iw:178.57%;--il:-43.75%;--it:-25.30%" data-src="shots/row06-1.webp" width="2560" height="1600" loading="lazy" decoding="async" alt="A book chapter open in the App."><noscript><img class="f1" style="--iw:178.57%;--il:-43.75%;--it:-25.30%" src="shots/row06-1.webp" width="2560" height="1600" loading="lazy" alt="A book chapter open in the App."></noscript>
+            <img class="f2" style="--iw:178.57%;--il:-43.75%;--it:-25.30%" data-src="shots/row06-2.webp" width="2560" height="1600" decoding="async" alt="The atlas the agent built of that chapter.">
+          </div>
+          <div class="seq" aria-hidden="true"><i></i><i></i></div>
+        </figure>
+        <div class="cover" aria-hidden="true">
+          <div class="face front"><p>Thirty bookmarks and a summary app.</p></div>
+          <div class="face back"><p>Thirty bookmarks and a summary app.</p></div>
+        </div>
+      </div>
+      <div class="foot">
+        <p class="line">An agent reads the chapter live, builds your atlas of it, and tomorrow’s plan carries the next one.</p>
+        <div class="chips"><span class="chip chip-live">Today</span></div>
+      </div>
+    </li>
+    <li class="row" id="row-07" data-row="07">
+      <h3 class="sr">07. Sixty essays, one weekend.</h3>
+      <div class="idx" aria-hidden="true"><span class="num">07</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
+      <div class="stage">
+        <div class="slot" aria-hidden="true"></div>
+        <figure class="frame" tabindex="-1">
+          <div class="screen">
+            <img class="f1" style="--iw:178.57%;--il:-42.86%;--it:-25.30%" data-src="shots/row07-1.webp" width="2560" height="1600" loading="lazy" decoding="async" alt="The grading rubric open in the App."><noscript><img class="f1" style="--iw:178.57%;--il:-42.86%;--it:-25.30%" src="shots/row07-1.webp" width="2560" height="1600" loading="lazy" alt="The grading rubric open in the App."></noscript>
+            <img class="f2" style="--iw:178.57%;--il:-42.86%;--it:-25.30%" data-src="shots/row07-2.webp" width="2560" height="1600" decoding="async" alt="Coaching comments on an essay, with the grade left blank for the teacher.">
+          </div>
+          <div class="seq" aria-hidden="true"><i></i><i></i></div>
+        </figure>
+        <div class="cover" aria-hidden="true">
+          <div class="face front"><p>Sixty essays, one weekend.</p></div>
+          <div class="face back"><p>Sixty essays, one weekend.</p></div>
+        </div>
+      </div>
+      <div class="foot">
+        <p class="line">An agent reads the rubric and the essay, writes comments that coach, and you calibrate the grade.</p>
+        <div class="chips"><span class="chip chip-live">Today</span></div>
+      </div>
+    </li>
+    <li class="row" id="row-08" data-row="08">
+      <h3 class="sr">08. A tutoring platform, per seat.</h3>
+      <div class="idx" aria-hidden="true"><span class="num">08</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
+      <div class="stage">
+        <div class="slot" aria-hidden="true"></div>
+        <figure class="frame" tabindex="-1">
+          <div class="screen">
+            <img class="f1" style="--iw:178.57%;--il:-42.86%;--it:-25.30%" data-src="shots/row08-1.webp" width="2560" height="1600" loading="lazy" decoding="async" alt="The first child’s learning plan, in the family’s files."><noscript><img class="f1" style="--iw:178.57%;--il:-42.86%;--it:-25.30%" src="shots/row08-1.webp" width="2560" height="1600" loading="lazy" alt="The first child’s learning plan, in the family’s files."></noscript>
+            <img class="f2" style="--iw:178.57%;--il:-42.86%;--it:-25.30%" data-src="shots/row08-2.webp" width="2560" height="1600" decoding="async" alt="The second child’s learning plan, in the same files.">
+          </div>
+          <div class="seq" aria-hidden="true"><i></i><i></i></div>
+        </figure>
+        <div class="cover" aria-hidden="true">
+          <div class="face front"><p>A tutoring platform, per seat.</p></div>
+          <div class="face back"><p>A tutoring platform, per seat.</p></div>
+        </div>
+      </div>
+      <div class="foot">
+        <p class="line">A tutor agent holds each plan, progress compounds, and nothing leaves the house without you.</p>
+        <div class="chips"><span class="chip chip-live">Today</span></div>
+      </div>
+    </li>
+    <li class="row" id="row-09" data-row="09">
+      <h3 class="sr">09. A scheduling tool and a ghostwriter.</h3>
+      <div class="idx" aria-hidden="true"><span class="num">09</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
+      <div class="stage">
+        <div class="slot" aria-hidden="true"></div>
+        <figure class="frame" tabindex="-1">
+          <div class="screen">
+            <img class="f1" style="--iw:200.00%;--il:-48.00%;--it:-28.33%" data-src="shots/row09-1.webp" width="2560" height="1600" loading="lazy" decoding="async" alt="The week’s receipts: what was done, gathered in one file."><noscript><img class="f1" style="--iw:200.00%;--il:-48.00%;--it:-28.33%" src="shots/row09-1.webp" width="2560" height="1600" loading="lazy" alt="The week’s receipts: what was done, gathered in one file."></noscript>
+            <img class="f2" style="--iw:185.19%;--il:-44.44%;--it:-26.23%" data-src="shots/row09-2.webp" width="2560" height="1600" decoding="async" alt="The post drafted from that week, ready to go out.">
+          </div>
+          <div class="seq" aria-hidden="true"><i></i><i></i></div>
+        </figure>
+        <div class="cover" aria-hidden="true">
+          <div class="face front"><p>A scheduling tool and a ghostwriter.</p></div>
+          <div class="face back"><p>A scheduling tool and a ghostwriter.</p></div>
+        </div>
+      </div>
+      <div class="foot">
+        <p class="line">Drafted from your week, checked against your own writing, posted through your accounts with your keys.</p>
+        <div class="chips"><span class="chip chip-live">Today, to draft and post</span><span class="chip chip-built">While you sleep, with Pro</span></div>
+      </div>
+    </li>
+    <li class="row" id="row-10" data-row="10">
+      <h3 class="sr">10. “Is it safe?”</h3>
+      <div class="idx" aria-hidden="true"><span class="num">10</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
+      <div class="stage">
+        <div class="slot" aria-hidden="true"></div>
+        <figure class="frame" tabindex="-1">
+          <div class="screen">
+            <img class="f1" style="--iw:172.41%;--il:-39.66%;--it:-14.37%" data-src="shots/row10-1.webp" width="2560" height="1600" loading="lazy" decoding="async" alt="The rules file that says what the agents may do alone, draft, or ask about."><noscript><img class="f1" style="--iw:172.41%;--il:-39.66%;--it:-14.37%" src="shots/row10-1.webp" width="2560" height="1600" loading="lazy" alt="The rules file that says what the agents may do alone, draft, or ask about."></noscript>
+            <img class="f2" style="--iw:172.41%;--il:-39.66%;--it:-11.49%" data-src="shots/row10-2.webp" width="2560" height="1600" decoding="async" alt="A drafted email open in the App, unsent, waiting for you to send it.">
+          </div>
+          <div class="seq" aria-hidden="true"><i></i><i></i></div>
+        </figure>
+        <div class="cover" aria-hidden="true">
+          <div class="face front"><p>“Is it safe?”</p></div>
+          <div class="face back"><p>“Is it safe?”</p></div>
+        </div>
+      </div>
+      <div class="foot">
+        <p class="line">Nothing connects until you decide. Keys never live in your files. It drafts. You send.</p>
+        <div class="chips"><span class="chip chip-live">Today</span></div>
+      </div>
+    </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="close">
+      <div class="wrap">
+        <h2>A team of agents builds it, runs it on your machine, keeps your context, maintains it for you, under your rules, no subscription.</h2>
+        <p class="count">5,000+ downloads, zero marketing</p>
+        <div class="quotes">
+          <blockquote>“It took me two minutes, and I’d gone three years without managing it.”</blockquote>
+          <blockquote>“In June, only drafts. From this month, I have a large amount of emails sent directly from the AIOS.”</blockquote>
+          <blockquote>“It built something I didn’t ask for, and it’s amazing.”</blockquote>
+        </div>
+        <div class="dl" data-where="end">
+        <a class="get" href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-arm64.dmg">Get the app</a>
+        <p class="phone-note">Open this on your computer.</p>
+        <p class="alts" hidden><a href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-x64.exe">Windows</a> · <a href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-x86_64.AppImage">Linux</a></p>
+        <p class="lines"><span>Free.</span> <span>Four buttons, ten minutes.</span> <span>Runs on your own Claude account, on your machine.</span> <span>It asks before it changes anything.</span> <span>No AIOS server, no subscription.</span></p>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="end">
+    <img src="aios-mark-light.svg" width="256" height="256" alt="The AIOS" loading="lazy">
+    <p>The AIOS · the-aios.com · open source</p>
+  </footer>
+
+  <div class="bar" aria-hidden="true">
+    <a class="get" tabindex="-1" href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-arm64.dmg">Get the app</a>
+    <p class="phone-note">Open this on your computer.</p>
+    <p class="alts" hidden><a tabindex="-1" href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-x64.exe">Windows</a> · <a tabindex="-1" href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-x86_64.AppImage">Linux</a></p>
+  </div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var REDUCE = root.classList.contains('rm');
+  var narrow = window.matchMedia('(max-width: 819px)');
+  var REL = 'https://github.com/The-AIOS/aios-app/releases/latest/download/';
+
+  /* ---- the download button knows the machine ---- */
+  var ua = navigator.userAgent || '';
+  var uad = navigator.userAgentData;
+  var plat = (uad && uad.platform) || navigator.platform || ua;
+  var phone = /iPhone|iPad|iPod|Android/i.test(ua) || !!(uad && uad.mobile) ||
+    (/Mac/i.test(plat) && navigator.maxTouchPoints > 1) ||
+    (window.matchMedia('(pointer: coarse)').matches && window.innerWidth < 820);
+  var file = null;
+  if (!phone) {
+    if (/Win/i.test(plat)) file = 'AIOS-x64.exe';
+    else if (/Linux/i.test(plat) && !/Android/i.test(ua)) file = 'AIOS-x86_64.AppImage';
+    else if (/Mac/i.test(plat)) file = 'AIOS-arm64.dmg';
+  }
+  if (phone) root.classList.add('is-phone');
+  Array.prototype.forEach.call(document.querySelectorAll('.get'), function (a) {
+    if (phone) {
+      a.textContent = 'Copy the link';
+      a.setAttribute('href', 'https://the-aios.com');
+      a.setAttribute('role', 'button');
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var done = function () { a.classList.add('done'); setTimeout(function () { a.classList.remove('done'); }, 1400); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('https://the-aios.com').then(done, done);
+        else done();
+      });
+    } else {
+      a.setAttribute('href', REL + (file || 'AIOS-arm64.dmg'));
+    }
+  });
+  if (!phone && !file) Array.prototype.forEach.call(document.querySelectorAll('.alts'), function (p) { p.hidden = false; });
+
+  /* ---- rows ---- */
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.row'));
+  var ant = document.getElementById('ant');
+  var rowsBox = document.querySelector('.rows');
+
+  function loadFirst(row) {
+    var img = row.querySelector('.f1');
+    if (img && !img.getAttribute('src')) img.setAttribute('src', img.getAttribute('data-src'));
+  }
+  function loadSecond(row) {
+    var img = row.querySelector('.f2');
+    if (img && !img.getAttribute('src')) img.setAttribute('src', img.getAttribute('data-src'));
+    return img;
+  }
+  function afterLoad(img, fn) {
+    if (img.complete && img.naturalWidth) fn();
+    else img.addEventListener('load', fn, { once: true });
+  }
+  function play(row) {
+    var img = loadSecond(row);
+    row.classList.remove('on2');
+    clearTimeout(row._t);
+    afterLoad(img, function () { row._t = setTimeout(function () { row.classList.add('on2'); }, 2400); });
+  }
+
+  /* the ant walks the margin to the row's index, then ticks it */
+  var antY = null, chain = Promise.resolve();
+  function idxPoint(row) {
+    var box = rowsBox.getBoundingClientRect();
+    var n = row.querySelector('.num').getBoundingClientRect();
+    if (narrow.matches) return { x: n.left - box.left - 26, y: n.top - box.top + n.height / 2 - 9 };
+    return { x: n.left - box.left - 34, y: n.top - box.top + n.height / 2 - 9 };
+  }
+  function place(p, rot, ms) {
+    ant.style.setProperty('--walk', ms + 'ms');
+    ant.style.setProperty('--ax', p.x + 'px');
+    ant.style.setProperty('--ay', p.y + 'px');
+    ant.style.setProperty('--ar', rot + 'deg');
+  }
+  function walkTo(row) {
+    return new Promise(function (res) {
+      var p = idxPoint(row);
+      if (REDUCE || antY === null) { ant.classList.add('turning'); place(p, 90, 0); antY = p.y; ant.offsetWidth; ant.classList.remove('turning'); return res(); }
+      var d = p.y - antY, rot = d >= 0 ? 90 : -90;
+      ant.classList.add('turning'); ant.style.setProperty('--ar', rot + 'deg'); ant.offsetWidth; ant.classList.remove('turning');
+      var ms = Math.max(380, Math.min(1400, Math.abs(d) * 1.4));
+      place(p, rot, ms); antY = p.y;
+      setTimeout(res, ms + 20);
+    });
+  }
+  function tick(row) {
+    chain = chain.then(function () { return walkTo(row); }).then(function () { row.classList.add('ticked'); });
+  }
+
+  function turn(row) {
+    if (row.classList.contains('turned')) return;
+    row.classList.add('turned');
+    tick(row);
+    if (REDUCE) { loadSecond(row); row.classList.add('on2'); return; }
+    setTimeout(function () { play(row); }, 400);
+  }
+
+  // the ant starts above row 01, in the margin
+  (function () {
+    var p = idxPoint(rows[0]);
+    ant.classList.add('turning'); place({ x: p.x, y: p.y - 40 }, 90, 0); antY = p.y - 40; ant.offsetWidth; ant.classList.remove('turning');
+  })();
+
+  // tap to replay (phone)
+  rows.forEach(function (row) {
+    row.querySelector('.frame').addEventListener('click', function () {
+      if (!narrow.matches || REDUCE || !row.classList.contains('turned')) return;
+      var img = loadSecond(row);
+      if (row.classList.contains('on2')) { row.classList.remove('on2'); clearTimeout(row._t); row._t = setTimeout(function () { row.classList.add('on2'); }, 1600); }
+      else afterLoad(img, function () { row.classList.add('on2'); });
+    });
+  });
+
+  if (!('IntersectionObserver' in window)) { rows.forEach(function (r) { loadFirst(r); turn(r); }); return; }
+
+  // later frames load only when a row is near (one screen ahead)
+  var near1 = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { if (!REDUCE) loadFirst(e.target); near1.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px 60% 0px' });
+  var near = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { loadSecond(e.target); near.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px 20% 0px' });
+  // a row turns as its pages cross the middle of the screen; scrolling back does not turn it back
+  var mid = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { var r = e.target.closest('.row'); mid.unobserve(e.target); turn(r); } });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  rows.forEach(function (r, i) { if (i > 0) { near1.observe(r); near.observe(r); mid.observe(r.querySelector('.stage')); } });
+
+  // row 01 sits on the first screen: it turns on its own, shortly after the page appears
+  window.addEventListener('load', function () { loadSecond(rows[0]); });
+  setTimeout(function () { turn(rows[0]); }, REDUCE ? 0 : 700);
+
+  // keep the ant on its index when the layout changes
+  var rz;
+  window.addEventListener('resize', function () {
+    clearTimeout(rz);
+    rz = setTimeout(function () {
+      var last = rows.filter(function (r) { return r.classList.contains('ticked'); }).pop();
+      if (last) { var p = idxPoint(last); ant.classList.add('turning'); place(p, 90, 0); antY = p.y; ant.offsetWidth; ant.classList.remove('turning'); }
+    }, 120);
+  });
+
+  // phone: the bar shows once the first button has scrolled away, and steps aside for the last one
+  var bar = document.querySelector('.bar');
+  var seen = { top: true, end: false };
+  var bo = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { seen[e.target.getAttribute('data-where')] = e.isIntersecting; });
+    var show = !seen.top && !seen.end;
+    bar.classList.toggle('show', show);
+    bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+    Array.prototype.forEach.call(bar.querySelectorAll('a'), function (a) { a.tabIndex = show ? 0 : -1; });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.dl'), function (d) { bo.observe(d); });
+})();
+</script>
+</body>
+</html>
