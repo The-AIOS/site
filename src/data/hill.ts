@@ -217,9 +217,9 @@ export const DOWNLOAD = {
     link: { t: "The security brief", href: "/security-brief/en" },
   },
   windows: {
-    hint: "Windows shows a warning the first time. Here is why.",
-    title: "Windows warns you, and that is expected.",
-    body: "The Windows build is not code-signed yet, so Windows shows “Windows protected your PC”. Click More info, then Run anyway. It warns. It does not block. Signing is on the way. The app is the same one Mac and Linux run.",
+    hint: "Windows may show a warning the first time. Here is why.",
+    title: "Windows may warn you the first time. Check the publisher.",
+    body: "The Windows app is signed by Pulsar Labs. While that signature earns its reputation, Windows may still show “Windows protected your PC” the first time. Click More info and read the Publisher line. If it says Pulsar Labs, run it. If it says Unknown publisher, do not run it. Download it again from this page.",
     close: "Got it",
   },
   phone: { send: "Send me the link", copy: "Copy the link", line: "Open this on your computer.", copied: "Link copied" },
