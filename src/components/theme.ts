@@ -1,4 +1,5 @@
-/* Theme state — `data-theme="light"` on <html> for light; no attribute is dark.
+/* Theme state — `data-theme` on <html> is "light" or "dark" once a script has run; with no
+ * attribute (scripts off) the stylesheets follow the system's prefers-color-scheme themselves.
  *
  * Which one a visitor gets: their own choice from the header switch if they made one (kept in
  * localStorage); otherwise their system's (prefers-color-scheme), followed live while the page is
@@ -25,8 +26,7 @@ export function getTheme(): Theme {
 
 export function setTheme(t: Theme): void {
   if (typeof document === "undefined") return;
-  if (t === "light") document.documentElement.setAttribute("data-theme", "light");
-  else document.documentElement.removeAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme", t);
   /* A choice that matches the system is no choice: forget it, so the page follows the system
      again (a second click on the switch returns to following it). One that differs is kept. */
   const system: Theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -47,8 +47,7 @@ export function followSystemTheme(onChange: () => void): () => void {
     let stored: string | null = null;
     try { stored = localStorage.getItem("theme"); } catch { /* no storage: follow the system */ }
     if (stored === "light" || stored === "dark") return;
-    if (mq.matches) document.documentElement.removeAttribute("data-theme");
-    else document.documentElement.setAttribute("data-theme", "light");
+    document.documentElement.setAttribute("data-theme", mq.matches ? "dark" : "light");
     window.dispatchEvent(new CustomEvent(THEME_EVENT));
     onChange();
   };

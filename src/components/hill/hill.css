@@ -248,3 +248,17 @@ html[data-theme="light"] .hill {
   .d-steps, .d-safe { margin-top: 72px; }
   .d-steps li, .d-safe li { font-size: 16px; }
 }
+
+/* Without scripts, the page follows the visitor's system theme (light when it states none):
+   the same rules as every html[data-theme="light"] rule above, for a page no script has marked.
+   The theme script always sets data-theme ("light" or "dark"), so this never applies when it runs.
+   Keep this block in step with those rules. */
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) .hill {
+  --hill-t0: #f2f2ef;
+  --hill-t1: #ecece8;
+  --hill-t2: #e6e6e1;
+  --hill-ring: #0c0c0d;
+  --hill-grid: rgba(12, 12, 13, 0.045);
+  }
+}

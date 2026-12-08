@@ -39,8 +39,9 @@ export function RootShell({ lang, children }: { lang: string; children: React.Re
         {/* No-flash theme, before paint: the visitor's own choice from the header switch if they
             made one; otherwise their system's (prefers-color-scheme); light when it states none,
             because most visitors are not technical and a dark page overwhelms them (the
-            maintainer, 8 Dec 2026). Without scripts the page stays on the CSS default, dark. */}
-        <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='light')d.setAttribute('data-theme','light')})()" }} />
+            maintainer, 8 Dec 2026). It always sets data-theme, light or dark; without scripts the
+            stylesheets follow the system themselves (globals.css, the prefers-color-scheme block). */}
+        <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})()" }} />
         {/* The phone's browser bars follow the system theme, matching the page when no choice is stored. */}
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f5" />
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />

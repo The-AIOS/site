@@ -46,7 +46,8 @@
    SVGs) reads these vars, so the whole site + graphics re-theme together. Which
    one a visitor sees: their header choice, else their system's, else light; the
    no-flash inline script in RootShell sets it before paint (see theme.ts).
-   Without scripts the page stays on these dark tokens.
+   Without scripts nothing sets data-theme, and the prefers-color-scheme block
+   at the end of this file gives a light system the light palette.
    ============================================================ */
 :root {
   color-scheme: dark;
@@ -1751,4 +1752,51 @@ html[data-theme="light"] .brief-cover img { box-shadow: 1px 1px 0 var(--color-ha
   .def-fig { order: -1; justify-content: flex-start; padding: 0 0 0 1rem; }
   .def-hang { width: 72px; }
   .def-text { padding-top: 1.5rem; }
+}
+
+/* Without scripts, the page follows the visitor's system theme (light when it states none):
+   the same rules as every html[data-theme="light"] rule above, for a page no script has marked.
+   The theme script always sets data-theme ("light" or "dark"), so this never applies when it runs.
+   Keep this block in step with those rules. */
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) {
+  color-scheme: light;
+  /* Surface ladder — warm near-white (mirrors the print manual) */
+  --color-canvas: #f7f7f5;
+  --color-surface-1: #ffffff;
+  --color-surface-2: #f1f1ee;
+  --color-surface-3: #e9e9e5;
+  --color-hairline: #e3e3de;
+  /* Ink — near-black range. ink-subtle is 4.9:1 on the canvas; #86868d measured 3.4:1. */
+  --color-ink: #0c0c0d;
+  --color-ink-muted: #4c4c54;
+  --color-ink-subtle: #6b6b72;
+  /* Accent stays coral; the soft variant is the coral for text on light: 5.2:1 on
+     the canvas, 4.9:1 on the "built" ribbon's glow over a card. #d6402c measured
+     4.2:1 and 4.0:1. */
+  --color-accent: #ff5d4d;
+  --color-accent-glow: rgba(255, 93, 77, 0.12);
+  --color-accent-soft: #c03621;
+  /* Coral text on light (#35): the brand coral measures 2.8:1 on the canvas and 2.7:1 on
+     surface-2, so text takes the soft coral, 5.2:1 and 4.9:1. Fills stay coral. */
+  --color-accent-text: #c03621;
+  /* Headline accents on light (#35): large text needs 3:1, and #c03621 reads brick red
+     where the brand is coral. #ec4636 is 3.6:1 on the canvas, 3.8:1 on a white card and
+     3.1:1 on surface-3. Small text never takes it. */
+  --color-accent-display: #ec4636;
+  /* Coral fills keep the same white on #d23c2d as dark (4.8:1). Coral text, the
+     headline accent included, uses --color-accent-text above. */
+  --color-primary-fill: #d23c2d;
+  --color-on-primary: #ffffff;
+  /* Theming helpers */
+  --header-bg: rgba(255, 255, 255, 0.82);
+  --glow-color: rgba(255, 93, 77, 0.10);
+  }
+  html:not([data-theme]) .icon-btn .theme-ic-sun { display: none; }
+  html:not([data-theme]) .icon-btn .theme-ic-moon { display: inline-flex; }
+  html:not([data-theme]) .hero-constellation { opacity: 0.7; }
+  html:not([data-theme]) .rm-ribbon-soon { color: var(--color-accent-soft); }
+  html:not([data-theme]) .brief-cover .cover-light { display: block; }
+  html:not([data-theme]) .brief-cover .cover-dark { display: none; }
+  html:not([data-theme]) .brief-cover img { box-shadow: 1px 1px 0 var(--color-hairline), 4px 4px 0 -1px #e9e9e5, 7px 7px 0 -2px #dcdcd6, 18px 24px 36px rgba(0,0,0,0.18); }
 }
