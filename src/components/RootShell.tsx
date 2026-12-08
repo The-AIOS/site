@@ -41,6 +41,9 @@ export function RootShell({ lang, children }: { lang: string; children: React.Re
             because most visitors are not technical and a dark page overwhelms them (the
             maintainer, 8 Dec 2026). Without scripts the page stays on the CSS default, dark. */}
         <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='light')d.setAttribute('data-theme','light')})()" }} />
+        {/* The phone's browser bars follow the system theme, matching the page when no choice is stored. */}
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f5" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
         {/* AI agents reading this page on a user's behalf: see /llms.txt for structured framework info */}
         <link
           rel="preconnect"

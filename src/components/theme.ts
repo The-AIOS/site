@@ -27,8 +27,12 @@ export function setTheme(t: Theme): void {
   if (typeof document === "undefined") return;
   if (t === "light") document.documentElement.setAttribute("data-theme", "light");
   else document.documentElement.removeAttribute("data-theme");
+  /* A choice that matches the system is no choice: forget it, so the page follows the system
+     again (a second click on the switch returns to following it). One that differs is kept. */
+  const system: Theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   try {
-    localStorage.setItem("theme", t);
+    if (t === system) localStorage.removeItem("theme");
+    else localStorage.setItem("theme", t);
   } catch {
     /* storage unavailable — choice just won't persist */
   }
