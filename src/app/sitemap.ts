@@ -13,7 +13,7 @@ const BASE = "https://www.the-aios.com";
 
 const LOCALIZED = ["", "/standards", "/disruption-index"];
 const PREFIXES = ["", "/es", "/pt"];
-const EN_ONLY = ["/privacy", "/terms"];
+const EN_ONLY = ["/tour", "/privacy", "/terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const localized = LOCALIZED.flatMap((path) =>

@@ -30,8 +30,10 @@ export function SiteHeader({
 }) {
   const c = CONTENT[locale];
   const home = LOCALE_PATHS[locale];
-  // "#how" on the landing; "/#how" or "/es#how" anywhere else.
-  const to = (href: string) => (landing || !href.startsWith("#") ? href : `${home === "/" ? "/" : home}${href}`);
+  // "#how" on the long page itself; "/tour#how" or "/es#how" anywhere else. The English sections
+  // live on /tour since the ant hill took /; Spanish and Portuguese still serve them at /es and /pt.
+  const sections = locale === "en" ? "/tour" : home;
+  const to = (href: string) => (landing || !href.startsWith("#") ? href : `${sections}${href}`);
   const nav = c.nav.map((item) => ({
     ...item,
     href: to(item.href),
