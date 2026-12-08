@@ -143,8 +143,10 @@
   .screen img:not([src]) { visibility: hidden; }
   .row.wide .screen { aspect-ratio: 2 / 1; }
   .row.wide .screen img { top: var(--wt, 0) !important; }
-  .step { opacity: 0; transition: opacity 700ms ease; }
-  .step.vis { opacity: 1; transition-duration: 300ms; }
+  /* earlier frames are never painted except while their row plays */
+  .step { opacity: 0; visibility: hidden; transition: opacity 700ms ease, visibility 0s linear 700ms; }
+  .step.vis { opacity: 1; visibility: visible; transition: opacity 300ms ease, visibility 0s; }
+  .rm .step { display: none; }
   /* the result waits at 60% until the row reaches the middle of the screen */
   .js:not(.rm) .row:not(.on) .screen { opacity: .6; }
 
@@ -273,7 +275,7 @@
       </g>
     </svg>
           <ol>
-    <li class="row" id="row-01">
+    <li class="row on" id="row-01">
       <div class="idx" aria-hidden="true"><span class="num">01</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
       <h3 class="before"><span class="sr">01. </span>A bookkeeping subscription and a Sunday.</h3>
       <figure class="frame">
@@ -288,7 +290,7 @@
       <div class="idx" aria-hidden="true"><span class="num">02</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
       <h3 class="before"><span class="sr">02. </span>You, and twelve tabs.</h3>
       <figure class="frame">
-        <div class="screen"><img class="rest" style="--iw:172.41%;--il:-38.79%;--dt:-19.83%;--pt:-16.52%;--wt:-24.78%" data-src="shots/row02-3.webp" width="2560" height="1600" decoding="async" alt="Four agent tabs open, the proposal writer replying with its draft and what it needs."><noscript><img class="rest" style="--iw:172.41%;--il:-38.79%;--dt:-19.83%;--pt:-16.52%;--wt:-24.78%" src="shots/row02-3.webp" width="2560" height="1600" loading="lazy" alt="Four agent tabs open, the proposal writer replying with its draft and what it needs."></noscript><img class="step" style="--iw:178.57%;--il:-42.86%;--dt:-28.57%;--pt:-23.81%;--wt:-35.71%" data-src="shots/row02-1.webp" width="2560" height="1600" decoding="async" alt="One sentence describing the project, and the crew of agents proposed for it."><img class="step" style="--iw:196.08%;--il:-48.04%;--dt:-10.78%;--pt:-8.99%;--wt:-13.48%" data-src="shots/row02-2.webp" width="2560" height="1600" decoding="async" alt="The App&#x27;s Agents can handle picker, listing the crew&#x27;s three tasks to dispatch."></div>
+        <div class="screen"><img class="rest" style="--iw:172.41%;--il:-38.79%;--dt:-19.83%;--pt:-16.52%;--wt:-24.78%" data-src="shots/row02-3.webp" width="2560" height="1600" alt="Four agent tabs open, the proposal writer replying with its draft and what it needs."><noscript><img class="rest" style="--iw:172.41%;--il:-38.79%;--dt:-19.83%;--pt:-16.52%;--wt:-24.78%" src="shots/row02-3.webp" width="2560" height="1600" loading="lazy" alt="Four agent tabs open, the proposal writer replying with its draft and what it needs."></noscript><img class="step" style="--iw:178.57%;--il:-42.86%;--dt:-28.57%;--pt:-23.81%;--wt:-35.71%" data-src="shots/row02-1.webp" width="2560" height="1600" decoding="async" alt="One sentence describing the project, and the crew of agents proposed for it."><img class="step" style="--iw:196.08%;--il:-48.04%;--dt:-10.78%;--pt:-8.99%;--wt:-13.48%" data-src="shots/row02-2.webp" width="2560" height="1600" decoding="async" alt="The App&#x27;s Agents can handle picker, listing the crew&#x27;s three tasks to dispatch."></div>
       </figure>
       <div class="foot">
         <p class="line">Describe the project. Approve the crew. They get to work.</p>
@@ -299,7 +301,7 @@
       <div class="idx" aria-hidden="true"><span class="num">03</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
       <h3 class="before"><span class="sr">03. </span>The work waits for the morning.</h3>
       <figure class="frame">
-        <div class="screen"><img class="rest" style="--iw:178.57%;--il:-41.07%;--dt:-17.86%;--pt:-14.88%;--wt:-22.32%" data-src="shots/row03-2.webp" width="2560" height="1600" decoding="async" alt="The morning plan, written with what moved overnight."><noscript><img class="rest" style="--iw:178.57%;--il:-41.07%;--dt:-17.86%;--pt:-14.88%;--wt:-22.32%" src="shots/row03-2.webp" width="2560" height="1600" loading="lazy" alt="The morning plan, written with what moved overnight."></noscript><img class="step" style="--iw:178.57%;--il:-41.07%;--dt:-17.86%;--pt:-14.88%;--wt:-22.32%" data-src="shots/row03-1.webp" width="2560" height="1600" decoding="async" alt="The night’s log of what the team did while you slept."></div>
+        <div class="screen"><img class="rest" style="--iw:178.57%;--il:-41.07%;--dt:-17.86%;--pt:-14.88%;--wt:-22.32%" data-src="shots/row03-2.webp" width="2560" height="1600" alt="The morning plan, written with what moved overnight."><noscript><img class="rest" style="--iw:178.57%;--il:-41.07%;--dt:-17.86%;--pt:-14.88%;--wt:-22.32%" src="shots/row03-2.webp" width="2560" height="1600" loading="lazy" alt="The morning plan, written with what moved overnight."></noscript><img class="step" style="--iw:178.57%;--il:-41.07%;--dt:-17.86%;--pt:-14.88%;--wt:-22.32%" data-src="shots/row03-1.webp" width="2560" height="1600" decoding="async" alt="The night’s log of what the team did while you slept."></div>
       </figure>
       <div class="foot">
         <p class="line">A second machine runs your team all night. The plan already knows what moved.</p>
@@ -310,7 +312,7 @@
       <div class="idx" aria-hidden="true"><span class="num">04</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
       <h3 class="before"><span class="sr">04. </span>A site builder, monthly.</h3>
       <figure class="frame">
-        <div class="screen"><img class="rest" style="--iw:172.41%;--il:-39.66%;--dt:-17.24%;--pt:-14.37%;--wt:-21.55%" data-src="shots/row04-2.webp" width="2560" height="1600" decoding="async" alt="The published page with the change live."><noscript><img class="rest" style="--iw:172.41%;--il:-39.66%;--dt:-17.24%;--pt:-14.37%;--wt:-21.55%" src="shots/row04-2.webp" width="2560" height="1600" loading="lazy" alt="The published page with the change live."></noscript><img class="step" style="--iw:181.82%;--il:-46.36%;--dt:-95.45%;--pt:-79.55%;--wt:-119.32%" data-src="shots/row04-1.webp" width="2560" height="1600" decoding="async" alt="The message to the agent asking for a change to the site."></div>
+        <div class="screen"><img class="rest" style="--iw:172.41%;--il:-39.66%;--dt:-17.24%;--pt:-14.37%;--wt:-21.55%" data-src="shots/row04-2.webp" width="2560" height="1600" alt="The published page with the change live."><noscript><img class="rest" style="--iw:172.41%;--il:-39.66%;--dt:-17.24%;--pt:-14.37%;--wt:-21.55%" src="shots/row04-2.webp" width="2560" height="1600" loading="lazy" alt="The published page with the change live."></noscript><img class="step" style="--iw:181.82%;--il:-46.36%;--dt:-95.45%;--pt:-79.55%;--wt:-119.32%" data-src="shots/row04-1.webp" width="2560" height="1600" decoding="async" alt="The message to the agent asking for a change to the site."></div>
       </figure>
       <div class="foot">
         <p class="line">A site in your own files. An agent edits and publishes it when you tell it.</p>
@@ -321,7 +323,7 @@
       <div class="idx" aria-hidden="true"><span class="num">05</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
       <h3 class="before"><span class="sr">05. </span>A language app, monthly.</h3>
       <figure class="frame">
-        <div class="screen"><img class="rest" style="--iw:185.19%;--il:-45.37%;--dt:-31.48%;--pt:-26.23%;--wt:-39.35%" data-src="shots/row05-2.webp" width="2560" height="1600" decoding="async" alt="Today’s lesson, built on yesterday’s."><noscript><img class="rest" style="--iw:185.19%;--il:-45.37%;--dt:-31.48%;--pt:-26.23%;--wt:-39.35%" src="shots/row05-2.webp" width="2560" height="1600" loading="lazy" alt="Today’s lesson, built on yesterday’s."></noscript><img class="step" style="--iw:185.19%;--il:-45.37%;--dt:-31.48%;--pt:-26.23%;--wt:-39.35%" data-src="shots/row05-1.webp" width="2560" height="1600" decoding="async" alt="Yesterday’s language lesson, open in the App."></div>
+        <div class="screen"><img class="rest" style="--iw:185.19%;--il:-45.37%;--dt:-31.48%;--pt:-26.23%;--wt:-39.35%" data-src="shots/row05-2.webp" width="2560" height="1600" alt="Today’s lesson, built on yesterday’s."><noscript><img class="rest" style="--iw:185.19%;--il:-45.37%;--dt:-31.48%;--pt:-26.23%;--wt:-39.35%" src="shots/row05-2.webp" width="2560" height="1600" loading="lazy" alt="Today’s lesson, built on yesterday’s."></noscript><img class="step" style="--iw:185.19%;--il:-45.37%;--dt:-31.48%;--pt:-26.23%;--wt:-39.35%" data-src="shots/row05-1.webp" width="2560" height="1600" decoding="async" alt="Yesterday’s language lesson, open in the App."></div>
       </figure>
       <div class="foot">
         <p class="line">One agent per language, lessons in your files, the voices already on your machine.</p>
@@ -332,7 +334,7 @@
       <div class="idx" aria-hidden="true"><span class="num">06</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
       <h3 class="before"><span class="sr">06. </span>Thirty bookmarks and a summary app.</h3>
       <figure class="frame">
-        <div class="screen"><img class="rest" style="--iw:178.57%;--il:-43.75%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" data-src="shots/row06-2.webp" width="2560" height="1600" decoding="async" alt="The atlas the agent built of that chapter."><noscript><img class="rest" style="--iw:178.57%;--il:-43.75%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" src="shots/row06-2.webp" width="2560" height="1600" loading="lazy" alt="The atlas the agent built of that chapter."></noscript><img class="step" style="--iw:178.57%;--il:-43.75%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" data-src="shots/row06-1.webp" width="2560" height="1600" decoding="async" alt="A book chapter open in the App."></div>
+        <div class="screen"><img class="rest" style="--iw:178.57%;--il:-43.75%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" data-src="shots/row06-2.webp" width="2560" height="1600" alt="The atlas the agent built of that chapter."><noscript><img class="rest" style="--iw:178.57%;--il:-43.75%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" src="shots/row06-2.webp" width="2560" height="1600" loading="lazy" alt="The atlas the agent built of that chapter."></noscript><img class="step" style="--iw:178.57%;--il:-43.75%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" data-src="shots/row06-1.webp" width="2560" height="1600" decoding="async" alt="A book chapter open in the App."></div>
       </figure>
       <div class="foot">
         <p class="line">An agent reads the chapter live, builds your atlas of it, and tomorrow’s plan carries the next one.</p>
@@ -343,7 +345,7 @@
       <div class="idx" aria-hidden="true"><span class="num">07</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
       <h3 class="before"><span class="sr">07. </span>Sixty essays, one weekend.</h3>
       <figure class="frame">
-        <div class="screen"><img class="rest" style="--iw:178.57%;--il:-42.86%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" data-src="shots/row07-2.webp" width="2560" height="1600" decoding="async" alt="Coaching comments on an essay, with the grade left blank for the teacher."><noscript><img class="rest" style="--iw:178.57%;--il:-42.86%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" src="shots/row07-2.webp" width="2560" height="1600" loading="lazy" alt="Coaching comments on an essay, with the grade left blank for the teacher."></noscript><img class="step" style="--iw:178.57%;--il:-42.86%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" data-src="shots/row07-1.webp" width="2560" height="1600" decoding="async" alt="The grading rubric open in the App."></div>
+        <div class="screen"><img class="rest" style="--iw:178.57%;--il:-42.86%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" data-src="shots/row07-2.webp" width="2560" height="1600" alt="Coaching comments on an essay, with the grade left blank for the teacher."><noscript><img class="rest" style="--iw:178.57%;--il:-42.86%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" src="shots/row07-2.webp" width="2560" height="1600" loading="lazy" alt="Coaching comments on an essay, with the grade left blank for the teacher."></noscript><img class="step" style="--iw:178.57%;--il:-42.86%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" data-src="shots/row07-1.webp" width="2560" height="1600" decoding="async" alt="The grading rubric open in the App."></div>
       </figure>
       <div class="foot">
         <p class="line">An agent reads the rubric and the essay, writes comments that coach, and you calibrate the grade.</p>
@@ -354,7 +356,7 @@
       <div class="idx" aria-hidden="true"><span class="num">08</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
       <h3 class="before"><span class="sr">08. </span>A tutoring platform, per seat.</h3>
       <figure class="frame">
-        <div class="screen"><img class="rest" style="--iw:178.57%;--il:-42.86%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" data-src="shots/row08-2.webp" width="2560" height="1600" decoding="async" alt="The second child’s learning plan, in the same files."><noscript><img class="rest" style="--iw:178.57%;--il:-42.86%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" src="shots/row08-2.webp" width="2560" height="1600" loading="lazy" alt="The second child’s learning plan, in the same files."></noscript><img class="step" style="--iw:178.57%;--il:-42.86%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" data-src="shots/row08-1.webp" width="2560" height="1600" decoding="async" alt="The first child’s learning plan, in the family’s files."></div>
+        <div class="screen"><img class="rest" style="--iw:178.57%;--il:-42.86%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" data-src="shots/row08-2.webp" width="2560" height="1600" alt="The second child’s learning plan, in the same files."><noscript><img class="rest" style="--iw:178.57%;--il:-42.86%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" src="shots/row08-2.webp" width="2560" height="1600" loading="lazy" alt="The second child’s learning plan, in the same files."></noscript><img class="step" style="--iw:178.57%;--il:-42.86%;--dt:-30.36%;--pt:-25.30%;--wt:-37.95%" data-src="shots/row08-1.webp" width="2560" height="1600" decoding="async" alt="The first child’s learning plan, in the family’s files."></div>
       </figure>
       <div class="foot">
         <p class="line">A tutor agent holds each plan, progress compounds, and nothing leaves the house without you.</p>
@@ -365,7 +367,7 @@
       <div class="idx" aria-hidden="true"><span class="num">09</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
       <h3 class="before"><span class="sr">09. </span>A scheduling tool and a ghostwriter.</h3>
       <figure class="frame">
-        <div class="screen"><img class="rest" style="--iw:185.19%;--il:-44.44%;--dt:-31.48%;--pt:-26.23%;--wt:-39.35%" data-src="shots/row09-2.webp" width="2560" height="1600" decoding="async" alt="The post drafted from that week, ready to go out."><noscript><img class="rest" style="--iw:185.19%;--il:-44.44%;--dt:-31.48%;--pt:-26.23%;--wt:-39.35%" src="shots/row09-2.webp" width="2560" height="1600" loading="lazy" alt="The post drafted from that week, ready to go out."></noscript><img class="step" style="--iw:200.00%;--il:-48.00%;--dt:-34.00%;--pt:-28.33%;--wt:-42.50%" data-src="shots/row09-1.webp" width="2560" height="1600" decoding="async" alt="The week’s receipts: what was done, gathered in one file."></div>
+        <div class="screen"><img class="rest" style="--iw:185.19%;--il:-44.44%;--dt:-31.48%;--pt:-26.23%;--wt:-39.35%" data-src="shots/row09-2.webp" width="2560" height="1600" alt="The post drafted from that week, ready to go out."><noscript><img class="rest" style="--iw:185.19%;--il:-44.44%;--dt:-31.48%;--pt:-26.23%;--wt:-39.35%" src="shots/row09-2.webp" width="2560" height="1600" loading="lazy" alt="The post drafted from that week, ready to go out."></noscript><img class="step" style="--iw:200.00%;--il:-48.00%;--dt:-34.00%;--pt:-28.33%;--wt:-42.50%" data-src="shots/row09-1.webp" width="2560" height="1600" decoding="async" alt="The week’s receipts: what was done, gathered in one file."></div>
       </figure>
       <div class="foot">
         <p class="line">Drafted from your week, checked against your own writing, posted through your accounts with your keys.</p>
@@ -376,7 +378,7 @@
       <div class="idx" aria-hidden="true"><span class="num">10</span><svg class="tick" viewBox="0 0 14 12" width="14" height="12"><path d="M1.5 6.5 L5.2 10 L12.5 1.8"/></svg></div>
       <h3 class="before"><span class="sr">10. </span>“Is it safe?”</h3>
       <figure class="frame">
-        <div class="screen"><img class="rest" style="--iw:172.41%;--il:-39.66%;--dt:-13.79%;--pt:-11.49%;--wt:-17.24%" data-src="shots/row10-2.webp" width="2560" height="1600" decoding="async" alt="A drafted email open in the App, unsent, waiting for you to send it."><noscript><img class="rest" style="--iw:172.41%;--il:-39.66%;--dt:-13.79%;--pt:-11.49%;--wt:-17.24%" src="shots/row10-2.webp" width="2560" height="1600" loading="lazy" alt="A drafted email open in the App, unsent, waiting for you to send it."></noscript><img class="step" style="--iw:172.41%;--il:-39.66%;--dt:-17.24%;--pt:-14.37%;--wt:-21.55%" data-src="shots/row10-1.webp" width="2560" height="1600" decoding="async" alt="The rules file that says what the agents may do alone, draft, or ask about."></div>
+        <div class="screen"><img class="rest" style="--iw:172.41%;--il:-39.66%;--dt:-13.79%;--pt:-11.49%;--wt:-17.24%" data-src="shots/row10-2.webp" width="2560" height="1600" alt="A drafted email open in the App, unsent, waiting for you to send it."><noscript><img class="rest" style="--iw:172.41%;--il:-39.66%;--dt:-13.79%;--pt:-11.49%;--wt:-17.24%" src="shots/row10-2.webp" width="2560" height="1600" loading="lazy" alt="A drafted email open in the App, unsent, waiting for you to send it."></noscript><img class="step" style="--iw:172.41%;--il:-39.66%;--dt:-17.24%;--pt:-14.37%;--wt:-21.55%" data-src="shots/row10-1.webp" width="2560" height="1600" decoding="async" alt="The rules file that says what the agents may do alone, draft, or ask about."></div>
       </figure>
       <div class="foot">
         <p class="line">Nothing connects until you decide. Keys never live in your vault. It drafts. You send.</p>
@@ -521,13 +523,16 @@
     chain = chain.then(function () { return walkTo(row); }).then(function () { row.classList.add('ticked'); });
   }
 
-  /* the row turns on: full strength, the sequence plays once, the ant ticks its index */
-  function turnOn(row) {
-    if (row.classList.contains('on')) return;
+  /* the row turns on: full strength, the ant ticks its index, and (when it reached the middle) the sequence plays once */
+  function turnOn(row, andPlay) {
     load(row, 'rest');
     row.classList.add('on');
-    tick(row);
-    play(row);
+    if (!row._ticked) { row._ticked = true; tick(row); }
+    if (andPlay && !row._played) { row._played = true; play(row); }
+  }
+  function prefetch(row) {
+    if (REDUCE) return;
+    Array.prototype.forEach.call(row.querySelectorAll('img.step[data-src]'), function (i) { (new Image()).src = i.getAttribute('data-src'); });
   }
 
   (function () { var p = idxPoint(rows[0]); jump({ x: p.x, y: p.y - 40 }); })();
@@ -539,35 +544,42 @@
     });
   });
 
-  if (!('IntersectionObserver' in window)) { rows.forEach(turnOn); return; }
+  if (!('IntersectionObserver' in window)) { rows.forEach(function (r) { turnOn(r, false); }); return; }
 
-  // the result frame loads when the row is near; the first frame only when it is nearer still
+  // the result frame loads when the row is near; its earlier frames are only fetched into the cache,
+  // and reach the page when the row plays
   var nearResult = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { load(e.target, 'rest'); nearResult.unobserve(e.target); } });
   }, { rootMargin: '0px 0px 60% 0px' });
   var nearFirst = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { if (!REDUCE) load(e.target, 'step'); nearFirst.unobserve(e.target); } });
+    es.forEach(function (e) { if (e.isIntersecting) { prefetch(e.target); nearFirst.unobserve(e.target); } });
   }, { rootMargin: '0px 0px 15% 0px' });
-  rows.forEach(function (r, i) { if (i > 0) { nearResult.observe(r); nearFirst.observe(r); } });
-  // a row turns on once its screen reaches the middle of the window (a fast flick past it counts too);
+  rows.forEach(function (r, i) { if (i > 0) nearResult.observe(r); nearFirst.observe(r); });
+  // once the first screen has painted, the remaining result frames load quietly, so every row shows its
+  // result even to a reader (or a capture) that has not scrolled; earlier frames still wait for their row
+  window.addEventListener('load', function () {
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 300); };
+    idle(function () { rows.forEach(function (r) { load(r, 'rest').forEach(function (i) { if (i.decode) i.decode().catch(function () {}); }); }); });
+  });
+  // a row turns on when the reader scrolls its screen to the middle of the window (a fast flick past it
+  // counts too); nothing turns on without a scroll, so a tall window or a full-page capture shows results only;
   // scrolling back does not turn it off
-  var pending = rows.slice(1), ticking = false;
+  var pending = rows.slice(), ticking = false;
   function check() {
     ticking = false;
     var mid = window.innerHeight / 2;
     pending = pending.filter(function (r) {
-      if (r.querySelector('.screen').getBoundingClientRect().top <= mid) { turnOn(r); return false; }
+      if (r.querySelector('.screen').getBoundingClientRect().top <= mid) { turnOn(r, true); return false; }
       return true;
     });
     if (!pending.length) window.removeEventListener('scroll', onScroll);
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
   window.addEventListener('scroll', onScroll, { passive: true });
-  check();
 
-  // row 01 sits on the first screen: it turns on by itself, shortly after the page appears
-  window.addEventListener('load', function () { if (!REDUCE) load(rows[0], 'step'); });
-  setTimeout(function () { turnOn(rows[0]); }, REDUCE ? 0 : 700);
+  // row 01 is on the first screen at full strength from the first paint; the ant ticks it shortly after,
+  // and its sequence plays when the reader scrolls it to the middle
+  setTimeout(function () { turnOn(rows[0], false); }, REDUCE ? 0 : 700);
 
   var rz;
   window.addEventListener('resize', function () {
