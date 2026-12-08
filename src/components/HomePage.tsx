@@ -256,7 +256,7 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
                 chip row is gone. */}
             <div className="hero-cta" style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "stretch" }}>
               {/* The primary button is the App download, platform-aware. Wrapped so the Windows
-                  "unsigned" note DownloadPill renders sits under the button, not as a row item. */}
+                  first-run warning note DownloadPill renders sits under the button, not as a row item. */}
               <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
                 <DownloadPill copy={c.downloads} label={c.hero.ctaPrimary} className="btn-primary" />
               </div>

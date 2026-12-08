@@ -18,7 +18,7 @@ import { COPY, DOWNLOAD, FINE } from "@/data/hill";
 
 const DL = CONTENT.en.downloads;
 /* /download's own words for the Windows note (marketing, 8 Dec); content.ts's stay with /tour. */
-const WIN = { ...DL, unsignedHint: DOWNLOAD.windows.hint, soonTitle: DOWNLOAD.windows.title, soonBody: DOWNLOAD.windows.body, soonClose: DOWNLOAD.windows.close };
+const WIN = { ...DL, windowsHint: DOWNLOAD.windows.hint, soonTitle: DOWNLOAD.windows.title, soonBody: DOWNLOAD.windows.body, soonClose: DOWNLOAD.windows.close };
 
 export function Fine() {
   return (
@@ -110,7 +110,7 @@ export function DownloadButton() {
       )}
       {desk && p === "windows" && (
         <p className="d-other d-desk">
-          <button type="button" className="h-note" onClick={() => setOpen(true)}>{WIN.unsignedHint}</button>
+          <button type="button" className="h-note" onClick={() => setOpen(true)}>{WIN.windowsHint}</button>
         </p>
       )}
       {open && <SoonModal copy={WIN} onClose={() => setOpen(false)} />}
