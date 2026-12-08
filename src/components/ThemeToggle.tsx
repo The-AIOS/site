@@ -1,10 +1,11 @@
-/* ThemeToggle — sun/moon button. Renders a stable icon until mounted to avoid
-   a hydration mismatch (server always renders the dark-default sun). */
+/* ThemeToggle — sun/moon button. Both icons are rendered and CSS shows the one for the theme on
+   <html>, so the icon is right from first paint whatever the inline script chose (the server
+   cannot know it). A click stores the visitor's choice, which then wins over their system's. */
 
 "use client";
 
 import { useEffect, useState } from "react";
-import { getTheme, setTheme, type Theme } from "./theme";
+import { followSystemTheme, getTheme, setTheme, type Theme } from "./theme";
 
 const SunIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -26,24 +27,24 @@ export function ThemeToggle() {
   useEffect(() => {
     setMounted(true);
     setLocal(getTheme());
+    return followSystemTheme(() => setLocal(getTheme()));
   }, []);
 
   const next: Theme = theme === "dark" ? "light" : "dark";
-  // Before mount, show the dark-default icon (sun → "switch to light").
-  const showMoon = mounted && theme === "light";
 
   return (
     <button
       type="button"
       className="icon-btn"
-      aria-label={`Switch to ${next} theme`}
-      title={`Switch to ${next} theme`}
+      aria-label={mounted ? `Switch to ${next} theme` : "Switch theme"}
+      title={mounted ? `Switch to ${next} theme` : "Switch theme"}
       onClick={() => {
         setTheme(next);
         setLocal(next);
       }}
     >
-      {showMoon ? <MoonIcon /> : <SunIcon />}
+      <span className="theme-ic-sun"><SunIcon /></span>
+      <span className="theme-ic-moon"><MoonIcon /></span>
     </button>
   );
 }
