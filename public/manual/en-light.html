@@ -304,7 +304,7 @@ table.cadence td:first-child { color: var(--ink); font-weight: 600; white-space:
 
 
   <div class="page-footer">
-    <span style="white-space:nowrap; margin-right:16px;">framework v0.8.23 · AIOS App 0.18.2 · AIOS Glass 0.5.20</span>
+    <span style="white-space:nowrap; margin-right:16px;">framework v0.8.24 · AIOS App 0.18.3 · AIOS Glass 0.5.21</span>
     <span style="text-align:right;">21 sections — from first principles to the one-page map</span>
   </div>
 </div>
@@ -702,12 +702,12 @@ table.cadence td:first-child { color: var(--ink); font-weight: 600; white-space:
   <div class="section-label"><span class="num">06</span><span class="eyebrow">The toolbox</span></div>
   <h2 class="display-lg" style="margin-bottom:16px;">Describe what you need. <span class="accent">The system matches.</span></h2>
 
-  <p class="body-text" style="margin-bottom:16px;">You don't memorize commands or file paths. Everything below is available the moment setup finishes — say what you want and your session picks the right tool. Three words carry the whole model: <strong>a session is where, a skill is how, an agent is who.</strong> <span style="color:var(--ink-subtle);">(Counts as of v0.8.23; they grow every release.)</span></p>
+  <p class="body-text" style="margin-bottom:16px;">You don't memorize commands or file paths. Everything below is available the moment setup finishes — say what you want and your session picks the right tool. Three words carry the whole model: <strong>a session is where, a skill is how, an agent is who.</strong> <span style="color:var(--ink-subtle);">(Counts as of v0.8.24; they grow every release.)</span></p>
   
   <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px; margin-bottom:16px;">
     <div class="stat"><div class="n">26</div><div class="l">Commands</div></div>
-    <div class="stat"><div class="n">40</div><div class="l">Agents · 7 bundles</div></div>
-    <div class="stat"><div class="n">60</div><div class="l">Bundled skills</div></div>
+    <div class="stat"><div class="n">41</div><div class="l">Agents · 7 bundles</div></div>
+    <div class="stat"><div class="n">61</div><div class="l">Bundled skills</div></div>
     <div class="stat"><div class="n">10</div><div class="l">Bundled MCPs</div></div>
   </div>
 
@@ -726,7 +726,7 @@ table.cadence td:first-child { color: var(--ink); font-weight: 600; white-space:
   <div class="eyebrow" style="margin-bottom:10px;">Deep dives — the rest of this manual</div>
   <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 16px;">
     <div style="padding:5px 0; border-bottom:1px solid var(--hairline);"><span class="mono" style="font-size:8pt; color:var(--accent);">07</span> <span class="body-text" style="font-size:8.5pt;"><strong>Skills</strong> — capabilities that load themselves</span></div>
-    <div style="padding:5px 0; border-bottom:1px solid var(--hairline);"><span class="mono" style="font-size:8pt; color:var(--accent);">08</span> <span class="body-text" style="font-size:8.5pt;"><strong>The Fleet</strong> — 40 co-workers in 7 bundles</span></div>
+    <div style="padding:5px 0; border-bottom:1px solid var(--hairline);"><span class="mono" style="font-size:8pt; color:var(--accent);">08</span> <span class="body-text" style="font-size:8.5pt;"><strong>The Fleet</strong> — 41 co-workers in 7 bundles</span></div>
     <div style="padding:5px 0; border-bottom:1px solid var(--hairline);"><span class="mono" style="font-size:8pt; color:var(--accent);">09</span> <span class="body-text" style="font-size:8.5pt;"><strong>Connectors</strong> — 10 MCPs + the hooks</span></div>
     <div style="padding:5px 0; border-bottom:1px solid var(--hairline);"><span class="mono" style="font-size:8pt; color:var(--accent);">10</span> <span class="body-text" style="font-size:8.5pt;"><strong>The AIOS App</strong> — the desktop front door</span></div>
     <div style="padding:5px 0; border-bottom:1px solid var(--hairline);"><span class="mono" style="font-size:8pt; color:var(--accent);">11</span> <span class="body-text" style="font-size:8.5pt;"><strong>AIOS Glass</strong> — the same front door, in your editor</span></div>
@@ -866,7 +866,7 @@ table.cadence td:first-child { color: var(--ink); font-weight: 600; white-space:
     <div class="card" style="padding:11px 13px;">
       <div class="card-eyebrow">Finance &amp; legal</div>
       <p style="margin-bottom:5px;">Bookkeeping to contract review — a back office that never queues.</p>
-      <p class="mono" style="font-size:7pt; color:var(--ink-subtle); line-height:1.65;">accountant · lawyer · compliance-checker · invoice-tracker</p>
+      <p class="mono" style="font-size:7pt; color:var(--ink-subtle); line-height:1.65;">accountant · lawyer · compliance-checker · invoice-tracker · financial-modeler</p>
     </div>
     <div class="card" style="padding:11px 13px;">
       <div class="card-eyebrow">Engineering</div>
@@ -1572,15 +1572,15 @@ table.cadence td:first-child { color: var(--ink); font-weight: 600; white-space:
   <div style="display:flex; flex-direction:column; margin-bottom:18px;">
     <div style="display:grid; grid-template-columns:38mm 1fr; gap:14px; padding:8px 0; border-bottom:1px solid var(--hairline);">
       <span style="font-size:9pt; font-weight:600; color:var(--ink);">1 · Network isolation</span>
-      <span class="body-text" style="font-size:8.75pt;">OS-level firewall on the mini — no inbound except SSH from the main; no lateral movement to other devices on your Wi-Fi.</span>
+      <span class="body-text" style="font-size:8.75pt;">OS-level firewall on the mini — nothing gets in but SSH and Screen Sharing, from the main and your own Tailscale devices; the mini reaches nothing on your Wi-Fi or tailnet.</span>
     </div>
     <div style="display:grid; grid-template-columns:38mm 1fr; gap:14px; padding:8px 0; border-bottom:1px solid var(--hairline);">
       <span style="font-size:9pt; font-weight:600; color:var(--ink);">2 · Ecosystem lockdown</span>
-      <span class="body-text" style="font-size:8.75pt;">Handoff, AirDrop, Bonjour, Bluetooth, file/screen sharing — all off. The agent host is invisible to the Apple ecosystem.</span>
+      <span class="body-text" style="font-size:8.75pt;">Handoff, AirDrop, Bonjour, Bluetooth, file sharing — all off; Screen Sharing stays on for your own machines. The agent host is invisible to the Apple ecosystem.</span>
     </div>
     <div style="display:grid; grid-template-columns:38mm 1fr; gap:14px; padding:8px 0; border-bottom:1px solid var(--hairline);">
       <span style="font-size:9pt; font-weight:600; color:var(--ink);">3 · SSH hardening</span>
-      <span class="body-text" style="font-size:8.75pt;">Key-based auth only, no forwarding or tunneling, connection limits — one narrow door, from one authorized machine.</span>
+      <span class="body-text" style="font-size:8.75pt;">Key-based auth only, no forwarding or tunneling, connection limits — one narrow door, for your own machines only.</span>
     </div>
     <div style="display:grid; grid-template-columns:38mm 1fr; gap:14px; padding:8px 0; border-bottom:1px solid var(--hairline);">
       <span style="font-size:9pt; font-weight:600; color:var(--ink);">4 · Permission gates</span>
