@@ -3,8 +3,7 @@
    Colours are the site's theme variables (dark by default, light with data-theme="light"). */
 
 .hill, .h-bar {
-  --coral: #ff5d4d;
-  --coral-ink: #0c0c0d; /* text on coral, in both themes: 7:1 */
+  --coral: #ff5d4d;     /* marks, ticks, dashed borders */
 }
 .hill {
   --gut: 80px;
@@ -70,13 +69,13 @@ html[data-theme="light"] .hill {
 .h-cta { margin-top: 34px; }
 .h-btn {
   display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 26px; border-radius: 8px; border: 0;
-  background: var(--coral); color: var(--coral-ink); font: 700 17px/1 var(--font-body); letter-spacing: -.01em; text-decoration: none;
+  background: var(--color-primary-fill); color: var(--color-on-primary); font: 700 17px/1 var(--font-body); letter-spacing: -.01em; text-decoration: none;
   transition: transform .15s ease;
 }
-.h-btn:hover { transform: translateY(-1px); color: var(--coral-ink); }
+.h-btn:hover { transform: translateY(-1px); color: var(--color-on-primary); }
 .hill-phone .hill-phone .h-note { background: none; border: 0; padding: 0; font: inherit; color: var(--color-ink-muted); text-decoration: underline; text-align: left; }
 .h-dev { margin: 18px 0 0; font: 500 14px/1.5 var(--font-body); color: var(--color-ink-muted); }
-.h-dev a { color: var(--color-ink-muted); text-underline-offset: 3px; }
+.h-dev a { color: var(--color-ink-muted); text-decoration: underline; text-underline-offset: 3px; }
 .h-fine { list-style: none; margin: 16px 0 0; padding: 0; font: 500 14px/1.6 var(--font-body); color: var(--color-ink-muted); }
 
 /* the surface */
@@ -148,7 +147,7 @@ html[data-theme="light"] .hill {
 .hill-js .g-card:not(.on) .g-screen { opacity: .6; }
 .g-line { margin: 18px 0 0; font: 500 18px/1.45 var(--font-body); letter-spacing: -.005em; color: var(--color-ink); text-wrap: pretty; }
 .g-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.g-chip { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 999px; font: 600 12px/1 var(--font-mono); white-space: nowrap; background: var(--coral); color: var(--coral-ink); border: 1px solid var(--coral); }
+.g-chip { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 999px; font: 600 12px/1 var(--font-mono); white-space: nowrap; background: var(--color-primary-fill); color: var(--color-on-primary); border: 1px solid var(--color-primary-fill); }
 .g-chip.later { background: transparent; color: var(--color-accent-text); border-style: dashed; }
 .g-floor { position: relative; height: 44px; margin: 26px var(--gut) 0; }
 .g-floor::after { content: ""; position: absolute; left: 0; right: 0; top: 32px; height: 1px; background: var(--color-ink); opacity: .3; }
