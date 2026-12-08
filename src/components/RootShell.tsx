@@ -26,7 +26,7 @@ export function RootShell({ lang, children }: { lang: string; children: React.Re
      * This is NOT the same situation as the lang bug fixed earlier, and the
      * difference is the whole justification: there, the SERVER value was wrong and
      * the fix was to render the right one. Here the CLIENT value is authoritative
-     * by design — only the browser knows the visitor's stored theme, and it has to
+     * by design — only the browser knows the visitor's theme (stored or system), and it has to
      * win before first paint or the page flashes the wrong palette. There is
      * nothing to correct at the source, so suppressing is the actual fix rather
      * than a cover-up. Scoped to this element, one level deep: it does not hide
@@ -36,13 +36,11 @@ export function RootShell({ lang, children }: { lang: string; children: React.Re
      * theme flash on every load, or a console error on every load. */
     <html lang={lang} suppressHydrationWarning>
       <head>
-        {/* No-flash theme: dark is the default; apply stored 'light' before paint. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}",
-          }}
-        />
+        {/* No-flash theme, before paint: the visitor's own choice from the header switch if they
+            made one; otherwise their system's (prefers-color-scheme); light when it states none,
+            because most visitors are not technical and a dark page overwhelms them (the
+            maintainer, 8 Dec 2026). Without scripts the page stays on the CSS default, dark. */}
+        <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='light')d.setAttribute('data-theme','light')})()" }} />
         {/* AI agents reading this page on a user's behalf: see /llms.txt for structured framework info */}
         <link
           rel="preconnect"

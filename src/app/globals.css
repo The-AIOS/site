@@ -41,11 +41,12 @@
 }
 
 /* ============================================================
-   Theming — dark is the default (the signature brand); `data-theme="light"`
-   on <html> flips the surface/ink tokens to the print-manual palette. Every
-   component (and the deck SVGs) reads these vars, so the whole site + graphics
-   re-theme together. A no-flash inline script in layout.tsx applies the stored
-   theme before paint.
+   Theming — these tokens are dark; `data-theme="light"` on <html> flips the
+   surface/ink tokens to the print-manual palette. Every component (and the deck
+   SVGs) reads these vars, so the whole site + graphics re-theme together. Which
+   one a visitor sees: their header choice, else their system's, else light; the
+   no-flash inline script in RootShell sets it before paint (see theme.ts).
+   Without scripts the page stays on these dark tokens.
    ============================================================ */
 :root {
   color-scheme: dark;
@@ -623,6 +624,9 @@ img, svg { max-width: 100%; height: auto; }
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
+.icon-btn .theme-ic-sun { display: inline-flex; }
+.icon-btn .theme-ic-moon, html[data-theme="light"] .icon-btn .theme-ic-sun { display: none; }
+html[data-theme="light"] .icon-btn .theme-ic-moon { display: inline-flex; }
 .icon-btn:hover { border-color: var(--color-accent); color: var(--color-accent-text); }
 
 /* ---------- Subtle background gradient for visual interest without image ---------- */
