@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The AIOS</title>
+<title>The AIOS · One chat is one ant.</title>
 <meta name="description" content="One chat is one ant. It forgets when the conversation ends. A colony remembers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,10 +73,10 @@ h1,h2{margin:0;font-weight:800;color:var(--ink);font-size:clamp(56px,4.6vw,72px)
 /* the surface */
 .l-surface{padding-top:36px;padding-bottom:120px}
 .mark-top{width:150px;height:auto}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) min(600px,46%);grid-template-areas:"txt txt" "cta win";column-gap:60px;margin-top:84px}
-.hero .txt{grid-area:txt;max-width:900px}
-.hero .cta{grid-area:cta;margin-top:36px;align-self:start}
-.hero .chamber{grid-area:win;margin-top:120px}
+.hero{display:grid;grid-template-columns:minmax(0,min(640px,50%)) minmax(0,1fr);grid-template-areas:"txt win" "cta win";grid-template-rows:auto 1fr;column-gap:60px;margin-top:56px}
+.hero .txt{grid-area:txt}
+.hero .cta{grid-area:cta;margin-top:34px;align-self:start}
+.hero .chamber{grid-area:win;justify-self:end;align-self:start;width:min(540px,100%);margin-top:230px}
 
 /* layers with words on the right, screen on the left; and the reverse */
 .tl .txt{width:min(800px,64%)}
@@ -84,14 +84,14 @@ h1,h2{margin:0;font-weight:800;color:var(--ink);font-size:clamp(56px,4.6vw,72px)
 .tr .txt{margin-left:auto;width:min(760px,60%)}
 .tr .chamber.solo{margin-right:auto;width:min(820px,64%);margin-top:110px}
 .l-wayout .chamber.solo{margin-right:110px}
-.l-trails .chamber.solo{margin-left:130px}
+.l-trails .chamber.solo{margin-left:110px;width:min(900px,72%)}
 .l-rules{padding-top:230px;padding-bottom:210px}
 .l-rules .chamber.solo{width:min(760px,60%)}
 
-.row{display:flex;gap:84px;margin-top:120px;align-items:flex-start}
-.row .chamber{flex:1 1 0;min-width:0}
-.row .chamber:nth-child(2){margin-top:96px}
-.row .chamber:nth-child(3){margin-top:36px}
+.stack .chamber{width:min(820px,64%);margin-top:150px}
+.stack .chamber:first-child{margin-top:110px;margin-left:auto}
+.stack .chamber:nth-child(2){margin-left:60px}
+.stack .chamber:nth-child(3){margin-left:auto}
 
 .chip{position:absolute;left:0;bottom:-40px;display:inline-block;padding:5px 12px;border-radius:999px;border:1px dashed var(--coral);background:var(--surface);
   font:500 12px/1.3 "JetBrains Mono",monospace;letter-spacing:.04em;color:var(--coral-t)}
@@ -107,10 +107,9 @@ h1,h2{margin:0;font-weight:800;color:var(--ink);font-size:clamp(56px,4.6vw,72px)
 .close p span{white-space:nowrap}
 .close p{margin:0;font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--ink2)}
 
-@media (min-width:1000px) and (max-width:1359px){.hero .chamber{margin-top:190px}}
 
-@media (min-width:1000px){.row .crop{aspect-ratio:var(--ar)}.row .crop img{position:absolute;max-width:none;width:calc(100% / var(--cw));height:auto;left:calc(-100% * var(--cx) / var(--cw));top:calc(-100% * var(--cy) / var(--ch))}}
-@media (max-width:999px){.crop{aspect-ratio:var(--ar)}.crop img{position:absolute;max-width:none;width:calc(100% / var(--cw));height:auto;left:calc(-100% * var(--cx) / var(--cw));top:calc(-100% * var(--cy) / var(--ch))}}
+@media (min-width:1000px){.crop{aspect-ratio:var(--ar)}.crop img{position:absolute;max-width:none;width:calc(100% / var(--cw));height:auto;left:calc(-100% * var(--cx) / var(--cw));top:calc(-100% * var(--cy) / var(--ch))}}
+@media (max-width:999px){.crop,.crop-m{aspect-ratio:var(--ar)}.crop img,.crop-m img{position:absolute;max-width:none;width:calc(100% / var(--cw));height:auto;left:calc(-100% * var(--cx) / var(--cw));top:calc(-100% * var(--cy) / var(--ch))}}
 
 /* the thin bar (phone) */
 .bar{display:none}
@@ -122,21 +121,20 @@ h1,h2{margin:0;font-weight:800;color:var(--ink);font-size:clamp(56px,4.6vw,72px)
 /* ---------- phone and narrow: one column, the hill becomes a margin ---------- */
 @media (max-width:999px){
   :root{--gut:20px}
-  .layer{padding:96px 20px 64px 46px}
+  .layer{padding:96px 20px 64px 56px}
   .l-surface{padding-top:18px;padding-bottom:56px}
   .mark-top{width:128px}
   h1,h2{font-size:clamp(38px,10.4vw,56px);line-height:1.03}
   .sub{font-size:18px;margin-top:14px}
   .sub2{font-size:16px;margin-top:10px}
   .hero{display:block;margin-top:30px}
-  .hero .chamber{margin-top:22px}
   .hero .cta{margin-top:20px}
   .tl .txt,.tr .txt,.l-rules .chamber.solo{width:auto;margin-left:0}
   .tl .chamber.solo,.tr .chamber.solo,.l-wayout .chamber.solo,.l-trails .chamber.solo{width:auto;margin:30px 0 0}
   .l-wayout .chamber.solo{margin-bottom:46px}
   .l-rules{padding-top:110px;padding-bottom:80px}
-  .row{display:block;margin-top:30px}
-  .row .chamber,.row .chamber:nth-child(n){margin:0 0 18px}
+  .stack .chamber,.stack .chamber:nth-child(n){width:auto;margin:30px 0 0}
+  .hero .chamber{width:auto;justify-self:auto;margin-top:22px}
   .quotes{margin-top:34px}
   .quotes li{font-size:19px;padding-left:16px}
   .l-again{padding-top:110px}
@@ -153,6 +151,8 @@ h1,h2{margin:0;font-weight:800;color:var(--ink);font-size:clamp(56px,4.6vw,72px)
   .bar p{margin:0;font:600 13px/1.3 Inter,sans-serif;color:var(--ink);display:none}
   .is-phone .bar p{display:block}
   .bar .btn{height:44px;padding:0 18px;font-size:15px}
+  .hero .cta .btn,.hero .cta .phone-line{display:none}
+  .hero .cta .fine{margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){
   .js .win img{opacity:1;transition:none}
@@ -178,7 +178,7 @@ h1,h2{margin:0;font-weight:800;color:var(--ink);font-size:clamp(56px,4.6vw,72px)
         <p class="sub2">The AIOS is the colony: your team of agents, on your machine, in files you own.</p>
       </div>
       <div class="chamber" data-chamber="surface">
-        <figure class="win crop now" style="--cx:0.2313;--cy:0.1500;--cw:0.5813;--ch:0.7250;--ar:1.2828"><img src="shots/hill-surface.webp" width="2560" height="1600" fetchpriority="high" alt="The AIOS App open on its home screen, showing today's plan."></figure>
+        <figure class="win crop-m now" style="--cx:0.2313;--cy:0.1500;--cw:0.5813;--ch:0.7250;--ar:1.2828"><img src="shots/hill-surface.webp" width="2560" height="1600" fetchpriority="high" alt="The AIOS App open on its home screen, showing today's plan."></figure>
       </div>
       <div class="cta" data-cta>
         <a class="btn" data-get href="https://github.com/The-AIOS/aios-app/releases/latest/download/AIOS-arm64.dmg"><span class="ok" aria-hidden="true">&#10003;</span><span class="t">Get the app</span></a>
@@ -210,10 +210,10 @@ h1,h2{margin:0;font-weight:800;color:var(--ink);font-size:clamp(56px,4.6vw,72px)
       <h2 id="h-chambers">Each chamber is a specialist at work.</h2>
       <p class="sub">The lawyer reads the contract. The accountant closes the month. The writer drafts in your voice.</p>
     </div>
-    <div class="row">
-      <div class="chamber" data-chamber="c1"><figure class="win crop" style="--cx:0.2305;--cy:0.1000;--cw:0.5820;--ch:0.5687;--ar:1.6374"><img src="shots/hill-chamber-lawyer.webp" width="2560" height="1600" loading="lazy" alt="The lawyer agent at work in the App, with a contract file open."></figure></div>
-      <div class="chamber" data-chamber="c2"><figure class="win crop" style="--cx:0.2305;--cy:0.6238;--cw:0.5820;--ch:0.3713;--ar:2.5084"><img src="shots/hill-chamber-accountant.webp" width="2560" height="1600" loading="lazy" alt="The accountant agent at work in the App, with the month's folder open."></figure></div>
-      <div class="chamber" data-chamber="c3"><figure class="win crop" style="--cx:0.2305;--cy:0.1625;--cw:0.5820;--ch:0.5825;--ar:1.5987"><img src="shots/hill-chamber-writer.webp" width="2560" height="1600" loading="lazy" alt="The writer agent at work in the App, with a draft open."></figure></div>
+    <div class="stack">
+      <div class="chamber" data-chamber="c1"><figure class="win crop" style="--cx:0.2305;--cy:0.1063;--cw:0.5820;--ch:0.4413;--ar:2.1105"><img src="shots/hill-chamber-lawyer.webp" width="2560" height="1600" loading="lazy" alt="The lawyer's chamber: the landlord's lease draft for the new shop open in the App's viewer."></figure></div>
+      <div class="chamber" data-chamber="c2"><figure class="win crop" style="--cx:0.2305;--cy:0.6238;--cw:0.5820;--ch:0.3713;--ar:2.5084"><img src="shots/hill-chamber-accountant.webp" width="2560" height="1600" loading="lazy" alt="The accountant's chamber: its chat in the App, finishing the November close."></figure></div>
+      <div class="chamber" data-chamber="c3"><figure class="win crop" style="--cx:0.2305;--cy:0.1625;--cw:0.5820;--ch:0.3850;--ar:2.4188"><img src="shots/hill-chamber-writer.webp" width="2560" height="1600" loading="lazy" alt="The writer's chamber: the opening announcement draft open in the App's viewer, not sent."></figure></div>
     </div>
   </div>
 </section>
@@ -379,30 +379,38 @@ function shaftPts(a,b,elbowY,seed){
   return [a,[a[0]+dir*8,elbowY-26],[(a[0]+b[0])/2+j(20),elbowY+j(10)],[b[0]-dir*10,elbowY+30],[b[0]+j(10),elbowY+(b[1]-elbowY)*.55],b];
 }
 
-function antDefs(defs){
-  /* the kit's walking ant (ant-walker.svg), in ink */
-  var w=el('g',{id:'aw'},defs);
-  [[-3.3,-1.2,2.4,2.4,.5],[-.6,-.7,1.4,1.4,.3],[1.1,-1,2,2,.45]].forEach(function(r){el('rect',{x:r[0]*3.8,y:r[1]*3.8,width:r[2]*3.8,height:r[3]*3.8,rx:r[4]*3.8,fill:INK},w)});
-  /* the same ant carrying a small coral dot */
-  var c=el('g',{id:'awd'},defs);el('use',{href:'#aw'},c);el('circle',{cx:4.55*3.8,cy:0,r:2.9,fill:CORAL},c);
-  /* the kit's full ant (ant-from-mark.svg), in hairline ink */
-  var m=el('g',{id:'am'},defs),s=1.5;
-  var g=el('g',{transform:'scale('+s+')',fill:'none',stroke:INK,'stroke-linecap':'round'},m);
-  var line=function(tag,a){a['vector-effect']='non-scaling-stroke';a['stroke-width']=tag==='path'?'1.1':'1.35';el(tag,a,g)};
-  line('rect',{x:1,y:1,width:16,height:16,rx:2});
-  line('path',{d:'M 11.5 1 C 12 -1.5, 13.5 -3, 15.5 -3.5'});line('path',{d:'M 7 1 C 7 -2, 8.3 -3.7, 10.3 -4.3'});
-  line('line',{x1:-1,y1:9,x2:1,y2:9});line('rect',{x:-8,y:6,width:7,height:6,rx:1});line('line',{x1:-9.8,y1:9,x2:-8,y2:9});
-  line('rect',{x:-19.5,y:4.6,width:10.4,height:8.8,rx:1.5});
-  ['M -3 12 C -2.9 14, -2.6 15.4, -2 16.6','M -5.5 12 C -5.8 14.2, -6.6 15.6, -8 16.4','M -12.3 13.3 C -12.6 15, -13.4 16.2, -14.8 17','M -16 13 C -16.7 14.9, -17.7 16.1, -19 16.9'].forEach(function(d){line('path',{d:d})});
-  var gf=el('g',{transform:'scale('+s+')',fill:INK},m);
-  el('rect',{x:9,y:2,width:6,height:6,rx:1},gf);el('circle',{cx:15.9,cy:-3.6,r:1},gf);el('circle',{cx:10.7,cy:-4.4,r:1},gf);
+/* The ant, drawn from the kit's ant-from-mark.svg anatomy: the mark as its head (with the
+   mark's coral block), a thorax, an abdomen, six hairline legs and two antennae.
+   Kit units; the symbol's origin is between its feet, so an ant stands on whatever line it is put on. */
+function antDefs(defs,s){
+  var mk=function(id,dot){
+    var root=el('g',{id:id},defs);
+    var g=el('g',{transform:'scale('+s+') translate(1.25 -22)'},root);
+    var st=function(tag,a,w,op){a.fill=a.fill||'none';a.stroke=INK;a['stroke-width']=w;a['vector-effect']='non-scaling-stroke';a['stroke-linecap']='round';a['stroke-linejoin']='round';if(op)a['stroke-opacity']=op;return el(tag,a,g)};
+    /* far-side legs, fainter, behind the body */
+    ['M -2.6 11.2 L 2.6 13.8 L 6.6 20.6','M -4.6 11.6 L -3 15.2 L -2.4 20.8','M -7 11.4 L -12.2 13.6 L -18.4 20.6'].forEach(function(d){st('path',{d:d},1,.45)});
+    /* body: abdomen, waist, thorax, neck, head (the mark) */
+    st('rect',{x:-19.5,y:4.6,width:10.4,height:8.8,rx:1.5,fill:CANVAS},1.35);
+    st('line',{x1:-9.8,y1:9,x2:-8,y2:9},1.35);
+    st('rect',{x:-8,y:6,width:7,height:6,rx:1,fill:CANVAS},1.35);
+    st('line',{x1:-1,y1:9,x2:1,y2:9},1.35);
+    st('rect',{x:1,y:1,width:16,height:16,rx:2,fill:CANVAS},1.35);
+    el('rect',{x:9,y:2,width:6,height:6,rx:1,fill:CORAL},g);
+    /* antennae */
+    st('path',{d:'M 11.5 1 C 12 -1.5, 13.5 -3, 15.5 -3.5'},1.1);st('path',{d:'M 7 1 C 7 -2, 8.3 -3.7, 10.3 -4.3'},1.1);
+    el('circle',{cx:15.9,cy:-3.6,r:.9,fill:INK},g);el('circle',{cx:10.7,cy:-4.4,r:.9,fill:INK},g);
+    /* near-side legs, all three from the thorax, feet on the line (y 22) */
+    ['M -2.2 11.6 L 1.4 15.2 L 3.8 22','M -4.5 12 L -5 15.8 L -6.4 22','M -6.8 11.6 L -10.6 15 L -15.2 22'].forEach(function(d){st('path',{d:d},1.2)});
+    if(dot)el('circle',{cx:19.8,cy:14.2,r:2,fill:CORAL},g);
+  };
+  mk('ant',false);mk('antd',true);
 }
-function T(p){return 'translate('+f(p[0])+'px,'+f(p[1])+'px) rotate('+f(p[2])+'deg)'}
-function placeAnt(layer,sym,from,to,still){
+/* [x, y, heading in degrees]; an ant heading left is mirrored, never turned upside down */
+function T(p){var a=((p[2]%360)+540)%360-180,flip=a>90||a<-90;if(flip)a=a>0?a-180:a+180;
+  return 'translate('+f(p[0])+'px,'+f(p[1])+'px) rotate('+f(a)+'deg)'+(flip?' scale(-1,1)':'')}
+function placeAnt(layer,sym,from,to){
   var g=el('g',{'class':'ant'},antLayer);el('use',{href:'#'+sym},g);
-  /* unwrap the angle so the turn is the short one */
-  if(from){while(from[2]-to[2]>180)from[2]-=360;while(to[2]-from[2]>180)from[2]+=360}
-  var a={layer:layer,el:g,from:from||to,to:to,still:still||!from};
+  var a={layer:layer,el:g,from:from||to,to:to,still:!from};
   g.style.transform=T((entered[layer]||reduce||a.still)?a.to:a.from);
   ants.push(a);
 }
@@ -416,100 +424,104 @@ var antLayer,scratch;
 function draw(){
   ants=[];
   while(svg.firstChild)svg.removeChild(svg.firstChild);
-  var W=page.clientWidth,H=page.scrollHeight;
+  var W=page.clientWidth,H=page.scrollHeight,wide=W>=1000;
   svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
-  var defs=el('defs',{},svg);antDefs(defs);
+  var defs=el('defs',{},svg);antDefs(defs,wide?1.75:1.1); /* 64px long on wide screens, 40px on a phone */
   scratch=el('g',{visibility:'hidden'},svg);
   var L={};document.querySelectorAll('[data-layer]').forEach(function(s){L[s.dataset.layer]=s});
   var C={};document.querySelectorAll('[data-chamber]').forEach(function(c){C[c.dataset.chamber]=box(c)});
   var top=function(n){return box(L[n]).y};
-  if(W>=1000)drawHill(W,H,defs,L,C,top);else drawStrip(W,H,L,top);
+  if(wide)drawHill(W,H,defs,L,C,top);else drawStrip(W,H,L,top);
 }
 
 /* ---------- the full cross-section (wide screens) ---------- */
 function drawHill(W,H,defs,L,C,top){
-  var hero=C.surface, ctaB=box(document.querySelector('.l-surface [data-cta]'));
-  var txtB=box(document.querySelector('.hero .txt'));
-  var pad={t:40,r:34,b:40,l:34};
-  /* the mound: the hill above ground, holding the first screen under its entrance */
-  var gy=Math.max(ctaB.b+70,hero.y+hero.h*.18);
-  var cx=hero.x+hero.w*.42, need=gy-(hero.y-pad.t-22);
-  var xL=Math.max(ctaB.x+330,ctaB.x+ctaB.w*.55)+40; /* the flank rises past the short download lines */
-  xL=Math.min(xL,hero.x-pad.l-120);
-  var aL=cx-xL, C0=.64, N=2.5, prof=function(u){return Math.exp(-Math.pow(Math.abs(u)/C0,N))};
-  var uL=(cx-(hero.x-pad.l))/aL, h=Math.max(150,need/prof(uL)+24);
-  var cy=gy-h;
-  var textRight=0;document.querySelectorAll('.hero .txt > *').forEach(function(n){var r=document.createRange();r.selectNodeContents(n);var b=r.getBoundingClientRect();textRight=Math.max(textRight,b.right-page.getBoundingClientRect().left)});
-  var h1B=box(document.querySelector('.hero h1'));
-  var minTop=(cx-150<textRight)?txtB.b+64:h1B.b+40; if(cy<minTop){cy=minTop;h=gy-cy}
-  var q=Math.min(.97,need/h), uMax=C0*Math.pow(-Math.log(q),1/N), aR=Math.max(aL*1.2,((hero.r+pad.r)-cx)/uMax*1.05);
-  var R3=rng(3),a1=R3()*6,a2=R3()*6,surfacePts=[];
-  for(var x=-40;x<=W+40;x+=16){var u=(x-cx)/(x<cx?aL:aR);surfacePts.push([x,gy+3*Math.sin(x*.005+a1)+1.4*Math.sin(x*.013+a2)-h*prof(u)])}
+  var hero=C.surface, pad={t:40,r:34,b:44,l:34};
+  var pb=page.getBoundingClientRect();
+  var ctaB=box(document.querySelector('.l-surface [data-cta]')), markB=box(document.querySelector('.mark-top'));
+  /* every line of words on the surface: the hill may not rise into any of them */
+  var lines=[];
+  document.querySelectorAll('.hero .txt > *, .hero .cta .btn, .hero .cta li, .hero .cta .alt-os:not([hidden])').forEach(function(n){
+    var r=document.createRange();r.selectNodeContents(n);
+    var rs=n.classList.contains('btn')?[n.getBoundingClientRect()]:[].slice.call(r.getClientRects());
+    rs.forEach(function(q){if(q.width>0)lines.push({l:q.left-pb.left,r:q.right-pb.left,b:q.bottom-pb.top})});
+  });
+  var gy=ctaB.b+56;
+  var x0c=hero.x-pad.l, y0c=hero.y-pad.t, x1c=hero.r+pad.r;
+  var cx=x0c+(x1c-x0c)*.34;
+  var C0=.72, N=4, prof=function(u){return Math.exp(-Math.pow(Math.abs(u)/C0,N))};
+  var R3=rng(3),a1=R3()*6,a2=R3()*6,wob=function(x){return 3*Math.sin(x*.005+a1)+1.4*Math.sin(x*.013+a2)};
+  var sL=function(x,cy,aL){return gy+wob(x)-(gy-cy)*prof((x-cx)/aL)};
+  var clear=function(cy,aL){for(var i=0;i<lines.length;i++){var q=lines[i];for(var x=q.l-8;x<=q.r+18;x+=6){if(x<cx&&sL(x,cy,aL)<q.b+14)return false}}return true};
+  var inside=function(cy,aL){return sL(x0c-4,cy,aL)<=y0c-14&&sL(x0c+30,cy,aL)<=y0c-14};
+  /* the lowest crest, then the gentlest flank, that holds the screen and leaves the words in open sky */
+  var cy0=null,aL0=0;
+  for(var cy=y0c-70;cy>=markB.b+60&&cy0===null;cy-=6){
+    for(var aL=1100;aL>=120;aL-=10){if(!clear(cy,aL))continue;if(inside(cy,aL)){cy0=cy;aL0=aL}break}
+  }
+  if(cy0===null){cy0=markB.b+60;aL0=cx-(ctaB.x+360)}
+  var cyc=cy0,aL1=aL0,h=gy-cyc;
+  var q=Math.min(.97,(gy-(y0c-14))/h), aR=Math.max(aL1*1.2,(x1c+6-cx)/(C0*Math.pow(-Math.log(q),1/N))*1.05);
+  var surfacePts=[];
+  for(var x=-40;x<=W+40;x+=12){var u=(x-cx)/(x<cx?aL1:aR);surfacePts.push([x,gy+wob(x)-h*prof(u)])}
   var surfY=function(x){for(var i=1;i<surfacePts.length;i++){var a=surfacePts[i-1],b=surfacePts[i];if(x<=b[0]){return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}}return gy};
-  cy=surfY(cx);
+  var cyE=surfY(cx);
 
   /* layer boundaries */
   var order=['trails','chambers','rules','wayout','night'];
   var bounds={};order.forEach(function(n,i){bounds[n]=wave(top(n)+(n==='trails'?40:0),W,10+i,9)});
-  var endPts=wave(top('again')+30,W,31,7);
-  var endD=curve(endPts);
+  var endPts=wave(top('again')+30,W,31,7), endD=curve(endPts);
 
   var earth=el('g',{},svg);
   var surfD=curve(surfacePts);
-  /* earth region = below the surface, above the last surface */
-  var revEnd=endPts.slice().reverse();
-  var earthD=surfD+' L'+(W+40)+' '+f(surfY(W+40)+1)+' '+curve(revEnd,false,'L')+' Z';
+  var earthD=surfD+' L'+(W+40)+' '+f(surfY(W+40)+1)+' '+curve(endPts.slice().reverse(),false,'L')+' Z';
   var clip=el('clipPath',{id:'earth'},defs);el('path',{d:earthD},clip);
   el('path',{d:surfD+' L'+(W+40)+' '+H+' L-40 '+H+' Z',fill:TONE.surface},earth);
-  order.forEach(function(n){
-    el('path',{d:curve(bounds[n])+' L'+(W+40)+' '+H+' L-40 '+H+' Z',fill:TONE[n]},earth);
-  });
-  /* below the night: the surface again, open canvas */
+  order.forEach(function(n){el('path',{d:curve(bounds[n])+' L'+(W+40)+' '+H+' L-40 '+H+' Z',fill:TONE[n]},earth)});
   el('path',{d:endD+' L'+(W+40)+' '+H+' L-40 '+H+' Z',fill:CANVAS},earth);
-  /* faint strata */
   var strata=el('g',{fill:'none',stroke:INK,'stroke-opacity':.07,'stroke-width':1,'clip-path':'url(#earth)'},earth);
   var bandTops=[gy].concat(order.map(top)),bandBots=order.map(top).concat([top('again')]);
   bandTops.forEach(function(t,i){var b=bandBots[i];[.36,.72].forEach(function(k,j){el('path',{d:curve(wave(t+(b-t)*k,W,50+i*7+j,14))},strata)})});
-  /* layer seams, a touch stronger */
   var seams=el('g',{fill:'none',stroke:INK,'stroke-opacity':.16,'stroke-width':1},earth);
   order.forEach(function(n){el('path',{d:curve(bounds[n])},seams)});
 
   /* ---- the cavities: chambers and tunnels ---- */
   var cav={tunnels:[],rooms:[]};
-  var room=function(key,p,seed){var b=C[key];var pts=chamberPts(b,p,seed);cav.rooms.push(curve(pts,true));return{x0:b.x-p.l,x1:b.r+p.r,y0:b.y-p.t,y1:b.b+p.b,b:b}};
+  var room=function(key,p,seed){var b=C[key];cav.rooms.push(curve(chamberPts(b,p,seed),true));return{x0:b.x-p.l,x1:b.r+p.r,y0:b.y-p.t,y1:b.b+p.b,b:b,w:b.w+p.l+p.r}};
+  var floorPad={t:40,r:34,b:58,l:34};
   var R0=room('surface',pad,7);
-  var Rt=room('trails',pad,8);
-  var Rc1=room('c1',{t:34,r:28,b:38,l:28},9),Rc2=room('c2',{t:34,r:28,b:38,l:28},11),Rc3=room('c3',{t:34,r:28,b:38,l:28},12);
-  var Rr=room('rules',{t:56,r:150,b:48,l:44},13);
-  var Rw=room('wayout',{t:40,r:34,b:64,l:34},14);
-  var Rn=room('night',pad,15);
+  var Rt=room('trails',floorPad,8);
+  var Rc1=room('c1',floorPad,9),Rc2=room('c2',{t:40,r:34,b:44,l:34},11),Rc3=room('c3',{t:40,r:34,b:44,l:34},12);
+  var Rr=room('rules',{t:56,r:160,b:58,l:44},13);
+  var Rw=room('wayout',{t:40,r:34,b:66,l:34},14);
+  var Rn=room('night',floorPad,15);
   var tun=function(pts,w){var d=curve(pts);cav.tunnels.push({d:d,w:w});return d};
-  /* the entrance neck */
-  tun([[cx,cy-14],[cx-5,cy+(R0.y0-cy)*.45],[cx+4,cy+(R0.y0-cy)*.8],[cx+2,R0.y0+14]],16);
-  var floorAt=function(R,k){return[R.x0+(R.x1-R.x0)*k,R.y1-10]};
-  var roofAt=function(R,k){return[R.x0+(R.x1-R.x0)*k,R.y0+12]};
-  /* the main shaft, chamber to chamber, always on the side away from the words */
-  tun(shaftPts(floorAt(R0,.12),roofAt(Rt,.3),R0.y1+70,21),18);
-  tun(shaftPts(floorAt(Rt,.86),roofAt(Rc3,.62),Rt.y1+80,22),18);
-  tun([[Rc3.x0+10,(Rc3.y0+Rc3.y1)/2+18],[(Rc3.x0+Rc2.x1)/2,(Rc3.y0+Rc3.y1)/2+34],[Rc2.x1-10,(Rc2.y0+Rc2.y1)/2+20]],14);
-  tun([[Rc2.x0+10,(Rc2.y0+Rc2.y1)/2+12],[(Rc2.x0+Rc1.x1)/2,(Rc2.y0+Rc1.y1)/2+6],[Rc1.x1-10,(Rc1.y0+Rc1.y1)/2+20]],14);
-  tun(shaftPts(floorAt(Rc1,.3),roofAt(Rr,.3),Rc1.y1+80,23),18);
+  var at=function(R,k){return R.x0+R.w*k};
+  var floorAt=function(R,k){return[at(R,k),R.y1-10]}, roofAt=function(R,k){return[at(R,k),R.y0+12]};
+  /* the entrance */
+  tun([[cx,cyE-14],[cx-5,cyE+(R0.y0-cyE)*.45],[cx+4,cyE+(R0.y0-cyE)*.8],[cx+2,R0.y0+14]],16);
+  /* the main shaft, chamber to chamber, on the side away from the words */
+  tun(shaftPts(floorAt(R0,.1),roofAt(Rt,.3),R0.y1+64,21),18);
+  tun(shaftPts(floorAt(Rt,.88),roofAt(Rc1,.74),Rt.y1+70,22),18);
+  tun(shaftPts(floorAt(Rc1,.14),roofAt(Rc2,.72),(Rc1.y1+Rc2.y0)/2,26),18);
+  tun(shaftPts(floorAt(Rc2,.86),roofAt(Rc3,.3),(Rc2.y1+Rc3.y0)/2,27),18);
+  tun(shaftPts(floorAt(Rc3,.08),roofAt(Rr,.3),Rc3.y1+70,23),18);
   tun(shaftPts(floorAt(Rr,.9),roofAt(Rw,.84),Rr.y1+80,24),18);
   tun(shaftPts(floorAt(Rw,.16),roofAt(Rn,.36),Rw.y1+70,25),18);
-  tun([floorAt(Rn,.6),[Rn.x0+(Rn.x1-Rn.x0)*.62,(Rn.y1+top('again'))/2],[Rn.x0+(Rn.x1-Rn.x0)*.6,top('again')+60]],18);
+  tun([floorAt(Rn,.5),[at(Rn,.52),(Rn.y1+top('again'))/2],[at(Rn,.5),top('again')+60]],18);
   /* the trails: what it knows, coming in from every side */
   var tY=function(k){return Rt.b.y+Rt.b.h*k};
-  var tr1=tun(trailPts([-30,tY(.16)],[Rt.x0+12,tY(.28)],41,26),11);
-  var tr2=tun(trailPts([-30,tY(.84)],[Rt.x0+12,tY(.7)],42,30),11);
-  var tr3=tun(trailPts([Rt.x1-12,tY(.34)],[W+30,tY(.2)],43,26),11);
-  var tr4=tun(trailPts([Rt.x1-12,tY(.78)],[W+30,tY(.92)],44,34),11);
-  /* the way out: a tunnel climbing up and out of the hill */
-  var outD=tun([[Rw.x1-14,Rw.y0+70],[Rw.x1+40,Rw.y0+20],[Rw.x1+(W-Rw.x1)*.55,Rw.y0-90],[W+40,Rw.y0-190]],16);
+  tun(trailPts([-30,tY(.16)],[Rt.x0+12,tY(.28)],41,26),11);
+  tun(trailPts([-30,tY(.84)],[Rt.x0+12,tY(.7)],42,30),11);
+  tun(trailPts([Rt.x1-12,tY(.34)],[W+30,tY(.2)],43,26),11);
+  tun(trailPts([Rt.x1-12,Rt.y1-24],[W+30,tY(.98)],44,20),11);
+  /* the way out: a passage climbing up and out of the hill, wide enough to carry something */
+  var outD=tun([[Rw.x1-24,Rw.y0+90],[Rw.x1+30,Rw.y0+26],[Rw.x1+(W-Rw.x1)*.6,Rw.y0-70],[W+80,Rw.y0-170]],56);
   /* the night trails: the colony coming home */
   var nY=function(k){return Rn.b.y+Rn.b.h*k};
-  var nt1=tun(trailPts([W+30,nY(.12)],[Rn.x1-12,nY(.24)],51,28),11);
-  var nt2=tun(trailPts([W+30,nY(.6)],[Rn.x1-12,nY(.56)],52,30),11);
-  var nt3=tun(trailPts([W+30,nY(1.02)],[Rn.x1-12,nY(.86)],53,30),11);
+  tun(trailPts([W+30,nY(.14)],[Rn.x1-12,nY(.26)],51,28),11);
+  tun(trailPts([W+30,nY(.6)],[Rn.x1-12,nY(.56)],52,30),11);
+  tun(trailPts([W+30,Rn.y1+40],[Rn.x1-12,Rn.y1-22],53,20),11);
 
   var ink=el('g',{'clip-path':'url(#earth)',opacity:.5},svg);
   cav.tunnels.forEach(function(t){el('path',{d:t.d,fill:'none',stroke:INK,'stroke-width':t.w+2,'stroke-linecap':'round','stroke-linejoin':'round'},ink)});
@@ -518,64 +530,48 @@ function drawHill(W,H,defs,L,C,top){
   cav.tunnels.forEach(function(t){el('path',{d:t.d,fill:'none',stroke:CANVAS,'stroke-width':t.w,'stroke-linecap':'round','stroke-linejoin':'round'},hol)});
   cav.rooms.forEach(function(d){el('path',{d:d,fill:CANVAS},hol)});
 
-  /* the surface line, broken at the entrance, and the last surface */
-  var lines=el('g',{fill:'none',stroke:INK,'stroke-opacity':.62,'stroke-width':1.1},svg);
-  el('path',{d:surfD},lines);el('path',{d:endD},lines);
-  el("rect",{x:cx-8,y:cy-8,width:16,height:16,fill:CANVAS},svg);
-  var lastX=Rn.x0+(Rn.x1-Rn.x0)*.6, lastY=top('again')+30;
+  var lns=el('g',{fill:'none',stroke:INK,'stroke-opacity':.62,'stroke-width':1.1},svg);
+  el('path',{d:surfD},lns);el('path',{d:endD},lns);
+  el('rect',{x:cx-8,y:cyE-8,width:16,height:16,fill:CANVAS},svg);
+  var lastX=at(Rn,.5), lastY=top('again')+30;
   el('rect',{x:lastX-9,y:lastY-14,width:18,height:22,fill:CANVAS},svg);
 
-  /* ---- the ants ---- */
+  /* ---- one ant per layer: it arrives as its layer enters, then stands still ---- */
   antLayer=el('g',{},svg);
-  /* the surface: one ant at the entrance */
-  var ax=cx-44,ang=function(x){return Math.atan2(surfY(x+2)-surfY(x-2),4)*180/Math.PI};
-  var to=[ax,surfY(ax),ang(ax)],fx=ax-150,from=[fx,surfY(fx),ang(fx)];
-  var lift=function(p){var r=p[2]*Math.PI/180;return[p[0]+Math.sin(r)*17*1.5,p[1]-Math.cos(r)*17*1.5,p[2]]};
-  placeAnt('surface','am',lift(from),lift(to));
-  /* the trails: three ants, still */
-  placeAnt('trails','aw',null,onPath(tr1,.42),true);
-  placeAnt('trails','aw',null,onPath(tr3,.58),true);
-  placeAnt('trails','aw',null,onPath(tr4,.3),true);
-  /* the chambers: one ant arrives in each */
-  [Rc1,Rc2,Rc3].forEach(function(R,i){var k=[.7,.32,.58][i],x=R.x0+(R.x1-R.x0)*k,y=R.y1-8;placeAnt('chambers','aw',[x-90,y,0],[x,y,0])});
-  /* the deepest room: one ant, still, beside the file */
-  placeAnt('rules','aw',null,[Rr.b.r+70,Rr.y1-8,180],true);
-  /* the way out: one ant climbing out with a small dot */
-  placeAnt('wayout','awd',onPath(outD,.12),onPath(outD,.42));
-  /* the night: the ants come home along the trails */
-  [[nt1,.62],[nt2,.4],[nt3,.72]].forEach(function(a,i){placeAnt('night','aw',onPath(a[0],a[1]-.3),onPath(a[0],a[1]))});
+  var slope=function(x){return Math.atan2(surfY(x+3)-surfY(x-3),6)*180/Math.PI};
+  var onSurf=function(x){return[x,surfY(x),slope(x)]};
+  placeAnt('surface','ant',onSurf(cx-230),onSurf(cx-44));                         /* the entrance: the page's character */
+  var fl=function(R,k,dir){return[at(R,k),R.y1-3,dir]};
+  placeAnt('trails','ant',fl(Rt,.97,180),fl(Rt,.72,180));                       /* in from the trails, along the floor */
+  placeAnt('chambers','ant',fl(Rc1,.62,180),fl(Rc1,.36,180));                   /* into the first chamber */
+  placeAnt('rules','ant',[Rr.b.r+150,Rr.y1-3,180],[Rr.b.r+82,Rr.y1-3,180]);    /* beside the file */
+  placeAnt('wayout','antd',onPath(outD,.1),onPath(outD,.42));                   /* climbing out, carrying the dot */
+  placeAnt('night','ant',fl(Rn,1.02,180),fl(Rn,.8,180));                        /* home for the night */
 }
 
 /* ---------- the hill as a thin margin (narrow screens) ---------- */
 function drawStrip(W,H,L,top){
-  var X=20, names=['surface','trails','chambers','rules','wayout','night'];
+  var X=34, names=['surface','trails','chambers','rules','wayout','night'];
   var g=el('g',{},svg);
   var hero=box(document.querySelector('.l-surface .lbl'));
   var y0=hero.y-14, yEnd=top('again')+40;
   var ys=[y0].concat(names.slice(1).map(top),[yEnd]);
   var edge=function(a,b,seed){var R=rng(seed),pts=[];for(var y=a;y<=b;y+=46)pts.push([X+(R()-.5)*3.2,y]);pts.push([X,b]);return pts};
-  names.forEach(function(n,i){
-    var e=edge(ys[i],ys[i+1],60+i);
-    el('path',{d:'M-2 '+f(ys[i])+' '+curve(e,false,'L')+' L-2 '+f(ys[i+1])+' Z',fill:TONE[n]},g);
-  });
+  names.forEach(function(n,i){el('path',{d:'M-2 '+f(ys[i])+' '+curve(edge(ys[i],ys[i+1],60+i),false,'L')+' L-2 '+f(ys[i+1])+' Z',fill:TONE[n]},g)});
   var ln=el('g',{fill:'none',stroke:INK,'stroke-opacity':.55,'stroke-width':1},svg);
   el('path',{d:curve(edge(y0,yEnd,77))},ln);
-  el('path',{d:'M-2 '+f(y0)+' H'+(X+16)},ln);
-  el('path',{d:'M-2 '+f(yEnd)+' H'+(X+16)},ln);
+  el('path',{d:'M-2 '+f(y0)+' H'+(X+14)},ln);
+  el('path',{d:'M-2 '+f(yEnd)+' H'+(X+14)},ln);
   var seam=el('g',{stroke:INK,'stroke-opacity':.2,'stroke-width':1},svg);
   ys.slice(1,-1).forEach(function(y){el('path',{d:'M-2 '+f(y)+' H'+X},seam)});
-  /* a hairline shaft down the margin */
-  var sh=el('g',{fill:'none',stroke:INK,'stroke-opacity':.22,'stroke-width':1,'stroke-dasharray':'2 5'},svg);
-  el('path',{d:'M'+(X/2)+' '+f(y0+8)+' V'+f(yEnd-8)},sh);
   antLayer=el('g',{},svg);
-  var at=function(n){return box(L[n].querySelector('.lbl')).y+8};
-  var cxs=X/2;
-  placeAnt('surface','aw',[cxs,y0-40,90],[cxs,y0+14,90]);
-  placeAnt('trails','aw',null,[cxs,at('trails'),90],true);
-  placeAnt('chambers','aw',[cxs,at('chambers')-70,90],[cxs,at('chambers'),90]);
-  placeAnt('rules','aw',null,[cxs,at('rules'),90],true);
-  placeAnt('wayout','awd',[cxs,at('wayout')+70,-90],[cxs,at('wayout'),-90]);
-  placeAnt('night','aw',[cxs,at('night')+70,-90],[cxs,at('night'),-90]);
+  var at=function(n){return box(L[n].querySelector('.lbl')).y-6};
+  /* heading down: the body lies to the right of the feet; heading up: to the left */
+  var dn=function(y){return[3,y,90]}, up=function(y){return[X-3,y,-90]};
+  placeAnt('surface','ant',dn(y0-60),dn(y0+6));
+  ['trails','chambers','rules'].forEach(function(n){placeAnt(n,'ant',dn(at(n)-70),dn(at(n)))});
+  placeAnt('wayout','antd',up(at('wayout')+110),up(at('wayout')+40));
+  placeAnt('night','ant',up(at('night')+110),up(at('night')+40));
 }
 
 /* ---------- motion: ants move only while their layer is entering ---------- */
