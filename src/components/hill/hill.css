@@ -95,8 +95,8 @@ html[data-theme="light"] .hill {
 .h-rules { padding-top: 150px; padding-bottom: 130px; }
 .h-rules .h-chamber.solo { width: min(760px, 60%); }
 
-.h-stack .h-chamber { width: min(760px, 60%); margin-top: 84px; }
-.h-stack .h-chamber:first-child { margin-top: 64px; margin-left: auto; }
+.h-stack .h-chamber { width: min(760px, 60%); margin-top: 56px; }
+.h-stack .h-chamber:first-child { margin-top: 48px; margin-left: auto; }
 .h-stack .h-chamber:nth-child(2) { margin-left: 60px; }
 .h-stack .h-chamber:nth-child(3) { margin-left: auto; }
 
@@ -117,7 +117,7 @@ html[data-theme="light"] .hill {
 .h-fcol .byline { margin-bottom: 0.25rem; }
 
 /* ---------- the ten things: a native horizontal scroller ---------- */
-.h-gallery { padding-left: 0; padding-right: 0; }
+.h-gallery { padding-left: 0; padding-right: 0; padding-top: 96px; }
 .g-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; box-sizing: content-box; padding: 0 var(--gut); }
 .h-gallery h2 { font-size: clamp(40px, 3.4vw, 56px); }
 .g-l { display: block; }
@@ -126,7 +126,7 @@ html[data-theme="light"] .hill {
 .g-arrow { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--hill-ring); background: var(--color-canvas); color: var(--color-ink); display: inline-flex; align-items: center; justify-content: center; padding: 0; }
 .g-arrow svg path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .g-arrow:disabled { opacity: .35; }
-.g-view { margin-top: 48px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding: 0 max(var(--gut), calc((100% - 1280px) / 2)); scrollbar-width: none; overscroll-behavior-x: contain; }
+.g-view { margin-top: 40px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding: 0 max(var(--gut), calc((100% - 1280px) / 2)); scrollbar-width: none; overscroll-behavior-x: contain; }
 .g-view::-webkit-scrollbar { display: none; }
 .g-view.dragging { scroll-snap-type: none; user-select: none; }
 .g-track { display: flex; gap: 40px; list-style: none; margin: 0; padding: 4px max(var(--gut), calc((100vw - 1280px) / 2)); width: max-content; }

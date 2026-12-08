@@ -19,7 +19,7 @@ import "./hill.css";
 import type { CSSProperties } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Logo } from "@/components/Logo";
-import { COPY, SHOTS, SURFACE_PHONE_CROP } from "@/data/hill";
+import { COPY, SHOTS, SURFACE_PHONE_CROP, type Shot } from "@/data/hill";
 import { Hill } from "./Hill";
 import { Gallery } from "./Gallery";
 import { GetApp, PhoneBar } from "./GetApp";
@@ -30,11 +30,14 @@ import { EARLY } from "./early";
    the rest. A fragment this page doesn't have is sent on to the same fragment on /tour. */
 const FORWARD = `(function(){var h=location.hash;if(h.length>1){try{if(!document.getElementById(decodeURIComponent(h.slice(1))))location.replace('/tour'+h)}catch(e){}}})()`;
 
-/** A window into the hill: a real App screen, cropped to its pane. */
-function Win({ shot }: { shot: (typeof SHOTS)[keyof typeof SHOTS] }) {
+/** A window into the hill: a real App screen, cropped to its pane (closer on a phone). */
+function Win({ shot }: { shot: Shot }) {
   return (
     <figure className="h-win">
-      <img src={shot.src} width={shot.w} height={shot.h} alt={shot.alt} loading="lazy" decoding="async" />
+      <picture>
+        {shot.phone && <source media="(max-width: 999px)" srcSet={shot.phone.src} width={shot.phone.w} height={shot.phone.h} />}
+        <img src={shot.src} width={shot.w} height={shot.h} alt={shot.alt} loading="lazy" decoding="async" />
+      </picture>
     </figure>
   );
 }

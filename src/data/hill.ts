@@ -9,6 +9,8 @@
  * 480px row (row 04's page keeps its width: its type is display-sized). */
 
 export type Frame = { src: string; w: number; h: number; alt: string };
+/** A hill screen; `phone` is the same capture cut closer, so the App's type stays readable at 390px. */
+export type Shot = Frame & { phone?: { src: string; w: number; h: number } };
 export type Row = {
   n: string;
   /** The Before: what you rent or do by hand today. */
@@ -34,14 +36,14 @@ export const FINE = [
 
 export const SHOTS = {
   surface: { src: "/hill/hill-surface.webp", w: 2560, h: 1600, alt: "The AIOS App open on its home screen, showing today's plan." },
-  trails: { src: "/hill/hill-trails.webp", w: 1960, h: 1200, alt: "The App's file explorer open on the context folder: the files that hold what it knows about the business." },
-  lawyer: { src: "/hill/hill-chamber-lawyer.webp", w: 1490, h: 706, alt: "The lawyer's chamber: the landlord's lease draft for the new shop open in the App's viewer." },
-  accountant: { src: "/hill/hill-chamber-accountant.webp", w: 1490, h: 594, alt: "The accountant's chamber: its chat in the App, finishing the November close." },
-  writer: { src: "/hill/hill-chamber-writer.webp", w: 1490, h: 616, alt: "The writer's chamber: the opening announcement draft open in the App's viewer, not sent." },
-  rules: { src: "/hill/hill-rules.webp", w: 1480, h: 824, alt: "The trust file open in the App's viewer, with its three lines: what it does alone, what it drafts, what it asks first." },
-  wayout: { src: "/hill/hill-wayout.webp", w: 1480, h: 740, alt: "A drafted email open as a file in the App's viewer, not sent, waiting for you." },
-  night: { src: "/hill/hill-night.webp", w: 1480, h: 680, alt: "The close-the-day ritual writing what it noticed into the observed-context file." },
-} satisfies Record<string, Frame>;
+  trails: { src: "/hill/hill-trails.webp", w: 1960, h: 1200, alt: "The App's file explorer open on the context folder: the files that hold what it knows about the business.", phone: { src: "/hill/phone/hill-trails.webp", w: 480, h: 690 } },
+  lawyer: { src: "/hill/hill-chamber-lawyer.webp", w: 1490, h: 706, alt: "The lawyer's chamber: the landlord's lease draft for the new shop open in the App's viewer.", phone: { src: "/hill/phone/hill-chamber-lawyer.webp", w: 700, h: 530 } },
+  accountant: { src: "/hill/hill-chamber-accountant.webp", w: 1490, h: 594, alt: "The accountant's chamber: its chat in the App, finishing the November close.", phone: { src: "/hill/phone/hill-chamber-accountant.webp", w: 700, h: 530 } },
+  writer: { src: "/hill/hill-chamber-writer.webp", w: 1490, h: 616, alt: "The writer's chamber: the opening announcement draft open in the App's viewer, not sent.", phone: { src: "/hill/phone/hill-chamber-writer.webp", w: 700, h: 540 } },
+  rules: { src: "/hill/hill-rules.webp", w: 1480, h: 824, alt: "The trust file open in the App's viewer, with its three lines: what it does alone, what it drafts, what it asks first.", phone: { src: "/hill/phone/hill-rules.webp", w: 700, h: 530 } },
+  wayout: { src: "/hill/hill-wayout.webp", w: 1480, h: 740, alt: "A drafted email open as a file in the App's viewer, not sent, waiting for you.", phone: { src: "/hill/phone/hill-wayout.webp", w: 700, h: 660 } },
+  night: { src: "/hill/hill-night.webp", w: 1480, h: 680, alt: "The close-the-day ritual writing what it noticed into the observed-context file.", phone: { src: "/hill/phone/hill-night.webp", w: 700, h: 700 } },
+} satisfies Record<string, Shot>;
 
 /** The hero screen is shown whole on wide screens and cropped to the plan on a phone (fractions of the frame). */
 export const SURFACE_PHONE_CROP = { cx: 0.2313, cy: 0.15, cw: 0.5813, ch: 0.725 } as const;
@@ -213,6 +215,12 @@ export const DOWNLOAD = {
       "Nothing connects until you decide. Keys never live in your vault. It drafts. You send.",
     ],
     link: { t: "The security brief", href: "/security-brief/en" },
+  },
+  windows: {
+    hint: "Windows may show a warning the first time. Here is why.",
+    title: "Windows may warn you the first time. Check the publisher.",
+    body: "The Windows app is signed by Pulsar Labs. While that signature earns its reputation, Windows may still show “Windows protected your PC” the first time. Click More info and read the Publisher line. If it says Pulsar Labs, run it. If it says Unknown publisher, do not run it. Download it again from this page.",
+    close: "Got it",
   },
   phone: { send: "Send me the link", copy: "Copy the link", line: "Open this on your computer.", copied: "Link copied" },
   shot: { src: "/hill/download-setup.webp", w: 1484, h: 1420, alt: "The AIOS App's setup: four steps, each checked as it finishes. Install what I need is done; Log in to Claude is next." },
