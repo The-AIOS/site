@@ -41,7 +41,7 @@ const COPY: Record<Locale, Copy> = {
         "What the AIOS can reach, as whom, and who decides. A 12-page security brief for families, teams and IT departments, with evidence you can check.",
     },
     back: "← Back to the-aios.com",
-    eyebrow: "Security brief · November 2026",
+    eyebrow: "Security brief · December 2026",
     h1: "“Is it safe?”",
     sub: "Here's what it can reach, as whom, and who decides.",
     intro:
@@ -71,7 +71,7 @@ const COPY: Record<Locale, Copy> = {
         "A qué tiene acceso el AIOS, en nombre de quién y quién decide. Una guía de seguridad de 12 páginas para familias, equipos y áreas de sistemas, con evidencia que puedes revisar.",
     },
     back: "← Volver a the-aios.com",
-    eyebrow: "Guía de seguridad · noviembre de 2026",
+    eyebrow: "Guía de seguridad · diciembre de 2026",
     h1: "“¿Es seguro?”",
     sub: "A qué tiene acceso, en nombre de quién, y quién decide.",
     intro:
@@ -101,7 +101,7 @@ const COPY: Record<Locale, Copy> = {
         "A que o AIOS tem acesso, em nome de quem e quem decide. Um guia de segurança de 12 páginas para famílias, equipes e áreas de TI, com evidências que você pode verificar.",
     },
     back: "← Voltar para the-aios.com",
-    eyebrow: "Guia de segurança · novembro de 2026",
+    eyebrow: "Guia de segurança · dezembro de 2026",
     h1: "“É seguro?”",
     sub: "A que ele tem acesso, em nome de quem, e quem decide.",
     intro:
@@ -140,7 +140,7 @@ export function SecuritySection({ locale, label }: { locale: Locale; label: Reac
       <div className="container">
         {label}
         <h2 className="display-lg" style={{ marginBottom: "0.75rem" }}>{t.h1}</h2>
-        <p className="display-md" style={{ color: "var(--color-accent)", marginBottom: "1.25rem" }}>{t.sub}</p>
+        <p className="display-md" style={{ color: "var(--color-accent-text)", marginBottom: "1.25rem" }}>{t.sub}</p>
         <p className="body-text" style={{ maxWidth: "64ch", marginBottom: "2rem" }}>{t.intro}</p>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))", gap: "0.75rem", marginBottom: "2rem" }}>

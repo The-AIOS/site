@@ -88,13 +88,13 @@ export function DisruptionIndexPage({ locale }: { locale: Locale }) {
                 <div className="l">{t.hero.stats.industries}</div>
               </div>
               <div className="di-stat">
-                <div className="n" style={{ color: SPEED_META.gone.color }}>
+                <div className="n n-speed" style={{ ["--speed-color" as string]: SPEED_META.gone.color }}>
                   {goneCount}
                 </div>
                 <div className="l">{t.hero.stats.gone}</div>
               </div>
               <div className="di-stat">
-                <div className="n" style={{ color: SPEED_META.insulated.color }}>
+                <div className="n n-speed" style={{ ["--speed-color" as string]: SPEED_META.insulated.color }}>
                   {insulatedCount}
                 </div>
                 <div className="l">{t.hero.stats.insulated}</div>
