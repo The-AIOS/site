@@ -23,15 +23,20 @@ export function SiteHeader({
   locale,
   landing = false,
   paths = LOCALE_PATHS,
+  appHref,
 }: {
   locale: Locale;
   landing?: boolean;
   paths?: Record<Locale, string>;
+  /** Get the app goes here instead of straight to the installer (the ant-hill landing and /download). */
+  appHref?: string;
 }) {
   const c = CONTENT[locale];
   const home = LOCALE_PATHS[locale];
-  // "#how" on the landing; "/#how" or "/es#how" anywhere else.
-  const to = (href: string) => (landing || !href.startsWith("#") ? href : `${home === "/" ? "/" : home}${href}`);
+  // "#how" on the long page itself; "/tour#how" or "/es#how" anywhere else. The English sections
+  // live on /tour since the ant hill took /; Spanish and Portuguese still serve them at /es and /pt.
+  const sections = locale === "en" ? "/tour" : home;
+  const to = (href: string) => (landing || !href.startsWith("#") ? href : `${sections}${href}`);
   const nav = c.nav.map((item) => ({
     ...item,
     href: to(item.href),
@@ -68,14 +73,14 @@ export function SiteHeader({
             <a href={DISCORD_INVITE} target="_blank" rel="noopener noreferrer" className="nav-icon-btn nav-icon-ghost" aria-label="Discord">
               <DiscordMark size={18} />
             </a>
-            <DownloadPill copy={c.downloads} label={c.getApp} className="nav-cta" />
+            {appHref ? <a href={appHref} className="nav-cta">{c.getApp}</a> : <DownloadPill copy={c.downloads} label={c.getApp} className="nav-cta" />}
           </span>
           <LocaleSwitcher current={locale} paths={paths} />
           <ThemeToggle />
         </nav>
 
         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-          <MobileMenu items={nav} githubLabel="GitHub ↗" appLabel={c.getApp} downloads={c.downloads} locale={locale} paths={paths} />
+          <MobileMenu items={nav} githubLabel="GitHub ↗" appLabel={c.getApp} appHref={appHref} downloads={c.downloads} locale={locale} paths={paths} />
         </div>
       </div>
     </header>

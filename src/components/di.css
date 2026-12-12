@@ -847,3 +847,11 @@ html[data-theme="light"] .di-root .di-stat .n-speed { color: color-mix(in srgb, 
   .di-root .di-menu { flex: 1 1 auto; }
   .di-root .di-menu-select { flex: 1; }
 }
+
+/* Without scripts, the page follows the visitor's system theme (light when it states none):
+   the same rules as every html[data-theme="light"] rule above, for a page no script has marked.
+   The theme script always sets data-theme ("light" or "dark"), so this never applies when it runs.
+   Keep this block in step with those rules. */
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) .di-root .di-badge, html:not([data-theme]) .di-root .di-stat .n-speed { color: color-mix(in srgb, var(--speed-color) 50%, #000); }
+}
