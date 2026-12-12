@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>try{if(localStorage.getItem('theme')!=='light')location.replace('/manual/en'+location.hash)}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="The AIOS Operating Manual: the whole system in one document. First principles, the architecture, the fleet of agents, the daily rituals, the trust contract and 24/7 containment. 27 pages."><link rel="canonical" href="https://www.the-aios.com/manual/en"><style>@media screen{body{padding:24px 0}.page{margin:0 auto 24px!important}}@media screen and (max-width:840px){.page{zoom:.9}}@media screen and (max-width:740px){.page{zoom:.8}}@media screen and (max-width:640px){.page{zoom:.68}}@media screen and (max-width:540px){.page{zoom:.58}}@media screen and (max-width:460px){.page{zoom:.5}}@media screen and (max-width:410px){.page{zoom:.46}}@media screen and (max-width:370px){.page{zoom:.42}}</style><style>.rt-bar{position:fixed;top:14px;right:14px;z-index:50;display:flex;gap:8px}.rt-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.85);border:1px solid #e3e3de;color:#0c0c0d;text-decoration:none;cursor:pointer;padding:0;font:600 11.5px/1 'JetBrains Mono',monospace;letter-spacing:.03em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.rt-btn:hover{border-color:#ff5d4d;color:#ff5d4d}.rt-btn[aria-disabled=true]{cursor:default}.rt-btn[aria-disabled=true]:hover{border-color:#e3e3de;color:#0c0c0d}@media print{.rt-bar{display:none!important}}</style>
+<head><script>(function(){function pick(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}return t==='light'||t==='dark'?t:(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}function go(){if(pick()!=='light')location.replace('/manual/en'+location.hash)}go();if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',go)})()</script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="The AIOS Operating Manual: the whole system in one document. First principles, the architecture, the fleet of agents, the daily rituals, the trust contract and 24/7 containment. 27 pages."><link rel="canonical" href="https://www.the-aios.com/manual/en"><style>@media screen{body{padding:24px 0}.page{margin:0 auto 24px!important}}@media screen and (max-width:840px){.page{zoom:.9}}@media screen and (max-width:740px){.page{zoom:.8}}@media screen and (max-width:640px){.page{zoom:.68}}@media screen and (max-width:540px){.page{zoom:.58}}@media screen and (max-width:460px){.page{zoom:.5}}@media screen and (max-width:410px){.page{zoom:.46}}@media screen and (max-width:370px){.page{zoom:.42}}</style><style>.rt-bar{position:fixed;top:14px;right:14px;z-index:50;display:flex;gap:8px}.rt-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.85);border:1px solid #e3e3de;color:#0c0c0d;text-decoration:none;cursor:pointer;padding:0;font:600 11.5px/1 'JetBrains Mono',monospace;letter-spacing:.03em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.rt-btn:hover{border-color:#ff5d4d;color:#ff5d4d}.rt-btn[aria-disabled=true]{cursor:default}.rt-btn[aria-disabled=true]:hover{border-color:#e3e3de;color:#0c0c0d}@media print{.rt-bar{display:none!important}}</style>
 <meta charset="UTF-8">
 <title>The AIOS — Operating Manual (Print Edition)</title>
 <style>
@@ -271,7 +271,7 @@ table.cadence td:first-child { color: var(--ink); font-weight: 600; white-space:
 }
 </style>
 </head>
-<body><div class="rt-bar" role="toolbar" aria-label="Page settings"><span class="rt-btn" aria-disabled="true" title="English only / Solo en inglés / Só em inglês" aria-label="English only / Solo en inglés / Só em inglês">EN</span><button type="button" class="rt-btn" aria-label="Switch to dark theme" title="Switch to dark theme" onclick="try{localStorage.setItem('theme','dark')}catch(e){}location.replace('/manual/en'+location.hash)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
+<body><div class="rt-bar" role="toolbar" aria-label="Page settings"><span class="rt-btn" aria-disabled="true" title="English only / Solo en inglés / Só em inglês" aria-label="English only / Solo en inglés / Só em inglês">EN</span><button type="button" class="rt-btn" aria-label="Switch to dark theme" title="Switch to dark theme" onclick="try{var s=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(s==='dark')localStorage.removeItem('theme');else localStorage.setItem('theme','dark')}catch(e){}location.replace('/manual/en'+location.hash)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
 
 <!-- ================= PAGE 1 — COVER ================= -->
 <div class="page hero-glow">
@@ -304,7 +304,7 @@ table.cadence td:first-child { color: var(--ink); font-weight: 600; white-space:
 
 
   <div class="page-footer">
-    <span style="white-space:nowrap; margin-right:16px;">framework v0.8.22 · AIOS App 0.18.1 · AIOS Glass 0.5.19</span>
+    <span style="white-space:nowrap; margin-right:16px;">framework v0.8.24 · AIOS App 0.18.3 · AIOS Glass 0.5.21</span>
     <span style="text-align:right;">21 sections — from first principles to the one-page map</span>
   </div>
 </div>
@@ -702,12 +702,12 @@ table.cadence td:first-child { color: var(--ink); font-weight: 600; white-space:
   <div class="section-label"><span class="num">06</span><span class="eyebrow">The toolbox</span></div>
   <h2 class="display-lg" style="margin-bottom:16px;">Describe what you need. <span class="accent">The system matches.</span></h2>
 
-  <p class="body-text" style="margin-bottom:16px;">You don't memorize commands or file paths. Everything below is available the moment setup finishes — say what you want and your session picks the right tool. Three words carry the whole model: <strong>a session is where, a skill is how, an agent is who.</strong> <span style="color:var(--ink-subtle);">(Counts as of v0.8.22; they grow every release.)</span></p>
+  <p class="body-text" style="margin-bottom:16px;">You don't memorize commands or file paths. Everything below is available the moment setup finishes — say what you want and your session picks the right tool. Three words carry the whole model: <strong>a session is where, a skill is how, an agent is who.</strong> <span style="color:var(--ink-subtle);">(Counts as of v0.8.24; they grow every release.)</span></p>
   
   <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px; margin-bottom:16px;">
     <div class="stat"><div class="n">26</div><div class="l">Commands</div></div>
-    <div class="stat"><div class="n">40</div><div class="l">Agents · 7 bundles</div></div>
-    <div class="stat"><div class="n">60</div><div class="l">Bundled skills</div></div>
+    <div class="stat"><div class="n">41</div><div class="l">Agents · 7 bundles</div></div>
+    <div class="stat"><div class="n">61</div><div class="l">Bundled skills</div></div>
     <div class="stat"><div class="n">10</div><div class="l">Bundled MCPs</div></div>
   </div>
 
@@ -726,7 +726,7 @@ table.cadence td:first-child { color: var(--ink); font-weight: 600; white-space:
   <div class="eyebrow" style="margin-bottom:10px;">Deep dives — the rest of this manual</div>
   <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 16px;">
     <div style="padding:5px 0; border-bottom:1px solid var(--hairline);"><span class="mono" style="font-size:8pt; color:var(--accent);">07</span> <span class="body-text" style="font-size:8.5pt;"><strong>Skills</strong> — capabilities that load themselves</span></div>
-    <div style="padding:5px 0; border-bottom:1px solid var(--hairline);"><span class="mono" style="font-size:8pt; color:var(--accent);">08</span> <span class="body-text" style="font-size:8.5pt;"><strong>The Fleet</strong> — 40 co-workers in 7 bundles</span></div>
+    <div style="padding:5px 0; border-bottom:1px solid var(--hairline);"><span class="mono" style="font-size:8pt; color:var(--accent);">08</span> <span class="body-text" style="font-size:8.5pt;"><strong>The Fleet</strong> — 41 co-workers in 7 bundles</span></div>
     <div style="padding:5px 0; border-bottom:1px solid var(--hairline);"><span class="mono" style="font-size:8pt; color:var(--accent);">09</span> <span class="body-text" style="font-size:8.5pt;"><strong>Connectors</strong> — 10 MCPs + the hooks</span></div>
     <div style="padding:5px 0; border-bottom:1px solid var(--hairline);"><span class="mono" style="font-size:8pt; color:var(--accent);">10</span> <span class="body-text" style="font-size:8.5pt;"><strong>The AIOS App</strong> — the desktop front door</span></div>
     <div style="padding:5px 0; border-bottom:1px solid var(--hairline);"><span class="mono" style="font-size:8pt; color:var(--accent);">11</span> <span class="body-text" style="font-size:8.5pt;"><strong>AIOS Glass</strong> — the same front door, in your editor</span></div>
@@ -866,7 +866,7 @@ table.cadence td:first-child { color: var(--ink); font-weight: 600; white-space:
     <div class="card" style="padding:11px 13px;">
       <div class="card-eyebrow">Finance &amp; legal</div>
       <p style="margin-bottom:5px;">Bookkeeping to contract review — a back office that never queues.</p>
-      <p class="mono" style="font-size:7pt; color:var(--ink-subtle); line-height:1.65;">accountant · lawyer · compliance-checker · invoice-tracker</p>
+      <p class="mono" style="font-size:7pt; color:var(--ink-subtle); line-height:1.65;">accountant · lawyer · compliance-checker · invoice-tracker · financial-modeler</p>
     </div>
     <div class="card" style="padding:11px 13px;">
       <div class="card-eyebrow">Engineering</div>
@@ -1572,15 +1572,15 @@ table.cadence td:first-child { color: var(--ink); font-weight: 600; white-space:
   <div style="display:flex; flex-direction:column; margin-bottom:18px;">
     <div style="display:grid; grid-template-columns:38mm 1fr; gap:14px; padding:8px 0; border-bottom:1px solid var(--hairline);">
       <span style="font-size:9pt; font-weight:600; color:var(--ink);">1 · Network isolation</span>
-      <span class="body-text" style="font-size:8.75pt;">OS-level firewall on the mini — no inbound except SSH from the main; no lateral movement to other devices on your Wi-Fi.</span>
+      <span class="body-text" style="font-size:8.75pt;">OS-level firewall on the mini — nothing gets in but SSH and Screen Sharing, from the main and your own Tailscale devices; the mini reaches nothing on your Wi-Fi or tailnet.</span>
     </div>
     <div style="display:grid; grid-template-columns:38mm 1fr; gap:14px; padding:8px 0; border-bottom:1px solid var(--hairline);">
       <span style="font-size:9pt; font-weight:600; color:var(--ink);">2 · Ecosystem lockdown</span>
-      <span class="body-text" style="font-size:8.75pt;">Handoff, AirDrop, Bonjour, Bluetooth, file/screen sharing — all off. The agent host is invisible to the Apple ecosystem.</span>
+      <span class="body-text" style="font-size:8.75pt;">Handoff, AirDrop, Bonjour, Bluetooth, file sharing — all off; Screen Sharing stays on for your own machines. The agent host is invisible to the Apple ecosystem.</span>
     </div>
     <div style="display:grid; grid-template-columns:38mm 1fr; gap:14px; padding:8px 0; border-bottom:1px solid var(--hairline);">
       <span style="font-size:9pt; font-weight:600; color:var(--ink);">3 · SSH hardening</span>
-      <span class="body-text" style="font-size:8.75pt;">Key-based auth only, no forwarding or tunneling, connection limits — one narrow door, from one authorized machine.</span>
+      <span class="body-text" style="font-size:8.75pt;">Key-based auth only, no forwarding or tunneling, connection limits — one narrow door, for your own machines only.</span>
     </div>
     <div style="display:grid; grid-template-columns:38mm 1fr; gap:14px; padding:8px 0; border-bottom:1px solid var(--hairline);">
       <span style="font-size:9pt; font-weight:600; color:var(--ink);">4 · Permission gates</span>

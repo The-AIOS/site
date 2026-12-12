@@ -87,14 +87,14 @@ export type Content = {
        `linux` and `windows` are the doors listed side by side INSIDE the panel, and as of
        2026-08-17 all three are real links: Windows shipped in v0.8.3 and the link opened once
        three first-run defects landed in v0.8.7.
-       `unsignedHint` + `soon*` are now the SmartScreen explanation rather than a "not yet" —
-       the build is unsigned, so Windows shows a scary prompt, and the copy exists to say so
-       BEFORE the operator meets it. The damage is surprise, not the click: measured on a clean
+       `windowsHint` + `soon*` are the first-run SmartScreen explanation. The installer is signed
+       (publisher Pulsar Labs, since App 0.18.2), yet Windows can still warn the first time while
+       the signature builds reputation, and the copy exists to say so BEFORE the operator meets it. The damage is surprise, not the click: measured on a clean
        machine, the one person who hit it cleared it unaided because someone was beside them to
        say it was expected. This copy is that someone. */
     action: string;
     mac: string; linux: string; windows: string;
-    unsignedHint: string;
+    windowsHint: string;
     soonTitle: string; soonBody: string; soonClose: string;
   };
   /* Act 2 — Why (urgency). Reuses journey.cards + OrchestratorShift + journey.caption. */
@@ -286,12 +286,12 @@ const en: Content = {
   getApp: "Get the app",
   downloads: {
     action: "Download",
-    mac: "Mac (Apple Silicon)",
+    mac: "Mac (Apple Silicon or Intel)",
     linux: "Linux (x64)",
     windows: "Windows (x64)",
-    unsignedHint: "Windows will show a warning — here’s why",
-    soonTitle: "Windows will warn you, and it’s expected",
-    soonBody: "The Windows build isn’t code-signed yet, so Windows shows “Windows protected your PC”. Click More info, then Run anyway. It warns; it does not block. Signing is on the way — the app itself is the same one Mac and Linux run.",
+    windowsHint: "Windows may show a warning the first time. Here is why.",
+    soonTitle: "Windows may warn you the first time. Check the publisher.",
+    soonBody: "The Windows app is signed by Pulsar Labs. While that signature earns its reputation, Windows may still show “Windows protected your PC” the first time. Click More info and read the Publisher line. If it says Pulsar Labs, run it. If it says Unknown publisher, do not run it. Download it again from the-aios.com.",
     soonClose: "Got it",
   },
   why: {
@@ -923,7 +923,7 @@ const en: Content = {
     lede: "This isn’t a productivity hack. It’s compounding self-awareness — an operating system that actually remembers, and a team that gets better every session.",
   },
   footer: {
-    tagline: "Amplify yourself — with AI co-workers.", license: "Open source. GPL-2.0-or-later.",
+    tagline: "Amplify yourself with AI co-workers.", license: "Open source. GPL-2.0-or-later.",
     repo: "Repository", narrative: "Narrative", forAi: "For AI agents",
     amplifier: "The Amplifier: AIOS", agenticCulture: "The Agentic Culture", manualLink: "Operating Manual",
     copyright: "© 2026 The AIOS · Built with Claude on Claude Code.",
@@ -940,12 +940,12 @@ const es: Content = {
   getApp: "Descargar la app",
   downloads: {
     action: "Descargar",
-    mac: "Mac (Apple Silicon)",
+    mac: "Mac (Apple Silicon o Intel)",
     linux: "Linux (x64)",
     windows: "Windows (x64)",
-    unsignedHint: "Windows te va a mostrar una advertencia — aquí el por qué",
-    soonTitle: "Windows te va a advertir, y es normal",
-    soonBody: "La versión de Windows todavía no está firmada, así que Windows muestra “Windows protegió tu PC”. Haz clic en Más información y luego en Ejecutar de todas formas. Advierte, no bloquea. La firma va en camino — la app es la misma que corre en Mac y Linux.",
+    windowsHint: "Windows puede mostrar una advertencia la primera vez. Aquí el porqué.",
+    soonTitle: "Windows puede advertirte la primera vez. Revisa el editor.",
+    soonBody: "La app para Windows está firmada por Pulsar Labs. Mientras esa firma gana reputación, Windows aún puede mostrar “Windows protegió tu PC” la primera vez. Haz clic en Más información y lee la línea Editor. Si dice Pulsar Labs, ejecútala. Si dice Editor desconocido, no la ejecutes. Descárgala de nuevo desde the-aios.com.",
     soonClose: "Entendido",
   },
   why: {
@@ -1578,12 +1578,12 @@ const pt: Content = {
   getApp: "Baixar o app",
   downloads: {
     action: "Baixar",
-    mac: "Mac (Apple Silicon)",
+    mac: "Mac (Apple Silicon ou Intel)",
     linux: "Linux (x64)",
     windows: "Windows (x64)",
-    unsignedHint: "O Windows vai mostrar um aviso — veja por quê",
-    soonTitle: "O Windows vai avisar, e isso é esperado",
-    soonBody: "A versão para Windows ainda não é assinada, então o Windows mostra “O Windows protegeu seu PC”. Clique em Mais informações e depois em Executar assim mesmo. Ele avisa; não bloqueia. A assinatura está a caminho — o app é o mesmo que roda no Mac e no Linux.",
+    windowsHint: "O Windows pode mostrar um aviso na primeira vez. Veja por quê.",
+    soonTitle: "O Windows pode avisar na primeira vez. Confira o fornecedor.",
+    soonBody: "O app para Windows é assinado pela Pulsar Labs. Enquanto essa assinatura ganha reputação, o Windows ainda pode mostrar “O Windows protegeu o seu PC” na primeira vez. Clique em Mais informações e leia a linha Fornecedor. Se disser Pulsar Labs, execute. Se disser Fornecedor desconhecido, não execute. Baixe de novo em the-aios.com.",
     soonClose: "Entendi"
   },
   why: {

@@ -31,8 +31,8 @@ export type DownloadCopy = {
   /** Listed but not a link — there is nothing to download yet. */
   /** The third door. Was `windowsSoon` until 2026-08-17, when it stopped being soon. */
   windows: string;
-  /** The small link beside a Windows download, offering the SmartScreen explanation. */
-  unsignedHint: string;
+  /** The small link beside a Windows download, offering the first-run SmartScreen explanation. */
+  windowsHint: string;
   /** The modal a Windows visitor gets when they click a CTA. */
   /** Was the "not yet" modal; now explains what Windows will say and what to click. */
   soonTitle: string;
@@ -56,7 +56,7 @@ export function usePlatform(): Platform {
 /* ── the "not yet on your OS" modal ─────────────────────────────────────────────────────────────
    Rendered through a portal onto document.body: the launch strip lives inside a sticky header with
    its own stacking context, so a dialog rendered in place would be trapped underneath it. */
-function SoonModal({ copy, onClose }: { copy: DownloadCopy; onClose: () => void }) {
+export function SoonModal({ copy, onClose }: { copy: DownloadCopy; onClose: () => void }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   useEffect(() => {
@@ -140,28 +140,27 @@ function SoonModal({ copy, onClose }: { copy: DownloadCopy; onClose: () => void 
  * earlier "reroute to the Releases page" did.
  */
 /* Windows stopped being a "not yet" on 2026-08-17 — it has had a build since v0.8.3 and the link
-   opened once three first-run defects landed in v0.8.7. What it still lacks is a code signature, so
-   the gate became a NOTICE: the download proceeds, and the operator is told what Windows will say
-   before Windows says it. That ordering is the whole fix — the prompt's damage is SURPRISE, not the
-   click. Measured on a clean machine: it shows "Windows protected your PC" with Run anyway behind a
-   More info link, and the one person who met it cleared it unaided because someone was there to
-   say it was expected. This copy is that someone. */
-function usePlatformOffer(): { href: string | null; unsigned: boolean; open: boolean; setOpen: (v: boolean) => void } {
+   opened once three first-run defects landed in v0.8.7. The gate is a NOTICE: the download proceeds,
+   and the operator is told what Windows may say before Windows says it. Since App 0.18.2 the
+   installer is signed (publisher Pulsar Labs), but SmartScreen can still warn on the first run while
+   a new signature builds reputation; the note says what to expect and which publisher to check.
+   That ordering is the whole fix: the prompt's damage is SURPRISE. */
+function usePlatformOffer(): { href: string | null; firstRunWarning: boolean; open: boolean; setOpen: (v: boolean) => void } {
   const p = usePlatform();
   const [open, setOpen] = useState(false);
   const { href } = offerFor(p);
   // `unknown` (a phone, an unrecognised UA) still gets the Releases page: there may well be a build
   // for them, we just cannot tell which.
-  return { href, unsigned: p === "windows", open, setOpen };
+  return { href, firstRunWarning: p === "windows", open, setOpen };
 }
 
 export function DownloadPill({ copy, label, className }: { copy: DownloadCopy; label: string; className?: string }) {
-  const { href, unsigned, open, setOpen } = usePlatformOffer();
+  const { href, firstRunWarning, open, setOpen } = usePlatformOffer();
   /* The download is a real link on every platform now. On Windows it carries a note beside it —
      deliberately NOT a modal in front of it, which would put a dialog between the operator and the
      thing they came for, and would read as a warning about our software rather than about Windows. */
   const link = <a href={href ?? RELEASES_PAGE} className={className}>{label}</a>;
-  if (!unsigned) return link;
+  if (!firstRunWarning) return link;
   return (
     <>
       {link}
@@ -172,7 +171,7 @@ export function DownloadPill({ copy, label, className }: { copy: DownloadCopy; l
                  font: "inherit", fontSize: "0.8em", opacity: 0.7, cursor: "pointer", textAlign: "left",
                  textDecoration: "underline" }}
       >
-        {copy.unsignedHint}
+        {copy.windowsHint}
       </button>
       {open && <SoonModal copy={copy} onClose={() => setOpen(false)} />}
     </>
@@ -186,7 +185,7 @@ export function LaunchStrip({
   copy: DownloadCopy;
   className?: string;
 }) {
-  const { href, unsigned } = usePlatformOffer();
+  const { href, firstRunWarning } = usePlatformOffer();
   const inner = (
     <>
       <span className="launch-badge">{banner.badge}</span>
@@ -198,9 +197,9 @@ export function LaunchStrip({
   );
   /* No Windows special case any more. The strip is one wide call to action, and interrupting it
      with a modal put a dialog between the operator and the download — the note belongs on the
-     download surface (DownloadPill / DownloadPanel), not on a banner. `unsigned` is read only to
+     download surface (DownloadPill / DownloadPanel), not on a banner. `firstRunWarning` is read only to
      keep the signature honest about what this hook returns. */
-  void unsigned;
+  void firstRunWarning;
   return <a href={href ?? RELEASES_PAGE} className={className}>{inner}</a>;
 }
 
