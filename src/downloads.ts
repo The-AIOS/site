@@ -19,11 +19,13 @@ export const RELEASES_PAGE = `${BASE}/latest`;
 /** The release pairing the site names on its install doors (#25): the shipped framework, App and
  *  Glass, all released together. Bump all three on release day, never one alone. The download
  *  links above stay on /latest, so a stale string here is the only thing a release can leave behind. */
-export const RELEASED = { framework: "v0.8.23", app: "0.18.2", glass: "0.5.20" } as const;
+export const RELEASED = { framework: "v0.8.24", app: "0.18.3", glass: "0.5.21" } as const;
 
 export const ARTIFACTS = {
-  /** macOS, Apple silicon. Signed + notarized. */
-  mac: { file: "AIOS-arm64.dmg", href: `${BASE}/latest/download/AIOS-arm64.dmg` },
+  /** macOS, one universal build for Apple silicon and Intel (aios-app#303). Signed + notarized.
+   *  Up to App 0.18.2 this was AIOS-arm64.dmg; releases from the universal one on also attach the
+   *  same file under that old name, so old links keep working — but this table names the real one. */
+  mac: { file: "AIOS-universal.dmg", href: `${BASE}/latest/download/AIOS-universal.dmg` },
   /** Linux x86_64. Self-updating (electron-updater drives AppImage). */
   linux: { file: "AIOS-x86_64.AppImage", href: `${BASE}/latest/download/AIOS-x86_64.AppImage` },
   /** Linux Debian/Ubuntu. Installs cleanly, but electron-updater has no deb updater —

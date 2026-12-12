@@ -286,7 +286,7 @@ const en: Content = {
   getApp: "Get the app",
   downloads: {
     action: "Download",
-    mac: "Mac (Apple Silicon)",
+    mac: "Mac (Apple Silicon or Intel)",
     linux: "Linux (x64)",
     windows: "Windows (x64)",
     windowsHint: "Windows may show a warning the first time. Here is why.",
@@ -940,7 +940,7 @@ const es: Content = {
   getApp: "Descargar la app",
   downloads: {
     action: "Descargar",
-    mac: "Mac (Apple Silicon)",
+    mac: "Mac (Apple Silicon o Intel)",
     linux: "Linux (x64)",
     windows: "Windows (x64)",
     windowsHint: "Windows puede mostrar una advertencia la primera vez. Aquí el porqué.",
@@ -1578,7 +1578,7 @@ const pt: Content = {
   getApp: "Baixar o app",
   downloads: {
     action: "Baixar",
-    mac: "Mac (Apple Silicon)",
+    mac: "Mac (Apple Silicon ou Intel)",
     linux: "Linux (x64)",
     windows: "Windows (x64)",
     windowsHint: "O Windows pode mostrar um aviso na primeira vez. Veja por quê.",
