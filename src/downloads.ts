@@ -23,7 +23,7 @@ export const RELEASED = { framework: "v0.8.23", app: "0.18.2", glass: "0.5.20" }
 
 export const ARTIFACTS = {
   /** macOS, one universal build for Apple silicon and Intel (aios-app#303). Signed + notarized.
-   *  Up to App 0.18.1 this was AIOS-arm64.dmg; releases from the universal one on also attach the
+   *  Up to App 0.18.2 this was AIOS-arm64.dmg; releases from the universal one on also attach the
    *  same file under that old name, so old links keep working — but this table names the real one. */
   mac: { file: "AIOS-universal.dmg", href: `${BASE}/latest/download/AIOS-universal.dmg` },
   /** Linux x86_64. Self-updating (electron-updater drives AppImage). */
