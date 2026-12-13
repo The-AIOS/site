@@ -6,7 +6,7 @@
  * current page in each language, so the language switcher stays on the same page. */
 
 import { CONTENT } from "@/content";
-import { LOCALE_PATHS, type Locale } from "@/messages";
+import { DOWNLOAD_PATHS, LOCALE_PATHS, TOUR_PATHS, type Locale } from "@/messages";
 import { Logo } from "./Logo";
 import { GitHubLink } from "./GitHubLink";
 import { GitHubMark } from "./GitHubMark";
@@ -14,7 +14,6 @@ import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
 import { NavDropdown } from "./NavDropdown";
-import { DownloadPill } from "@/components/DownloadCTA";
 import { DiscordMark, DISCORD_INVITE } from "./DiscordInvite";
 
 const REPO = "https://github.com/The-AIOS/aios";
@@ -23,15 +22,21 @@ export function SiteHeader({
   locale,
   landing = false,
   paths = LOCALE_PATHS,
+  appHref,
 }: {
   locale: Locale;
   landing?: boolean;
   paths?: Record<Locale, string>;
+  /** Where Get the app goes: /download in the page's language unless a page says otherwise. */
+  appHref?: string;
 }) {
   const c = CONTENT[locale];
   const home = LOCALE_PATHS[locale];
-  // "#how" on the landing; "/#how" or "/es#how" anywhere else.
-  const to = (href: string) => (landing || !href.startsWith("#") ? href : `${home === "/" ? "/" : home}${href}`);
+  // "#how" on the long page itself; "/tour#how" (or "/es/tour#how") anywhere else: the sections
+  // live on the long page since the landing took the design (Shipment 05).
+  const sections = TOUR_PATHS[locale];
+  const app = appHref ?? DOWNLOAD_PATHS[locale];
+  const to = (href: string) => (landing || !href.startsWith("#") ? href : `${sections}${href}`);
   const nav = c.nav.map((item) => ({
     ...item,
     href: to(item.href),
@@ -68,14 +73,14 @@ export function SiteHeader({
             <a href={DISCORD_INVITE} target="_blank" rel="noopener noreferrer" className="nav-icon-btn nav-icon-ghost" aria-label="Discord">
               <DiscordMark size={18} />
             </a>
-            <DownloadPill copy={c.downloads} label={c.getApp} className="nav-cta" />
+            <a href={app} className="nav-cta">{c.getApp}</a>
           </span>
           <LocaleSwitcher current={locale} paths={paths} />
           <ThemeToggle />
         </nav>
 
         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-          <MobileMenu items={nav} githubLabel="GitHub ↗" appLabel={c.getApp} downloads={c.downloads} locale={locale} paths={paths} />
+          <MobileMenu items={nav} githubLabel="GitHub ↗" appLabel={c.getApp} appHref={app} downloads={c.downloads} locale={locale} paths={paths} />
         </div>
       </div>
     </header>

@@ -17,6 +17,7 @@ export function MobileMenu({
   items,
   githubLabel,
   appLabel,
+  appHref,
   downloads,
   locale,
   paths,
@@ -24,6 +25,8 @@ export function MobileMenu({
   items: NavItem[];
   githubLabel: string;
   appLabel: string;
+  /** Set on pages whose Get the app goes to /download rather than straight to the file. */
+  appHref?: string;
   downloads: DownloadCopy;
   locale: Locale;
   paths?: Record<Locale, string>;
@@ -126,7 +129,7 @@ export function MobileMenu({
                 <DiscordMark size={18} />
               </a>
               <span onClick={() => setOpen(false)} style={{ display: "inline-flex" }}>
-                <DownloadPill copy={downloads} label={appLabel} className="nav-cta" />
+                {appHref ? <a href={appHref} className="nav-cta">{appLabel}</a> : <DownloadPill copy={downloads} label={appLabel} className="nav-cta" />}
               </span>
             </span>
           </nav>

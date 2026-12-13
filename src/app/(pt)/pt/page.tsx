@@ -1,5 +1,7 @@
+/* The landing in pt: the ant hill's design with production's own narrative (Shipment 05).
+ * The long page is at /pt/tour. */
 import type { Metadata } from "next";
-import HomePage from "@/components/HomePage";
+import { HillLanding } from "@/components/hill/HillLanding";
 import { CONTENT } from "@/content";
 
 const { title: TITLE, description: DESCRIPTION } = CONTENT.pt.meta;
@@ -24,17 +26,9 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "The AIOS — the AI Operating System" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["/og-image.jpg"],
-  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og-image.jpg"] },
 };
 
 export default function Page() {
-  /* `lang="pt-BR"` comes from this group's root layout now — it used to be
-     patched onto <html> by an inline script here, which React 19 flagged as a
-     hydration mismatch and which left crawlers reading lang="en". */
-  return <HomePage locale="pt" />;
+  return <HillLanding locale="pt" />;
 }

@@ -21,11 +21,9 @@ import { DiscordInvite, DISCORD_INVITE } from "@/components/DiscordInvite";
 import { SetupDoors } from "@/components/SetupDoors";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TeamsBand } from "@/components/TeamsBand";
-import { SecuritySection } from "@/components/security/SecuritySection";
+import { SecuritySection, SECURITY_LABEL, SECURITY_FOOTER } from "@/components/security/SecuritySection";
 import { HarnessFig } from "@/components/HarnessFig";
 
-const SECURITY_LABEL = { en: "Security", es: "Seguridad", pt: "Segurança" } as const;
-const SECURITY_FOOTER = { en: "Security", es: "Seguridad", pt: "Segurança" } as const;
 const SECURITY_JUMP = { en: "Is it safe? The short answer, and the brief →", es: "¿Es seguro? La respuesta corta, y la guía →", pt: "É seguro? A resposta curta, e o guia →" } as const;
 import type { ReactNode } from "react";
 import { Logo } from "./Logo";
@@ -44,13 +42,12 @@ import { YourAios, ProofViz } from "./YourAios";
 import { ProofFromPeople, SystemWrites, SafeByConstruction, WhyGit, CommunityLine } from "./LandingBlocks";
 import type { RoleId } from "@/data/roles";
 import { HeroConstellation, CompoundTimeline, RitualLoop, TrustLadder, OrchestratorShift, TwoMachines, OsAnatomy, AppWindow, GlassWorkspace, CommandBusFlow, TeamMount, SkillsBeam } from "./deckGraphics";
-import type { Locale } from "@/messages";
+import { DOWNLOAD_PATHS, TOUR_PATHS, type Locale } from "@/messages";
 import { CONTENT } from "@/content";
 import { LAST_UPDATED, countBySpeed, formatDay } from "@/data/exemplars";
 import { LANE_META, countByLane, STANDARDS_LAST_CHECKED, type Lane } from "@/data/standards";
 import { STANDARDS_COPY, STANDARDS_PATHS } from "@/data/standards-copy";
 import { DI_COPY, DI_PATHS } from "@/data/di-copy";
-import { DownloadPill } from "@/components/DownloadCTA";
 
 const REPO = "https://github.com/The-AIOS/aios";
 /* The reader's date locale per site locale (the Disruption Index card's "last updated"). */
@@ -220,7 +217,7 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
 
   return (
     <>
-      <SiteHeader locale={locale} landing />
+      <SiteHeader locale={locale} landing paths={TOUR_PATHS} />
 
       <main>
         <span id="top" aria-hidden="true" />
@@ -255,10 +252,10 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
                 role in section 00 and writes #<role> into the URL. The old vocabulary
                 chip row is gone. */}
             <div className="hero-cta" style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "stretch" }}>
-              {/* The primary button is the App download, platform-aware. Wrapped so the Windows
-                  first-run warning note DownloadPill renders sits under the button, not as a row item. */}
+              {/* The primary button goes to /download, where the machine is worked out (Shipment 05:
+                  every Get the app on the site goes there). */}
               <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
-                <DownloadPill copy={c.downloads} label={c.hero.ctaPrimary} className="btn-primary" />
+                <a href={DOWNLOAD_PATHS[locale]} className="btn-primary">{c.hero.ctaPrimary}</a>
               </div>
               <GitHubLink href={REPO} surface="hero-primary" className="btn-secondary">{c.hero.ctaGithub}</GitHubLink>
               <RoleField copy={c.hero.field} labels={roleLabels} />

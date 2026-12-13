@@ -27,6 +27,11 @@ export const LOCALE_PATHS: Record<Locale, string> = {
   pt: "/pt",
 };
 
+/* The long page (every section the landing had until Shipment 05) and the download page, per
+   language. The landing at LOCALE_PATHS is the design; the long read lives on at /tour. */
+export const TOUR_PATHS: Record<Locale, string> = { en: "/tour", es: "/es/tour", pt: "/pt/tour" };
+export const DOWNLOAD_PATHS: Record<Locale, string> = { en: "/download", es: "/es/download", pt: "/pt/download" };
+
 export const LOCALE_HTML_LANG: Record<Locale, string> = {
   en: "en",
   es: "es",

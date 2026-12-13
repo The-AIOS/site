@@ -9,6 +9,10 @@ import { FolderDiagram } from "./FolderDiagram";
  * The full brief lives as clean single-language HTML and text PDFs under /security-brief/.
  * The facts behind it are the framework's SECURITY.md and FORTRESS.md, linked as sources. */
 
+/** The section's label on the landing and the long page, and its footer link. */
+export const SECURITY_LABEL = { en: "Security", es: "Seguridad", pt: "Segurança" } as const;
+export const SECURITY_FOOTER = { en: "Security", es: "Seguridad", pt: "Segurança" } as const;
+
 export const BRIEF = {
   en: { html: "/security-brief/en", pdf: "/security-brief/the-aios-security-brief-en.pdf", cover: "/security-brief/cover-en.webp", coverDark: "/security-brief/cover-en-dark.webp" },
   es: { html: "/security-brief/es", pdf: "/security-brief/the-aios-security-brief-es.pdf", cover: "/security-brief/cover-es.webp", coverDark: "/security-brief/cover-es-dark.webp" },
@@ -33,7 +37,7 @@ type Copy = {
   sourcesNote: string;
 };
 
-const COPY: Record<Locale, Copy> = {
+export const COPY: Record<Locale, Copy> = {
   en: {
     meta: {
       title: "Is the AIOS safe? The security brief — The AIOS",
