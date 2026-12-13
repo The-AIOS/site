@@ -22,9 +22,9 @@ export const FRAMES = {
   /* 2 · a day with your team */
   morning: L("c2-plan", 1760, 1350, "Today's plan, written by the plan session: what is due, what is overdue, the two calls that matter, and the cash line the accountant updated.", ["p-morning", 1049, 1513]),
   day: [
-    L("c3-technical-cofounder", 880, 634, "The technical-cofounder session reporting what shipped: the pre-order page, linked from the home page and copied to the live site.", ["p-technical-cofounder", 1048, 1494]),
-    L("c3-lawyer", 880, 1470, "The lawyer session reading the new flour supply contract and listing the clauses to push back on.", ["p-lawyer", 1048, 1494]),
-    L("c3-lead-generator", 880, 1300, "The lead-generator session leaving four names to call this week, with the reason for each.", ["p-lead-generator", 1048, 1494]),
+    L("c3-technical-cofounder", 880, 634, "The technical-cofounder session reporting what shipped: the pre-order page, linked from the home page and copied to the live site.", ["p-technical-cofounder", 1048, 1228]),
+    L("c3-lawyer", 880, 1470, "The lawyer session reading the new flour supply contract and listing the clauses to push back on.", ["p-lawyer", 1048, 1343]),
+    L("c3-lead-generator", 880, 1300, "The lead-generator session leaving four names to call this week, with the reason for each.", ["p-lead-generator", 1048, 1251]),
   ],
   evening: L("c4-evening", 1400, 1230, "The pipeline note updated today, and below it the invoice-tracker session: two follow-ups drafted, marked draft and not sent.", ["p-evening", 1048, 1184, "The pipeline note, updated today, and below it the invoice-tracker session: two drafts saved, marked draft and not sent. Nothing was sent."]),
   tonight: { src: "/hill/phone/hill-night.webp", w: 700, h: 700, alt: "The close-the-day ritual writing what it noticed into the observed-context file." },
@@ -33,9 +33,9 @@ export const FRAMES = {
   proposal: L("c5b-proposal", 1660, 550, "The session's proposal: three sessions, bakery-consultant, bakery-finance and bakery-market, with what each one owns. Nothing has started.", ["p-proposal", 578, 466]),
   approve: L("c5b-approve", 1670, 530, "The owner replies Approve, and the session starts its first action."),
   team: [
-    L("c5c-bakery-consultant", 880, 1550, "The bakery-consultant session's first result: four weeks to a go or no-go on a lease, one line per week.", ["p-bakery-consultant", 1048, 1494]),
-    L("c5c-bakery-finance", 880, 1260, "The bakery-finance session's first result: for each of the three units, the cost to open, the break-even per day, and how long the savings last.", ["p-bakery-finance", 1048, 1494]),
-    L("c5c-bakery-market", 880, 1570, "The bakery-market session's first result: the three units ranked for a morning counter bakery, and the one count to make before choosing.", ["p-bakery-market", 1048, 1494]),
+    L("c5c-bakery-consultant", 880, 1550, "The bakery-consultant session's first result: four weeks to a go or no-go on a lease, one line per week.", ["p-bakery-consultant", 1048, 755]),
+    L("c5c-bakery-finance", 880, 1260, "The bakery-finance session's first result: for each of the three units, the cost to open, the break-even per day, and how long the savings last.", ["p-bakery-finance", 1048, 1229]),
+    L("c5c-bakery-market", 880, 1570, "The bakery-market session's first result: the three units ranked for a morning counter bakery, and the one count to make before choosing.", ["p-bakery-market", 1048, 1055]),
   ],
   /* 4 · it learns you, and it is yours: the App's ABOUT YOU card beside an observed file open at today's entries */
   aboutYou: L("c6-about-you", 2264, 956, "The App's ABOUT YOU card, declared 5 and observed 9, with INTENT.md and USER.md under them; beside it the observed file preferences.md, updated today, open at two entries dated 2026-12-12.", ["p-c6", 1049, 1456]),

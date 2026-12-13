@@ -200,11 +200,13 @@ export function Landing({ locale }: { locale: Locale }) {
           <ul className="ld-stats">
             {c.toolbox.stats.map((st) => <li key={st.label}><b>{st.n}</b> {st.label}</li>)}
           </ul>
-          <h3 className="ld-h3"><HL h={c.toolbox.h as H} /></h3>
-          <div className="ld-quick">
-            <Win f={FRAMES.quick} className="ld-w-quick" />
-            <Win f={FRAMES.picker} />
-          </div>
+          <figure className="ld-fig">
+            <div className="ld-quick">
+              <Win f={FRAMES.quick} className="ld-w-quick" />
+              <Win f={FRAMES.picker} />
+            </div>
+            <figcaption className="ld-cap"><HL h={c.toolbox.h as H} /></figcaption>
+          </figure>
           <p className="ld-links"><a href={tour}><HL h={c.how.h} /></a></p>
         </Screen>
 
