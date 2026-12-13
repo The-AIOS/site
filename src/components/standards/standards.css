@@ -715,3 +715,11 @@ html[data-theme="light"] .eml-ustag { color: color-mix(in srgb, var(--eml-accent
   .eml .eml-chip { animation: none !important; opacity: 1 !important; transform: none !important; }
   .eml .eml-caption { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* Without scripts, the page follows the visitor's system theme (light when it states none):
+   the same rules as every html[data-theme="light"] rule above, for a page no script has marked.
+   The theme script always sets data-theme ("light" or "dark"), so this never applies when it runs.
+   Keep this block in step with those rules. */
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) .eml-ustag { color: color-mix(in srgb, var(--eml-accent-text) 85%, #000); }
+}
