@@ -8,7 +8,9 @@
 
 import type { Locale } from "@/messages";
 
-export type Frame = { src: string; w: number; h: number; alt: string };
+/** `phone`: the same moment staged for a phone (App zoom 1.3, a narrow pane), shown at ≤820px so the
+ *  App's type still reads at 13px or more there; without it the phone gets the desktop frame. */
+export type Frame = { src: string; w: number; h: number; alt: string; phone?: { src: string; w: number; h: number } };
 
 const L = (name: string, w: number, h: number, alt: string): Frame => ({ src: `/landing/${name}.webp`, w, h, alt });
 

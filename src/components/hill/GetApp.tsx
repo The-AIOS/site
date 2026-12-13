@@ -33,7 +33,8 @@ export function PhoneBar({ locale }: { locale: Locale }) {
   const [away, setAway] = useState(false);
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver((es) => es.forEach((e) => setAway(e.isIntersecting)), { threshold: 0.6 });
+    /* away while the page's own Get the app shows anywhere above the bar, so the two are never on screen together */
+    const io = new IntersectionObserver((es) => es.forEach((e) => setAway(e.isIntersecting)), { threshold: 0, rootMargin: "0px 0px -72px 0px" });
     document.querySelectorAll(".ld-setup [data-cta] .h-btn").forEach((b) => io.observe(b));
     return () => io.disconnect();
   }, []);

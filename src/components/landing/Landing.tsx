@@ -17,8 +17,10 @@ import { FRAMES, SETUP_SHOT, type Frame } from "@/data/hill";
 import { PhoneBar, WindowsHint } from "../hill/GetApp";
 import { HillFooter } from "../hill/HillFooter";
 import { EARLY } from "../hill/early";
+import { GitHubLink } from "@/components/GitHubLink";
 import { DayRail } from "./DayRail";
 import { TeamPlay } from "./TeamPlay";
+import { Swipe } from "./Swipe";
 
 type H = [string, string, string];
 function HL({ h }: { h: H }) {
@@ -39,7 +41,10 @@ const forward = (tour: string) => `(function(){var h=location.hash;if(h.length>1
 function Win({ f, eager, className }: { f: Frame; eager?: boolean; className?: string }) {
   return (
     <figure className={`ld-win${className ? " " + className : ""}`}>
-      <img src={f.src} width={f.w} height={f.h} alt={f.alt} decoding="async" {...(eager ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} />
+      <picture>
+        {f.phone && <source media="(max-width: 820px)" srcSet={f.phone.src} width={f.phone.w} height={f.phone.h} />}
+        <img src={f.src} width={f.w} height={f.h} alt={f.alt} decoding="async" {...(eager ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} />
+      </picture>
     </figure>
   );
 }
@@ -73,8 +78,10 @@ export function Landing({ locale }: { locale: Locale }) {
               <p className="ld-lbl">{c.hero.eyebrowPre} <span className="ld-accent">{c.hero.eyebrowAccent}</span> {c.hero.eyebrowPost}</p>
               <h1 className="ld-h1"><HL h={c.hero.h} /></h1>
               <p className="ld-sub"><strong>{c.hero.leadBold}</strong> {lead1}</p>
-              <div className="ld-cta" data-cta>
+              {/* production's two doors: the App, and the open repo beside it (open source is part of why people trust it) */}
+              <div className="ld-cta ld-doors" data-cta>
                 <a className="h-btn" href={dl}>{c.hero.ctaPrimary}</a>
+                <GitHubLink href="https://github.com/The-AIOS/aios" surface="hero-primary" className="h-btn2 ld-gh">{c.hero.ctaGithub}</GitHubLink>
               </div>
               <p className="ld-small">{c.hero.otherWays.pre}<a href={`${dl}#other-ways`}>{c.hero.otherWays.link}</a></p>
             </div>
@@ -129,7 +136,7 @@ export function Landing({ locale }: { locale: Locale }) {
           <TeamPlay states={[
             <Win key="a" f={FRAMES.sentence} className="ld-w-sentence" />,
             <div key="b" className="ld-pair"><Win f={FRAMES.proposal} /><Win f={FRAMES.approve} /></div>,
-            <div key="c" className="ld-three">{FRAMES.team.map((f) => <Win key={f.src} f={f} />)}</div>,
+            <Swipe key="c" className="ld-three">{FRAMES.team.map((f) => <Win key={f.src} f={f} />)}</Swipe>,
           ]} />
         </Screen>
 
@@ -186,8 +193,10 @@ export function Landing({ locale }: { locale: Locale }) {
           <p className="ld-links"><a href={tour}><HL h={c.how.h} /></a></p>
           <p className="ld-manual">
             <span>{c.manual.title}</span>
-            <ManualOnline className="ld-btn2">{c.manual.onlineBtn}</ManualOnline>
-            <ManualDownload className="ld-btn2">{c.manual.pdfBtn}</ManualDownload>
+            <span className="ld-mbtns">
+              <ManualOnline className="ld-btn2">{c.manual.onlineBtn}</ManualOnline>
+              <ManualDownload className="ld-btn2">{c.manual.pdfBtn}</ManualDownload>
+            </span>
           </p>
           <div className="ld-mark"><Logo size={44} /></div>
         </Screen>
