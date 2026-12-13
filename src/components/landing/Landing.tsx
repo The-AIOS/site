@@ -13,12 +13,13 @@ import { ManualDownload, ManualOnline } from "@/components/ManualEmbed";
 import { COPY as SECURITY, BRIEF } from "@/components/security/SecuritySection";
 import { CONTENT } from "@/content";
 import { DOWNLOAD_PATHS, TOUR_PATHS, type Locale } from "@/messages";
-import { FRAMES, SETUP_SHOT, type Frame } from "@/data/hill";
+import { FRAMES, ROLE_FRAMES, SETUP_SHOT, type Frame } from "@/data/hill";
 import { PhoneBar, WindowsHint } from "../hill/GetApp";
 import { HillFooter } from "../hill/HillFooter";
 import { EARLY } from "../hill/early";
 import { GitHubLink } from "@/components/GitHubLink";
-import { DayRail } from "./DayRail";
+import type { Moment } from "./DayRail";
+import { RoleSwitch } from "./RoleSwitch";
 import { TeamPlay } from "./TeamPlay";
 
 type H = [string, string, string];
@@ -65,6 +66,8 @@ function Screen({ id, className, label, children }: { id: string; className?: st
   );
 }
 
+type DayFrames = { morning: Frame; day: Frame | readonly Frame[]; evening: Frame };
+
 export function Landing({ locale }: { locale: Locale }) {
   const c = CONTENT[locale], sec = SECURITY[locale];
   const tour = TOUR_PATHS[locale], dl = DOWNLOAD_PATHS[locale];
@@ -73,8 +76,28 @@ export function Landing({ locale }: { locale: Locale }) {
   const [platforms] = first(c.setup.front.b);
   const [, yours] = first(c.roles.aiosLede);
   const [whyLead] = first(c.why.lead);
-  const day = ent.day;
   const join = (h: H) => h.join("");
+  /* the four moments of one role's day: its own three lines and frames, Tonight shared */
+  const dayOf = (d: string[][], f: DayFrames): Moment[] => {
+    const wide = Array.isArray(f.day) ? (f.day as readonly Frame[]) : null;
+    const txt = (k: number, i: number) => (<><p className="ld-moment">{d[k][0]}</p>{i === 0 && <><h3>{d[k][1]}</h3><p className="ld-body">{d[k][2]}</p></>}</>);
+    return [
+      { id: "morning", label: d[0][0], children: (<>{txt(0, 0)}<Win f={f.morning} /></>) },
+      wide
+        ? { id: "day", label: d[1][0], wide: true,
+            children: (<><div className="ld-cardtxt">{txt(1, 0)}</div><div className="ld-three">{wide.map((w) => <Win key={w.src} f={w} />)}</div></>),
+            parts: wide.map((w, k) => (<>{txt(1, k)}<Win f={w} /></>)) }
+        : { id: "day", label: d[1][0], children: (<>{txt(1, 0)}<Win f={f.day as Frame} /></>) },
+      { id: "evening", label: d[2][0], children: (<>{txt(2, 0)}<Win f={f.evening} /></>) },
+      { id: "tonight", label: c.roles.learn.k, children: (<><p className="ld-moment">{c.roles.learn.k}</p><h3>{c.roles.learn.t}</h3><Win f={FRAMES.tonight} /></>) },
+    ];
+  };
+  const role = (id: string) => c.roles.items.find((r) => r.id === id)!;
+  const ROLES = [
+    { ...role("entrepreneur"), frames: { morning: FRAMES.morning, day: FRAMES.day, evening: FRAMES.evening } },
+    { ...role("lawyer"), frames: ROLE_FRAMES.lawyer },
+    { ...role("developer"), frames: ROLE_FRAMES.developer },
+  ];
 
   return (
     <>
@@ -105,41 +128,12 @@ export function Landing({ locale }: { locale: Locale }) {
             <h2 id="ld-day-h" className="ld-h2">{ent.dayTitle}</h2>
             <p className="ld-sub">{c.roles.learn.line}</p>
           </div>
-          <DayRail
-            label={ent.dayTitle}
-            moments={[
-              { id: "morning", label: day[0][0], children: (<>
-                <p className="ld-moment">{day[0][0]}</p>
-                <h3>{day[0][1]}</h3>
-                <p className="ld-body">{day[0][2]}</p>
-                <Win f={FRAMES.morning} />
-              </>) },
-              { id: "day", label: day[1][0], wide: true, children: (<>
-                <div className="ld-cardtxt">
-                  <p className="ld-moment">{day[1][0]}</p>
-                  <h3>{day[1][1]}</h3>
-                  <p className="ld-body">{day[1][2]}</p>
-                </div>
-                <div className="ld-three">
-                  {FRAMES.day.map((f) => <Win key={f.src} f={f} />)}
-                </div>
-              </>), parts: FRAMES.day.map((f, k) => (<>
-                <p className="ld-moment">{day[1][0]}</p>
-                {k === 0 && <><h3>{day[1][1]}</h3><p className="ld-body">{day[1][2]}</p></>}
-                <Win f={f} />
-              </>)) },
-              { id: "evening", label: day[2][0], children: (<>
-                <p className="ld-moment">{day[2][0]}</p>
-                <h3>{day[2][1]}</h3>
-                <p className="ld-body">{day[2][2]}</p>
-                <Win f={FRAMES.evening} />
-              </>) },
-              { id: "tonight", label: c.roles.learn.k, children: (<>
-                <p className="ld-moment">{c.roles.learn.k}</p>
-                <h3>{c.roles.learn.t}</h3>
-                <Win f={FRAMES.tonight} />
-              </>) },
-            ]}
+          <RoleSwitch
+            switchLabel={c.roles.switchLabel}
+            tabsLabel={c.roles.tabsLabel}
+            railLabel={ent.dayTitle}
+            more={<a href={`${tour}#your-aios`}>{c.hero.field.label}</a>}
+            roles={ROLES.map((r) => ({ id: r.id, label: r.label, moments: dayOf(r.day, r.frames) }))}
           />
         </section>
 

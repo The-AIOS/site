@@ -46,6 +46,25 @@ export const FRAMES = {
   rules: { src: "/hill/hill-rules.webp", w: 1480, h: 824, alt: "The trust file open in the App's viewer, with its three lines: what it does alone, what it drafts, what it asks first.", phone: { src: "/landing/phone/p-rules.webp", w: 1049, h: 1184, alt: "INTENT.md open in the App's viewer at its autonomy levels: autonomous, draft, ask, one line each." } },
 } as const;
 
+/** Screen 2's other roles (walk § 6.1): the lawyer's and the developer's day, real runs in two scratch
+ *  workspaces (a commercial lawyer's matter; a small open-source CLI), the same staging as the rest. */
+export const ROLE_FRAMES = {
+  lawyer: {
+    morning: L("l2-matter-prep", 1200, 1040, "The lawyer session preparing a call: where the matter stands, what the client is worried about, the points to raise, from the matter note, the precedents and the client's last three emails.", ["p-l2-matter-prep", 1048, 1283]),
+    day: L("l3-review-memo", 1200, 1120, "Above, the client memo the session drafted, marked draft, not sent, for the lawyer's signature; below, the same session's review of the counterparty's draft, each deviation set against the clauses negotiated before.", ["p-l3-review-memo", 1048, 1421]),
+    evening: L("l4-matter-log", 1200, 1098, "The matter log, updated today: the time spent, the decisions and the open points from today's call.", ["p-l4-matter-log", 1048, 1568]),
+  },
+  developer: {
+    morning: L("d2-review", 1200, 1100, "The review the code-reviewer session wrote: read first the repo's CLAUDE.md and the last three reviews, then the findings, each with the rule it breaks.", ["p-d2-review", 1048, 1568]),
+    day: [
+      L("d3-bug-triager", 880, 628, "The bug-triager session: five new issues, one line each, with a severity, an owner and the duplicate marked.", ["p-d3-bug-triager", 1048, 1067]),
+      L("d3-code-documenter", 880, 1280, "The code-documenter session: the README's usage now matches the code, the wrong flag name fixed and the two missing flags added with their defaults.", ["p-d3-code-documenter", 1048, 1212]),
+      L("d3-test-runner", 880, 1060, "Asked to run the test suite, the session stops: it has no permission to run commands here, and says so instead of claiming a result.", ["p-d3-test-runner", 1048, 1311]),
+    ],
+    evening: L("d4-project-note", 1200, 1100, "The project note, rewritten today: what changed and why, the review's blockers with their rules, and the triage.", ["p-d4-project-note", 1048, 1568]),
+  },
+} as const;
+
 /** /download's picture and the set-it-up screen's: the App's setup, four steps. */
 export const SETUP_SHOT: Frame = { src: "/hill/download-setup.webp", w: 1484, h: 1420, alt: "The AIOS App's setup: four steps, each checked as it finishes. Install what I need is done; Log in to Claude is next.", phone: { src: "/landing/phone/p-setup.webp", w: 1048, h: 1191 } };
 
