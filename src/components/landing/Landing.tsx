@@ -35,7 +35,7 @@ function first(s: string): [string, string] {
 
 /* The long page used to be at / and links in the wild point at /#security, /#how and the rest.
    A fragment this page doesn't have is sent on to the same fragment on the long page. */
-const forward = (tour: string) => `(function(){var h=location.hash;if(h.length>1){try{if(!document.getElementById(decodeURIComponent(h.slice(1))))location.replace('${tour}'+h)}catch(e){}}})()`;
+const forward = (tour: string, keep: string[]) => `(function(){var h=location.hash;if(h.length>1){try{var id=decodeURIComponent(h.slice(1));if(${JSON.stringify(keep)}.indexOf(id)<0&&!document.getElementById(id))location.replace('${tour}'+h)}catch(e){}}})()`;
 
 /** A real App screen in its window frame. */
 function Win({ f, eager, className }: { f: Frame; eager?: boolean; className?: string }) {
@@ -245,7 +245,7 @@ export function Landing({ locale }: { locale: Locale }) {
       </main>
       <PhoneBar locale={locale} />
       <HillFooter locale={locale} />
-      <script dangerouslySetInnerHTML={{ __html: forward(tour) }} />
+      <script dangerouslySetInnerHTML={{ __html: forward(tour, ROLES.map((r) => r.id)) }} />
     </>
   );
 }
