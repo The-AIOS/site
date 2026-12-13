@@ -29,9 +29,9 @@ export const FRAMES = {
   proposal: L("c5b-proposal", 1660, 550, "The session's proposal: three sessions, bakery-consultant, bakery-finance and bakery-market, with what each one owns. Nothing has started."),
   approve: L("c5b-approve", 1670, 530, "The owner replies Approve, and the session starts its first action."),
   team: [
-    L("c5c-bakery-consultant", 880, 980, "The bakery-consultant session reporting the plan it wrote."),
-    L("c5c-bakery-finance", 880, 980, "The bakery-finance session reporting its break-even model, every figure marked as an assumption."),
-    L("c5c-bakery-market", 880, 980, "The bakery-market session reporting its market framework and what it still needs."),
+    L("c5c-bakery-consultant", 880, 1550, "The bakery-consultant session's first result: four weeks to a go or no-go on a lease, one line per week."),
+    L("c5c-bakery-finance", 880, 1260, "The bakery-finance session's first result: for each of the three units, the cost to open, the break-even per day, and how long the savings last."),
+    L("c5c-bakery-market", 880, 1570, "The bakery-market session's first result: the three units ranked for a morning counter bakery, and the one count to make before choosing."),
   ],
   /* 4 · you decide */
   rules: { src: "/hill/hill-rules.webp", w: 1480, h: 824, alt: "The trust file open in the App's viewer, with its three lines: what it does alone, what it drafts, what it asks first." },
