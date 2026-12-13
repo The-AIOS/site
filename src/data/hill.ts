@@ -8,16 +8,17 @@
 
 import type { Locale } from "@/messages";
 
-/** `phone`: the same moment staged for a phone (App zoom 1.3, a narrow pane), shown at ≤820px so the
- *  App's type still reads at 13px or more there; without it the phone gets the desktop frame. */
-export type Frame = { src: string; w: number; h: number; alt: string; phone?: { src: string; w: number; h: number } };
+/** `phone`: the same moment for a phone, shown at ≤820px so the App's type still reads at 13px or more
+ *  there: the same session or file re-opened in the App at its own zoom 1.6 in a 328 CSS column, or a
+ *  640 px crop of the desktop frame where the line's nouns fit. Its own `alt` when it shows less. */
+export type Frame = { src: string; w: number; h: number; alt: string; phone?: { src: string; w: number; h: number; alt?: string } };
 
-const L = (name: string, w: number, h: number, alt: string, phone?: [string, number, number]): Frame =>
-  ({ src: `/landing/${name}.webp`, w, h, alt, ...(phone ? { phone: { src: `/landing/phone/${phone[0]}.webp`, w: phone[1], h: phone[2] } } : {}) });
+const L = (name: string, w: number, h: number, alt: string, phone?: [string, number, number, string?]): Frame =>
+  ({ src: `/landing/${name}.webp`, w, h, alt, ...(phone ? { phone: { src: `/landing/phone/${phone[0]}.webp`, w: phone[1], h: phone[2], alt: phone[3] } } : {}) });
 
 export const FRAMES = {
   /* 1 · the promise: the App's home, the day's plan above and the team running below */
-  home: L("c1-home", 1680, 1700, "The AIOS App: today's plan open in the editor, and below it three sessions running as tabs, accountant, lawyer and writer, the accountant reporting the new cash figure.", ["p-home", 1048, 1190]),
+  home: L("c1-home", 1680, 1700, "The AIOS App: today's plan open in the editor, and below it three sessions running as tabs, accountant, lawyer and writer, the accountant reporting the new cash figure.", ["p-home", 838, 520, "The App's RUNNING card: three sessions, accountant, lawyer and writer, each ready now."]),
   /* 2 · a day with your team */
   morning: L("c2-plan", 1760, 1350, "Today's plan, written by the plan session: what is due, what is overdue, the two calls that matter, and the cash line the accountant updated.", ["p-morning", 1049, 1513]),
   day: [
@@ -25,10 +26,10 @@ export const FRAMES = {
     L("c3-lawyer", 880, 1470, "The lawyer session reading the new flour supply contract and listing the clauses to push back on.", ["p-lawyer", 1048, 1494]),
     L("c3-lead-generator", 880, 1300, "The lead-generator session leaving four names to call this week, with the reason for each.", ["p-lead-generator", 1048, 1494]),
   ],
-  evening: L("c4-evening", 1400, 1230, "The pipeline note updated today, and below it the invoice-tracker session: two follow-ups drafted, marked draft and not sent.", ["p-evening", 1048, 1184]),
+  evening: L("c4-evening", 1400, 1230, "The pipeline note updated today, and below it the invoice-tracker session: two follow-ups drafted, marked draft and not sent.", ["p-evening", 1048, 1184, "The pipeline note, updated today, and below it the invoice-tracker session: two drafts saved, marked draft and not sent. Nothing was sent."]),
   tonight: { src: "/hill/phone/hill-night.webp", w: 700, h: 700, alt: "The close-the-day ritual writing what it noticed into the observed-context file." },
   /* 3 · one sentence, a whole team */
-  sentence: L("c5a-sentence", 1240, 454, "The App's Ask AIOS box with the sentence typed: I want to open a small bakery. It goes to a new session named bakery-launch.", ["p-sentence", 640, 454]),
+  sentence: L("c5a-sentence", 1240, 454, "The App's Ask AIOS box with the sentence typed: I want to open a small bakery. It goes to a new session named bakery-launch.", ["p-sentence", 640, 350]),
   proposal: L("c5b-proposal", 1660, 550, "The session's proposal: three sessions, bakery-consultant, bakery-finance and bakery-market, with what each one owns. Nothing has started.", ["p-proposal", 578, 466]),
   approve: L("c5b-approve", 1670, 530, "The owner replies Approve, and the session starts its first action."),
   team: [
@@ -42,7 +43,7 @@ export const FRAMES = {
   quick: L("c7-quick", 528, 580, "The App's QUICK card: frequent tasks 8, launch an agent 40, load a skill 60, run a command 26, ingest content, spawn a session."),
   picker: L("c7-picker", 1252, 926, "The App's Launch an agent picker, open on the roster by name: code-reviewer, technical-cofounder, accountant, compliance-checker, invoice-tracker, lawyer and more, each with its bundle.", ["p-c7-picker", 640, 900]),
   /* 5 · you decide */
-  rules: { src: "/hill/hill-rules.webp", w: 1480, h: 824, alt: "The trust file open in the App's viewer, with its three lines: what it does alone, what it drafts, what it asks first.", phone: { src: "/landing/phone/p-rules.webp", w: 1049, h: 1184 } },
+  rules: { src: "/hill/hill-rules.webp", w: 1480, h: 824, alt: "The trust file open in the App's viewer, with its three lines: what it does alone, what it drafts, what it asks first.", phone: { src: "/landing/phone/p-rules.webp", w: 1049, h: 1184, alt: "INTENT.md open in the App's viewer at its autonomy levels: autonomous, draft, ask, one line each." } },
 } as const;
 
 /** /download's picture and the set-it-up screen's: the App's setup, four steps. */

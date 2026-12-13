@@ -38,11 +38,20 @@ const forward = (tour: string) => `(function(){var h=location.hash;if(h.length>1
 
 /** A real App screen in its window frame. */
 function Win({ f, eager, className }: { f: Frame; eager?: boolean; className?: string }) {
+  const load = eager ? { fetchPriority: "high" as const } : { loading: "lazy" as const };
+  /* a phone source that shows less than the desktop frame carries its own alt: two pictures, one per
+     width, each lazy so a hidden one is never fetched */
+  if (f.phone?.alt) return (
+    <figure className={`ld-win${className ? " " + className : ""}`}>
+      <img className="ld-wideimg" src={f.src} width={f.w} height={f.h} alt={f.alt} decoding="async" loading="lazy" {...(eager ? { fetchPriority: "high" as const } : {})} />
+      <img className="ld-phoneimg" src={f.phone.src} width={f.phone.w} height={f.phone.h} alt={f.phone.alt} decoding="async" loading="lazy" {...(eager ? { fetchPriority: "high" as const } : {})} />
+    </figure>
+  );
   return (
     <figure className={`ld-win${className ? " " + className : ""}`}>
       <picture>
         {f.phone && <source media="(max-width: 820px)" srcSet={f.phone.src} width={f.phone.w} height={f.phone.h} />}
-        <img src={f.src} width={f.w} height={f.h} alt={f.alt} decoding="async" {...(eager ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} />
+        <img src={f.src} width={f.w} height={f.h} alt={f.alt} decoding="async" {...load} />
       </picture>
     </figure>
   );
