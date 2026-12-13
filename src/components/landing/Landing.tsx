@@ -62,6 +62,8 @@ export function Landing({ locale }: { locale: Locale }) {
   const ent = c.roles.items.find((r) => r.id === "entrepreneur")!;
   const [lead1] = first(c.hero.leadRest);
   const [platforms] = first(c.setup.front.b);
+  const [, yours] = first(c.roles.aiosLede);
+  const [whyLead] = first(c.why.lead);
   const day = ent.day;
   const join = (h: H) => h.join("");
 
@@ -143,7 +145,29 @@ export function Landing({ locale }: { locale: Locale }) {
           ]} />
         </Screen>
 
-        {/* ============ 4 · you decide ============ */}
+        {/* ============ 4 · it learns you, and it is yours ============ */}
+        <Screen id="yours" className="ld-yours" label={join(c.arch.h)}>
+          <div className="ld-split ld-split-txt">
+            <div className="ld-txt">
+              <p className="ld-lbl">{c.arch.timelineEyebrow}</p>
+              <h2 className="ld-h2"><HL h={c.arch.h} /></h2>
+              <ul className="ld-answers">
+                {c.arch.layers.slice(0, 2).map((l) => <li key={l.e}><strong>{l.e}</strong> · {l.t}</li>)}
+              </ul>
+              <p className="ld-sub">{yours}</p>
+            </div>
+            <div className="ld-txt">
+              <p className="ld-body"><strong>{c.whyGit.k}</strong> {c.whyGit.b}</p>
+              <p className="ld-lbl ld-lbl2">{c.safe.eyebrow}</p>
+              <ul className="ld-answers">
+                {c.safe.facts.map((f) => <li key={f.t}><strong>{f.t}</strong></li>)}
+              </ul>
+            </div>
+          </div>
+          <Win f={FRAMES.aboutYou} className="ld-full" />
+        </Screen>
+
+        {/* ============ 5 · you decide ============ */}
         <Screen id="you-decide" className="ld-decide" label={sec.intentTitle}>
           <div className="ld-split">
             <div className="ld-txt">
@@ -160,11 +184,29 @@ export function Landing({ locale }: { locale: Locale }) {
           </div>
         </Screen>
 
-        {/* ============ 5 · proof ============ */}
+        {/* ============ 6 · what's inside ============ */}
+        <Screen id="inside" className="ld-inside" label={join(c.why.pull as H)}>
+          <h2 className="ld-h2"><HL h={c.why.pull as H} /></h2>
+          <p className="ld-sub">{whyLead}</p>
+          <ul className="ld-stats">
+            {c.toolbox.stats.map((st) => <li key={st.label}><b>{st.n}</b> {st.label}</li>)}
+          </ul>
+          <h3 className="ld-h3"><HL h={c.toolbox.h as H} /></h3>
+          <div className="ld-quick">
+            <Win f={FRAMES.quick} className="ld-w-quick" />
+            <Win f={FRAMES.picker} />
+          </div>
+          <p className="ld-links"><a href={tour}><HL h={c.how.h} /></a></p>
+        </Screen>
+
+        {/* ============ 7 · proof ============ */}
         <Screen id="proof" className="ld-proof" label={c.people.eyebrow}>
           <p className="ld-lbl">{c.people.eyebrow}</p>
           {c.people.numbers.slice(0, 1).map((n) => (
             <h2 key={n.label} className="ld-h2"><a className="ld-num" href={n.href} target="_blank" rel="noreferrer">{n.n}</a> {n.label}</h2>
+          ))}
+          {c.people.numbers.slice(1, 2).map((n) => (
+            <p key={n.label} className="ld-stat2"><a className="ld-num" href={n.href} target="_blank" rel="noreferrer">{n.n}</a> {n.label}</p>
           ))}
           <ul className="ld-quotes">
             {[3, 2, 5].map((i) => <li key={i}>“{c.people.quotes[i]}”</li>)}
@@ -172,7 +214,7 @@ export function Landing({ locale }: { locale: Locale }) {
           <p className="ld-small">{c.community.pre}<a href={c.community.href} target="_blank" rel="noreferrer">{c.community.link}</a></p>
         </Screen>
 
-        {/* ============ 6 · one way in: the app ============ */}
+        {/* ============ 8 · one way in: the app ============ */}
         <Screen id="setup" className="ld-setup" label={join(c.setup.h)}>
           <div className="ld-split">
             <div className="ld-txt">
@@ -189,7 +231,7 @@ export function Landing({ locale }: { locale: Locale }) {
           </div>
         </Screen>
 
-        {/* ============ 7 · the close ============ */}
+        {/* ============ 9 · the close ============ */}
         <Screen id="close" className="ld-close" label={join(c.back.h)}>
           <h2 className="ld-h2"><HL h={c.back.h} /></h2>
           <p className="ld-sub">{c.back.lede}</p>

@@ -717,6 +717,7 @@ const en: Content = {
        confidentiality, so never add a name, company, chapter or city to them. */
     numbers: [
       { n: "5,000+", label: "AIOS App downloads, zero marketing", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
+      { n: "120K+", label: "update check-ins from running Apps, about 2,000 a day", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
     ],
     numberLocale: "en-US",
     quotes: [
@@ -1355,6 +1356,7 @@ const es: Content = {
     eyebrow: "Prueba desde la gente",
     numbers: [
       { n: "5,000+", label: "descargas de la AIOS App, sin marketing", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
+      { n: "120K+", label: "consultas de actualización de Apps en marcha, unas 2,000 al día", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
     ],
     numberLocale: "es-MX",
     quotes: [
@@ -1993,6 +1995,7 @@ const pt: Content = {
     eyebrow: "Prova vinda de pessoas",
     numbers: [
       { n: "5.000+", label: "downloads do AIOS App, sem marketing", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
+      { n: "120K+", label: "verificações de atualização de Apps em uso, cerca de 2.000 por dia", asOf: "", href: "https://github.com/The-AIOS/aios-app/releases" },
     ],
     numberLocale: "pt-BR",
     quotes: [

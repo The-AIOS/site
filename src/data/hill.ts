@@ -36,7 +36,12 @@ export const FRAMES = {
     L("c5c-bakery-finance", 880, 1260, "The bakery-finance session's first result: for each of the three units, the cost to open, the break-even per day, and how long the savings last.", ["p-bakery-finance", 1048, 1494]),
     L("c5c-bakery-market", 880, 1570, "The bakery-market session's first result: the three units ranked for a morning counter bakery, and the one count to make before choosing.", ["p-bakery-market", 1048, 1494]),
   ],
-  /* 4 · you decide */
+  /* 4 · it learns you, and it is yours: the App's ABOUT YOU card beside an observed file open at today's entries */
+  aboutYou: L("c6-about-you", 2264, 956, "The App's ABOUT YOU card, declared 5 and observed 9, with INTENT.md and USER.md under them; beside it the observed file preferences.md, updated today, open at two entries dated 2026-12-12.", ["p-c6", 1049, 1456]),
+  /* 6 · what's inside: the QUICK card's counts, and the agent picker open on the roster */
+  quick: L("c7-quick", 528, 580, "The App's QUICK card: frequent tasks 8, launch an agent 40, load a skill 60, run a command 26, ingest content, spawn a session."),
+  picker: L("c7-picker", 1252, 926, "The App's Launch an agent picker, open on the roster by name: code-reviewer, technical-cofounder, accountant, compliance-checker, invoice-tracker, lawyer and more, each with its bundle.", ["p-c7-picker", 640, 900]),
+  /* 5 · you decide */
   rules: { src: "/hill/hill-rules.webp", w: 1480, h: 824, alt: "The trust file open in the App's viewer, with its three lines: what it does alone, what it drafts, what it asks first.", phone: { src: "/landing/phone/p-rules.webp", w: 1049, h: 1184 } },
 } as const;
 
