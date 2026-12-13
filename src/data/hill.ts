@@ -18,11 +18,11 @@ export const FRAMES = {
   /* 2 · a day with your team */
   morning: L("c2-plan", 1760, 1350, "Today's plan, written by the plan session: what is due, what is overdue, the two calls that matter, and the cash line the accountant updated."),
   day: [
-    L("c3-technical-cofounder", 880, 634, "The technical-cofounder session reporting what shipped: the pre-order page, linked from the home page and copied to the live site."),
-    L("c3-lawyer", 880, 1470, "The lawyer session reading the new flour supply contract and listing the clauses to push back on."),
-    L("c3-lead-generator", 880, 1300, "The lead-generator session leaving four names to call this week, with the reason for each."),
+    L("c3-technical-cofounder", 880, 1490, "The technical-cofounder session: it writes the pre-order page, copies it to the live site, and reports what shipped."),
+    L("c3-lawyer", 880, 1270, "The lawyer session reading the new flour supply contract and listing the clauses to push back on."),
+    L("c3-lead-generator", 880, 1340, "The lead-generator session leaving four names to call this week, with the reason for each."),
   ],
-  evening: L("c4-evening", 1400, 1230, "The pipeline note updated today, and below it the invoice-tracker session: two follow-ups drafted, marked draft and not sent."),
+  evening: L("c4-evening", 1400, 1490, "The pipeline note updated today, and below it the invoice-tracker session: two follow-ups drafted, marked draft and not sent."),
   tonight: { src: "/hill/phone/hill-night.webp", w: 700, h: 700, alt: "The close-the-day ritual writing what it noticed into the observed-context file." },
   /* 3 · one sentence, a whole team */
   sentence: L("c5a-sentence", 1240, 454, "The App's Ask AIOS box with the sentence typed: I want to open a small bakery. It goes to a new session named bakery-launch."),
