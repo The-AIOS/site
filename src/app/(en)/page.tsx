@@ -1,5 +1,7 @@
+/* The landing in en: the ant hill's design with production's own narrative (Shipment 05).
+ * The long page is at /tour. */
 import type { Metadata } from "next";
-import HomePage from "@/components/HomePage";
+import { HillLanding } from "@/components/hill/HillLanding";
 import { CONTENT } from "@/content";
 
 const { title: TITLE, description: DESCRIPTION } = CONTENT.en.meta;
@@ -24,14 +26,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "The AIOS — the AI Operating System" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["/og-image.jpg"],
-  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og-image.jpg"] },
 };
 
 export default function Page() {
-  return <HomePage locale="en" />;
+  return <HillLanding locale="en" />;
 }

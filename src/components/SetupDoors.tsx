@@ -17,15 +17,11 @@ import type { Content } from "@/content";
 import { ARTIFACTS, RELEASED } from "@/downloads";
 import type { DownloadCopy } from "./DownloadCTA";
 import { GitHubLink } from "./GitHubLink";
+import { V } from "@/data/app-steps";
 
 const REPO = "https://github.com/The-AIOS/aios";
 const GLASS_OPEN_VSX = "https://open-vsx.org/extension/the-aios/aios-glass";
 
-const V: Record<Locale, { steps: string[]; stepOf: string }> = {
-  en: { steps: ["Install what I need", "Log in to Claude", "Log in to GitHub", "Set up my AIOS"], stepOf: "Step 4 of 4" },
-  es: { steps: ["Instalar lo que necesito", "Inicia sesión en Claude", "Inicia sesión en GitHub", "Configurar mi AIOS"], stepOf: "Paso 4 de 4" },
-  pt: { steps: ["Instalar o que preciso", "Entrar no Claude", "Entrar no GitHub", "Configurar meu AIOS"], stepOf: "Passo 4 de 4" },
-};
 
 function Check() {
   return (
@@ -87,7 +83,7 @@ export function SetupDoors({
   downloads: DownloadCopy;
 }) {
   const v = V[locale];
-  const { front, others } = setup;
+  const { front } = setup;
   return (
     <>
       <div className="door door-recommended front-door">
@@ -107,40 +103,48 @@ export function SetupDoors({
         </div>
       </div>
 
-      <div id="other-ways" className="other-ways">
-        <div className="path-fork">
-          <span aria-hidden="true" />
-          <h3 className="path-fork-label">{setup.otherLabel}</h3>
-          <span aria-hidden="true" />
-        </div>
-        <div className="doors">
-          <div className="door door-quiet">
-            <div className="door-text">
-              <h4 className="path-q">{others.editor.q}</h4>
-              <p className="door-version">AIOS Glass {RELEASED.glass}</p>
-              <p className="door-b">{others.editor.b}</p>
-            </div>
-            <div className="door-actions">
-              <a href={GLASS_OPEN_VSX} className="btn-secondary door-btn" target="_blank" rel="noopener noreferrer">{others.editor.link}</a>
-            </div>
+      <OtherWays setup={setup} getStarted={getStarted} line={line} />
+    </>
+  );
+}
+
+/** Other ways to run it: Glass, and the one line for Claude Code (on the long page, and on /download). */
+export function OtherWays({ setup, getStarted, line }: { setup: Content["setup"]; getStarted: Content["getStarted"]; line: string }) {
+  const { others } = setup;
+  return (
+    <div id="other-ways" className="other-ways">
+      <div className="path-fork">
+        <span aria-hidden="true" />
+        <h3 className="path-fork-label">{setup.otherLabel}</h3>
+        <span aria-hidden="true" />
+      </div>
+      <div className="doors">
+        <div className="door door-quiet">
+          <div className="door-text">
+            <h4 className="path-q">{others.editor.q}</h4>
+            <p className="door-version">AIOS Glass {RELEASED.glass}</p>
+            <p className="door-b">{others.editor.b}</p>
           </div>
-          <div className="door door-quiet">
-            <div className="door-text">
-              <h4 className="path-q">{others.terminal.q}</h4>
-              <p className="door-version">Framework {RELEASED.framework}</p>
-              <p className="door-b">{others.terminal.b}</p>
-            </div>
-            <div className="door-actions">
-              <code className="door-line">› {line}</code>
-              <CopyButton text={line} label={others.terminal.copy} done={others.terminal.copied} />
-            </div>
-            <div className="door-links">
-              <GitHubLink href={`${REPO}/blob/main/SETUP.md`} surface="other-ways-setup" className="repo-link-inline">{getStarted.setupBtn}</GitHubLink>
-              <GitHubLink href={`${REPO}/blob/main/SETUP.md#prerequisites`} surface="other-ways-prereq" className="repo-link-inline">{getStarted.prereqBtn}</GitHubLink>
-            </div>
+          <div className="door-actions">
+            <a href={GLASS_OPEN_VSX} className="btn-secondary door-btn" target="_blank" rel="noopener noreferrer">{others.editor.link}</a>
+          </div>
+        </div>
+        <div className="door door-quiet">
+          <div className="door-text">
+            <h4 className="path-q">{others.terminal.q}</h4>
+            <p className="door-version">Framework {RELEASED.framework}</p>
+            <p className="door-b">{others.terminal.b}</p>
+          </div>
+          <div className="door-actions">
+            <code className="door-line">› {line}</code>
+            <CopyButton text={line} label={others.terminal.copy} done={others.terminal.copied} />
+          </div>
+          <div className="door-links">
+            <GitHubLink href={`${REPO}/blob/main/SETUP.md`} surface="other-ways-setup" className="repo-link-inline">{getStarted.setupBtn}</GitHubLink>
+            <GitHubLink href={`${REPO}/blob/main/SETUP.md#prerequisites`} surface="other-ways-prereq" className="repo-link-inline">{getStarted.prereqBtn}</GitHubLink>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
