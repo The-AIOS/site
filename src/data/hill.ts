@@ -55,7 +55,7 @@ export const ROLE_FRAMES = {
     evening: L("l4-matter-log", 1200, 1098, "The matter log, updated today: the time spent, the decisions and the open points from today's call.", ["p-l4-matter-log", 1048, 1568]),
   },
   developer: {
-    morning: L("d2-review", 1200, 1100, "The review the code-reviewer session wrote: read first the repo's CLAUDE.md and the last three reviews, then the findings, each with the rule it breaks.", ["p-d2-review", 1048, 1568]),
+    morning: L("d2-review", 1000, 652, "The review the code-reviewer session wrote, open in the App: read first the repo's CLAUDE.md and the reviews of the last three pull requests, which say rules 1 and 2 are the ones that slip. Both slipped again.", ["p-d2-review", 796, 688]),
     day: [
       L("d3-bug-triager", 880, 430, "The bug-triager session: five new issues, one line each, with a severity, an owner and the duplicate marked.", ["p-d3-bug-triager", 1048, 508]),
       L("d3-code-documenter", 880, 1280, "The code-documenter session: the README's usage now matches the code, the wrong flag name fixed and the two missing flags added with their defaults.", ["p-d3-code-documenter", 1048, 1212]),
