@@ -33,9 +33,14 @@ export function PhoneBar({ locale }: { locale: Locale }) {
   const [away, setAway] = useState(false);
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
-    /* away while the page's own Get the app shows anywhere above the bar, so the two are never on screen together */
-    const io = new IntersectionObserver((es) => es.forEach((e) => setAway(e.isIntersecting)), { threshold: 0, rootMargin: "0px 0px -72px 0px" });
-    document.querySelectorAll(".ld-setup [data-cta] .h-btn").forEach((b) => io.observe(b));
+    /* away while the hero's two doors or the setup screen's Get the app show above the bar, so the page's own
+       buttons and the bar's are never on screen together (walk § 6.4, rules 6 and 8) */
+    const shown = new Set<Element>();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? shown.add(e.target) : shown.delete(e.target)));
+      setAway(shown.size > 0);
+    }, { threshold: 0, rootMargin: "0px 0px -72px 0px" });
+    document.querySelectorAll(".ld-hero [data-cta] a, .ld-setup [data-cta] .h-btn").forEach((b) => io.observe(b));
     return () => io.disconnect();
   }, []);
   return (

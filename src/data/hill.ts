@@ -12,35 +12,36 @@ import type { Locale } from "@/messages";
  *  App's type still reads at 13px or more there; without it the phone gets the desktop frame. */
 export type Frame = { src: string; w: number; h: number; alt: string; phone?: { src: string; w: number; h: number } };
 
-const L = (name: string, w: number, h: number, alt: string): Frame => ({ src: `/landing/${name}.webp`, w, h, alt });
+const L = (name: string, w: number, h: number, alt: string, phone?: [string, number, number]): Frame =>
+  ({ src: `/landing/${name}.webp`, w, h, alt, ...(phone ? { phone: { src: `/landing/phone/${phone[0]}.webp`, w: phone[1], h: phone[2] } } : {}) });
 
 export const FRAMES = {
   /* 1 · the promise: the App's home, the day's plan above and the team running below */
-  home: L("c1-home", 1680, 1700, "The AIOS App: today's plan open in the editor, and below it three sessions running as tabs, accountant, lawyer and writer, the accountant reporting the new cash figure."),
+  home: L("c1-home", 1680, 1700, "The AIOS App: today's plan open in the editor, and below it three sessions running as tabs, accountant, lawyer and writer, the accountant reporting the new cash figure.", ["p-home", 1048, 1190]),
   /* 2 · a day with your team */
-  morning: L("c2-plan", 1760, 1350, "Today's plan, written by the plan session: what is due, what is overdue, the two calls that matter, and the cash line the accountant updated."),
+  morning: L("c2-plan", 1760, 1350, "Today's plan, written by the plan session: what is due, what is overdue, the two calls that matter, and the cash line the accountant updated.", ["p-morning", 1049, 1513]),
   day: [
-    L("c3-technical-cofounder", 880, 634, "The technical-cofounder session reporting what shipped: the pre-order page, linked from the home page and copied to the live site."),
-    L("c3-lawyer", 880, 1470, "The lawyer session reading the new flour supply contract and listing the clauses to push back on."),
-    L("c3-lead-generator", 880, 1300, "The lead-generator session leaving four names to call this week, with the reason for each."),
+    L("c3-technical-cofounder", 880, 634, "The technical-cofounder session reporting what shipped: the pre-order page, linked from the home page and copied to the live site.", ["p-technical-cofounder", 1048, 1494]),
+    L("c3-lawyer", 880, 1470, "The lawyer session reading the new flour supply contract and listing the clauses to push back on.", ["p-lawyer", 1048, 1494]),
+    L("c3-lead-generator", 880, 1300, "The lead-generator session leaving four names to call this week, with the reason for each.", ["p-lead-generator", 1048, 1494]),
   ],
-  evening: L("c4-evening", 1400, 1230, "The pipeline note updated today, and below it the invoice-tracker session: two follow-ups drafted, marked draft and not sent."),
+  evening: L("c4-evening", 1400, 1230, "The pipeline note updated today, and below it the invoice-tracker session: two follow-ups drafted, marked draft and not sent.", ["p-evening", 1048, 1184]),
   tonight: { src: "/hill/phone/hill-night.webp", w: 700, h: 700, alt: "The close-the-day ritual writing what it noticed into the observed-context file." },
   /* 3 · one sentence, a whole team */
-  sentence: L("c5a-sentence", 1240, 454, "The App's Ask AIOS box with the sentence typed: I want to open a small bakery. It goes to a new session named bakery-launch."),
-  proposal: L("c5b-proposal", 1660, 550, "The session's proposal: three sessions, bakery-consultant, bakery-finance and bakery-market, with what each one owns. Nothing has started."),
+  sentence: L("c5a-sentence", 1240, 454, "The App's Ask AIOS box with the sentence typed: I want to open a small bakery. It goes to a new session named bakery-launch.", ["p-sentence", 640, 454]),
+  proposal: L("c5b-proposal", 1660, 550, "The session's proposal: three sessions, bakery-consultant, bakery-finance and bakery-market, with what each one owns. Nothing has started.", ["p-proposal", 578, 466]),
   approve: L("c5b-approve", 1670, 530, "The owner replies Approve, and the session starts its first action."),
   team: [
-    L("c5c-bakery-consultant", 880, 1550, "The bakery-consultant session's first result: four weeks to a go or no-go on a lease, one line per week."),
-    L("c5c-bakery-finance", 880, 1260, "The bakery-finance session's first result: for each of the three units, the cost to open, the break-even per day, and how long the savings last."),
-    L("c5c-bakery-market", 880, 1570, "The bakery-market session's first result: the three units ranked for a morning counter bakery, and the one count to make before choosing."),
+    L("c5c-bakery-consultant", 880, 1550, "The bakery-consultant session's first result: four weeks to a go or no-go on a lease, one line per week.", ["p-bakery-consultant", 1048, 1494]),
+    L("c5c-bakery-finance", 880, 1260, "The bakery-finance session's first result: for each of the three units, the cost to open, the break-even per day, and how long the savings last.", ["p-bakery-finance", 1048, 1494]),
+    L("c5c-bakery-market", 880, 1570, "The bakery-market session's first result: the three units ranked for a morning counter bakery, and the one count to make before choosing.", ["p-bakery-market", 1048, 1494]),
   ],
   /* 4 · you decide */
-  rules: { src: "/hill/hill-rules.webp", w: 1480, h: 824, alt: "The trust file open in the App's viewer, with its three lines: what it does alone, what it drafts, what it asks first." },
+  rules: { src: "/hill/hill-rules.webp", w: 1480, h: 824, alt: "The trust file open in the App's viewer, with its three lines: what it does alone, what it drafts, what it asks first.", phone: { src: "/landing/phone/p-rules.webp", w: 1049, h: 1184 } },
 } as const;
 
 /** /download's picture and the set-it-up screen's: the App's setup, four steps. */
-export const SETUP_SHOT: Frame = { src: "/hill/download-setup.webp", w: 1484, h: 1420, alt: "The AIOS App's setup: four steps, each checked as it finishes. Install what I need is done; Log in to Claude is next." };
+export const SETUP_SHOT: Frame = { src: "/hill/download-setup.webp", w: 1484, h: 1420, alt: "The AIOS App's setup: four steps, each checked as it finishes. Install what I need is done; Log in to Claude is next.", phone: { src: "/landing/phone/p-setup.webp", w: 1048, h: 1191 } };
 
 /** The phone path's four controls on /download: UI labels with no line on the long page (the
  *  maintainer's call; kept as in round 1). */

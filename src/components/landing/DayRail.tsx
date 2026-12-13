@@ -7,7 +7,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export type Moment = { id: string; label: string; children: React.ReactNode; wide?: boolean };
+/** `parts`: on a phone the wide moment is these cards instead, one window each, under the one tab. */
+export type Moment = { id: string; label: string; children: React.ReactNode; wide?: boolean; parts?: React.ReactNode[] };
 
 /* Where a card rests: the track's left padding, read as resolved px. (The rail's scroll-padding is a
    max() expression, which getComputedStyle returns unresolved, so it cannot be parsed into a number.) */
@@ -19,25 +20,28 @@ export function DayRail({ moments, label }: { moments: Moment[]; label: string }
 
   useEffect(() => {
     const v = view.current!;
-    const cards = Array.from(v.querySelectorAll<HTMLElement>(".ld-card"));
+    const cards = () => Array.from(v.querySelectorAll<HTMLElement>(".ld-card")).filter((c) => c.offsetParent !== null);
     let raf = 0;
     const update = () => {
       raf = 0;
-      const vr = v.getBoundingClientRect(), pad = inset(v);
-      let best = 0, bd = Infinity;
-      cards.forEach((c, i) => { const d = Math.abs(c.getBoundingClientRect().left - vr.left - pad); if (d < bd) { bd = d; best = i; } });
-      setOn(best);
+      const c = near();
+      if (c) setOn(moments.findIndex((m) => m.id === c.dataset.m));
       fit();
+    };
+    /* the card resting at the rail's start */
+    const near = () => {
+      const vr = v.getBoundingClientRect(), pad = inset(v);
+      let best: HTMLElement | null = null, bd = Infinity;
+      cards().forEach((c) => { const d = Math.abs(c.getBoundingClientRect().left - vr.left - pad); if (d < bd) { bd = d; best = c; } });
+      return best as HTMLElement | null;
     };
     /* On a phone the rail is as tall as the window in view, not the tallest one, so no gap opens under
        a short card (sarah's phone walk, r3-mobile items 2 and 5). */
     const phone = matchMedia("(max-width: 999px)");
     const fit = () => {
       if (!phone.matches) { v.style.height = ""; return; }
-      const vr = v.getBoundingClientRect(), top = v.querySelector(".ld-track")!.getBoundingClientRect().top, pad = inset(v);
-      let item: HTMLElement | null = null, bd = Infinity;
-      v.querySelectorAll<HTMLElement>(".ld-card:not(.ld-wide), .ld-wide .ld-win").forEach((c) => { const d = Math.abs(c.getBoundingClientRect().left - vr.left - pad); if (d < bd) { bd = d; item = c; } });
-      if (item) v.style.height = `${Math.ceil((item as HTMLElement).getBoundingClientRect().bottom - top + 16)}px`;
+      const c = near();
+      if (c) v.style.height = `${Math.ceil(c.getBoundingClientRect().bottom - v.querySelector(".ld-track")!.getBoundingClientRect().top + 16)}px`;
     };
     const onResize = () => { if (!raf) raf = requestAnimationFrame(update); };
     window.addEventListener("resize", onResize);
@@ -46,10 +50,11 @@ export function DayRail({ moments, label }: { moments: Moment[]; label: string }
     v.addEventListener("scroll", onScroll, { passive: true });
     update();
     return () => { v.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onResize); cancelAnimationFrame(raf); };
-  }, []);
+  }, [moments]);
 
   const go = (i: number) => {
-    const v = view.current!, c = v.querySelectorAll<HTMLElement>(".ld-card")[i];
+    const v = view.current!, c = Array.from(v.querySelectorAll<HTMLElement>(`.ld-card[data-m="${moments[i].id}"]`)).find((e) => e.offsetParent !== null);
+    if (!c) return;
     const left = v.scrollLeft + c.getBoundingClientRect().left - v.getBoundingClientRect().left - inset(v);
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     v.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
@@ -66,9 +71,10 @@ export function DayRail({ moments, label }: { moments: Moment[]; label: string }
       </ol>
       <div ref={view} className="ld-rail" tabIndex={0} role="region" aria-label={label}>
         <ol className="ld-track">
-          {moments.map((m) => (
-            <li key={m.id} id={`ld-${m.id}`} className={m.wide ? "ld-card ld-wide" : "ld-card"}>{m.children}</li>
-          ))}
+          {moments.flatMap((m) => [
+            <li key={m.id} id={`ld-${m.id}`} data-m={m.id} className={m.wide ? `ld-card ld-wide${m.parts ? " ld-desk" : ""}` : "ld-card"}>{m.children}</li>,
+            ...(m.parts ?? []).map((part, k) => <li key={`${m.id}-${k}`} data-m={m.id} className="ld-card ld-ph">{part}</li>),
+          ])}
         </ol>
       </div>
     </>

@@ -76,7 +76,7 @@ html[data-theme="light"] .ld { --ring: #0c0c0d; }
 /* reduced motion, and no scripts: the three states one after another, nothing plays */
 .ld-stage.still .ld-state, html:not(.hill-js) .ld-state { grid-area: auto; opacity: 1; visibility: visible; transition: none; margin-top: 28px; }
 
-.ld-dots { display: none; }
+.ld-card.ld-ph { display: none; }
 
 /* 4 · you decide */
 .ld-answers { list-style: none; margin: 26px 0 0; padding: 0; max-width: 560px; }
@@ -110,29 +110,22 @@ html[data-theme="light"] .ld { --ring: #0c0c0d; }
   .ld-h2 { font-size: clamp(32px, 8.6vw, 44px); }
   .ld-sub { font-size: 18px; margin-top: 14px; }
   .ld-card { width: calc(100vw - 56px); }
-  /* the day's three sessions: one per view, the moment's words staying in sight */
-  .ld-card.ld-wide { width: auto; }
-  .ld-wide .ld-cardtxt { position: sticky; left: 20px; width: calc(100vw - 56px); }
-  .ld-wide .ld-three { display: flex; gap: var(--card-gap); }
-  .ld-wide .ld-three .ld-win { flex: none; width: calc(100vw - 56px); scroll-snap-align: start; }
+  /* the day's three sessions: three cards under the one DAY tab, one window each, each its own height */
+  .ld-card.ld-desk { display: none; }
+  .ld-card.ld-ph { display: block; }
   .ld-card h3 { font-size: 23px; }
   .ld-body { font-size: 16px; }
-  .ld-state > .ld-three { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; }
-  .ld-state > .ld-three { scrollbar-width: none; }
-  .ld-state > .ld-three .ld-win { flex: none; width: calc(100vw - 56px); scroll-snap-align: start; }
-  .ld-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; }
-  .ld-dots span { width: 24px; height: 24px; display: grid; place-items: center; cursor: pointer; }
-  .ld-dots span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-hairline); transition: background .2s; }
-  .ld-dots span.on::before { background: var(--color-accent); }
   .ld-rail { transition: height .3s ease; }
+  /* screen 3 on a phone: the sentence, the proposal and the three first reports, stacked in reading order;
+     Approve's bubble and the first action sit 800 px apart, so no phone crop holds both (walk § 6.4) */
+  .ld-wideonly { display: none; }
+  .ld-state > .ld-three { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .ld-quotes li { font-size: 19px; }
 }
 @media (max-width: 820px) {
-  /* the bar holds Get the app from the first screen, so the hero's own button would be a second one;
-     the GitHub door stays */
-  .ld-hero .ld-cta .h-btn { display: none; }
+  /* the hero carries both doors on the phone; the bar steps away while they show (GetApp.tsx) */
   .ld-hero .ld-cta { margin-top: 24px; }
-  .ld-doors .ld-gh { height: 48px; }
+  .ld-doors .h-btn, .ld-doors .ld-gh { height: 48px; flex: 1 1 auto; justify-content: center; }
   /* the phone bar is fixed at the bottom: the page ends above it, so it never covers the last line or button */
   .ld { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   /* the manual's two doors stay together under its name */

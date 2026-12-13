@@ -24,7 +24,8 @@ export function TeamPlay({ states }: { states: React.ReactNode[] }) {
   };
 
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { setStill(true); return; }
+    /* on a phone the stack is the cause read top to bottom: no motion there (marketing's walk § 6.4, rule 4) */
+    if (matchMedia("(prefers-reduced-motion: reduce), (max-width: 820px)").matches || !("IntersectionObserver" in window)) { setStill(true); return; }
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.disconnect(); play(); } }), { threshold: 0.45 });
     io.observe(stage.current!);
     const ts = timers.current;

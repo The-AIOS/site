@@ -20,7 +20,6 @@ import { EARLY } from "../hill/early";
 import { GitHubLink } from "@/components/GitHubLink";
 import { DayRail } from "./DayRail";
 import { TeamPlay } from "./TeamPlay";
-import { Swipe } from "./Swipe";
 
 type H = [string, string, string];
 function HL({ h }: { h: H }) {
@@ -113,7 +112,11 @@ export function Landing({ locale }: { locale: Locale }) {
                 <div className="ld-three">
                   {FRAMES.day.map((f) => <Win key={f.src} f={f} />)}
                 </div>
-              </>) },
+              </>), parts: FRAMES.day.map((f, k) => (<>
+                <p className="ld-moment">{day[1][0]}</p>
+                {k === 0 && <><h3>{day[1][1]}</h3><p className="ld-body">{day[1][2]}</p></>}
+                <Win f={f} />
+              </>)) },
               { id: "evening", label: day[2][0], children: (<>
                 <p className="ld-moment">{day[2][0]}</p>
                 <h3>{day[2][1]}</h3>
@@ -135,8 +138,8 @@ export function Landing({ locale }: { locale: Locale }) {
           <p className="ld-sub">{c.teams.sub}</p>
           <TeamPlay states={[
             <Win key="a" f={FRAMES.sentence} className="ld-w-sentence" />,
-            <div key="b" className="ld-pair"><Win f={FRAMES.proposal} /><Win f={FRAMES.approve} /></div>,
-            <Swipe key="c" className="ld-three">{FRAMES.team.map((f) => <Win key={f.src} f={f} />)}</Swipe>,
+            <div key="b" className="ld-pair"><Win f={FRAMES.proposal} /><Win f={FRAMES.approve} className="ld-wideonly" /></div>,
+            <div key="c" className="ld-three">{FRAMES.team.map((f) => <Win key={f.src} f={f} />)}</div>,
           ]} />
         </Screen>
 
