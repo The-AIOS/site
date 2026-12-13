@@ -1,7 +1,7 @@
-/* The landing in es: the ant hill's design with production's own narrative (Shipment 05).
+/* The landing in es: production's page made clearer (Shipment 05).
  * The long page is at /es/tour. */
 import type { Metadata } from "next";
-import { HillLanding } from "@/components/hill/HillLanding";
+import { Landing } from "@/components/landing/Landing";
 import { CONTENT } from "@/content";
 
 const { title: TITLE, description: DESCRIPTION } = CONTENT.es.meta;
@@ -30,5 +30,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <HillLanding locale="es" />;
+  return <Landing locale="es" />;
 }

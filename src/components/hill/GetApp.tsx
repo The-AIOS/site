@@ -34,7 +34,7 @@ export function PhoneBar({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver((es) => es.forEach((e) => setAway(e.isIntersecting)), { threshold: 0.6 });
-    document.querySelectorAll(".h-again [data-cta] .h-btn").forEach((b) => io.observe(b));
+    document.querySelectorAll(".ld-setup [data-cta] .h-btn").forEach((b) => io.observe(b));
     return () => io.disconnect();
   }, []);
   return (
