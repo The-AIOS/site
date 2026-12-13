@@ -18,9 +18,9 @@ const L = (name: string, w: number, h: number, alt: string, phone?: [string, num
 
 export const FRAMES = {
   /* 1 · the promise: the App's home, the day's plan above and the team running below */
-  home: L("c1-home", 1680, 1700, "The AIOS App: today's plan open in the editor, and below it three sessions running as tabs, accountant, lawyer and writer, the accountant reporting the new cash figure.", ["p-home", 838, 520, "The App's RUNNING card: three sessions, accountant, lawyer and writer, each ready now."]),
+  home: L("c1-home", 1408, 1722, "The AIOS App: today's plan open in the editor, and below it three sessions running as tabs, accountant, lawyer and writer, the accountant reporting the new cash figure.", ["p-home", 838, 520, "The App's RUNNING card: three sessions, accountant, lawyer and writer, each ready now."]),
   /* 2 · a day with your team */
-  morning: L("c2-plan", 1760, 1350, "Today's plan, written by the plan session: what is due, what is overdue, the two calls that matter, and the cash line the accountant updated.", ["p-morning", 1049, 1513]),
+  morning: L("c2-plan", 1312, 1184, "Today's plan, written by the plan session: what is due, what is overdue, the two calls that matter, and the cash line the accountant updated.", ["p-morning", 1049, 1513]),
   day: [
     L("c3-technical-cofounder", 880, 634, "The technical-cofounder session reporting what shipped: the pre-order page, linked from the home page and copied to the live site.", ["p-technical-cofounder", 1048, 1228]),
     L("c3-lawyer", 880, 1470, "The lawyer session reading the new flour supply contract and listing the clauses to push back on.", ["p-lawyer", 1048, 1343]),
