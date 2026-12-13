@@ -143,29 +143,21 @@ export function Landing({ locale }: { locale: Locale }) {
           <p className="ld-sub">{c.teams.sub}</p>
           <TeamPlay states={[
             <Win key="a" f={FRAMES.sentence} className="ld-w-sentence" />,
-            <div key="b" className="ld-pair"><Win f={FRAMES.proposal} /><Win f={FRAMES.approve} className="ld-wideonly" /></div>,
+            <div key="b" className="ld-pair"><Win f={FRAMES.proposal} /><Win f={FRAMES.approve} /></div>,
             <div key="c" className="ld-three">{FRAMES.team.map((f) => <Win key={f.src} f={f} />)}</div>,
           ]} />
         </Screen>
 
         {/* ============ 4 · it learns you, and it is yours ============ */}
         <Screen id="yours" className="ld-yours" label={join(c.arch.h)}>
-          <div className="ld-split ld-split-txt">
-            <div className="ld-txt">
-              <p className="ld-lbl">{c.arch.timelineEyebrow}</p>
-              <h2 className="ld-h2"><HL h={c.arch.h} /></h2>
-              <ul className="ld-answers">
-                {c.arch.layers.slice(0, 2).map((l) => <li key={l.e}><strong>{l.e}</strong> · {l.t}</li>)}
-              </ul>
-              <p className="ld-sub">{yours}</p>
-            </div>
-            <div className="ld-txt">
-              <p className="ld-body"><strong>{c.whyGit.k}</strong> {c.whyGit.b}</p>
-              <p className="ld-lbl ld-lbl2">{c.safe.eyebrow}</p>
-              <ul className="ld-answers">
-                {c.safe.facts.map((f) => <li key={f.t}><strong>{f.t}</strong></li>)}
-              </ul>
-            </div>
+          <div className="ld-txt ld-txt-wide">
+            <p className="ld-lbl">{c.arch.timelineEyebrow}</p>
+            <h2 className="ld-h2"><HL h={c.arch.h} /></h2>
+            <ul className="ld-answers">
+              {c.arch.layers.slice(0, 2).map((l) => <li key={l.e}><strong>{l.e}</strong> · {l.t}</li>)}
+            </ul>
+            <p className="ld-sub">{yours}</p>
+            <p className="ld-body"><strong>{c.whyGit.k}</strong> {c.whyGit.b}</p>
           </div>
           <Win f={FRAMES.aboutYou} className="ld-full" />
         </Screen>
@@ -188,8 +180,8 @@ export function Landing({ locale }: { locale: Locale }) {
         </Screen>
 
         {/* ============ 6 · what's inside ============ */}
-        <Screen id="inside" className="ld-inside" label={join(c.why.pull as H)}>
-          <h2 className="ld-h2"><HL h={c.why.pull as H} /></h2>
+        <Screen id="inside" className="ld-inside" label={join(c.journey.h3)}>
+          <h2 className="ld-h2"><HL h={c.journey.h3} /></h2>
           <p className="ld-sub">{whyLead}</p>
           <ul className="ld-stats">
             {c.toolbox.stats.map((st) => <li key={st.label}><b>{st.n}</b> {st.label}</li>)}
@@ -197,7 +189,7 @@ export function Landing({ locale }: { locale: Locale }) {
           <figure className="ld-fig">
             <div className="ld-quick">
               <Win f={FRAMES.quick} className="ld-w-quick" />
-              <Win f={FRAMES.picker} />
+              <Win f={FRAMES.picker} className="ld-wideonly" />
             </div>
             <figcaption className="ld-cap"><HL h={c.toolbox.h as H} /></figcaption>
           </figure>

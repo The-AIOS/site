@@ -29,8 +29,8 @@ export const FRAMES = {
   evening: L("c4-evening", 1400, 1230, "The pipeline note updated today, and below it the invoice-tracker session: two follow-ups drafted, marked draft and not sent.", ["p-evening", 1048, 1184, "The pipeline note, updated today, and below it the invoice-tracker session: two drafts saved, marked draft and not sent. Nothing was sent."]),
   tonight: { src: "/hill/phone/hill-night.webp", w: 700, h: 700, alt: "The close-the-day ritual writing what it noticed into the observed-context file." },
   /* 3 · one sentence, a whole team */
-  sentence: L("c5a-sentence", 1240, 454, "The App's Ask AIOS box with the sentence typed: I want to open a small bakery. It goes to a new session named bakery-launch.", ["p-sentence", 640, 350]),
-  proposal: L("c5b-proposal", 1660, 550, "The session's proposal: three sessions, bakery-consultant, bakery-finance and bakery-market, with what each one owns. Nothing has started.", ["p-proposal", 578, 466]),
+  sentence: L("c5a-sentence", 1240, 454, "The App's Ask AIOS box with the sentence typed: I want to open a small bakery. It goes to a new session named bakery-launch."),
+  proposal: L("c5b-proposal", 1660, 550, "The session's proposal: three sessions, bakery-consultant, bakery-finance and bakery-market, with what each one owns. Nothing has started."),
   approve: L("c5b-approve", 1670, 530, "The owner replies Approve, and the session starts its first action."),
   team: [
     L("c5c-bakery-consultant", 880, 1550, "The bakery-consultant session's first result: four weeks to a go or no-go on a lease, one line per week.", ["p-bakery-consultant", 1048, 755]),
@@ -41,7 +41,7 @@ export const FRAMES = {
   aboutYou: L("c6-about-you", 2264, 956, "The App's ABOUT YOU card, declared 5 and observed 9, with INTENT.md and USER.md under them; beside it the observed file preferences.md, updated today, open at two entries dated 2026-12-12.", ["p-c6", 1049, 1456]),
   /* 6 · what's inside: the QUICK card's counts, and the agent picker open on the roster */
   quick: L("c7-quick", 528, 580, "The App's QUICK card: frequent tasks 8, launch an agent 40, load a skill 60, run a command 26, ingest content, spawn a session."),
-  picker: L("c7-picker", 1252, 926, "The App's Launch an agent picker, open on the roster by name: code-reviewer, technical-cofounder, accountant, compliance-checker, invoice-tracker, lawyer and more, each with its bundle.", ["p-c7-picker", 640, 900]),
+  picker: L("c7-picker", 1252, 926, "The App's Launch an agent picker, open on the roster by name: code-reviewer, technical-cofounder, accountant, compliance-checker, invoice-tracker, lawyer and more, each with its bundle."),
   /* 5 · you decide */
   rules: { src: "/hill/hill-rules.webp", w: 1480, h: 824, alt: "The trust file open in the App's viewer, with its three lines: what it does alone, what it drafts, what it asks first.", phone: { src: "/landing/phone/p-rules.webp", w: 1049, h: 1184, alt: "INTENT.md open in the App's viewer at its autonomy levels: autonomous, draft, ask, one line each." } },
 } as const;
@@ -51,13 +51,13 @@ export const FRAMES = {
 export const ROLE_FRAMES = {
   lawyer: {
     morning: L("l2-matter-prep", 1200, 1040, "The lawyer session preparing a call: where the matter stands, what the client is worried about, the points to raise, from the matter note, the precedents and the client's last three emails.", ["p-l2-matter-prep", 1048, 1283]),
-    day: L("l3-review-memo", 1200, 1120, "Above, the client memo the session drafted, marked draft, not sent, for the lawyer's signature; below, the same session's review of the counterparty's draft, each deviation set against the clauses negotiated before.", ["p-l3-review-memo", 1048, 1421]),
+    day: L("l3-review-memo", 1200, 1120, "Above, the client memo the session drafted, marked draft, not sent, for the lawyer's signature; below, the same session's review of the counterparty's draft, each deviation set against the clauses negotiated before.", ["p-l3-review-memo", 1048, 1379]),
     evening: L("l4-matter-log", 1200, 1098, "The matter log, updated today: the time spent, the decisions and the open points from today's call.", ["p-l4-matter-log", 1048, 1568]),
   },
   developer: {
     morning: L("d2-review", 1200, 1100, "The review the code-reviewer session wrote: read first the repo's CLAUDE.md and the last three reviews, then the findings, each with the rule it breaks.", ["p-d2-review", 1048, 1568]),
     day: [
-      L("d3-bug-triager", 880, 628, "The bug-triager session: five new issues, one line each, with a severity, an owner and the duplicate marked.", ["p-d3-bug-triager", 1048, 1067]),
+      L("d3-bug-triager", 880, 430, "The bug-triager session: five new issues, one line each, with a severity, an owner and the duplicate marked.", ["p-d3-bug-triager", 1048, 508]),
       L("d3-code-documenter", 880, 1280, "The code-documenter session: the README's usage now matches the code, the wrong flag name fixed and the two missing flags added with their defaults.", ["p-d3-code-documenter", 1048, 1212]),
       L("d3-test-runner", 880, 1060, "Asked to run the test suite, the session stops: it has no permission to run commands here, and says so instead of claiming a result.", ["p-d3-test-runner", 1048, 1311]),
     ],

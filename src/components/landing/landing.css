@@ -92,9 +92,8 @@ html[data-theme="light"] .ld { --ring: #0c0c0d; }
 .ld-answers li { padding: 11px 0; border-top: 1px solid var(--color-hairline); font: 500 17px/1.45 var(--font-body); color: var(--color-ink-muted); }
 .ld-answers strong { color: var(--color-ink); font-weight: 700; }
 
-/* 4 · yours: words in two columns, the screen full width under them */
-.ld-split-txt { align-items: start; }
-.ld-lbl2 { margin-top: 26px; }
+/* 4 · yours: the words, the screen full width under them */
+.ld-txt-wide { max-width: 760px; }
 .ld-win.ld-full { margin-top: 48px; max-width: 1132px; }
 
 /* 6 · what's inside */
@@ -140,8 +139,11 @@ html[data-theme="light"] .ld { --ring: #0c0c0d; }
   .ld-card h3 { font-size: 23px; }
   .ld-body { font-size: 16px; }
   .ld-rail { transition: height .3s ease; }
-  /* screen 3 on a phone: the sentence, the proposal and the three first reports, stacked in reading order;
-     Approve's bubble and the first action sit 800 px apart, so no phone crop holds both (walk § 6.4) */
+  /* screen 3 on a phone: the three first reports, stacked; the h2 and its sub carry the sentence and the
+     approval (walk § 6.4.4). The sentence, the proposal and Approve are wide-screen frames: none of them
+     fits a phone at 13 px without cutting its panel. */
+  .ld-stage.still .ld-state:not(:last-child), html:not(.hill-js) .ld-state:not(:last-child) { display: none; }
+  .ld-stage.still .ld-state:last-child, html:not(.hill-js) .ld-state:last-child { margin-top: 0; }
   .ld-wideonly { display: none; }
   .ld-state > .ld-three { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .ld-quotes li { font-size: 19px; }
@@ -150,7 +152,6 @@ html[data-theme="light"] .ld { --ring: #0c0c0d; }
   .ld-stats { gap: 10px 22px; }
   .ld-stats b { font-size: 32px; }
   .ld-win.ld-full { margin-top: 32px; }
-  .ld-split-txt > .ld-txt + .ld-txt { margin-top: 26px; }
 }
 @media (max-width: 820px) {
   /* the hero carries both doors on the phone; the bar steps away while they show (GetApp.tsx) */
