@@ -887,12 +887,12 @@ export const EXEMPLARS = [
     industry: "Transcription",
     speed: "reinventing",
     story:
-      "A human-transcription marketplace turned the AI that threatened it into its own weapon — releasing an open-weight model that, on its own benchmarks, beats OpenAI's Whisper.",
+      "A human-transcription marketplace turned the AI that threatened it into its own weapon — releasing an open-weight model that, on its own long-form benchmarks, beats OpenAI's Whisper.",
     changed:
-      "Rev used the data exhaust of its human transcribers — 200,000+ hours of human-transcribed speech — to train Reverb, an open-weight model whose word error rate, on Rev's own benchmarks, is materially lower than Whisper large-v3's. The human workforce became the training-data moat.",
+      "Rev used the data exhaust of its human transcribers — 200,000+ hours of human-transcribed speech — to train Reverb, an open-weight model whose word error rate, on Rev's own long-form benchmarks, is materially lower than Whisper large-v3's. The human workforce became the training-data moat.",
     date: "Reverb open-weight release Oct 2024",
     confidence: "high",
-    note: "The Whisper comparison is Rev's own benchmark, and the released models are for non-commercial use only. Reinvention shifted work from human transcribers to the model even as the company moved up-market.",
+    note: "The Whisper comparison is Rev's own long-form benchmark (on GigaSpeech, Whisper scored better), and the released models are for non-commercial use only. Reinvention shifted work from human transcribers to the model even as the company moved up-market.",
     sources: [
       { label: "LawNext, Mar 2025", url: "https://www.lawnext.com/2025/03/revs-smartdepo-acquisition-powers-next-generation-ai-for-testimony-analysis.html" },
       { label: "arXiv, Reverb paper, Oct 2024 (company authors)", url: "https://arxiv.org/abs/2410.03930" },
@@ -1401,7 +1401,7 @@ export const EXEMPLARS = [
       "Imaging AI is everywhere, with large departments running hundreds of models, but a licensed physician must sign the final read for Medicare and Medicaid to pay, and liability sits with that signature. AI made each radiologist faster; rising scan volumes absorbed the gain.",
     date: "2016 prediction → 2025–2026 (average pay ~$571K in 2025)",
     confidence: "high",
-    note: "Insulated by licensure, reimbursement rules, and malpractice liability, plus a demand boom: caseloads rose ~25% from 2018 to early 2025. Pay figure from Medscape. The cleanest case of a profession whose output is gated by a signature. The first crack is in Europe: two products are now CE-certified to report some normal scans with no radiologist (chest X-rays; breast screening, Sep 2026). No US regulator has authorised that.",
+    note: "Insulated by licensure, reimbursement rules, and malpractice liability, plus a demand boom: caseloads rose ~25% from 2018 to early 2025. Pay figure from Medscape. The cleanest case of a profession whose output is gated by a signature. The first crack is in Europe: two products are now CE-certified to report some normal scans with no radiologist (chest X-rays; breast screening, Sep 2026). No US clearance for autonomous reporting appears in our sources.",
     sources: [
       { label: "Signify Research, Oct 2026", url: "https://www.signifyresearch.net/insights/autonomous-and-comprehensive-ai-advance-as-new-cpt-codes-arrive/" },
       { label: "Fortune, May 2026", url: "https://fortune.com/article/godfather-of-ai-geoffrey-hinton-radiologists-job-replacement-tech-future-of-work/" },
@@ -1654,7 +1654,7 @@ export const CHANGELOG = [
   {
     date: "2026-12-14",
     summary:
-      "No additions, removals or speed moves · 5 corrections (Fin's sale to Salesforce closed in Sept; Thomson Reuters kept its outlook rather than raising it; Duolingo's Video Call goes to its Super tier; Thomson Reuters' baseline price now reflects its May 2026 share consolidation; responses now follow the index's own rule: Globant, Accenture, Salesforce, Teleperformance and Concentrix restructuring, H&R Block reinventing) · new results folded in (Adobe's FY2026; Q3 for Globant, Getty and Salesforce) · prices to 11 Dec · every entry re-verified",
+      "No additions, removals or speed moves · 5 corrections (Fin's sale to Salesforce closed in Sept; Thomson Reuters kept its core-segment outlook; Duolingo's Video Call goes to its Super tier; Thomson Reuters' baseline price now reflects its May 2026 share consolidation; responses now follow the index's own rule: Globant, Accenture, Salesforce, Teleperformance and Concentrix restructuring, H&R Block reinventing) · new results folded in (Adobe's FY2026; Q3 for Globant, Getty and Salesforce) · prices to 11 Dec · every entry re-verified",
   },
   {
     date: "2026-11-13",

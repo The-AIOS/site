@@ -31,7 +31,7 @@ export const es: DICopy = {
   changelogLabel: "Historial de cambios del índice",
   changelog: {
     "2026-12-14":
-      "Sin entradas añadidas, retiradas ni movidas de velocidad · 5 correcciones (la venta de Fin a Salesforce cerró en sept.; Thomson Reuters mantuvo su perspectiva en lugar de elevarla; la Video Call de Duolingo pasa a su nivel Super; el precio base de Thomson Reuters ahora refleja su consolidación de acciones de mayo de 2026; las respuestas ahora siguen la regla del propio índice: Globant, Accenture, Salesforce, Teleperformance y Concentrix reestructurándose, H&R Block reinventándose) · nuevos resultados incorporados (FY2026 de Adobe; Q3 de Globant, Getty y Salesforce) · precios al 11 de dic. · todas las entradas reverificadas",
+      "Sin entradas añadidas, retiradas ni movidas de velocidad · 5 correcciones (la venta de Fin a Salesforce cerró en sept.; Thomson Reuters mantuvo la perspectiva de sus segmentos principales; la Video Call de Duolingo pasa a su nivel Super; el precio base de Thomson Reuters ahora refleja su consolidación de acciones de mayo de 2026; las respuestas ahora siguen la regla del propio índice: Globant, Accenture, Salesforce, Teleperformance y Concentrix reestructurándose, H&R Block reinventándose) · nuevos resultados incorporados (FY2026 de Adobe; Q3 de Globant, Getty y Salesforce) · precios al 11 de dic. · todas las entradas reverificadas",
     "2026-11-13":
       "4 añadidas (Fiverr, CI&T, Fin, pilotos de aerolínea) · 2 correcciones (fuentes del análisis de Wall Street; RELX y Wolters Kluwer ahora marcadas como reinventándose) · resultados de Q3 incorporados · precios al 12 de nov. · todas las entradas reverificadas",
     "2026-10-30":
@@ -367,12 +367,12 @@ export const es: DICopy = {
     },
     "Rev (Rev.com / Reverb)": {
       story:
-        "Un marketplace de transcripción humana convirtió en su propia arma a la IA que lo amenazaba, con un modelo de pesos abiertos que, según sus propias pruebas comparativas, supera a Whisper de OpenAI.",
+        "Un marketplace de transcripción humana convirtió en su propia arma a la IA que lo amenazaba, con un modelo de pesos abiertos que, según sus propias pruebas comparativas de audio largo, supera a Whisper de OpenAI.",
       changed:
-        "Rev usó los datos generados por sus transcriptores humanos (más de 200,000 horas de voz transcrita por personas) para entrenar Reverb, un modelo de pesos abiertos cuya tasa de error por palabra, según las pruebas comparativas de la propia Rev, es sustancialmente menor que la de Whisper large-v3. La fuerza de trabajo humana se volvió el foso de datos de entrenamiento.",
+        "Rev usó los datos generados por sus transcriptores humanos (más de 200,000 horas de voz transcrita por personas) para entrenar Reverb, un modelo de pesos abiertos cuya tasa de error por palabra, según las pruebas comparativas de audio largo de la propia Rev, es sustancialmente menor que la de Whisper large-v3. La fuerza de trabajo humana se volvió el foso de datos de entrenamiento.",
       date: "Lanzamiento de Reverb con pesos abiertos en oct. de 2024",
       note:
-        "La comparación con Whisper es una prueba comparativa de la propia Rev, y los modelos publicados son solo para uso no comercial. La reinvención trasladó trabajo de los transcriptores humanos al modelo, aun cuando la empresa subió de segmento.",
+        "La comparación con Whisper es una prueba comparativa de audio largo de la propia Rev (en GigaSpeech, Whisper obtuvo mejor resultado), y los modelos publicados son solo para uso no comercial. La reinvención trasladó trabajo de los transcriptores humanos al modelo, aun cuando la empresa subió de segmento.",
       unplotted: "Empresa privada: sin ingresos ni valor de mercado públicos.",
     },
     "Otter.ai": {
@@ -515,7 +515,7 @@ export const es: DICopy = {
         "La IA de imagenología está en todas partes, con departamentos grandes que usan cientos de modelos, pero un médico con licencia debe firmar la interpretación final para que Medicare y Medicaid paguen, y la responsabilidad legal recae en esa firma. La IA hizo más rápido a cada radiólogo; el aumento en el volumen de estudios absorbió la ganancia.",
       date: "Predicción de 2016 → 2025–2026 (paga promedio de ~US$571 mil en 2025)",
       note:
-        "Aislados por la licencia profesional, las reglas de reembolso y la responsabilidad por mala práctica, además de un auge de la demanda: la carga de trabajo subió ~25% de 2018 a inicios de 2025. Cifra de paga de Medscape. El caso más limpio de una profesión cuyo resultado depende de una firma. La primera grieta está en Europa: dos productos ya tienen certificación CE para reportar algunos estudios normales sin un radiólogo (radiografías de tórax; tamizaje de mama, sept. de 2026). Ningún regulador de EE. UU. lo ha autorizado.",
+        "Aislados por la licencia profesional, las reglas de reembolso y la responsabilidad por mala práctica, además de un auge de la demanda: la carga de trabajo subió ~25% de 2018 a inicios de 2025. Cifra de paga de Medscape. El caso más limpio de una profesión cuyo resultado depende de una firma. La primera grieta está en Europa: dos productos ya tienen certificación CE para reportar algunos estudios normales sin un radiólogo (radiografías de tórax; tamizaje de mama, sept. de 2026). En nuestras fuentes no aparece ninguna autorización en EE. UU. para el reporte autónomo.",
       unplotted: "Una categoría, no una empresa listada.",
     },
     "Universal Music Group": {
