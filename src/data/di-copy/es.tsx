@@ -30,6 +30,8 @@ export const es: DICopy = {
   },
   changelogLabel: "Historial de cambios del índice",
   changelog: {
+    "2026-12-14":
+      "Sin entradas añadidas, retiradas ni movidas de velocidad · 4 correcciones (la venta de Fin a Salesforce cerró en sept.; Thomson Reuters mantuvo su perspectiva en lugar de elevarla; la Video Call de Duolingo pasa a su nivel Super; el precio base de Thomson Reuters ahora refleja su consolidación de acciones de mayo de 2026) · nuevos resultados incorporados (FY2026 de Adobe; Q3 de Globant, Getty y Salesforce) · precios al 11 de dic. · todas las entradas reverificadas",
     "2026-11-13":
       "4 añadidas (Fiverr, CI&T, Fin, pilotos de aerolínea) · 2 correcciones (fuentes del análisis de Wall Street; RELX y Wolters Kluwer ahora marcadas como reinventándose) · resultados de Q3 incorporados · precios al 12 de nov. · todas las entradas reverificadas",
     "2026-10-30":
@@ -47,7 +49,7 @@ export const es: DICopy = {
       </>
     ),
     kept: "Curado, no colaborativo. Lo mantienen al día los agentes de investigación de AIOS, que son en sí mismos un ejemplo de la velocidad que describe.",
-    first: "Primera investigación en junio de 2026; todas las entradas reverificadas el 13 de noviembre de 2026.",
+    first: "Primera investigación en junio de 2026; todas las entradas reverificadas el 14 de diciembre de 2026.",
   },
 
   speed: {
@@ -129,7 +131,7 @@ export const es: DICopy = {
         "Oraciones, traducciones y revisión de errores que antes necesitaban contratistas humanos ahora se pueden generar y verificar con LLMs, así que Duolingo reconstruyó su producción de contenido alrededor de la IA y recortó puestos de contratistas.",
       date: "Finales de 2023–2024",
       note:
-        "Recortó ~10% de su fuerza de trabajo contratista (traductores y redactores, los más afectados) a partir de finales de 2023; después el CEO emitió un memo “AI-first”. Una empresa que se reinventa y que también desplazó trabajadores: considera ambas lecturas. Para Q3 2026 los usuarios seguían creciendo (usuarios activos diarios +29%, a 64.9M) y estaba extendiendo su función AI Video Call a todos los suscriptores del nivel más alto, mientras la acción había caído con fuerza por el temor a que los tutores de IA de propósito general compitan directamente.",
+        "Recortó ~10% de su fuerza de trabajo contratista (traductores y redactores, los más afectados) a partir de finales de 2023; después el CEO emitió un memo “AI-first”. Una empresa que se reinventa y que también desplazó trabajadores: considera ambas lecturas. Para Q3 2026 los usuarios seguían creciendo (usuarios activos diarios +29%, a 64.9M) y estaba integrando su función AI Video Call a su suscripción principal, Super, mientras retiraba Max, su nivel de IA más alto. Mientras tanto, la acción había caído con fuerza por el temor a que los tutores de IA de propósito general compitan directamente.",
     },
     Coursera: {
       story:
@@ -138,7 +140,7 @@ export const es: DICopy = {
         "La demanda se movió hacia aprender a usar la propia IA. Coursera apostó por ello con cientos de nuevos cursos de IA generativa y una capa de coaching con IA, haciendo de la IA un viento a favor y no una amenaza.",
       date: "2023–2024",
       note:
-        "Reportó ~3M de nuevas inscripciones en IA generativa en 2024, con más de 450 nuevos cursos de IA generativa de sus socios. Se fusionó con Udemy (cerró en mayo de 2026); para Q3 2026 los ingresos combinados bajaron ~3% en términos comparables, con una demanda de consumidores más débil. Se movió desde “reinventándose” en oct. de 2026: el viento a favor de los cursos de IA es real, pero la consolidación parece tanto defensa como reinvención.",
+        "Reportó ~3M de nuevas inscripciones en IA generativa en 2024, con más de 450 nuevos cursos de IA generativa de sus socios. Se fusionó con Udemy (cerró en mayo de 2026); para Q3 2026 los ingresos combinados bajaron ~3% en términos comparables, con una demanda de consumidores más débil. En nov. de 2026 empezó a recortar ~10% de su plantilla para integrar la fusión, y adoptó una “píldora venenosa” de un año después de que un accionista acumulara una participación de ~14.7%. Se movió desde “reinventándose” en oct. de 2026: el viento a favor de los cursos de IA es real, pero la consolidación parece tanto defensa como reinvención.",
     },
     BuzzFeed: {
       story:
@@ -147,7 +149,7 @@ export const es: DICopy = {
         "El contenido genérico de listas y quizzes perdió su escasez en cuanto la IA pudo generarlo gratis. BuzzFeed cerró su división de noticias ganadora del Pulitzer, pivotó a contenido con IA y siguió perdiendo audiencia y anunciantes.",
       date: "2023 (giro a la IA en enero de 2023; BuzzFeed News cerró en abril de 2023)",
       note:
-        "Reveló una “duda sustancial” sobre su capacidad de seguir como negocio en marcha (2025, repetida en 2026); en mayo de 2026 Allen Family Digital compró ~52% del control por US$120 millones, seguido de un recorte de ~35% de la plantilla. Los ingresos de Q3 2026 cayeron 44% año contra año, a US$26 millones, y la empresa aplazó su perspectiva financiera. La caída tiene varias causas (el colapso de la publicidad digital): la IA fue la apuesta fallida para el rescate, no la única causa de su muerte.",
+        "Reveló una “duda sustancial” sobre su capacidad de seguir como negocio en marcha (2025, repetida en 2026); en mayo de 2026 Allen Family Digital compró ~52% del control por US$120 millones, seguido de un recorte de ~35% de la plantilla. Los ingresos de Q3 2026 cayeron 44% año contra año, a US$26 millones, y la empresa aplazó su perspectiva financiera. En dic. de 2026 Nasdaq le advirtió que sus acciones habían cerrado por debajo de US$1 durante 30 días hábiles consecutivos. La caída tiene varias causas (el colapso de la publicidad digital): la IA fue la apuesta fallida para el rescate, no la única causa de su muerte.",
     },
     DeepL: {
       story:
@@ -176,7 +178,7 @@ export const es: DICopy = {
         "Los modelos de texto a imagen ahora generan visuales a demanda que sustituyen a las fotos de stock con licencia. Getty demandó a Stability AI por los datos de entrenamiento y lanzó su propia herramienta generativa con licencia para defender la franquicia.",
       date: "Demanda presentada a inicios de 2023; fallo en el Reino Unido en nov. de 2025; Chapter 11 en oct. de 2026",
       note:
-        "Getty alegó la extracción no autorizada de ~12M de imágenes. En el fallo del High Court del Reino Unido (nov. de 2025) perdió en gran medida en derechos de autor y solo ganó un punto menor de marca. En 2026 su fusión con Shutterstock se vino abajo y se acogió a un Chapter 11 preacordado (oct. de 2026) que borra a los accionistas públicos. El negocio continúa con nuevos dueños (entidades de la familia Getty y Koch Equity Development) tras recortar más de US$500 millones de deuda. Los ingresos bajaron solo de forma moderada, así que el colapso lo provocó la deuda, con la IA como presión, no como única causa.",
+        "Getty alegó la extracción no autorizada de ~12M de imágenes. En el fallo del High Court del Reino Unido (nov. de 2025) perdió en gran medida en derechos de autor y solo ganó un punto menor de marca. En 2026 su fusión con Shutterstock se vino abajo y se acogió a un Chapter 11 preacordado (oct. de 2026). El plan cancela las acciones públicas, entrega el negocio a entidades de la familia Getty y a Koch Equity Development, y recorta más de US$500 millones de deuda; el tribunal no lo había confirmado cuando lo revisamos (14 de dic. de 2026). Los ingresos de Q3 2026 cayeron solo 2.5%, pero los ingresos de Creative (imágenes de stock) cayeron 15% y registró un deterioro de US$563 millones. El colapso lo provocó la deuda, con la IA como presión, no como única causa.",
     },
     Shutterstock: {
       story:
@@ -194,7 +196,7 @@ export const es: DICopy = {
         "En lugar de un autocompletado pegado a un IDE, Cursor hizo del LLM la interfaz principal para escribir y editar código: una nueva categoría que los incumbentes tuvieron que perseguir.",
       date: "Punto de inflexión ~enero de 2025; adquirida por SpaceX en agosto de 2026",
       note:
-        "Las cifras de ingresos vienen de reportes de prensa, no de estados financieros auditados: tómalas como aproximadas. Adquirida por SpaceX en una operación de ~US$60 mil millones totalmente en acciones (anunciada en junio, cerrada en agosto de 2026). La afirmación de que es “la nativa de IA que reinventó la categoría” está bien sustentada.",
+        "Las cifras de ingresos vienen de reportes de prensa, no de estados financieros auditados: tómalas como aproximadas. SpaceX la compró en una operación totalmente en acciones con un valor implícito de US$60 mil millones (anunciada en junio, cerrada el 14 de agosto de 2026, según el registro de SpaceX ante la SEC), y el 30 de nov. de 2026 le cambió el nombre a “Grok Build”. La afirmación de que es “la nativa de IA que reinventó la categoría” está bien sustentada.",
       unplotted: "Privada hasta que SpaceX la compró en 2026: sin valor de mercado en la fecha base.",
     },
     Globant: {
@@ -204,7 +206,7 @@ export const es: DICopy = {
         "El modelo de aumento de personal cobra por horas y por número de personas; las herramientas de programación con IA comprimen esas horas. La empresa corre para cambiar su esquema de precios hacia “Pods” de IA y suscripciones antes de que el modelo anterior se erosione.",
       date: "Máximo de la acción ~feb. de 2025; mínimos de una década a mediados de 2026; reposicionamiento en curso",
       note:
-        "La caída de la acción es verificable; el giro hacia precios basados en IA es real pero no está probado. Demandas de inversionistas también alegan problemas más amplios de demanda en LATAM, así que la IA es un factor importante pero no el único. En agosto de 2026 recortó su guía de ingresos para 2026; los AI Pods eran ~2% de los ingresos (cifra de la empresa).",
+        "La caída de la acción es verificable; el giro hacia precios basados en IA es real pero no está probado. Demandas de inversionistas también alegan problemas más amplios de demanda en LATAM, así que la IA es un factor importante pero no el único. En agosto de 2026 recortó su guía de ingresos para 2026, y ahora espera que los ingresos caigan ~1% en el año. Los ingresos de Q3 2026 cayeron 1.0% y la plantilla era de 26,164 personas, frente a 29,020 un año antes. Los AI Pods alcanzaron una tasa anualizada de US$106.6 millones (cifra de la empresa), todavía pequeña frente a ~US$2.4 mil millones de ingresos.",
     },
     "Indian IT outsourcing (TCS, Infosys et al.)": {
       story:
@@ -231,9 +233,9 @@ export const es: DICopy = {
         "La dueña de la categoría lanzó rápido su propia IA generativa y aun así vio su acción recortarse con fuerza, porque el mercado dudó de que la IA protegiera su foso de suscripciones.",
       changed:
         "El foso de Adobe era un casi monopolio de las herramientas creativas profesionales. Integró Firefly en Photoshop e Illustrator para defenderlo, y en nov. de 2026 convirtió Firefly en un estudio impulsado por agentes que también ofrece modelos de IA rivales. Pero la generación convertida en mercancía y los rivales nativos de IA (Figma, Canva) pusieron en duda sus precios premium.",
-      date: "Firefly lanzado en marzo de 2023; la acción cayó ~40% hasta un mínimo a mediados de 2026 y se recuperó en parte para oct. de 2026",
+      date: "Firefly lanzado en marzo de 2023; la acción cayó ~40% hasta un mínimo a mediados de 2026 y volvió a caer por una guía débil para FY2027 (dic. de 2026)",
       note:
-        "La adopción y la fecha de lanzamiento de Firefly son sólidas. La caída de la acción es verificable; atribuirla específicamente al miedo a la IA es la narrativa de consenso, pero no el único factor. Se defiende con fuerza: “reloj corriendo”, no “desaparecida”. Ingresos récord y un ARR de IA que crece rápido (según la empresa, Q3 FY26) no han restaurado su múltiplo.",
+        "La adopción y la fecha de lanzamiento de Firefly son sólidas. La caída de la acción es verificable; atribuirla específicamente al miedo a la IA es la narrativa de consenso, pero no el único factor. Se defiende con fuerza: “reloj corriendo”, no “desaparecida”. Los ingresos de FY2026 fueron un récord de ~US$26.6 mil millones (+12%) y los ingresos “AI-first” se triplicaron con creces, a más de US$450 millones (cifras de la empresa). Aun así, Adobe prevé que el ARR al cierre de FY2027 suba solo ~3% y que los ingresos por suscripciones de Creativity se mantengan más o menos estables, y la acción cayó tras el pronóstico. Un nuevo CEO, Anil Chakravarthy, asumió el cargo el 1 de dic. de 2026.",
     },
     "Klarna AI Assistant (with OpenAI)": {
       story:
@@ -247,12 +249,12 @@ export const es: DICopy = {
     },
     Sierra: {
       story:
-        "Dos exejecutivos de grandes tecnológicas crearon una empresa de agentes de IA para atención al cliente que superó los US$150 millones de ARR en unos dos años y una valuación de US$15.8 mil millones.",
+        "Dos exejecutivos de grandes tecnológicas crearon una empresa de agentes de IA para atención al cliente que superó los US$400 millones de ARR en unos dos años y medio y una valuación de US$30 mil millones.",
       changed:
         "Los agentes de IA ya resuelven los problemas de los clientes de principio a fin (reembolsos, acciones en la cuenta), así que las empresas compran resultados en lugar de asientos en centros de contacto con personal humano: una nueva categoría nativa de IA que desafía la vieja pila de CX y BPO.",
-      date: "Fundada en feb. de 2024; ~US$100 millones de ARR en nov. de 2025; valuación de US$15.8 mil millones en mayo de 2026",
+      date: "Lanzada en feb. de 2024; ~US$100 millones de ARR en nov. de 2025; más de US$400 millones de ARR en oct. de 2026; valuación de US$30 mil millones en nov. de 2026",
       note:
-        "El ARR y la valuación vienen de la prensa, no de cifras auditadas: aproximados. Decagon es una nativa de IA comparable en el mismo espacio.",
+        "El ARR y la valuación vienen de anuncios de la propia empresa, no de cifras auditadas: aproximados. Sierra dice que sumó más de US$150 millones de ARR solo en Q3 2026 (cifra de la empresa). Decagon es una nativa de IA comparable en el mismo espacio.",
       unplotted: "Empresa privada: sin ingresos ni valor de mercado públicos.",
     },
     "Harvey AI": {
@@ -262,7 +264,7 @@ export const es: DICopy = {
         "Los modelos tipo GPT, junto con un modelo de gestión del cambio con exabogados trabajando dentro de los clientes, permitieron a Harvey integrar investigación, redacción y revisión legal en los flujos de trabajo de los grandes despachos; Harvey dice que ~80% del Am Law 100 ya lo usa, y la categoría se formó a su alrededor.",
       date: "Lanzamiento en 2023; punto de inflexión en 2025–2026 (valuación de US$15.5 mil millones en sept. de 2026)",
       note:
-        "Las cifras de valuación y ARR las reporta la empresa y suben rápido; trata cada cifra como una fotografía a esa fecha.",
+        "Las cifras de valuación y ARR las reporta la empresa y suben rápido; trata cada cifra como una fotografía a esa fecha. En nov. de 2026 Business Insider reportó conversaciones iniciales sobre una posible salida a bolsa; no hay una cotización inminente.",
       unplotted: "Empresa privada: sin ingresos ni valor de mercado públicos.",
     },
     "Thomson Reuters (CoCounsel / Casetext)": {
@@ -272,16 +274,16 @@ export const es: DICopy = {
         "CoCounsel de Casetext, un asistente impulsado por GPT-4 para investigación, revisión de documentos y preparación de deposiciones, demostró que la IA generativa podía comprimir horas de trabajo de un asociado a minutos. Thomson Reuters lo adquirió para defender su franquicia Westlaw.",
       date: "Adquisición anunciada en junio de 2023; CoCounsel Legal agéntico lanzado en agosto de 2026",
       note:
-        "En agosto de 2026 lanzó un CoCounsel Legal agéntico que, según la empresa, usan “un millón de profesionales”. En Q3 2026 los ingresos de su segmento Legal Professionals crecieron 9%, algo que atribuye en parte a CoCounsel Legal, y elevó su perspectiva para el año completo (nov. de 2026). Las cifras de uso y de crecimiento las reporta la empresa. Sus acciones cayeron ~16% el 3 de febrero de 2026, cuando un laboratorio de IA lanzó un plug-in legal para su asistente: la reinvención es real, y también la duda del mercado.",
+        "En agosto de 2026 lanzó un CoCounsel Legal agéntico que, según la empresa, usan “un millón de profesionales”. En Q3 2026 los ingresos de su segmento Legal Professionals crecieron 9%, algo que, según la empresa, impulsaron sobre todo Westlaw y CoCounsel Legal; mantuvo sin cambios su perspectiva para sus tres segmentos principales (nov. de 2026). Las cifras de uso y de crecimiento las reporta la empresa. Sus acciones cayeron ~16% el 3 de febrero de 2026, cuando un laboratorio de IA lanzó un plug-in legal para su asistente: la reinvención es real, y también la duda del mercado.",
     },
     "Law-firm junior associates & paralegals": {
       story:
         "La licencia profesional todavía protege al abogado que firma, pero los despachos están contratando menos de los júnior que antes hacían el trabajo pesado.",
       changed:
-        "La revisión de documentos, los primeros borradores de contratos y la investigación se automatizan cada vez más, pero las reglas contra el ejercicio no autorizado, la responsabilidad por mala práctica y la ABA Formal Opinion 512 (2024) mantienen a un humano con licencia en el proceso. El cambio visible está en la contratación: el ingreso de abogados de primer año en los grandes despachos cayó 7.5% en 2025, y dos tercios de los despachos grandes encuestados esperan menos abogados de primer año para 2028.",
+        "La revisión de documentos, los primeros borradores de contratos y la investigación se automatizan cada vez más, pero las reglas contra el ejercicio no autorizado, la responsabilidad por mala práctica y la ABA Formal Opinion 512 (2024) mantienen a un humano con licencia en el proceso. El cambio visible está en la contratación: el ingreso de abogados de primer año en los grandes despachos cayó 7.5% en 2025, y dos tercios de los líderes de despachos grandes encuestados esperan menos abogados de primer año para 2028; 56% espera menos paralegales.",
       date: "2024–2026 (ABA Op. 512 emitida en 2024; contratación de primer año a la baja desde el máximo de 2024)",
       note:
-        "Se movió desde “aisladas” en oct. de 2026: la capa del juicio con licencia sigue en pie, pero la cantera de formación se está erosionando a la vista. Datos de contratación de NALP y de una encuesta de Citi a 57 despachos. Hay evidencia en contra: algunos despachos están ampliando sus programas de verano, las horas facturables de la industria todavía subían a inicios de 2026 y, a nov. de 2026, no se había reportado ningún despacho que recortara abogados de primer año específicamente por la IA.",
+        "Se movió desde “aisladas” en oct. de 2026: la capa del juicio con licencia sigue en pie, pero la cantera de formación se está erosionando a la vista. Datos de contratación de NALP y de una encuesta de Citi a 57 despachos. Hay evidencia en contra: algunos despachos están ampliando sus programas de verano, las horas facturables de la industria todavía subían a inicios de 2026 y, a dic. de 2026, no se había reportado ningún despacho que recortara abogados de primer año específicamente por la IA.",
       unplotted: "Una categoría, no una empresa listada.",
     },
     "JPMorgan COiN (Contract Intelligence)": {
@@ -311,7 +313,7 @@ export const es: DICopy = {
         "Las plataformas agénticas de auditoría e impuestos ya hacen la revisión preliminar de documentos, la recolección de datos y el cumplimiento fiscal, amenazando la economía de la pirámide de apalancamiento; pero la responsabilidad legal, la regulación y la firma de la auditoría mantienen a humanos como responsables. Las firmas han empezado a hablar de dejar de cobrar la auditoría por hora.",
       date: "Lanzamientos de plataformas en 2024–2026 (auditoría agéntica a escala en 2026)",
       note:
-        "La reinvención está activa y es autoimpuesta; el impacto neto en plantilla y en la economía aún no se resuelve, por eso está con el reloj corriendo y no desaparecida.",
+        "La reinvención está activa y es autoimpuesta; el impacto neto en plantilla y en la economía aún no se resuelve, por eso está con el reloj corriendo y no desaparecida. La plantilla global de KPMG bajó ligeramente en el año a sept. de 2026, su primera caída desde 2010; la firma dice que la IA no fue la causa, y la plantilla de las otras tres firmas siguió creciendo.",
       unplotted: "Sociedades privadas: sin valor de mercado público.",
     },
     "H&R Block": {
@@ -330,7 +332,7 @@ export const es: DICopy = {
         "Hiring Assistant redacta descripciones de puestos, identifica y clasifica candidatos, gestiona preguntas y respuestas por InMail y hace un primer filtro de aspirantes; LinkedIn estima que reduce ~70% el tiempo administrativo del reclutador, lo que pone la búsqueda rutinaria bajo presión del propio incumbente.",
       date: "Lanzamiento limitado en oct. de 2024; disponible globalmente en inglés en sept. de 2025; la contratación agéntica superó una tasa anualizada de US$450 millones en abril de 2026; Hiring Assistant 2 en despliegue desde nov. de 2026",
       note:
-        "La cifra de 70% de reducción administrativa es una estimación de la propia LinkedIn, igual que su reporte de que los productos de contratación agéntica superaron una tasa anualizada de ingresos de US$450 millones (abril de 2026). LinkedIn también dice que más de 20,000 empresas los usan (sept. de 2026). El incumbente monetiza al agente; la presión cae sobre los reclutadores.",
+        "La cifra de 70% de reducción administrativa es una estimación de la propia LinkedIn, igual que su reporte de que los productos de contratación agéntica superaron una tasa anualizada de ingresos de US$450 millones (abril de 2026). LinkedIn también dice que más de 25,000 clientes los usan (oct. de 2026). El incumbente monetiza al agente; la presión cae sobre los reclutadores.",
       unplotted: "Un producto o unidad dentro de una empresa listada más grande.",
     },
     "Jasper AI": {
@@ -365,12 +367,12 @@ export const es: DICopy = {
     },
     "Rev (Rev.com / Reverb)": {
       story:
-        "Un marketplace de transcripción humana convirtió en su propia arma a la IA que lo amenazaba, con un modelo de pesos abiertos que supera a Whisper de OpenAI.",
+        "Un marketplace de transcripción humana convirtió en su propia arma a la IA que lo amenazaba, con un modelo de pesos abiertos que, según sus propias pruebas comparativas, supera a Whisper de OpenAI.",
       changed:
-        "Rev usó los datos generados por sus transcriptores humanos (más de 200,000 horas de voz transcrita por personas) para entrenar Reverb, un modelo de pesos abiertos con una tasa de error por palabra sustancialmente menor que Whisper large-v3. La fuerza de trabajo humana se volvió el foso de datos de entrenamiento.",
+        "Rev usó los datos generados por sus transcriptores humanos (más de 200,000 horas de voz transcrita por personas) para entrenar Reverb, un modelo de pesos abiertos cuya tasa de error por palabra, según las pruebas comparativas de la propia Rev, es sustancialmente menor que la de Whisper large-v3. La fuerza de trabajo humana se volvió el foso de datos de entrenamiento.",
       date: "Lanzamiento de Reverb con pesos abiertos en oct. de 2024",
       note:
-        "La reinvención tuvo un costo para sus transcriptores humanos (menos trabajos, menor paga), aun cuando la empresa subió de segmento.",
+        "La comparación con Whisper es una prueba comparativa de la propia Rev, y los modelos publicados son solo para uso no comercial. La reinvención trasladó trabajo de los transcriptores humanos al modelo, aun cuando la empresa subió de segmento.",
       unplotted: "Empresa privada: sin ingresos ni valor de mercado públicos.",
     },
     "Otter.ai": {
@@ -397,7 +399,7 @@ export const es: DICopy = {
       story:
         "El marketplace más grande de América Latina ya deja que un asistente de IA resuelva la mayoría de las dudas de sus clientes fintech sin un humano.",
       changed:
-        "El asistente de IA de Mercado Pago atendió más de 9M de consultas en Q4 2025 y resolvió 87% sin un operador humano; para Q2 2026 la IA resolvía por sí sola más de la mitad de las solicitudes del Portal de Ayuda. En Q3 2026 la empresa dijo que unas 7,000 personas de soporte atienden un volumen que de otro modo requeriría varias veces esa cifra, y su asistente sostuvo 19M de conversaciones solo en septiembre.",
+        "El asistente de IA de Mercado Pago atendió más de 9M de conversaciones en Q4 2025 y resolvió casi 90% sin un operador humano; para Q2 2026 la IA resolvía por sí sola más de la mitad de las solicitudes del Portal de Ayuda. En Q3 2026 la empresa dijo que unas 7,000 personas de soporte atienden un volumen que de otro modo requeriría varias veces esa cifra, y su asistente sostuvo 19M de conversaciones solo en septiembre.",
       date: "Asistente lanzado en oct. de 2025; Q4 2025 → Q3 2026",
       note:
         "Todas las cifras son afirmaciones de la empresa en cartas a accionistas presentadas ante la SEC. Un incumbente que se reinventa, no una empresa desplazada. La primera reinvención latinoamericana del índice.",
@@ -437,7 +439,7 @@ export const es: DICopy = {
         "El foso era contenido legal y profesional propietario envuelto en software de flujo de trabajo de pago. Un agente que revisa documentos, clasifica contratos y señala riesgos dentro de un asistente de propósito general amenaza con quedarse con el flujo de trabajo, dejando el contenido como un insumo en lugar de ser el producto.",
       date: "Desplome del 3 de febrero de 2026",
       note:
-        "Caídas reportadas en un día de aproximadamente 13–14% cada una (Thomson Reuters cayó ~16% ese mismo día); las cifras exactas varían según la bolsa y la medición. Una revaluación del riesgo, todavía no ingresos perdidos: en los primeros nueve meses de 2026 la división legal de RELX creció 10% y Legal & Regulatory de Wolters Kluwer creció 5%, y ambas mantuvieron sus perspectivas para el año completo. Lo que produce el plug-in aún requiere revisión de un abogado.",
+        "Caídas reportadas en un día de aproximadamente 13–14% cada una (Thomson Reuters cayó ~16% ese mismo día); las cifras exactas varían según la bolsa y la medición. Una revaluación del riesgo, todavía no ingresos perdidos: en los primeros nueve meses de 2026 la división legal de RELX creció 10% y Legal & Regulatory de Wolters Kluwer creció 5% de forma orgánica, y ambas mantuvieron sus perspectivas para el año completo. Lo que produce el plug-in aún requiere revisión de un abogado.",
     },
     Accenture: {
       story:
@@ -464,7 +466,7 @@ export const es: DICopy = {
         "El precio por asiento ata los ingresos al número de personas que usan el software. Si los agentes hacen el trabajo de los representantes de ventas y servicio, el número de asientos se encoge. Salesforce se mueve hacia precios por consumo con Agentforce, pero los ingresos de agentes todavía no son lo bastante grandes para zanjar la cuestión.",
       date: "H1 2026 (acción a la baja ~41%); rebaja de calificación de un gran banco en mayo de 2026",
       note:
-        "Los resultados siguieron superando las expectativas mientras la acción caía, así que es una revaluación del modelo, no un colapso de ingresos. Las cifras de ingresos de Agentforce varían según la definición en cada reporte y las reporta la empresa. El arquetipo de la operación del “SaaSpocalypse” de 2026.",
+        "Los resultados siguieron superando las expectativas mientras la acción caía, así que es una revaluación del modelo, no un colapso de ingresos. En Q3 FY2027 (reportado en dic. de 2026) los ingresos subieron 13%, a US$11.6 mil millones, con ayuda de la adquisición de Informatica, y aun así la acción cayó por un pronóstico débil para Q4. Las cifras de Agentforce varían según la definición y las reporta la empresa; el comunicado de Q3 contó “agentic work units” en lugar de ingresos de agentes. El arquetipo de la operación del “SaaSpocalypse” de 2026.",
     },
     Lovable: {
       story:
@@ -473,7 +475,7 @@ export const es: DICopy = {
         "Construir una app web significaba contratar desarrolladores o una agencia. El agente de Lovable convierte una instrucción en lenguaje natural en una app full-stack funcional, así que el comprador se vuelve el constructor.",
       date: "Serie A en julio de 2025 (valuación de US$1.8 mil millones) → Serie C en agosto de 2026 (US$400 millones con una valuación de US$13.3 mil millones)",
       note:
-        "La tasa anualizada de ingresos (~US$500 millones para junio de 2026) la reporta la empresa y no está auditada; la calidad de las apps y la retención a escala no están probadas. Replit es una nativa de IA comparable en la misma categoría.",
+        "La tasa anualizada de ingresos (~US$600 millones para sept. de 2026, frente a ~US$500 millones en junio) la reporta la empresa y no está auditada; la calidad de las apps y la retención a escala no están probadas. Replit es una nativa de IA comparable en la misma categoría.",
       unplotted: "Empresa privada: sin ingresos ni valor de mercado públicos.",
     },
     "Stack Overflow": {
@@ -483,8 +485,8 @@ export const es: DICopy = {
         "Su foso era un efecto de red: la gente preguntaba, los expertos respondían y los buscadores mandaban tráfico. Los asistentes de programación con IA ahora responden dentro del editor, así que se secó el flujo de preguntas que alimentaba el ciclo. La empresa está pivotando hacia el licenciamiento de datos y versiones empresariales privadas.",
       date: "Julio de 2026: unas 1,400 preguntas nuevas al mes, −78% año contra año (máximo de 207,000 al mes en marzo de 2014)",
       note:
-        "La caída es anterior a ChatGPT y refleja en parte la cultura de la comunidad; la IA la aceleró. El negocio se reinventa mientras la comunidad colapsa: “reloj corriendo” para la empresa, casi “desaparecida” para el foro.",
-      unplotted: "Propiedad de Prosus: sin ingresos ni valor de mercado propios.",
+        "La caída es anterior a ChatGPT y refleja en parte la cultura de la comunidad; la IA la aceleró. Su dueña, Prosus, registró un deterioro de US$280 millones en el crédito mercantil de Stack Overflow en el año a marzo de 2026, citando un desempeño más débil del negocio, y sus ingresos cayeron 12% año contra año, a US$57 millones, en los seis meses a sept. de 2026 (cifras de Prosus). El negocio se reinventa mientras la comunidad colapsa: “reloj corriendo” para la empresa, casi “desaparecida” para el foro.",
+      unplotted: "Propiedad de Prosus: sin valor de mercado propio.",
     },
     "Ad-supported web publishers (AI search answers)": {
       story:
@@ -513,7 +515,7 @@ export const es: DICopy = {
         "La IA de imagenología está en todas partes, con departamentos grandes que usan cientos de modelos, pero un médico con licencia debe firmar la interpretación final para que Medicare y Medicaid paguen, y la responsabilidad legal recae en esa firma. La IA hizo más rápido a cada radiólogo; el aumento en el volumen de estudios absorbió la ganancia.",
       date: "Predicción de 2016 → 2025–2026 (paga promedio de ~US$571 mil en 2025)",
       note:
-        "Aislados por la licencia profesional, las reglas de reembolso y la responsabilidad por mala práctica, además de un auge de la demanda: la carga de trabajo subió ~25% de 2018 a inicios de 2025. Cifra de paga de Medscape. El caso más limpio de una profesión cuyo resultado depende de una firma.",
+        "Aislados por la licencia profesional, las reglas de reembolso y la responsabilidad por mala práctica, además de un auge de la demanda: la carga de trabajo subió ~25% de 2018 a inicios de 2025. Cifra de paga de Medscape. El caso más limpio de una profesión cuyo resultado depende de una firma. La primera grieta está en Europa: dos productos ya tienen certificación CE para reportar algunos estudios normales sin un radiólogo (radiografías de tórax; tamizaje de mama, sept. de 2026). Ningún regulador de EE. UU. lo ha autorizado.",
       unplotted: "Una categoría, no una empresa listada.",
     },
     "Universal Music Group": {
@@ -556,15 +558,15 @@ export const es: DICopy = {
     },
     "Fin (formerly Intercom)": {
       story:
-        "Una empresa de software de mesa de ayuda con 15 años de historia tomó el nombre de su agente de IA y luego acordó venderse a Salesforce por unos US$3.6 mil millones.",
+        "Una empresa de software de mesa de ayuda con 15 años de historia tomó el nombre de su agente de IA y luego se vendió a Salesforce por unos US$3.6 mil millones.",
       changed:
         "El software de mesa de ayuda se cobraba por asiento de agente de soporte. Una vez que un agente de IA podía resolver la mayoría de los tickets, un negocio construido sobre asientos se encogería a medida que su propio producto funcionara. Intercom hizo del agente el negocio: cobró Fin por resolución, cambió el nombre de la empresa a Fin en mayo de 2026 y dejó “Intercom” solo como el nombre de la mesa de ayuda.",
       date:
-        "Fin lanzado en 2023 → cambio de nombre en mayo de 2026 → acuerdo con Salesforce firmado en junio de 2026",
+        "Fin lanzado en 2023 → cambio de nombre en mayo de 2026 → acuerdo con Salesforce firmado en junio de 2026, cerrado en sept. de 2026",
       note:
-        "Salesforce dice que Fin tiene más de 30,000 clientes empresariales y resuelve en promedio 76% del volumen de soporte sin un humano (cifras de la empresa). Se esperaba que la operación cerrara en el trimestre fiscal Q4 2027 de Salesforce, sujeta a los reguladores; no hemos confirmado que haya cerrado. Las cifras de ARR de Fin varían según el medio y se dejan fuera. Compárala con Sierra, que nació nativa de IA; Fin es un incumbente que se convirtió en una.",
+        "Salesforce dice que Fin tiene más de 30,000 clientes empresariales y resuelve en promedio 76% del volumen de soporte sin un humano (cifras de la empresa). Salesforce completó la compra el 10 de sept. de 2026; Fin ahora opera dentro de AI Labs de Salesforce. Las cifras de ARR de Fin varían según el medio y se dejan fuera. Compárala con Sierra, que nació nativa de IA; Fin es un incumbente que se convirtió en una.",
       unplotted:
-        "Empresa privada en proceso de adquisición por Salesforce: sin ingresos ni valor de mercado públicos.",
+        "Privada hasta que Salesforce la compró (sept. de 2026): sin ingresos ni valor de mercado públicos por separado.",
     },
     "Airline pilots": {
       story:
@@ -584,7 +586,7 @@ export const es: DICopy = {
     CHGG: { responseWhy: "Recortó ~45% de su personal (oct. de 2025) después de que su tutor de IA no logró frenar las pérdidas" },
     DUOL: { responseWhy: "Reconstruyó su producción de contenido alrededor de la IA (“AI-first”)" },
     COUR: {
-      responseWhy: "Se fusionó con Udemy (cerró en mayo de 2026)",
+      responseWhy: "Se fusionó con Udemy (cerró en mayo de 2026) y luego empezó a recortar ~10% de su personal (nov. de 2026)",
       caveat: "Los ingresos de FY2025 son solo de Coursera; la fusión con Udemy cerró en mayo de 2026.",
     },
     BZFD: {
@@ -601,9 +603,9 @@ export const es: DICopy = {
     ADBE: { responseWhy: "Integró la IA generativa Firefly en sus herramientas creativas" },
     TRI: {
       responseWhy: "Compró Casetext; lanzó CoCounsel Legal agéntico (agosto de 2026)",
-      caveat: "Precio base ajustado por la consolidación de acciones de junio de 2023.",
+      caveat: "Precio base ajustado por las consolidaciones de acciones de junio de 2023 y mayo de 2026.",
     },
-    HRB: { responseWhy: "Sin reposicionamiento hacia la IA documentado en nuestras fuentes" },
+    HRB: { responseWhy: "Funciones de IA en su software de autoservicio; sin reposicionamiento del negocio asistido" },
     MELI: { responseWhy: "Su asistente de IA resuelve la mayoría de las solicitudes de soporte sin un humano" },
     TEP: {
       responseWhy: "Se reposiciona como operador de “IA más humanos”",
@@ -615,7 +617,7 @@ export const es: DICopy = {
     },
     STAN: {
       responseWhy: "Recorta ~15% de sus puestos de funciones corporativas para 2030",
-      caveat: "Un banco: el ingreso operativo sustituye a los ingresos. Ingresos en USD; precio de la acción en peniques.",
+      caveat: "Un banco: el ingreso operativo reportado (estatutario) sustituye a los ingresos. Ingresos en USD; precio de la acción en peniques.",
     },
     REL: { responseWhy: "Vende herramientas de investigación con IA dentro de sus productos legales y de analítica" },
     WKL: { responseWhy: "Lanza módulos de IA y agénticos en su software de salud, impuestos y legal" },
@@ -705,7 +707,7 @@ export const es: DICopy = {
     method: (
       <>
         <b>Cómo leerla.</b> Base: el precio de cierre de la acción el 30 nov. 2022, el día que se lanzó ChatGPT,
-        frente al cierre más reciente (12 nov. 2026); los ingresos del año fiscal que contiene esa fecha frente al
+        frente al cierre más reciente (11 dic. 2026); los ingresos del año fiscal que contiene esa fecha frente al
         último año fiscal completo reportado. Los precios están ajustados por splits y excluyen dividendos; los
         ingresos están en la moneda en la que reporta cada empresa. Ambos ejes son logarítmicos, así que reducirse a
         la mitad y duplicarse quedan a la misma distancia del cero. La forma del marcador es la respuesta de la
