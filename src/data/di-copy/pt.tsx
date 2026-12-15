@@ -31,7 +31,7 @@ export const pt: DICopy = {
   changelogLabel: "Histórico de alterações do índice",
   changelog: {
     "2026-12-14":
-      "Nenhuma adição, remoção ou mudança de velocidade · 4 correções (a venda da Fin à Salesforce foi concluída em set.; a Thomson Reuters manteve sua projeção em vez de elevá-la; o Video Call do Duolingo vai para seu plano Super; o preço-base da Thomson Reuters agora reflete seu grupamento de ações de maio de 2026) · novos resultados incorporados (FY2026 da Adobe; Q3 da Globant, da Getty e da Salesforce) · preços até 11 de dez. · todas as entradas reverificadas",
+      "Nenhuma adição, remoção ou mudança de velocidade · 5 correções (a venda da Fin à Salesforce foi concluída em set.; a Thomson Reuters manteve sua projeção em vez de elevá-la; o Video Call do Duolingo vai para seu plano Super; o preço-base da Thomson Reuters agora reflete seu grupamento de ações de maio de 2026; as respostas agora seguem a regra do próprio índice: Globant, Accenture, Salesforce, Teleperformance e Concentrix em reestruturação, H&R Block em reinvenção) · novos resultados incorporados (FY2026 da Adobe; Q3 da Globant, da Getty e da Salesforce) · preços até 11 de dez. · todas as entradas reverificadas",
     "2026-11-13":
       "4 adicionados (Fiverr, CI&T, Fin, pilotos de avião) · 2 correções (fontes do research de Wall Street; RELX e Wolters Kluwer agora marcadas como “Se reinventando”) · resultados do Q3 incorporados · preços até 12 de nov. · todas as entradas reverificadas",
     "2026-10-30":
@@ -553,20 +553,20 @@ export const pt: DICopy = {
       caveat: "Deslistada da NYSE em out. de 2026; o preço atual é uma cotação de balcão (OTC) com pouca liquidez, e as ações serão canceladas.",
     },
     SSTK: { responseWhy: "Fusão fracassada, dividendo suspenso, revisão estratégica (2026)" },
-    GLOB: { responseWhy: "Reprecificando serviços em torno de “Pods” de IA e assinaturas" },
+    GLOB: { responseWhy: "Programas de redimensionamento do quadro (abril de 2025 e abril de 2026) enquanto reprecifica serviços em torno de “Pods” de IA" },
     ADBE: { responseWhy: "Lançou o Firefly, de IA generativa, em todas as suas ferramentas criativas" },
     TRI: {
       responseWhy: "Comprou a Casetext; lançou o CoCounsel Legal agêntico (ago. de 2026)",
       caveat: "Preço-base ajustado pelos grupamentos de ações de junho de 2023 e maio de 2026.",
     },
-    HRB: { responseWhy: "Recursos de IA em seu software do tipo faça você mesmo; nenhum reposicionamento do negócio assistido" },
+    HRB: { responseWhy: "Inclui a IA generativa “AI Tax Assist” em seu software do tipo faça você mesmo, DIY Online e Desktop" },
     MELI: { responseWhy: "Assistente de IA resolve a maioria das solicitações de suporte sem um humano" },
     TEP: {
-      responseWhy: "Reposicionando-se como operadora de “IA mais humanos”",
+      responseWhy: "Comprou a Majorel (2023) enquanto se reposiciona como operadora de “IA mais humanos”",
       caveat: "A receita inclui a aquisição da Majorel (fim de 2023); o crescimento orgânico é menor.",
     },
     CNXC: {
-      responseWhy: "Reposicionando-se como operadora de “IA mais humanos”",
+      responseWhy: "Fundiu-se com a Webhelp (2023) enquanto se reposiciona como operadora de “IA mais humanos”",
       caveat: "A receita inclui a aquisição da Webhelp (set. de 2023); o crescimento orgânico é bem menor.",
     },
     STAN: {
@@ -575,10 +575,10 @@ export const pt: DICopy = {
     },
     REL: { responseWhy: "Vende ferramentas de pesquisa com IA dentro de seus produtos jurídicos e de analytics" },
     WKL: { responseWhy: "Lança módulos de IA e agênticos em seus softwares de saúde, tributário e jurídico" },
-    ACN: { responseWhy: "Vendendo transformação com IA como sua linha de crescimento" },
+    ACN: { responseWhy: "Otimização do negócio baseada em indenizações por demissão (2025) enquanto vende transformação com IA" },
     IT: { responseWhy: "Nenhum reposicionamento em IA documentado em nossas fontes" },
     CRM: {
-      responseWhy: "Migrando da precificação por assento para a por consumo com o Agentforce",
+      responseWhy: "Cortou ~4 mil vagas de suporte (2025) à medida que agentes de IA assumiam atendimentos; migrando para a precificação por consumo",
       caveat: "O ano fiscal termina em janeiro; o ano-base é o que contém nov. de 2022.",
     },
     UMG: { responseWhy: "Fez acordo com um gerador de música por IA e licenciou seu catálogo" },
