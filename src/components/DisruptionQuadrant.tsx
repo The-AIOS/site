@@ -38,7 +38,8 @@ function formatRevenue(millions: number, currency: string) {
 function formatPrice(v: number, currency: string) {
   if (currency.includes("GBp")) return `${v.toLocaleString("en-US")}p`;
   const sym = currency.startsWith("EUR") ? "€" : "$";
-  return `${sym}${v.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
+  // Sub-cent OTC quotes (a share in bankruptcy) would round to $0 at two decimals.
+  return `${sym}${v.toLocaleString("en-US", { maximumFractionDigits: v < 0.01 ? 4 : 2 })}`;
 }
 
 function formatDate(iso: string, locale: string) {
