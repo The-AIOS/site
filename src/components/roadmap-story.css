@@ -81,6 +81,9 @@
 
 .rs-foot { font-size: 0.8125rem; color: var(--color-ink-subtle); margin: 0.5rem 0 0; }
 
+/* the phone fold: hidden on desktop, where every era is open */
+.rs-fold { display: none; }
+
 /* the card dialog */
 .rs-dialog {
   position: fixed; inset: 0; margin: auto; height: fit-content;
@@ -120,6 +123,12 @@
   .rs-track { flex-direction: column; overflow: visible; scroll-snap-type: none; gap: 0.9rem; padding: 0 0 0 1rem; border-left: 2px solid var(--color-hairline); }
   .rs-step, .rs-era, .rs-mark, .rs-here, .rs-ahead { width: auto; }
   .rs-ahead-list { grid-template-columns: minmax(0, 1fr); }
+  .rs-folded { display: none; }
+  .rs-fold {
+    display: inline-flex; align-items: center; gap: 0.35rem; align-self: flex-start; margin-top: 0.25rem;
+    font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-accent-text); background: none;
+    border: 1px solid var(--color-hairline); border-radius: 999px; padding: 0.3rem 0.75rem; cursor: pointer;
+  }
   .rs-era { padding: 1rem 0 0; position: relative; }
   .rs-era::before { content: ""; position: absolute; left: calc(-1rem - 6px); top: 1.1rem; width: 10px; height: 10px; border-radius: 999px; background: var(--color-accent); }
   .rs-mark { align-self: stretch; }

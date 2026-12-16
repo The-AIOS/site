@@ -314,4 +314,6 @@ export const UI = {
   shipment: "Shipment",
   shipped: "shipped",
   sceneLater: "Scene being staged",
+  // On a phone each era folds under its header; the button names what it opens.
+  fold: (n: number, shipments?: boolean) => `${n} ${shipments ? (n === 1 ? "shipment" : "shipments") : n === 1 ? "card" : "cards"}`,
 };

@@ -10,6 +10,7 @@
  * anything this section renders. */
 
 import data from "./roadmap.public.json";
+import { day } from "./roadmap-format";
 import {
   ERAS, MARKS, PEOPLE, SHIPMENTS_ERA, SHIPMENT_CARDS, STORY_TOP,
   type Card, type Rel, type Repo, type Scene,
@@ -27,13 +28,14 @@ const BY_TAG = new Map(RELEASES.map((r) => [`${r.repo}:${r.tag}`, r]));
 export type RelView = { label: string; date: string; url: string };
 export type CardView = { id: string; title: string; line: string; body: string; tryIt?: string; scene?: Scene; rels: RelView[]; date: string };
 type Dated = { date: string; dateLabel: string };
-export type Step =
-  | { kind: "era"; id: string; months: string; title: string; sub: string; also?: string }
+export type Step = (
+  | { kind: "era"; id: string; months: string; title: string; sub: string; also?: string; count: number; shipments?: boolean }
   | ({ kind: "card"; card: CardView } & Dated)
   | ({ kind: "shipment"; n: number; title: string; value: string; versions: string[]; url?: string; card?: CardView } & Dated)
   | ({ kind: "mark"; id: string; text: string } & Dated)
   | { kind: "here"; versions: string[]; shipment: { n: number; title: string; date: string } | null; people: string | null }
-  | { kind: "ahead"; items: { n: number; title: string; value: string; url?: string }[] };
+  | { kind: "ahead"; items: { n: number; title: string; value: string; url?: string }[] }
+) & { /** The era a step belongs to, so a phone can fold it under the era's header. */ era?: string };
 
 const LABEL: Record<Repo, (tag: string) => string> = {
   aios: (t) => t,
@@ -61,12 +63,6 @@ function card(c: Card): CardView {
   return { id: c.id, title: c.title, line: c.line, body: c.body, tryIt: c.tryIt, scene: c.scene, rels, date: rels.map((r) => r.date).sort()[0] };
 }
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-/** "17 Nov", or "21 May 2026" with the year. From an ISO day; no reader time zone involved. */
-export function day(iso: string, year = false): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  return `${d} ${MONTHS[m - 1]}${year ? ` ${y}` : ""}`;
-}
 
 function shipmentUrl(s: Shipment): string | undefined {
   const ms = s.milestones ?? {};
@@ -94,22 +90,22 @@ export function buildRoad(): { steps: Step[]; top: typeof STORY_TOP } {
 
   for (const era of ERAS) {
     guard([era.title, era.sub, era.also ?? ""].join(" "), era.id);
-    steps.push({ kind: "era", id: era.id, months: era.months, title: era.title, sub: era.sub, also: era.also });
+    steps.push({ kind: "era", id: era.id, months: era.months, title: era.title, sub: era.sub, also: era.also, count: era.cards.length });
     // Within an era the road runs by date: each card at its first release.
     const cards = era.cards.map(card).sort((x, y) => x.date.localeCompare(y.date));
-    for (const c of cards) steps.push({ kind: "card", card: c, ...dated(c.date) });
+    for (const c of cards) steps.push({ kind: "card", card: c, era: era.id, ...dated(c.date) });
   }
 
   const shipped = SHIPMENTS.filter((s) => s.status === "shipped" && s.shipped_on);
   const ahead = SHIPMENTS.filter((s) => s.status !== "shipped");
 
-  steps.push({ kind: "era", ...SHIPMENTS_ERA });
+  steps.push({ kind: "era", ...SHIPMENTS_ERA, count: shipped.length, shipments: true });
   for (const s of shipped) {
     guard(`${s.title} ${s.value ?? ""}`, `Shipment ${s.n}`);
     const sc = SHIPMENT_CARDS[s.n];
     steps.push({
       kind: "shipment", n: s.n, title: s.title, value: s.value ?? "", versions: shipmentVersions(s), url: shipmentUrl(s),
-      ...(sc ? { card: card(sc) } : {}), ...dated(s.shipped_on!),
+      ...(sc ? { card: card(sc) } : {}), era: SHIPMENTS_ERA.id, ...dated(s.shipped_on!),
     });
   }
 
@@ -127,7 +123,8 @@ export function buildRoad(): { steps: Step[]; top: typeof STORY_TOP } {
     guard(m.text, m.id);
     let at = -1;
     steps.forEach((st, i) => { if ("date" in st && st.date <= m.date) at = i; });
-    steps.splice(at + 1, 0, { kind: "mark", id: m.id, text: m.text, ...dated(m.date) });
+    const host = steps[at]?.era ?? (steps[at]?.kind === "era" ? (steps[at] as { id: string }).id : undefined);
+    steps.splice(at + 1, 0, { kind: "mark", id: m.id, text: m.text, era: host, ...dated(m.date) });
   }
 
   // Dates read "17 Nov", with the year on the first dated step and wherever the year changes.

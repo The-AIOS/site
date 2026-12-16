@@ -9,7 +9,8 @@
  * down the page. With reduced motion nothing plays by itself and nothing scrolls smoothly. */
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { day, type CardView, type Step } from "@/data/roadmap";
+import type { CardView, Step } from "@/data/roadmap";
+import { day } from "@/data/roadmap-format";
 import { AHEAD, HERE, UI } from "@/data/roadmap-story";
 import "./roadmap-story.css";
 
@@ -135,6 +136,11 @@ export default function RoadmapStory({ steps, footnote }: { steps: Step[]; footn
   const [open, setOpen] = useState<CardView | null>(null);
   const [at, setAt] = useState(1);
   const [progress, setProgress] = useState(0);
+  // Phones fold each era under its header (closed until tapped). Without scripts nothing folds.
+  const [js, setJs] = useState(false);
+  const [unfolded, setUnfolded] = useState<Set<string>>(() => new Set());
+  useEffect(() => setJs(true), []);
+  const folded = (era?: string) => js && era !== undefined && !unfolded.has(era);
   // The step a button or key last aimed at: during a smooth scroll the position lags, so the
   // next press counts from the target, not from where the track happens to be.
   const aim = useRef<{ k: number; t: number }>({ k: 0, t: 0 });
@@ -211,21 +217,33 @@ export default function RoadmapStory({ steps, footnote }: { steps: Step[]; footn
       >
         {steps.map((st) => {
           if (st.kind === "era") {
+            const open = !folded(st.id);
             return (
-              <li key={`era-${st.id}`} className="rs-step rs-era">
+              <li key={`era-${st.id}`} className={`rs-step rs-era${open ? "" : " rs-era-shut"}`}>
                 <span className="rs-era-months">{st.months}</span>
                 <h3 className="rs-era-title">{st.title}</h3>
                 <p className="rs-era-sub">{st.sub}</p>
-                {st.also && <p className="rs-also">{st.also}</p>}
+                {st.also && <p className={`rs-also${open ? "" : " rs-folded"}`}>{st.also}</p>}
+                {js && (
+                  <button
+                    type="button"
+                    className="rs-fold"
+                    aria-expanded={open}
+                    onClick={() => setUnfolded((u) => { const n = new Set(u); if (n.has(st.id)) n.delete(st.id); else n.add(st.id); return n; })}
+                  >
+                    {UI.fold(st.count, st.shipments)} <span aria-hidden="true">{open ? "▴" : "▾"}</span>
+                  </button>
+                )}
               </li>
             );
           }
+          const fold = folded(st.era) ? " rs-folded" : "";
           if (st.kind === "card") {
-            return <li key={`card-${st.card.id}`} className="rs-step"><CardBox c={st.card} dateLabel={st.dateLabel} onOpen={openCard} /></li>;
+            return <li key={`card-${st.card.id}`} className={`rs-step${fold}`}><CardBox c={st.card} dateLabel={st.dateLabel} onOpen={openCard} /></li>;
           }
           if (st.kind === "shipment") {
             return (
-              <li key={`ship-${st.n}`} className="rs-step rs-ship">
+              <li key={`ship-${st.n}`} className={`rs-step rs-ship${fold}`}>
                 <div className="rs-ship-head">
                   <span className="rs-dot" aria-hidden="true" />
                   <span className="rs-ship-n">{UI.shipment} {pad(st.n)}</span>
@@ -240,7 +258,7 @@ export default function RoadmapStory({ steps, footnote }: { steps: Step[]; footn
           }
           if (st.kind === "mark") {
             return (
-              <li key={st.id} className="rs-step rs-mark">
+              <li key={st.id} className={`rs-step rs-mark${fold}`}>
                 <span className="rs-mark-date">{st.dateLabel}</span>
                 <p>{st.text}</p>
               </li>
