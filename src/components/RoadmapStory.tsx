@@ -2,7 +2,7 @@
 
 /* The road (#roadmap): one horizontal walk from the first release to the shipments ahead.
  *
- * Seeded by the EO Reno follow-up deck's walk, made a section of the page rather than the page:
+ * Seeded by a follow-up deck's horizontal walk, made a section of the page rather than the page:
  * the keys work only while the track has focus, the wheel is never taken over, the theme follows
  * the site's rule. Every word is server-rendered; each card is a <details> that opens in place
  * without scripts, and with scripts opens a dialog with its scene. On a phone the road runs
