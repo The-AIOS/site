@@ -19,18 +19,21 @@ export const RELEASES_PAGE = `${BASE}/latest`;
 /** The release pairing the site names on its install doors (#25): the shipped framework, App and
  *  Glass, all released together. Bump all three on release day, never one alone. The download
  *  links above stay on /latest, so a stale string here is the only thing a release can leave behind. */
-export const RELEASED = { framework: "v0.8.23", app: "0.18.2", glass: "0.5.20" } as const;
+export const RELEASED = { framework: "v0.8.24", app: "0.18.3", glass: "0.5.21" } as const;
 
 export const ARTIFACTS = {
-  /** macOS, Apple silicon. Signed + notarized. */
-  mac: { file: "AIOS-arm64.dmg", href: `${BASE}/latest/download/AIOS-arm64.dmg` },
+  /** macOS, one universal build for Apple silicon and Intel (aios-app#303). Signed + notarized.
+   *  Up to App 0.18.2 this was AIOS-arm64.dmg; releases from the universal one on also attach the
+   *  same file under that old name, so old links keep working — but this table names the real one. */
+  mac: { file: "AIOS-universal.dmg", href: `${BASE}/latest/download/AIOS-universal.dmg` },
   /** Linux x86_64. Self-updating (electron-updater drives AppImage). */
   linux: { file: "AIOS-x86_64.AppImage", href: `${BASE}/latest/download/AIOS-x86_64.AppImage` },
   /** Linux Debian/Ubuntu. Installs cleanly, but electron-updater has no deb updater —
    *  a .deb never self-updates, which is why the AppImage is the primary Linux link. */
   deb: { file: "AIOS-amd64.deb", href: `${BASE}/latest/download/AIOS-amd64.deb` },
-  /** Windows x64, nsis. Self-updating (NsisUpdater re-runs the installer, so the unsigned
-   *  SmartScreen prompt does NOT recur — it is stamped by the browser on a manual download, and
+  /** Windows x64, nsis. Signed (Authenticode, publisher Pulsar Labs) since App 0.18.2.
+   *  Self-updating (NsisUpdater re-runs the installer, so the first-run SmartScreen prompt does NOT
+   *  recur — it is stamped by the browser on a manual download, and
    *  electron-updater fetches with its own client and spawns the installer directly. Verified at
    *  file level 2026-08-15: the cached installer carries no Zone.Identifier stream.) */
   windows: { file: "AIOS-x64.exe", href: `${BASE}/latest/download/AIOS-x64.exe` },
@@ -96,8 +99,9 @@ export function offerFor(p: Platform): { href: string | null; kind: Platform } {
        met the SmartScreen prompt AND a silent Obsidian failure AND a wizard reporting the tools it
        had just installed as missing AND a greeting reading `{{first-name}}`. Verified end to end on
        a clean Windows machine that none of us owns: install, setup, and a full self-update cycle.
-       The build is UNSIGNED, which the download copy states plainly rather than letting the
-       operator meet it cold — the prompt's damage is surprise, not the click. */
+       Since App 0.18.2 the installer is signed (Authenticode, publisher Pulsar Labs), but SmartScreen
+       can still warn on the first run while a new signature builds reputation. The download copy
+       says so before Windows does, and names the publisher to check. */
     case "windows": return { href: ARTIFACTS.windows.href, kind: "windows" };
     default: return { href: RELEASES_PAGE, kind: "unknown" };
   }
