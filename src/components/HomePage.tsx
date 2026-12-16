@@ -17,6 +17,8 @@
  * /llms.txt link in footer, the AI-affordance block, the back-cover moment.
  */
 
+import RoadmapStory from "./RoadmapStory";
+import { buildRoad } from "@/data/roadmap";
 import { DiscordInvite, DISCORD_INVITE } from "@/components/DiscordInvite";
 import { SetupDoors } from "@/components/SetupDoors";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -212,6 +214,9 @@ function MMCard({ word, kind, title, mock, children }: { word: string; kind: str
 }
 
 /* ---------- the page ---------- */
+
+/* Built once per build from the story and the public roadmap data (src/data/roadmap.ts). */
+const ROAD = buildRoad();
 
 export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Locale }) {
   const c = CONTENT[locale];
@@ -667,7 +672,17 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
           </div>
         </section>
 
-        {/* ============ 04 — WHERE IT'S GOING ============ */}
+        {/* ============ 04 — THE ROAD (the roadmap story; EN for now, ES/PT once the English is signed) ============ */}
+        {locale === "en" ? (
+        <section id="roadmap" className="section hero-glow">
+          <div className="container">
+            <SectionLabel num="04">{ROAD.top.eyebrow}</SectionLabel>
+            <h2 className="display-lg" style={{ marginBottom: "1.5rem", maxWidth: "22ch" }}>{ROAD.top.h}</h2>
+            <p className="body-text" style={{ maxWidth: "64ch", marginBottom: "2rem" }}>{ROAD.top.intro}</p>
+            <RoadmapStory steps={ROAD.steps} footnote={ROAD.top.footnote} />
+          </div>
+        </section>
+        ) : (
         <section id="roadmap" className="section hero-glow">
           <div className="container">
             <SectionLabel num="04">{c.roadmap.eyebrow}</SectionLabel>
@@ -698,6 +713,7 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
 
           </div>
         </section>
+        )}
 
         {/* ============ 05 — SECURITY ("is it safe?", right before the install) ============ */}
         <SecuritySection locale={locale} label={<SectionLabel num="05">{SECURITY_LABEL[locale]}</SectionLabel>} />
