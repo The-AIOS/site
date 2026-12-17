@@ -1,0 +1,29 @@
+{
+  "source": "The-AIOS/forum COUNT-PRIVACY.md",
+  "repo": "The-AIOS/forum",
+  "path": "COUNT-PRIVACY.md",
+  "commit": "93b5d29",
+  "sha256": "80f6a36ba38c9d8b0052f3d763c6a7ac4b4af4e4ad544818b46ea5a27fe7e9b4",
+  "endpoint": "https://count.the-aios.com/v1/ping",
+  "host": "count.the-aios.com",
+  "userAgent": "aios-count/1",
+  "fields": ["week_id", "surface", "surface_version", "framework_release", "week"],
+  "facts": [
+    "Counting is off by default.",
+    "There is no account, no sign-in and no token.",
+    "Nothing from the vault is sent: no note, path, name, email or model usage.",
+    "32 random bytes",
+    "Turning counting off deletes it on the machine.",
+    "The request carries no cookie and no `Authorization` header.",
+    "Its `User-Agent` is fixed: `aios-count/1`",
+    "never writes it down",
+    "The service never receives the IP.",
+    "The week id is never stored or logged.",
+    "the key is destroyed",
+    "nothing stored links one week to the next",
+    "What cannot be counted, by design:",
+    "It reads as an indicator, never as a verified figure",
+    "never from the public internet",
+    "ISO 8601 week in UTC"
+  ]
+}

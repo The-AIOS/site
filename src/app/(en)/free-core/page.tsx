@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 import { DIGESTS } from "@/data/release-digests";
+import COUNT from "@/data/count-contract.json";
 import "../legal.css";
 
 /* site#24. Written from the code and from the count's contract, COUNT-PRIVACY.md (The-AIOS/forum,
- * merged at 93b5d29). Every row of "What it sends" names a call the code makes; recheck each one at
+ * merged at 93b5d29; pinned by sha256 in src/data/count-contract.json and checked by
+ * scripts/check-count-contract.py). Every row of "What it sends" names a call the code makes; recheck each one at
  * the Shipment 06 tags before this page merges, and change this page in the same release as any
  * call it describes. */
 
@@ -18,6 +20,24 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.the-aios.com/free-core" },
   openGraph: { title: `${TITLE} — The AIOS`, description: DESCRIPTION, url: "https://www.the-aios.com/free-core" },
 };
+
+/* The ping's fields, in the contract's order (count-contract.json). A field without a line here fails the build. */
+const FIELD_LINES: Record<string, { what: string; example: string }> = {
+  week_id: {
+    what: "A code made on your machine from a random secret and the week. The same all week, so you count once; different every week, and nobody without the secret can link two weeks.",
+    example: "3f9a…c07e",
+  },
+  surface: { what: "App or Glass", example: "app" },
+  surface_version: { what: "That surface's version", example: "0.21.0" },
+  framework_release: { what: "Your framework's release", example: "0.8.26" },
+  week: { what: "The ISO week, in UTC", example: "2026-W52" },
+};
+for (const f of COUNT.fields) {
+  if (!FIELD_LINES[f]) throw new Error(`free-core: the contract's field ${f} has no line on the page`);
+}
+for (const f of Object.keys(FIELD_LINES)) {
+  if (!COUNT.fields.includes(f)) throw new Error(`free-core: the page describes ${f}, which the contract does not send`);
+}
 
 type Row = { what: string; to: string; carries: React.ReactNode; when: string; off: React.ReactNode };
 
@@ -56,7 +76,7 @@ const APP: Row[] = [
   },
   {
     what: "Install count",
-    to: "count.the-aios.com",
+    to: COUNT.host,
     carries: (
       <>
         One weekly ping: a week id, which surface, its version, the framework release and the week.{" "}
@@ -82,7 +102,7 @@ const GLASS: Row[] = [
   },
   {
     what: "Install count",
-    to: "count.the-aios.com",
+    to: COUNT.host,
     carries: <a href="#count">The same weekly ping</a>,
     when: "Once a week, only while counting is on in Glass.",
     off: <strong>Off unless you turn it on, separately from the App.</strong>,
@@ -263,39 +283,18 @@ export default function FreeCore() {
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td><code>week_id</code></td>
-              <td>
-                A code made on your machine from a random secret and the week. The same all week, so you count
-                once; different every week, and nobody without the secret can link two weeks.
-              </td>
-              <td><code>3f9a…c07e</code></td>
-            </tr>
-            <tr>
-              <td><code>surface</code></td>
-              <td>App or Glass</td>
-              <td><code>app</code></td>
-            </tr>
-            <tr>
-              <td><code>surface_version</code></td>
-              <td>That surface&rsquo;s version</td>
-              <td><code>0.21.0</code></td>
-            </tr>
-            <tr>
-              <td><code>framework_release</code></td>
-              <td>Your framework&rsquo;s release</td>
-              <td><code>0.8.26</code></td>
-            </tr>
-            <tr>
-              <td><code>week</code></td>
-              <td>The ISO week, in UTC</td>
-              <td><code>2026-W52</code></td>
-            </tr>
+            {COUNT.fields.map((f) => (
+              <tr key={f}>
+                <td><code>{f}</code></td>
+                <td>{FIELD_LINES[f].what}</td>
+                <td><code>{FIELD_LINES[f].example}</code></td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
       <p>
-        The request carries no cookie and no login, and its user agent is fixed: <code>aios-count/1</code>, with
+        The request carries no cookie and no login, and its user agent is fixed: <code>{COUNT.userAgent}</code>, with
         no platform or machine detail. The secret is 32 random bytes made on your machine when you turn counting
         on. It is never sent, and turning counting off deletes it, so nothing can link a later install to this
         one. Turning counting off sends nothing: the pings simply stop.
