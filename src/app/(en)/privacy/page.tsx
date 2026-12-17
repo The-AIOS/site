@@ -162,8 +162,11 @@ export default function Privacy() {
       </p>
 
       <p>
-        An install count is coming in a later release. It will be off unless you turn it on, and before it
-        ships this page will list exactly what it sends.
+        From a later release, the App and Glass send an anonymous weekly count. It is on by default, with a
+        notice the first time and one click to turn it off. It starts off when <code>DO_NOT_TRACK</code> is set, and Glass also starts off
+        while your editor&rsquo;s telemetry is off.
+        Nothing is sent before you have seen the notice, and before it ships this page will list exactly what it
+        sends.
       </p>
 
       <p>
