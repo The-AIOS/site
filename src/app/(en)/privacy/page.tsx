@@ -4,7 +4,7 @@ import "../legal.css";
 
 const TITLE = "Privacy Policy";
 const DESCRIPTION =
-  "The AIOS runs on your machine. Your Google data goes from Google to your computer directly — it never reaches a server we operate, because we do not operate one.";
+  "The AIOS runs on your machine. Your Google data goes from Google to your computer directly — it never reaches a server we operate.";
 
 export const metadata: Metadata = {
   title: `${TITLE} — The AIOS`,
@@ -18,13 +18,13 @@ export default function Privacy() {
     <LegalPage
       title={TITLE}
       standfirst="Most privacy policies explain what a company does with the data it collects. This one mostly explains why we do not have any."
-      updated="4 September 2026"
+      updated="Shipment 06 (draft)"
     >
       <div className="callout">
         <p>
           <strong>The short version.</strong> The AIOS is software that runs on your own computer. When you
           connect Google Workspace, your calendar, mail and files travel from Google <strong>directly to your
-          machine</strong>. They do not pass through any server we run, because we do not run one. We cannot
+          machine</strong>. They do not pass through any server we run. We cannot
           read your data, and no change to this policy could give us that ability without changing the
           software itself — which is open source, so you would be able to see it.
         </p>
@@ -151,14 +151,24 @@ export default function Privacy() {
       <h2>What we collect</h2>
 
       <p>
-        <strong>From the software: nothing.</strong> The AIOS contains no analytics, no telemetry, no
-        phone-home, no crash reporting and no usage tracking. It does not send us a message when you install
-        it, run it, or stop using it. We learn that someone is using it when they tell us.
+        <strong>From the software: nothing, unless you turn counting on.</strong> The AIOS contains no
+        analytics, no crash reporting and no usage tracking, and it does not tell us when you install it, run it
+        or stop using it. The one exception is yours to choose: the App and Glass each have an{" "}
+        <a href="/free-core#count">install count</a>, off by default. Turned on, a surface sends one anonymous
+        ping a week: a code that changes every week, which surface and version, your framework release and the
+        week. No account, no address kept, nothing from your vault, and nothing that links one week to the next.
+      </p>
+
+      <p>
+        The App and Glass also check GitHub for updates, and a few other calls go out when you use the things
+        that need them. <a href="/free-core#sends">Free core</a> lists every one, and when it happens.
       </p>
 
       <p>
         <strong>From this website:</strong> standard web-server request logs held by our hosting provider, and
-        nothing we have added on top.
+        two analytics tools we added: Google Analytics, set to shorten your IP address and with Google&rsquo;s
+        advertising signals turned off, and Vercel Web Analytics, which sets no cookie. They tell us which pages
+        are read and which buttons are clicked. Neither runs inside the AIOS.
       </p>
 
       <p>

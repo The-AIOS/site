@@ -84,6 +84,7 @@ export function LegalPage({
           <span>The AIOS — free and open source, GPL-2.0.</span>
           <span style={{ display: "flex", gap: "1rem" }}>
             <a href="/privacy" className="footer-link">Privacy</a>
+            <a href="/free-core" className="footer-link">Free core</a>
             <a href="/terms" className="footer-link">Terms</a>
             <a href="https://github.com/The-AIOS/aios" className="footer-link">GitHub</a>
           </span>

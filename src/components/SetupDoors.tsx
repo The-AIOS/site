@@ -96,7 +96,11 @@ export function SetupDoors({
           <div className="door-text">
             <span className="tag-pill door-pill">{front.pill}</span>
             <h3 className="path-q">{front.q}</h3>
-            <p className="door-version">AIOS App {RELEASED.app}</p>
+            <p className="door-version">
+              AIOS App {RELEASED.app}
+              {/* EN only until marketing writes es/pt (site#24). */}
+              {locale === "en" && <> · <a href="/free-core#check" className="door-check">Check the download</a></>}
+            </p>
             <p className="door-b">{front.b}</p>
           </div>
           <div className="door-actions">
@@ -117,7 +121,10 @@ export function SetupDoors({
           <div className="door door-quiet">
             <div className="door-text">
               <h4 className="path-q">{others.editor.q}</h4>
-              <p className="door-version">AIOS Glass {RELEASED.glass}</p>
+              <p className="door-version">
+                AIOS Glass {RELEASED.glass}
+                {locale === "en" && <> · <a href="/free-core#check" className="door-check">Check the download</a></>}
+              </p>
               <p className="door-b">{others.editor.b}</p>
             </div>
             <div className="door-actions">

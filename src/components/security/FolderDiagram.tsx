@@ -21,7 +21,7 @@ const D: Record<Locale, D> = {
   en: {
     label: "A folder, not a service",
     computer: "Your computer",
-    body: "Everything lives here, as plain-text files you can open and read. The AIOS has no server of its own and no telemetry.",
+    body: "Everything lives here, as plain-text files you can open and read. The AIOS needs no server of its own, and collects nothing unless you turn counting on.",
     links: [
       { title: "Your Claude account", body: "Does the thinking. What a session reads is handled here, like any Claude chat." },
       { title: "Your private GitHub", body: "A backup of every change, and the update check." },

@@ -884,7 +884,7 @@ const en: Content = {
     trustPull: ["Trust = ", "Speed ÷ Cost", "."],
     auditBody: "And the AIOS is built to be audited, not believed. Before anything runs, you can read every line it will execute — it’s all plain markdown in a public repo.",
     facts: [
-      { t: "No backend. No telemetry.", b: "There is no AIOS server. Nothing phones home, nothing is collected, no account is created. The framework is files on your machine — that’s the whole architecture." },
+      { t: "No backend. Nothing collected unless you say.", b: "The AIOS needs no server of ours and no account. It checks GitHub for updates, and counts installs only if you turn that on; the Free core page lists every call it makes. The framework is files on your machine — that’s the whole architecture." },
       { t: "Your vault never leaves your control", b: "The framework repo is public; your vault is a separate, private space it scaffolds for you. It syncs only where you choose — your own private Git remote, or nowhere." },
       { t: "Consent at every step", b: "Setup is a guided conversation, not a script: each install is proposed before it happens, and Claude Code’s own permission system gates every command." },
       { t: "Auditable before it runs", b: "SETUP.md, CLAUDE.md, every command and agent — readable end-to-end before you type the first line. Updates are tiered; your personal files are never touched." },
@@ -931,7 +931,7 @@ const en: Content = {
   },
   meta: {
     title: "The AIOS — AI as a team, not a tool",
-    description: "The AI Operating System. Turn AI into a team of co-workers, governed by your intent, compounding every session. Open source, GPL-2.0. No backend, no telemetry — auditable before it runs.",
+    description: "The AI Operating System. Turn AI into a team of co-workers, governed by your intent, compounding every session. Open source, GPL-2.0. No backend, no account, nothing collected unless you turn it on — auditable before it runs.",
   },
 };
 

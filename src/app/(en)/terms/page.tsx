@@ -39,7 +39,7 @@ export default function Terms() {
       <h2>2. It runs on your machine, and that has consequences</h2>
 
       <p>
-        The AIOS is not a hosted product. There is no account to create, no server of ours it talks to, and no
+        The AIOS is not a hosted product. There is no account to create, no server of ours it needs, and no
         session for us to terminate. Practically:
       </p>
 

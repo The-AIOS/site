@@ -1,0 +1,39 @@
+{
+  "app": {
+    "version": "0.18.3",
+    "release": "https://github.com/The-AIOS/aios-app/releases/tag/v0.18.3",
+    "files": [
+      {
+        "file": "AIOS-universal.dmg",
+        "sha256": "096fab423c559b0d588f077dc15d0c04aaa82fa2efa016a50185c28bafba7017",
+        "href": "https://github.com/The-AIOS/aios-app/releases/download/v0.18.3/AIOS-universal.dmg"
+      },
+      {
+        "file": "AIOS-x64.exe",
+        "sha256": "dee16e127376db5e83fbad896dc67335a2c9e849c087bd870ed85b6e0ebfe214",
+        "href": "https://github.com/The-AIOS/aios-app/releases/download/v0.18.3/AIOS-x64.exe"
+      },
+      {
+        "file": "AIOS-x86_64.AppImage",
+        "sha256": "0be9a4d9617543f3609273c4f8113fab02114fc7755244734b36982180d36c41",
+        "href": "https://github.com/The-AIOS/aios-app/releases/download/v0.18.3/AIOS-x86_64.AppImage"
+      },
+      {
+        "file": "AIOS-amd64.deb",
+        "sha256": "664328926f103b57376e6a3694a655e729cfd9dfa0ea518b386e025b2663e425",
+        "href": "https://github.com/The-AIOS/aios-app/releases/download/v0.18.3/AIOS-amd64.deb"
+      }
+    ]
+  },
+  "glass": {
+    "version": "0.5.21",
+    "release": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.21",
+    "files": [
+      {
+        "file": "aios-glass.vsix",
+        "sha256": "5eed7a029cf3d8996109b0485ab91e2ec3658153fde42d1b2e0cf5ba68789ef5",
+        "href": "https://github.com/The-AIOS/aios-glass/releases/download/v0.5.21/aios-glass.vsix"
+      }
+    ]
+  }
+}

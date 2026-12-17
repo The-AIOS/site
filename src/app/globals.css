@@ -1682,6 +1682,7 @@ a.rm-card:hover .rm-link { text-decoration: underline; text-underline-offset: 2p
   .front-door .door-stage { min-height: 0; height: 196px; align-items: flex-start; padding-top: 1.5rem; }
 }
 .door-version { margin: 0 0 0.625rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-ink-muted); }
+.door-check { color: var(--color-accent-text); text-decoration: underline; text-underline-offset: 2px; }
 .other-ways { margin-top: 2.5rem; scroll-margin-top: 7rem; }
 .other-ways .path-fork-label { margin: 0; line-height: 1.4; }
 .door-quiet .door-text { padding-top: 1.5rem; }
