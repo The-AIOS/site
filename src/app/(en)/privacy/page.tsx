@@ -173,7 +173,8 @@ export default function Privacy() {
         <li>
           <strong>Google Analytics</strong> (GA4). It records the pages you visit, the page that sent you here,
           your approximate location (country and city, worked out from your IP address), your device type,
-          operating system, browser, screen size and language, and clicks on our links to GitHub and Substack. It sets
+          operating system, browser, screen size and language, and how you interact with the pages, such as scrolling, clicks on links to
+          other sites and file downloads. It sets
           cookies on this site (<code>_ga</code> and <code>_ga_8EBR2LPQDZ</code>) so it can tell a returning
           visitor from a new one. We have turned off Google signals and ad personalization. To opt out, use
           Google&rsquo;s{" "}
