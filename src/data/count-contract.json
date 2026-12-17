@@ -2,12 +2,18 @@
   "source": "The-AIOS/forum COUNT-PRIVACY.md",
   "repo": "The-AIOS/forum",
   "path": "COUNT-PRIVACY.md",
-  "commit": "93b5d29",
-  "sha256": "80f6a36ba38c9d8b0052f3d763c6a7ac4b4af4e4ad544818b46ea5a27fe7e9b4",
+  "commit": "e74e8dc",
+  "sha256": "57e3aa4685da9adc61ff2172629e2f3999f11836753cd2c2e5cf95d7644dba41",
   "endpoint": "https://count.the-aios.com/v1/ping",
   "host": "count.the-aios.com",
   "userAgent": "aios-count/1",
-  "fields": ["week_id", "surface", "surface_version", "framework_release", "week"],
+  "fields": [
+    "week_id",
+    "surface",
+    "surface_version",
+    "framework_release",
+    "week"
+  ],
   "facts": [
     "Counting is off by default.",
     "There is no account, no sign-in and no token.",
