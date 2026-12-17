@@ -4,7 +4,7 @@ import "../legal.css";
 
 const TITLE = "Privacy Policy";
 const DESCRIPTION =
-  "The AIOS runs on your machine. Your Google data goes from Google to your computer directly — it never reaches a server we operate, because we do not operate one.";
+  "The AIOS runs on your machine. Your Google data goes from Google to your computer directly — it never reaches a server we operate.";
 
 export const metadata: Metadata = {
   title: `${TITLE} — The AIOS`,
@@ -17,14 +17,16 @@ export default function Privacy() {
   return (
     <LegalPage
       title={TITLE}
-      standfirst="Most privacy policies explain what a company does with the data it collects. This one mostly explains why we do not have any."
-      updated="4 September 2026"
+      standfirst="Most privacy policies explain what a company does with the data it collects. This one says exactly what little we collect, and why we cannot see the rest."
+      updated="16 December 2026"
     >
       <div className="callout">
         <p>
           <strong>The short version.</strong> The AIOS is software that runs on your own computer. When you
           connect Google Workspace, your calendar, mail and files travel from Google <strong>directly to your
-          machine</strong>. They do not pass through any server we run, because we do not run one. We cannot
+          machine</strong>. They do not pass through any server we run. (We run one server: it hosts the
+          Forum, the shared space where your AIOS can work with other people&rsquo;s, and soon the anonymous
+          install count. Your Google data never touches it.) We cannot
           read your data, and no change to this policy could give us that ability without changing the
           software itself — which is open source, so you would be able to see it.
         </p>
@@ -94,7 +96,7 @@ export default function Privacy() {
         </li>
       </ul>
 
-      <h2>The one component that can send data off your machine</h2>
+      <h2>The one component that can send your content to another vendor</h2>
 
       <p>
         Everything above describes the AIOS as you install it. There is exactly one part that can behave
@@ -151,14 +153,48 @@ export default function Privacy() {
       <h2>What we collect</h2>
 
       <p>
-        <strong>From the software: nothing.</strong> The AIOS contains no analytics, no telemetry, no
-        phone-home, no crash reporting and no usage tracking. It does not send us a message when you install
-        it, run it, or stop using it. We learn that someone is using it when they tell us.
+        <strong>From the software: nothing about you.</strong> The AIOS contains no analytics, no crash
+        reporting and no usage tracking, and it does not tell us when you install it, run it or stop using it.
+        Your vault, your notes and your Claude account never reach us. What does go out: the AIOS App asks GitHub
+        whether there is a new version of itself, and the App and AIOS Glass both ask GitHub whether there is
+        a new version of the framework. (Glass itself updates through your editor.) Those requests go to GitHub and carry nothing from your vault. Of them we see only GitHub&rsquo;s own
+        totals, such as how many times a release file was downloaded.
       </p>
 
       <p>
-        <strong>From this website:</strong> standard web-server request logs held by our hosting provider, and
-        nothing we have added on top.
+        From a later release, the App and Glass send an anonymous weekly count. It is on by default, with a
+        notice the first time and one click to turn it off. It starts off when <code>DO_NOT_TRACK</code> is set, and Glass also starts off
+        while your editor&rsquo;s telemetry is off.
+        Nothing is sent before you have seen the notice, and before it ships this page will list exactly what it
+        sends.
+      </p>
+
+      <p>
+        <strong>From this website:</strong> the request logs our hosting provider keeps, and two analytics
+        tools.
+      </p>
+
+      <ul>
+        <li>
+          <strong>Google Analytics</strong> (GA4). It records the pages you visit, the page that sent you here,
+          your approximate location (country and city, worked out from your IP address), your device type,
+          operating system, browser, screen size and language, and how you interact with the pages, such as scrolling, clicks on links to
+          other sites and file downloads. It sets
+          cookies on this site (<code>_ga</code> and <code>_ga_8EBR2LPQDZ</code>) so it can tell a returning
+          visitor from a new one. We have turned off Google signals and ad personalization. To opt out, use
+          Google&rsquo;s{" "}
+          <a href="https://tools.google.com/dlpage/gaoptout">opt-out browser add-on</a>, or block cookies or
+          scripts from <code>googletagmanager.com</code> in your browser.
+        </li>
+        <li>
+          <strong>Vercel Web Analytics</strong>, from our hosting provider. It counts page views, the page that
+          sent you here, your country, and your device type, operating system and browser. It sets no cookie.
+        </li>
+      </ul>
+
+      <p>
+        We use these numbers to see which pages are read. We do not sell data, and we share it with no one
+        beyond the services named on this page. Neither tool runs inside the AIOS.
       </p>
 
       <p>

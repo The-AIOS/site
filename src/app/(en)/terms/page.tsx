@@ -18,7 +18,7 @@ export default function Terms() {
     <LegalPage
       title={TITLE}
       standfirst="The AIOS is free software you run yourself. These terms are short because there is not much of a service to have terms about."
-      updated="30 August 2026"
+      updated="16 December 2026"
     >
       <div className="callout">
         <p>
@@ -39,8 +39,10 @@ export default function Terms() {
       <h2>2. It runs on your machine, and that has consequences</h2>
 
       <p>
-        The AIOS is not a hosted product. There is no account to create, no server of ours it talks to, and no
-        session for us to terminate. Practically:
+        The AIOS is not a hosted product. There is no account to create and no session for us to terminate. It
+        talks to a server of ours only if you use the Forum, and, from a later release, to send an anonymous
+        weekly count: on by default, with a notice the first time and one click to turn it off, and starting off when{" "}
+        <code>DO_NOT_TRACK</code> is set. Our <a href="/privacy">privacy policy</a> describes it. Practically:
       </p>
 
       <ul>
