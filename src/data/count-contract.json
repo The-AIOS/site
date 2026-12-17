@@ -2,8 +2,8 @@
   "source": "The-AIOS/forum COUNT-PRIVACY.md",
   "repo": "The-AIOS/forum",
   "path": "COUNT-PRIVACY.md",
-  "commit": "e74e8dc",
-  "sha256": "57e3aa4685da9adc61ff2172629e2f3999f11836753cd2c2e5cf95d7644dba41",
+  "commit": "e8b16ea",
+  "sha256": "e455e7b5cb58fa45c68fc146e1cb5026c3ac8394308fd163e21fc07441c3245c",
   "endpoint": "https://count.the-aios.com/v1/ping",
   "host": "count.the-aios.com",
   "userAgent": "aios-count/1",
@@ -15,7 +15,7 @@
     "week"
   ],
   "facts": [
-    "Counting is off by default.",
+    "Counting is on by default.",
     "There is no account, no sign-in and no token.",
     "Nothing from the vault is sent: no note, path, name, email or model usage.",
     "32 random bytes",
@@ -30,6 +30,10 @@
     "What cannot be counted, by design:",
     "It reads as an indicator, never as a verified figure",
     "never from the public internet",
-    "ISO 8601 week in UTC"
+    "ISO 8601 week in UTC",
+    "No ping is sent until the notice has been shown on that machine.",
+    "`DO_NOT_TRACK=1` in the environment makes the default off, in the App and in Glass.",
+    "In Glass, the default is off while VS Code's telemetry is off",
+    "An install where the operator turned counting off stays off across updates"
   ]
 }

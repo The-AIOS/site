@@ -84,8 +84,8 @@ const APP: Row[] = [
         <a href="#count">Everything it sends and keeps</a>.
       </>
     ),
-    when: "Once a week, only while counting is on.",
-    off: <strong>Off unless you turn it on.</strong>,
+    when: "Once a week while counting is on, and never before you have seen its notice.",
+    off: <strong>On by default, with a notice the first time and one click to turn it off.</strong>,
   },
 ];
 
@@ -105,8 +105,8 @@ const GLASS: Row[] = [
     what: "Install count",
     to: COUNT.host,
     carries: <a href="#count">The same weekly ping</a>,
-    when: "Once a week, only while counting is on in Glass.",
-    off: <strong>Off unless you turn it on, separately from the App.</strong>,
+    when: "Once a week while counting is on in Glass, and never before you have seen its notice.",
+    off: <strong>Its own switch, separate from the App. Starts off while your editor&rsquo;s telemetry is off.</strong>,
   },
   {
     what: "Its own updates",
@@ -229,8 +229,8 @@ export default function FreeCore() {
         source under the GPL-2.0, and they stay that way.
       </p>
       <p>
-        Today one thing runs on a server of ours: the <a href="#count">install count</a>. It is off unless you
-        turn it on, and nothing in Core depends on it.
+        Two things run on a server of ours: the Forum, if you use it, and the{" "}
+        <a href="#count">install count</a>. Nothing in Core depends on either.
       </p>
 
       <h2 id="source">Source for every release</h2>
@@ -268,8 +268,11 @@ export default function FreeCore() {
 
       <h2 id="count">The install count</h2>
       <p>
-        <strong>Counting is off by default.</strong> Turn it on in the App, and separately in Glass, and that
-        surface sends one ping a week. There is no account, no sign-in and no token. Nothing from your vault is
+        <strong>Counting is on by default, and one click turns it off.</strong> The App and Glass each have
+        their own switch, and each shows a notice of what is sent at first-run setup and in Settings. Nothing is
+        sent before you have seen that notice; then the surface sends one ping a week. It starts off when{" "}
+        <code>DO_NOT_TRACK</code> is set, Glass also starts off while your editor&rsquo;s telemetry is off, and once
+        you turn it off, no update turns it back on. There is no account, no sign-in and no token. Nothing from your vault is
         sent: no note, path, name, email or model usage.
       </p>
 
@@ -296,8 +299,7 @@ export default function FreeCore() {
       </div>
       <p>
         The request carries no cookie and no login, and its user agent is fixed: <code>{COUNT.userAgent}</code>, with
-        no platform or machine detail. The secret is 32 random bytes made on your machine when you turn counting
-        on. It is never sent, and turning counting off deletes it, so nothing can link a later install to this
+        no platform or machine detail. The secret is 32 random bytes made on your machine when counting starts. It is never sent, and turning counting off deletes it, so nothing can link a later install to this
         one. Turning counting off sends nothing: the pings simply stop.
       </p>
 
