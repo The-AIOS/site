@@ -4,7 +4,7 @@ import "../legal.css";
 
 const TITLE = "Privacy Policy";
 const DESCRIPTION =
-  "The AIOS runs on your machine. Your Google data goes from Google to your computer directly — it never reaches a server we operate, because we do not operate one.";
+  "The AIOS runs on your machine. Your Google data goes from Google to your computer directly — it never reaches a server we operate.";
 
 export const metadata: Metadata = {
   title: `${TITLE} — The AIOS`,
@@ -24,7 +24,9 @@ export default function Privacy() {
         <p>
           <strong>The short version.</strong> The AIOS is software that runs on your own computer. When you
           connect Google Workspace, your calendar, mail and files travel from Google <strong>directly to your
-          machine</strong>. They do not pass through any server we run, because we do not run one. We cannot
+          machine</strong>. They do not pass through any server we run. (We run one server: it hosts the
+          Forum, the shared space where your AIOS can work with other people&rsquo;s, and soon the anonymous
+          install count. Your Google data never touches it.) We cannot
           read your data, and no change to this policy could give us that ability without changing the
           software itself — which is open source, so you would be able to see it.
         </p>
@@ -94,7 +96,7 @@ export default function Privacy() {
         </li>
       </ul>
 
-      <h2>The one component that can send data off your machine</h2>
+      <h2>The one component that can send your content to another vendor</h2>
 
       <p>
         Everything above describes the AIOS as you install it. There is exactly one part that can behave
