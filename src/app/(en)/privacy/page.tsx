@@ -17,8 +17,8 @@ export default function Privacy() {
   return (
     <LegalPage
       title={TITLE}
-      standfirst="Most privacy policies explain what a company does with the data it collects. This one mostly explains why we do not have any."
-      updated="4 September 2026"
+      standfirst="Most privacy policies explain what a company does with the data it collects. This one says exactly what little we collect, and why we cannot see the rest."
+      updated="16 December 2026"
     >
       <div className="callout">
         <p>
@@ -151,14 +151,44 @@ export default function Privacy() {
       <h2>What we collect</h2>
 
       <p>
-        <strong>From the software: nothing.</strong> The AIOS contains no analytics, no telemetry, no
-        phone-home, no crash reporting and no usage tracking. It does not send us a message when you install
-        it, run it, or stop using it. We learn that someone is using it when they tell us.
+        <strong>From the software: nothing about you.</strong> The AIOS contains no analytics, no crash
+        reporting and no usage tracking, and it does not tell us when you install it, run it or stop using it.
+        Your vault, your notes and your Claude account never reach us. What does go out: the AIOS App asks GitHub
+        whether there is a new version of itself, and the App and AIOS Glass both ask GitHub whether there is
+        a new version of the framework. (Glass itself updates through your editor.) Those requests go to GitHub and carry nothing from your vault. Of them we see only GitHub&rsquo;s own
+        totals, such as how many times a release file was downloaded.
       </p>
 
       <p>
-        <strong>From this website:</strong> standard web-server request logs held by our hosting provider, and
-        nothing we have added on top.
+        An install count is coming in a later release. It will be off unless you turn it on, and before it
+        ships this page will list exactly what it sends.
+      </p>
+
+      <p>
+        <strong>From this website:</strong> the request logs our hosting provider keeps, and two analytics
+        tools.
+      </p>
+
+      <ul>
+        <li>
+          <strong>Google Analytics</strong> (GA4). It records the pages you visit, the page that sent you here,
+          your approximate location (country and city, worked out from your IP address), your device type,
+          operating system, browser, screen size and language, and clicks on our links to GitHub and Substack. It sets
+          cookies on this site (<code>_ga</code> and <code>_ga_8EBR2LPQDZ</code>) so it can tell a returning
+          visitor from a new one. We have turned off Google signals and ad personalization. To opt out, use
+          Google&rsquo;s{" "}
+          <a href="https://tools.google.com/dlpage/gaoptout">opt-out browser add-on</a>, or block cookies or
+          scripts from <code>googletagmanager.com</code> in your browser.
+        </li>
+        <li>
+          <strong>Vercel Web Analytics</strong>, from our hosting provider. It counts page views, the page that
+          sent you here, your country, and your device type, operating system and browser. It sets no cookie.
+        </li>
+      </ul>
+
+      <p>
+        We use these numbers to see which pages are read. We do not sell data, and we share it with no one
+        beyond the services named on this page. Neither tool runs inside the AIOS.
       </p>
 
       <p>

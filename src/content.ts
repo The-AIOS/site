@@ -884,7 +884,7 @@ const en: Content = {
     trustPull: ["Trust = ", "Speed ÷ Cost", "."],
     auditBody: "And the AIOS is built to be audited, not believed. Before anything runs, you can read every line it will execute — it’s all plain markdown in a public repo.",
     facts: [
-      { t: "No backend. No telemetry.", b: "There is no AIOS server. Nothing phones home, nothing is collected, no account is created. The framework is files on your machine — that’s the whole architecture." },
+      { t: "No backend. Nothing sent to us.", b: "There is no AIOS server and no account. Your vault never reaches us. The App checks GitHub for updates, and that is all it asks the internet on its own. The framework is files on your machine — that’s the whole architecture." },
       { t: "Your vault never leaves your control", b: "The framework repo is public; your vault is a separate, private space it scaffolds for you. It syncs only where you choose — your own private Git remote, or nowhere." },
       { t: "Consent at every step", b: "Setup is a guided conversation, not a script: each install is proposed before it happens, and Claude Code’s own permission system gates every command." },
       { t: "Auditable before it runs", b: "SETUP.md, CLAUDE.md, every command and agent — readable end-to-end before you type the first line. Updates are tiered; your personal files are never touched." },
