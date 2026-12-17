@@ -6,7 +6,8 @@ import "../legal.css";
 
 /* site#24. Written from the code and from the count's contract, COUNT-PRIVACY.md (The-AIOS/forum,
  * merged at 93b5d29; pinned by sha256 in src/data/count-contract.json and checked by
- * scripts/check-count-contract.py). Every row of "What it sends" names a call the code makes; recheck each one at
+ * scripts/check-count-contract.py). Once Shipment 06 ships, link the contract at its aios-app main path
+ * (src/test/fixtures/COUNT-PRIVACY.md, public through aios-app#369, same sha256) from the count section. Every row of "What it sends" names a call the code makes; recheck each one at
  * the Shipment 06 tags before this page merges, and change this page in the same release as any
  * call it describes. */
 
