@@ -35,7 +35,7 @@ export type RoleStory = {
   label: string;        // the switcher entry, and the suggestion in the hero field
   you: string;          // "an entrepreneur" — used in sentences
   /* 01 · the pain: a title, the big typographic line as a [pre, accent, post] triple, one sentence */
-  painTitle: string; painBig: H; pain: string;
+  painTitle: string; pain: string;
   /* 02 · your day: a title, one sentence, three beats [when, title, one line] */
   dayTitle: string; dayLede: string; day: [string, string, string][];   // dayLede is kept for the long form, unused on the track
   caps: [string, string, string];   // the loop's captions at morning · day · evening, a few words each (tonight's is shared: learn.cap)
@@ -430,7 +430,6 @@ const en: Content = {
       {
         id: "entrepreneur", label: "Entrepreneur", you: "an entrepreneur",
         painTitle: "You run the business, and you are the business.",
-        painBig: ["One person. ", "Seven jobs", "."],
         pain: "Sales, delivery, invoices, the contract you haven’t read. From day one you have a technical cofounder, a lawyer, an accountant, someone finding buyers, someone writing the proposal and someone chasing the invoice.",
         dayTitle: "A day with your team",
         dayLede: "What a day looks like once the seven are on it.",
@@ -462,7 +461,6 @@ const en: Content = {
       {
         id: "ceo", label: "CEO", you: "a CEO",
         painTitle: "Meetings exist because information is slow.",
-        painBig: ["At most 10% scale agents. ", "6% see the return", "."],
         pain: "The gap is the system around the model and who owns the context. You already have the team that fixes that.",
         dayTitle: "A day with your team",
         dayLede: "The day, as your team runs it.",
@@ -493,7 +491,6 @@ const en: Content = {
       {
         id: "exec", label: "Executive / manager", you: "an executive",
         painTitle: "Ten direct reports today. Forty tomorrow.",
-        painBig: ["Forty one-on-ones ", "a week", "."],
         pain: "McKinsey expects managers to go from ten or twelve reports to twenty or forty. Nobody gets forty one-on-ones a week; your team does the preparation.",
         dayTitle: "A day with your team",
         dayLede: "Six minutes of prep, not Sunday night.",
@@ -524,7 +521,6 @@ const en: Content = {
       {
         id: "lawyer", label: "Lawyer / consultant", you: "a lawyer or consultant",
         painTitle: "Your expertise lives in your head and in old files.",
-        painBig: ["Every matter starts ", "from zero", "."],
         pain: "Your team finds the expertise first, from your own clause library and your own precedents, before any blank page.",
         dayTitle: "A day with your team",
         dayLede: "The matter, prepared before the call.",
@@ -555,7 +551,6 @@ const en: Content = {
       {
         id: "creator", label: "Creator / writer", you: "a writer",
         painTitle: "Ideas scattered across five apps. Publishing is a second job.",
-        painBig: ["Five apps. ", "One voice", "."],
         pain: "Your team takes the second job: the draft in your voice, the gate that flags what isn’t you, the calendar, the publisher.",
         dayTitle: "A day with your team",
         dayLede: "From a note to a scheduled post, in your voice.",
@@ -586,7 +581,6 @@ const en: Content = {
       {
         id: "developer", label: "Developer", you: "a developer",
         painTitle: "Agents that forget by Monday, and keys sitting in .env.",
-        painBig: ["A key says who. ", "A mandate says what", "."],
         pain: "Your team remembers, and runs under rules you can read: the repo’s own contract loaded before the first prompt, a permission mode on every tool call, a mandate instead of a key.",
         dayTitle: "A day with your team",
         dayLede: "Review, triage, docs, autonomous runs, inside the rules.",
@@ -617,7 +611,6 @@ const en: Content = {
       {
         id: "academic", label: "Academic / teacher", you: "a teacher",
         painTitle: "Grading, prep and research crowd out the thinking you were hired for.",
-        painBig: ["The hours go to prep, ", "not to thinking", "."],
         pain: "Your team takes the prep: the concept explained three ways, the quiz from the readings, the slides from your own notes, the feedback draft for you to finish.",
         dayTitle: "A day with your team",
         dayLede: "Class prep from your own notes; feedback for you to finish.",
@@ -647,7 +640,6 @@ const en: Content = {
       {
         id: "student", label: "Student", you: "a student",
         painTitle: "The fear that the jobs will disappear before you get one.",
-        painBig: ["Start with a team, ", "not a job", "."],
         pain: "A tutor, a study partner, a mentor, and someone who asks what you actually want.",
         dayTitle: "A day with your team",
         dayLede: "A plan, an explanation, a question about you.",
@@ -676,7 +668,6 @@ const en: Content = {
       {
         id: "teams", label: "Teams", you: "a team",
         painTitle: "One person has it. The team doesn’t. Yet.",
-        painBig: ["The person first. ", "The company follows", "."],
         pain: "One member runs it for a month, then a day in the room sets the team up with shared context, governance and everyone’s own agents.",
         dayTitle: "How a team starts",
         dayLede: "One person, then a day in the room, then the team space.",
@@ -1084,7 +1075,6 @@ const es: Content = {
       {
         id: "entrepreneur", label: "Emprendedor", you: "un emprendedor",
         painTitle: "Diriges el negocio, y eres el negocio.",
-        painBig: ["Una persona. ", "Siete puestos", "."],
         pain: "Ventas, entrega, facturas, el contrato que no has leído. Desde el día uno tienes un cofundador técnico, un abogado, un contador, alguien que encuentra compradores, alguien que escribe la propuesta y alguien que persigue la factura.",
         dayTitle: "Un día con tu equipo",
         dayLede: "Cómo se ve un día cuando los siete ya trabajan.",
@@ -1115,7 +1105,6 @@ const es: Content = {
       {
         id: "ceo", label: "CEO", you: "un CEO",
         painTitle: "Las reuniones existen porque la información es lenta.",
-        painBig: ["Como mucho 10% escala agentes. ", "6% ve el retorno", "."],
         pain: "La brecha es el sistema alrededor del modelo y quién es dueño del contexto. Ya tienes el equipo que lo resuelve.",
         dayTitle: "Un día con tu equipo",
         dayLede: "El día, como lo corre tu equipo.",
@@ -1145,7 +1134,6 @@ const es: Content = {
       {
         id: "exec", label: "Ejecutivo / gerente", you: "un ejecutivo",
         painTitle: "Diez reportes directos hoy. Cuarenta mañana.",
-        painBig: ["Cuarenta uno a uno ", "por semana", "."],
         pain: "McKinsey espera que los gerentes pasen de diez o doce reportes a veinte o cuarenta. Nadie tiene cuarenta uno a uno por semana; tu equipo hace la preparación.",
         dayTitle: "Un día con tu equipo",
         dayLede: "Seis minutos de preparación, no la noche del domingo.",
@@ -1175,7 +1163,6 @@ const es: Content = {
       {
         id: "lawyer", label: "Abogado / consultor", you: "un abogado o consultor",
         painTitle: "Tu experiencia vive en tu cabeza y en archivos viejos.",
-        painBig: ["Cada asunto empieza ", "desde cero", "."],
         pain: "Tu equipo encuentra la experiencia primero, desde tu propia biblioteca de cláusulas y tus propios precedentes, antes de cualquier página en blanco.",
         dayTitle: "Un día con tu equipo",
         dayLede: "El asunto, preparado antes de la llamada.",
@@ -1205,7 +1192,6 @@ const es: Content = {
       {
         id: "creator", label: "Creador / escritor", you: "un escritor",
         painTitle: "Ideas regadas en cinco apps. Publicar es un segundo trabajo.",
-        painBig: ["Cinco apps. ", "Una voz", "."],
         pain: "Tu equipo toma el segundo trabajo: el borrador con tu voz, la puerta que señala lo que no eres tú, el calendario, el publicador.",
         dayTitle: "Un día con tu equipo",
         dayLede: "De una nota a un post programado, con tu voz.",
@@ -1235,7 +1221,6 @@ const es: Content = {
       {
         id: "developer", label: "Desarrollador", you: "un desarrollador",
         painTitle: "Agentes que olvidan para el lunes, y llaves guardadas en .env.",
-        painBig: ["Una llave dice quién. ", "Un mandato dice qué", "."],
         pain: "Tu equipo recuerda, y corre bajo reglas que puedes leer: el contrato del propio repo cargado antes del primer prompt, un modo de permisos en cada llamada a herramienta, un mandato en lugar de una llave.",
         dayTitle: "Un día con tu equipo",
         dayLede: "Revisión, triage, docs, corridas autónomas, dentro de las reglas.",
@@ -1265,7 +1250,6 @@ const es: Content = {
       {
         id: "academic", label: "Académico / docente", you: "un docente",
         painTitle: "Calificar, preparar e investigar desplazan el pensar para el que te contrataron.",
-        painBig: ["Las horas se van en preparar, ", "no en pensar", "."],
         pain: "Tu equipo toma la preparación: el concepto explicado de tres maneras, el cuestionario desde las lecturas, las diapositivas desde tus propias notas, el borrador de retroalimentación para que tú lo termines.",
         dayTitle: "Un día con tu equipo",
         dayLede: "Preparación de clase desde tus propias notas; retroalimentación para que la termines tú.",
@@ -1294,7 +1278,6 @@ const es: Content = {
       {
         id: "student", label: "Estudiante", you: "un estudiante",
         painTitle: "El miedo de que los empleos desaparezcan antes de que consigas uno.",
-        painBig: ["Empieza con un equipo, ", "no con un empleo", "."],
         pain: "Un tutor, un compañero de estudio, un mentor y alguien que te pregunta qué quieres de verdad.",
         dayTitle: "Un día con tu equipo",
         dayLede: "Un plan, una explicación, una pregunta sobre ti.",
@@ -1322,7 +1305,6 @@ const es: Content = {
       {
         id: "teams", label: "Equipos", you: "un equipo",
         painTitle: "Una persona lo tiene. El equipo no. Todavía.",
-        painBig: ["Primero la persona. ", "La empresa sigue", "."],
         pain: "Un miembro lo usa un mes; luego un día en la sala deja al equipo con contexto compartido, gobernanza y los agentes propios de cada quien.",
         dayTitle: "Cómo empieza un equipo",
         dayLede: "Una persona, luego un día en la sala, luego el espacio del equipo.",
@@ -1722,7 +1704,6 @@ const pt: Content = {
       {
         id: "entrepreneur", label: "Empreendedor", you: "um empreendedor",
         painTitle: "Você toca o negócio, e você é o negócio.",
-        painBig: ["Uma pessoa. ", "Sete cargos", "."],
         pain: "Vendas, entrega, faturas, o contrato que você ainda não leu. Desde o primeiro dia você tem um cofundador técnico, um advogado, um contador, alguém achando compradores, alguém escrevendo a proposta e alguém cobrando a fatura.",
         dayTitle: "Um dia com o seu time",
         dayLede: "Como é um dia quando os sete já estão nele.",
@@ -1753,7 +1734,6 @@ const pt: Content = {
       {
         id: "ceo", label: "CEO", you: "um CEO",
         painTitle: "Reuniões existem porque a informação é lenta.",
-        painBig: ["No máximo 10% escalam agentes. ", "6% veem o retorno", "."],
         pain: "A lacuna é o sistema em volta do modelo e quem é dono do contexto. Você já tem o time que resolve isso.",
         dayTitle: "Um dia com o seu time",
         dayLede: "O dia, do jeito que o seu time o conduz.",
@@ -1783,7 +1763,6 @@ const pt: Content = {
       {
         id: "exec", label: "Executivo / gestor", you: "um executivo",
         painTitle: "Dez liderados hoje. Quarenta amanhã.",
-        painBig: ["Quarenta um a um ", "por semana", "."],
         pain: "A McKinsey espera que gestores passem de dez ou doze liderados para vinte ou quarenta. Ninguém faz quarenta um a um por semana; o seu time faz a preparação.",
         dayTitle: "Um dia com o seu time",
         dayLede: "Seis minutos de preparação, não a noite de domingo.",
@@ -1813,7 +1792,6 @@ const pt: Content = {
       {
         id: "lawyer", label: "Advogado / consultor", you: "um advogado ou consultor",
         painTitle: "Sua expertise vive na sua cabeça e em arquivos antigos.",
-        painBig: ["Cada caso começa ", "do zero", "."],
         pain: "Seu time encontra a expertise primeiro, na sua própria biblioteca de cláusulas e nos seus próprios precedentes, antes de qualquer página em branco.",
         dayTitle: "Um dia com o seu time",
         dayLede: "O caso, preparado antes da ligação.",
@@ -1843,7 +1821,6 @@ const pt: Content = {
       {
         id: "creator", label: "Criador / escritor", you: "um escritor",
         painTitle: "Ideias espalhadas em cinco apps. Publicar é um segundo emprego.",
-        painBig: ["Cinco apps. ", "Uma voz", "."],
         pain: "Seu time assume o segundo emprego: o rascunho na sua voz, o portão que aponta o que não é você, o calendário, o publicador.",
         dayTitle: "Um dia com o seu time",
         dayLede: "De uma nota a um post agendado, na sua voz.",
@@ -1873,7 +1850,6 @@ const pt: Content = {
       {
         id: "developer", label: "Desenvolvedor", you: "um desenvolvedor",
         painTitle: "Agentes que esquecem até segunda, e chaves paradas no .env.",
-        painBig: ["Uma chave diz quem. ", "Um mandato diz o quê", "."],
         pain: "Seu time lembra, e roda sob regras que você pode ler: o contrato do próprio repo carregado antes do primeiro prompt, um modo de permissão em cada chamada de ferramenta, um mandato no lugar de uma chave.",
         dayTitle: "Um dia com o seu time",
         dayLede: "Revisão, triagem, docs, rodadas autônomas, dentro das regras.",
@@ -1903,7 +1879,6 @@ const pt: Content = {
       {
         id: "academic", label: "Acadêmico / professor", you: "um professor",
         painTitle: "Corrigir, preparar e pesquisar engolem o pensar para o qual você foi contratado.",
-        painBig: ["As horas vão para preparar, ", "não para pensar", "."],
         pain: "Seu time assume a preparação: o conceito explicado de três jeitos, o quiz a partir das leituras, os slides a partir das suas próprias notas, o rascunho de feedback para você terminar.",
         dayTitle: "Um dia com o seu time",
         dayLede: "Preparação de aula a partir das suas próprias notas; feedback para você terminar.",
@@ -1932,7 +1907,6 @@ const pt: Content = {
       {
         id: "student", label: "Estudante", you: "um estudante",
         painTitle: "O medo de que os empregos sumam antes de você conseguir um.",
-        painBig: ["Comece com um time, ", "não com um emprego", "."],
         pain: "Um tutor, um parceiro de estudo, um mentor e alguém que pergunta o que você quer de verdade.",
         dayTitle: "Um dia com o seu time",
         dayLede: "Um plano, uma explicação, uma pergunta sobre você.",
@@ -1960,7 +1934,6 @@ const pt: Content = {
       {
         id: "teams", label: "Times", you: "um time",
         painTitle: "Uma pessoa tem. O time não. Ainda.",
-        painBig: ["Primeiro a pessoa. ", "A empresa vem atrás", "."],
         pain: "Um membro usa por um mês; depois um dia na sala deixa o time com contexto compartilhado, governança e os agentes próprios de cada um.",
         dayTitle: "Como um time começa",
         dayLede: "Uma pessoa, depois um dia na sala, depois o espaço do time.",
