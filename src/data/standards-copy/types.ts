@@ -20,7 +20,7 @@ import type { Relationship, MarketId } from "@/data/marketMap";
 
 export type RailText = { name: string; org: string; what: string; relation: string; sourceLabel: string };
 export type PulseText = {
-  subject: string; category: string; narrative: string; measured: string; authPosture: string; source: string;
+  subject: string; category: string; narrative: string; measured: string; authPosture?: string; source: string;
 };
 export type MarketText = { name: string; qualifier?: string; what: string; stops: string; note: string };
 export type CriterionText = { label: string; detail: string };

@@ -1,5 +1,5 @@
 import type { StandardsCopy } from "./types";
-import { B, S, A, I, TBD } from "./fmt";
+import { B, S, A, I } from "./fmt";
 
 /* Spanish (Mexican / neutral LATAM). Self-contained: every rail, pulse row and market
    solution is written out here, keyed by id, translated from the English in
@@ -71,7 +71,7 @@ export const es: StandardsCopy = {
         la realidad medida: volumen real, estado en producción, si la cosa puede demostrar <I>quién</I> actuó. El
         fenómeno que revela es lo que el campo llama <I>agent-washing</I> (vender como agéntico lo que no lo es). Es
         un diagnóstico, no un marcador.{" "}
-        <B>Cada cifra remite a una fuente con nombre.</B> Donde un valor no tiene fuente, aparece <TBD /> — nunca
+        <B>Cada cifra remite a una fuente con nombre.</B> Donde un valor no tiene fuente, se omite — nunca
         un número inventado.
       </>
     ),
@@ -108,7 +108,6 @@ export const es: StandardsCopy = {
         category: "Pagos de agentes",
         narrative: "Narrativa de valuación en miles de millones (marco de ~$7B).",
         measured: "~$28,000/día en volumen real y medido.",
-        authPosture: "[TBD-verify]",
         source: "Próximamente — Sell Trust (2026). El protocolo se omite deliberadamente en la fuente.",
       },
       "mcp-auth-scan": {
@@ -135,7 +134,6 @@ export const es: StandardsCopy = {
         category: "Identidad de agentes",
         narrative: "Levantando capital con la tesis de identidad de agentes; afiliado a Anthropic.",
         measured: "En etapa de whitepaper; sin producción demostrada — “levantó capital con un whitepaper.”",
-        authPosture: "[TBD-verify]",
         source:
           "Evaluación del AIOS Observatory — etapa de whitepaper; sin producción demostrada a mediados de 2026.",
       },
@@ -144,7 +142,6 @@ export const es: StandardsCopy = {
         category: "Trabajo de agentes (dinero real)",
         narrative: "—",
         measured: "~$100M en ingresos, con precio por “resolución.”",
-        authPosture: "[TBD-verify]",
         source: "Precios públicos / prensa de la empresa.",
       },
       "cognition-devin": {
@@ -152,7 +149,6 @@ export const es: StandardsCopy = {
         category: "Trabajo de agentes (dinero real)",
         narrative: "—",
         measured: "$2.25 por cada 15 minutos (precio público).",
-        authPosture: "[TBD-verify]",
         source: "Precios públicos (Cognition / Devin).",
       },
     },
@@ -396,7 +392,7 @@ export const es: StandardsCopy = {
       },
       pic: {
         name: "PIC",
-        qualifier: "tokens de delegación / capacidad · [TBD-verify: confirmar nombre completo]",
+        qualifier: "tokens de delegación / capacidad",
         what: "Un esquema de tokens de capacidad para delegar permisos acotados, con una regla firme de solo atenuar: cada salto en una cadena de delegación solo puede reducir la autoridad, nunca ampliarla.",
         stops:
           "Resuelve la subdelegación con elegancia, pero no incluye una raíz en la persona, anclaje gubernamental ni verificación interorganizacional sin infraestructura compartida. Adyacente al carril, no dentro de él.",
@@ -407,7 +403,7 @@ export const es: StandardsCopy = {
         what: "Identidad empresarial para agentes dentro de una sola organización / tenant — emitir, listar y gobernar los agentes propios de una organización a escala, con herramientas maduras de ciclo de vida.",
         stops:
           "Limitado a la organización que emite. Es un emisor intraorganizacional, no un tejido de confianza interorganizacional; dos agentes de empresas distintas no obtienen verificabilidad mutua a partir de él.",
-        note: "Punto de integración (un emisor con el cual interoperar), con modelos de ciclo de vida de los que vale la pena aprender. Punto a vigilar: si se combina con un producto de credenciales verificadas para la portabilidad interorganizacional, la frontera podría moverse. [TBD-verify: estado de GA]",
+        note: "Punto de integración (un emisor con el cual interoperar), con modelos de ciclo de vida de los que vale la pena aprender. Punto a vigilar: si se combina con un producto de credenciales verificadas para la portabilidad interorganizacional, la frontera podría moverse.",
       },
       agentgateway: {
         name: "agentgateway",

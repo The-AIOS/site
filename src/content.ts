@@ -462,7 +462,7 @@ const en: Content = {
       {
         id: "ceo", label: "CEO", you: "a CEO",
         painTitle: "Meetings exist because information is slow.",
-        painBig: ["40% scaled agents. ", "6% see the money", "."],
+        painBig: ["At most 10% scale agents. ", "6% see the return", "."],
         pain: "The gap is the system around the model and who owns the context. You already have the team that fixes that.",
         dayTitle: "A day with your team",
         dayLede: "The day, as your team runs it.",
@@ -1115,7 +1115,7 @@ const es: Content = {
       {
         id: "ceo", label: "CEO", you: "un CEO",
         painTitle: "Las reuniones existen porque la información es lenta.",
-        painBig: ["40% escaló agentes. ", "6% ve el dinero", "."],
+        painBig: ["Como mucho 10% escala agentes. ", "6% ve el retorno", "."],
         pain: "La brecha es el sistema alrededor del modelo y quién es dueño del contexto. Ya tienes el equipo que lo resuelve.",
         dayTitle: "Un día con tu equipo",
         dayLede: "El día, como lo corre tu equipo.",
@@ -1753,7 +1753,7 @@ const pt: Content = {
       {
         id: "ceo", label: "CEO", you: "um CEO",
         painTitle: "Reuniões existem porque a informação é lenta.",
-        painBig: ["40% escalaram agentes. ", "6% veem o dinheiro", "."],
+        painBig: ["No máximo 10% escalam agentes. ", "6% veem o retorno", "."],
         pain: "A lacuna é o sistema em volta do modelo e quem é dono do contexto. Você já tem o time que resolve isso.",
         dayTitle: "Um dia com o seu time",
         dayLede: "O dia, do jeito que o seu time o conduz.",

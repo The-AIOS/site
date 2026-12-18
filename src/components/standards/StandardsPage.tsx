@@ -135,10 +135,12 @@ function PulseCard({ p, t }: { p: PulseRow; t: StandardsCopy["pulse"] }) {
         <strong>{x.measured}</strong>
       </p>
 
-      <p style={{ margin: 0, fontSize: "0.85rem", ...muted }}>
-        <span style={{ ...microLabel, display: "block", marginBottom: 2 }}>{t.labels.proves}</span>
-        {x.authPosture}
-      </p>
+      {x.authPosture && (
+        <p style={{ margin: 0, fontSize: "0.85rem", ...muted }}>
+          <span style={{ ...microLabel, display: "block", marginBottom: 2 }}>{t.labels.proves}</span>
+          {x.authPosture}
+        </p>
+      )}
 
       <div
         style={{

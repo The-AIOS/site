@@ -1,5 +1,5 @@
 import type { StandardsCopy } from "./types";
-import { B, S, A, I, TBD } from "./fmt";
+import { B, S, A, I } from "./fmt";
 
 /* Brazilian Portuguese. Self-contained: every rail, pulse row and market solution
    is translated here, keyed by id. When the English data changes, update this file. */
@@ -68,7 +68,7 @@ export const pt: StandardsCopy = {
         realidade medida: volume real, status de produção, se a coisa consegue provar <I>quem</I> agiu. O fenômeno
         que ele revela é o que o campo chama de <I>agent-washing</I> (vender como agente o que não se sustenta como
         tal). É um diagnóstico, não um placar.{" "}
-        <B>Cada número remete a uma fonte nomeada.</B> Onde um valor não tem fonte, aparece <TBD /> — nunca um
+        <B>Cada número remete a uma fonte nomeada.</B> Onde um valor não tem fonte, ele fica de fora — nunca um
         número inventado.
       </>
     ),
@@ -105,7 +105,6 @@ export const pt: StandardsCopy = {
         category: "Pagamentos de agentes",
         narrative: "Narrativa de valuation na casa dos bilhões (moldura de ~US$ 7 bi).",
         measured: "~US$ 28.000/dia em volume real e medido.",
-        authPosture: "[TBD-verify]",
         source: "Em breve — Sell Trust (2026). Protocolo deliberadamente não nomeado na fonte.",
       },
       "mcp-auth-scan": {
@@ -132,7 +131,6 @@ export const pt: StandardsCopy = {
         category: "Identidade de agentes",
         narrative: "Captando com a tese de identidade de agentes; afiliada à Anthropic.",
         measured: "Estágio de whitepaper; nenhuma produção demonstrada — “captou com um whitepaper.”",
-        authPosture: "[TBD-verify]",
         source: "Avaliação do AIOS Observatory — estágio de whitepaper; nenhuma produção demonstrada até meados de 2026.",
       },
       sierra: {
@@ -140,7 +138,6 @@ export const pt: StandardsCopy = {
         category: "Trabalho de agentes (dinheiro real)",
         narrative: "—",
         measured: "~US$ 100 mi de receita, com preço por “resolução”.",
-        authPosture: "[TBD-verify]",
         source: "Preços públicos / imprensa da empresa.",
       },
       "cognition-devin": {
@@ -148,7 +145,6 @@ export const pt: StandardsCopy = {
         category: "Trabalho de agentes (dinheiro real)",
         narrative: "—",
         measured: "US$ 2,25 a cada 15 minutos (preço público).",
-        authPosture: "[TBD-verify]",
         source: "Preços públicos (Cognition / Devin).",
       },
     },
@@ -392,7 +388,7 @@ export const pt: StandardsCopy = {
       },
       pic: {
         name: "PIC",
-        qualifier: "tokens de delegação / capacidade · [TBD-verify: confirmar nome completo]",
+        qualifier: "tokens de delegação / capacidade",
         what: "Um esquema de tokens de capacidade para delegar permissões restritas, com uma regra forte de apenas atenuar: cada salto em uma cadeia de delegação só pode estreitar a autoridade, nunca ampliá-la.",
         stops:
           "Resolve a subdelegação com elegância, mas não carrega uma raiz na pessoa, ancoragem governamental nem verificação entre organizações sem infraestrutura compartilhada. Adjacente à faixa, não dentro dela.",
@@ -403,7 +399,7 @@ export const pt: StandardsCopy = {
         what: "Identidade corporativa para agentes dentro de uma organização / tenant — emitir, listar e governar os próprios agentes de uma organização em escala, com ferramental de ciclo de vida maduro.",
         stops:
           "Limitada à organização que emite. É um emissor intraorganizacional, não um tecido de confiança entre organizações; dois agentes de empresas diferentes não ganham verificabilidade mútua com ele.",
-        note: "Ponto de integração (um emissor com o qual interoperar), com modelos de ciclo de vida com os quais vale aprender. Item a acompanhar: se combinado com um produto de credenciais verificadas para portabilidade entre organizações, a fronteira pode mudar. [TBD-verify: status de GA]",
+        note: "Ponto de integração (um emissor com o qual interoperar), com modelos de ciclo de vida com os quais vale aprender. Item a acompanhar: se combinado com um produto de credenciais verificadas para portabilidade entre organizações, a fronteira pode mudar.",
       },
       agentgateway: {
         name: "agentgateway",

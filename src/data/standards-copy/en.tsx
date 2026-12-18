@@ -1,7 +1,7 @@
 import { STANDARDS, STATUS_META, LANE_META, PULSE_INDEX, PULSE_HEADLINE, PULSE_STAGE_META } from "@/data/standards";
 import { MARKET_MAP, RELATIONSHIP_META, LANE_CRITERIA } from "@/data/marketMap";
 import type { StandardsCopy, RailText, PulseText, MarketText } from "./types";
-import { B, S, A, I, TBD } from "./fmt";
+import { B, S, A, I } from "./fmt";
 
 /* English is DERIVED from the data files for every rail, pulse row and market
    solution — edit the data, not this file. Page prose below is the source text the
@@ -14,7 +14,7 @@ const rails = Object.fromEntries(
 const pulse = Object.fromEntries(
   PULSE_INDEX.map((p) => [p.id, {
     subject: p.subject, category: p.category, narrative: p.narrative, measured: p.measured,
-    authPosture: p.authPosture, source: p.source,
+    authPosture: "authPosture" in p ? p.authPosture : undefined, source: p.source,
   }]),
 ) as Record<(typeof PULSE_INDEX)[number]["id"], PulseText>;
 
@@ -86,7 +86,7 @@ export const en: StandardsCopy = {
         The pulse reads the gap between the agentic narrative — the raise, the whitepaper, the projection — and the
         measured reality: real volume, production status, whether the thing can prove <I>who</I> acted. The
         phenomenon it surfaces is what the field calls <I>agent-washing</I>. It is a diagnostic, not a scoreboard.{" "}
-        <B>Every figure traces to a named source.</B> Where a value can&apos;t be sourced it reads <TBD /> — never
+        <B>Every figure traces to a named source.</B> Where a value can&apos;t be sourced it is left out — never
         an invented number.
       </>
     ),

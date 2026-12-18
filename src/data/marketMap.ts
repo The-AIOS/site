@@ -6,7 +6,7 @@
 // end-to-end implementation, not a whitepaper.
 //
 // Kept current by AIOS research agents. Time-sensitive facts (draft revisions,
-// GA statuses) are marked [TBD-verify] and must be re-checked before publish.
+// GA statuses) are re-checked before publish; one that can't be checked is left out, never marked.
 
 export type Relationship = "rival" | "technique" | "integration";
 
@@ -58,7 +58,7 @@ export const MARKET_MAP = [
   {
     id: "pic",
     name: "PIC",
-    qualifier: "delegation / capability tokens · [TBD-verify: confirm full name]",
+    qualifier: "delegation / capability tokens",
     relationship: "technique",
     what: "A capability-token scheme for delegating narrow permissions, with a strong attenuate-only rule: each hop in a delegation chain can only narrow authority, never widen it.",
     stops:
@@ -72,7 +72,7 @@ export const MARKET_MAP = [
     what: "Enterprise identity for agents inside one organization / tenant — issuing, listing, and governing an org's own agents at scale, with mature lifecycle tooling.",
     stops:
       "Bounded to the org that issues. It is an intra-org issuer, not a cross-org trust fabric; two agents from different companies don't gain mutual verifiability from it.",
-    note: "Integration point (an issuer to interoperate with), with lifecycle blueprints worth learning from. Watch item: if combined with a verified-credential product for cross-org portability, the boundary could shift. [TBD-verify: GA status]",
+    note: "Integration point (an issuer to interoperate with), with lifecycle blueprints worth learning from. Watch item: if combined with a verified-credential product for cross-org portability, the boundary could shift.",
   },
   {
     id: "agentgateway",

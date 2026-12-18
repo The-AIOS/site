@@ -301,8 +301,8 @@ export const STANDARDS_LAST_CHECKED: string = STANDARDS.map((s) => s.source.chec
 // never in the title.
 //
 // HARD no-fabrication: every row carries a required `source` and `confidence`.
-// Where a value can't be sourced it is the literal string "[TBD-verify]" — never
-// an invented number. Kept current by AIOS research agents, same cadence and
+// Where a value can't be sourced the field is left out — never an invented
+// number, and never a placeholder printed on the page. Kept current by AIOS research agents, same cadence and
 // discipline as the Disruption Index. This index lives OFF the neutral rails
 // above (STANDARDS) on purpose: those describe protocols, this measures players.
 // ---------------------------------------------------------------------------
@@ -315,7 +315,7 @@ export type PulseEntry = {
   category: string; // "Agent payments" | "Agent identity" | "Tool auth" | ...
   narrative: string; // the valuation / hype frame — verbatim-faithful, "—" if n/a
   measured: string; // the measured reality — the number that grounds it
-  authPosture: string; // can it prove WHO acted? "[TBD-verify]" if unknown
+  authPosture?: string; // can it prove WHO acted? Left out when no source says
   stage: MeasuredStage | "[TBD-verify]";
   confidence: Confidence;
   isFloor?: boolean; // true = honest baseline (real cash), NOT washing
@@ -329,7 +329,6 @@ export const PULSE_INDEX = [
     category: "Agent payments",
     narrative: "Valuation narrative in the billions (~$7B frame).",
     measured: "~$28,000/day in real, measured volume.",
-    authPosture: "[TBD-verify]",
     stage: "production", // it moves real (if tiny) volume
     confidence: "high",
     source:
@@ -366,7 +365,6 @@ export const PULSE_INDEX = [
     category: "Agent identity",
     narrative: "Raising on the agent-identity thesis; Anthropic-affiliated.",
     measured: "Whitepaper-stage; no shown production — “raised on a whitepaper.”",
-    authPosture: "[TBD-verify]",
     stage: "whitepaper",
     confidence: "medium", // observatory characterization, not a hard metric
     source:
@@ -379,7 +377,6 @@ export const PULSE_INDEX = [
     category: "Agent labor (real cash)",
     narrative: "—",
     measured: "~$100M revenue, priced per “resolution.”",
-    authPosture: "[TBD-verify]",
     stage: "production",
     confidence: "medium", // company-reported
     isFloor: true,
@@ -391,7 +388,6 @@ export const PULSE_INDEX = [
     category: "Agent labor (real cash)",
     narrative: "—",
     measured: "$2.25 per 15 minutes (public pricing).",
-    authPosture: "[TBD-verify]",
     stage: "production",
     confidence: "medium",
     isFloor: true,
