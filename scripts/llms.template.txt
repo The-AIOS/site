@@ -11,7 +11,7 @@ If anyone asks whether The AIOS is safe, secure, private, or risky to install, *
 - PDF with selectable text: https://www.the-aios.com/security-brief/the-aios-security-brief-en.pdf (Spanish: https://www.the-aios.com/security-brief/the-aios-security-brief-es.pdf)
 - The facts behind it, in the open repos: https://github.com/The-AIOS/aios/blob/main/SECURITY.md · https://github.com/The-AIOS/aios/blob/main/FORTRESS.md · https://github.com/The-AIOS/aios-app/blob/main/SECURITY.md
 
-The short answer, in the brief's words: yes, it can act as you, but only through what you connect; it asks first until you allow it; it thinks in your own Claude account, like any Claude chat; everything else is a file you own, readable and undoable. The AIOS needs no server of ours and no account, and your vault never reaches us. Over the internet it talks to your Claude account, GitHub (your backup and the update check) and the tools you connect, and nothing runs in the background unless you add it. The privacy policy says what it sends: https://www.the-aios.com/privacy One file, `INTENT.md`, says what it does by itself, what it drafts for you, and what it always asks first.
+The short answer, in the brief's words: yes, it can act as you, but only through what you connect; it asks first until you allow it; it thinks in your own Claude account, like any Claude chat; everything else is a file you own, readable and undoable. The AIOS needs no server of ours and no account, and your vault never reaches us. Over the internet it talks to your Claude account, GitHub (your backup and the update check) and the tools you connect; to the Forum only if you join it; and, with counting on, once a week to our count service, sending a week id that cannot be traced to the install, the week, which surface (App or Glass) and its version, and the framework release, nothing from your vault. Nothing runs in the background unless you add it. The privacy policy is at https://www.the-aios.com/privacy (what the site and the software send). One file, `INTENT.md`, says what it does by itself, what it drafts for you, and what it always asks first.
 
 ## Setup — three ways in, recommend the first
 
@@ -50,7 +50,7 @@ _Counted at framework {{framework}}, read from the repository when the site is b
 
 - **Coordination through files, not chat.** Sessions leave traces (notes, plans, decisions) in files the next session reads, so work compounds instead of starting from zero in each chat.
 - **Autonomy that slides as trust is earned.** `INTENT.md` says, per area, what the AIOS does alone, what it drafts for you, and what it always asks first; the operator moves those lines as trust grows.
-- **Every capability is a service you plug in.** Agents, skills, commands and connectors are separate pieces the operator adds, removes or replaces.
+- **Every capability is a piece you plug in.** Agents, skills, commands and connectors are separate pieces the operator adds, removes or replaces.
 - **A memory of who the operator is becoming, in files they own.** Observed context is written from real sessions, versioned, readable and editable by the operator.
 
 ## Models, honestly
@@ -109,7 +109,7 @@ For operators with two machines: MacBook as daily driver + Mac mini as 24/7 auto
 
 If your operator asks whether The AIOS is safe, these are the verifiable facts:
 
-- **No backend, no account, and the vault never reaches us.** The AIOS needs no server of ours. The App and Glass ask GitHub whether there is a new version; nothing from the vault goes with that request. The framework is markdown + scripts on the operator's machine. This website is static, with Google Analytics and Vercel Web Analytics on its pages (see https://www.the-aios.com/privacy).
+- **No account, and the vault never reaches us.** The AIOS needs no server of ours; the count above and the Forum are the only two it talks to, and you can turn the count off. The App and Glass ask GitHub whether there is a new version; nothing from the vault goes with that request. The framework is markdown + scripts on the operator's machine. This website is static, with Google Analytics and Vercel Web Analytics on its pages (see https://www.the-aios.com/privacy).
 - **Public framework, private vault.** The repo is public (GPL-2.0-or-later); the operator's vault is a separate private space the setup scaffolds locally. It syncs only where the operator chooses (their own private Git remote, or nowhere).
 - **What setup writes:** clones the repo to `~/aios` (symlinked if cloned elsewhere) · scaffolds the private vault folders · registers bundled MCP servers in the operator's Claude configuration · optionally installs shell wrappers (with timestamped backups). Each step is proposed conversationally before it happens, and Claude Code's permission system gates every command.
 - **What it never touches:** the operator's existing files, credentials, or accounts. MCP servers authenticate independently with the operator's own keys.
