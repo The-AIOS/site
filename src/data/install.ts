@@ -67,7 +67,7 @@ const en: InstallCopy = {
     { t: "A paid Claude plan: Pro or Max", b: "Required. Claude is the intelligence behind every plan, agent and session here, and Claude Code needs a paid plan." },
     {
       t: "A computer",
-      b: "Mac (one installer for Apple silicon and Intel), signed and notarized. Windows (x64), signed. Linux (x64), as an AppImage or a .deb.",
+      b: "Mac (one installer for Apple silicon and Intel), signed and notarized. Windows (x64), signed. Linux (x64), as an AppImage or a .deb. The Windows installer is signed by Pulsar Labs: if Windows warns the first time, More info should name Pulsar Labs as the publisher; if it says Unknown publisher, do not run it.",
     },
     { t: "A GitHub account, if you want a backup", b: "Optional. It keeps every version of your vault in a private place you own. You can skip it and connect it any time later." },
   ],
