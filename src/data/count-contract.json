@@ -2,8 +2,8 @@
   "source": "The-AIOS/forum COUNT-PRIVACY.md",
   "repo": "The-AIOS/forum",
   "path": "COUNT-PRIVACY.md",
-  "commit": "e8b16ea",
-  "sha256": "e455e7b5cb58fa45c68fc146e1cb5026c3ac8394308fd163e21fc07441c3245c",
+  "commit": "37c925e",
+  "sha256": "ab8c7701428349d3a11f950658bc2ddb58152024a58c9d718d914fcd1004a0d1",
   "endpoint": "https://count.the-aios.com/v1/ping",
   "host": "count.the-aios.com",
   "userAgent": "aios-count/1",
@@ -15,7 +15,7 @@
     "week"
   ],
   "facts": [
-    "Counting is on by default.",
+    "Counting is off until the operator turns it on.",
     "There is no account, no sign-in and no token.",
     "Nothing from the vault is sent: no note, path, name, email or model usage.",
     "32 random bytes",
@@ -31,9 +31,16 @@
     "It reads as an indicator, never as a verified figure",
     "never from the public internet",
     "ISO 8601 week in UTC",
-    "No ping is sent until the notice has been shown on that machine.",
-    "`DO_NOT_TRACK=1` in the environment makes the default off, in the App and in Glass.",
-    "In Glass, the default is off while VS Code's telemetry is off",
-    "An install where the operator turned counting off stays off across updates"
+    "No secret is made and no ping is sent before that.",
+    "> **Count this install?**",
+    "The two buttons are the same size and weight, and neither is selected in advance.",
+    "The surface works the same either way.",
+    "and does not ask again",
+    "Made on the operator's machine when the operator turns counting on",
+    "`DO_NOT_TRACK=1` in the environment, in the App and in Glass. While it is set, the surface does not ask and sends no ping.",
+    "In Glass, VS Code's telemetry being off",
+    "while it is off, Glass does not ask and sends no ping",
+    "the pings resume when the limit is lifted",
+    "Help us know how many of us use the AIOS. If you say yes, the App keeps a random code on this computer and sends one ping a week. Change it anytime in Settings."
   ]
 }

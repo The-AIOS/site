@@ -84,8 +84,8 @@ const APP: Row[] = [
         <a href="#count">Everything it sends and keeps</a>.
       </>
     ),
-    when: "Once a week while counting is on, and never before you have seen its notice.",
-    off: <strong>On by default, with a notice the first time and one click to turn it off.</strong>,
+    when: "Once a week while counting is on.",
+    off: <strong>Off until you turn it on. It asks once, and Settings has the switch.</strong>,
   },
 ];
 
@@ -105,8 +105,8 @@ const GLASS: Row[] = [
     what: "Install count",
     to: COUNT.host,
     carries: <a href="#count">The same weekly ping</a>,
-    when: "Once a week while counting is on in Glass, and never before you have seen its notice.",
-    off: <strong>Its own switch, separate from the App. Starts off while your editor&rsquo;s telemetry is off.</strong>,
+    when: "Once a week while counting is on in Glass.",
+    off: <strong>Its own question and switch, separate from the App. Stays off while your editor&rsquo;s telemetry is off.</strong>,
   },
   {
     what: "Its own updates",
@@ -268,11 +268,13 @@ export default function FreeCore() {
 
       <h2 id="count">The install count</h2>
       <p>
-        <strong>Counting is on by default, and one click turns it off.</strong> The App and Glass each have
-        their own switch, and each shows a notice of what is sent at first-run setup and in Settings. Nothing is
-        sent before you have seen that notice; then the surface sends one ping a week. It starts off when{" "}
-        <code>DO_NOT_TRACK</code> is set, Glass also starts off while your editor&rsquo;s telemetry is off, and once
-        you turn it off, no update turns it back on. There is no account, no sign-in and no token. Nothing from your vault is
+        <strong>Counting is off until you turn it on.</strong> At first-run setup, or once after the update that
+        brings counting, the App and Glass each ask &ldquo;Count this install?&rdquo;, with two equal choices, &ldquo;Count this install&rdquo; and
+        &ldquo;Don&rsquo;t count&rdquo;, and each has its own switch in Settings. The AIOS works the same either
+        way. Nothing is made or sent before you choose to count; then that surface sends one ping a week.
+        &ldquo;Don&rsquo;t count&rdquo; keeps it off, and you are not asked again. While{" "}
+        <code>DO_NOT_TRACK</code> is set, and in Glass while your editor&rsquo;s telemetry is off, the surface
+        does not ask and sends nothing, even after a yes; the pings resume when the setting is lifted. There is no account, no sign-in and no token. Nothing from your vault is
         sent: no note, path, name, email or model usage.
       </p>
 
@@ -299,7 +301,7 @@ export default function FreeCore() {
       </div>
       <p>
         The request carries no cookie and no login, and its user agent is fixed: <code>{COUNT.userAgent}</code>, with
-        no platform or machine detail. The secret is 32 random bytes made on your machine when counting starts. It is never sent, and turning counting off deletes it, so nothing can link a later install to this
+        no platform or machine detail. The secret is 32 random bytes made on your machine when you turn counting on. It is never sent, and turning counting off deletes it, so nothing can link a later install to this
         one. Turning counting off sends nothing: the pings simply stop.
       </p>
 
