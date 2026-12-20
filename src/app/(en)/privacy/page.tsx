@@ -178,7 +178,8 @@ export default function Privacy() {
         <strong>From the Forum, if you join it:</strong> our server keeps your account (we create it, with no
         email or phone number), your display name, the rooms you are in, the identity credentials you
         publish, the contacts list you sync (names, DIDs, agents and any note), the status records of
-        credentials you issue, and your messages; in encrypted rooms the server cannot read them. Room names and purposes are not encrypted in
+        credentials you issue (suspensions, revocations and claim acknowledgements), and your messages; rooms
+        are encrypted by default, and in an encrypted room the server cannot read them. Room names and purposes are not encrypted in
         any room. None of this has a set
         end date. For each signed-in device, the Forum keeps its name, last IP address and app until the device
         is signed out. It keeps the IP addresses you connect from for 28 days and its system log for 14 days. Its web

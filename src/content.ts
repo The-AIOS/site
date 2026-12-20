@@ -884,7 +884,7 @@ const en: Content = {
     trustPull: ["Trust = ", "Speed ÷ Cost", "."],
     auditBody: "And the AIOS is built to be audited, not believed. Before anything runs, you can read every line it will execute — it’s all plain markdown in a public repo.",
     facts: [
-      { t: "Your vault never reaches us.", b: "The AIOS needs no server of ours and no account. The App checks GitHub for updates and, if you turn it on, sends a weekly count. The framework is files on your machine — that’s the whole architecture." },
+      { t: "Files on your machine, not ours.", b: "The AIOS needs no server of ours and no account. The App checks GitHub for updates and, if you turn it on, sends a weekly count. The framework is files on your machine — that’s the whole architecture." },
       { t: "Your vault never leaves your control", b: "The framework repo is public; your vault is a separate, private space it scaffolds for you. It syncs only where you choose — your own private Git remote, or nowhere." },
       { t: "Consent at every step", b: "Setup is a guided conversation, not a script: each install is proposed before it happens, and Claude Code’s own permission system gates every command." },
       { t: "Auditable before it runs", b: "SETUP.md, CLAUDE.md, every command and agent — readable end-to-end before you type the first line. Updates are tiered; your personal files are never touched." },
@@ -1522,7 +1522,7 @@ const es: Content = {
     trustPull: ["Confianza = ", "Velocidad ÷ Costo", "."],
     auditBody: "Y The AIOS está hecho para auditarse, no para creerse. Antes de que algo corra, puedes leer cada línea que ejecutará — todo es Markdown plano en un repo público.",
     facts: [
-      { t: "Tu vault nunca nos llega.", b: "AIOS no necesita ningún servidor nuestro ni una cuenta. La AIOS App le pregunta a GitHub si hay actualizaciones y, si lo activas, envía un conteo semanal. El framework son archivos en tu máquina — esa es toda la arquitectura." },
+      { t: "Archivos en tu máquina, no en la nuestra.", b: "AIOS no necesita ningún servidor nuestro ni una cuenta. La AIOS App le pregunta a GitHub si hay actualizaciones y, si lo activas, envía un conteo semanal. El framework son archivos en tu máquina — esa es toda la arquitectura." },
       { t: "Tu vault nunca sale de tu control", b: "El repo del framework es público; tu vault es un espacio separado y privado que él te scaffolda. Se sincroniza solo donde tú elijas — tu propio remoto Git privado, o ninguno." },
       { t: "Consentimiento en cada paso", b: "El setup es una conversación guiada, no un script: cada instalación se propone antes de ocurrir, y el propio sistema de permisos de Claude Code controla cada comando." },
       { t: "Auditable antes de correr", b: "SETUP.md, CLAUDE.md, cada comando y agente — legibles de punta a punta antes de que escribas la primera línea. Las actualizaciones son por niveles; tus archivos personales nunca se tocan." },
@@ -2160,7 +2160,7 @@ const pt: Content = {
     trustPull: ["Confiança = ", "Velocidade ÷ Custo", "."],
     auditBody: "E The AIOS é feito para ser auditado, não acreditado. Antes de qualquer coisa rodar, você pode ler cada linha que ele vai executar — é tudo Markdown puro num repo público.",
     facts: [
-      { t: "Seu vault nunca chega até nós.", b: "O AIOS não precisa de nenhum servidor nosso nem de conta. O AIOS App pergunta ao GitHub se há atualizações e, se você ativar, envia uma contagem semanal. O framework são arquivos na sua máquina — essa é toda a arquitetura." },
+      { t: "Arquivos na sua máquina, não na nossa.", b: "O AIOS não precisa de nenhum servidor nosso nem de conta. O AIOS App pergunta ao GitHub se há atualizações e, se você ativar, envia uma contagem semanal. O framework são arquivos na sua máquina — essa é toda a arquitetura." },
       { t: "Seu vault nunca sai do seu controle", b: "O repo do framework é público; seu vault é um espaço separado e privado que ele faz scaffold para você. Sincroniza só onde você escolher — seu próprio remoto Git privado, ou nenhum." },
       { t: "Consentimento em cada passo", b: "O setup é uma conversa guiada, não um script: cada instalação é proposta antes de acontecer, e o próprio sistema de permissões do Claude Code controla cada comando." },
       { t: "Auditável antes de rodar", b: "SETUP.md, CLAUDE.md, cada comando e agente — legíveis de ponta a ponta antes de você digitar a primeira linha. As atualizações são em camadas; seus arquivos pessoais nunca são tocados." },
