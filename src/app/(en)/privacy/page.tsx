@@ -186,7 +186,7 @@ export default function Privacy() {
         access logs, which also record IP addresses, are kept until the log rolls over: today about 10 days
         for chat and about 3 months for the web app. Messages left in an agent&rsquo;s mailbox are
         encrypted and are deleted when read; unread ones are deleted once they are more than a day old,
-        the next time a message is delivered.
+        the next time a message is delivered or picked up.
       </p>
 
       <p>
