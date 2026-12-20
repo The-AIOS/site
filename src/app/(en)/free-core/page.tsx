@@ -102,13 +102,6 @@ const GLASS: Row[] = [
     off: "It only reads.",
   },
   {
-    what: "Install count",
-    to: COUNT.host,
-    carries: <a href="#count">The same weekly ping</a>,
-    when: "Once a week while counting is on in Glass.",
-    off: <strong>Its own question and switch, separate from the App. Stays off while your editor&rsquo;s telemetry is off.</strong>,
-  },
-  {
     what: "Its own updates",
     to: "Your editor's extension marketplace",
     carries: "Whatever your editor sends when it updates extensions.",
@@ -269,12 +262,13 @@ export default function FreeCore() {
       <h2 id="count">The install count</h2>
       <p>
         <strong>Counting is off until you turn it on.</strong> At first-run setup, or once after the update that
-        brings counting, the App and Glass each ask &ldquo;Count this install?&rdquo;, with two equal choices, &ldquo;Count this install&rdquo; and
-        &ldquo;Don&rsquo;t count&rdquo;, and each has its own switch in Settings. The AIOS works the same either
-        way. Nothing is made or sent before you choose to count; then that surface sends one ping a week.
+        brings counting, the App asks &ldquo;Count this install?&rdquo;, with two equal choices, &ldquo;Count this install&rdquo; and
+        &ldquo;Don&rsquo;t count&rdquo;, and has its own switch in Settings. The AIOS works the same either
+        way. Nothing is made or sent before you choose to count; then the App sends one ping a week.
         &ldquo;Don&rsquo;t count&rdquo; keeps it off, and you are not asked again. While{" "}
-        <code>DO_NOT_TRACK</code> is set, and in Glass while your editor&rsquo;s telemetry is off, the surface
-        does not ask and sends nothing, even after a yes; the pings resume when the setting is lifted. There is no account, no sign-in and no token. Nothing from your vault is
+        <code>DO_NOT_TRACK</code> is set, the App does not ask and sends nothing, even after a yes; the pings
+        resume when the setting is lifted. Glass will ask the same question when it adds counting, and will
+        also stay off while your editor&rsquo;s telemetry is off. There is no account, no sign-in and no token. Nothing from your vault is
         sent: no note, path, name, email or model usage.
       </p>
 
