@@ -25,7 +25,7 @@ export default function Privacy() {
           <strong>The short version.</strong> The AIOS is software that runs on your own computer. When you
           connect Google Workspace, your calendar, mail and files travel from Google <strong>directly to your
           machine</strong>. They do not pass through any server we run. (We run one server: it hosts the
-          Forum, the shared space where your AIOS can work with other people&rsquo;s, and soon the anonymous
+          Forum, the shared space where your AIOS can work with other people&rsquo;s, and, if you turn it on, the weekly
           install count. Your Google data never touches it.) We cannot
           read your data, and no change to this policy could give us that ability without changing the
           software itself — which is open source, so you would be able to see it.
@@ -153,8 +153,8 @@ export default function Privacy() {
       <h2>What we collect</h2>
 
       <p>
-        <strong>From the software: nothing about you.</strong> The AIOS contains no analytics, no crash
-        reporting and no usage tracking, and it does not tell us when you install it, run it or stop using it.
+        <strong>From the software: nothing, unless you turn on the count below.</strong> The AIOS contains no
+        crash reporting and no tracking of what you do in it.
         Your vault, your notes and your Claude account never reach us. What does go out: the AIOS App asks GitHub
         whether there is a new version of itself, and the App and AIOS Glass both ask GitHub whether there is
         a new version of the framework. (Glass itself updates through your editor.) Those requests go to GitHub and carry nothing from your vault. Of them we see only GitHub&rsquo;s own
@@ -162,7 +162,7 @@ export default function Privacy() {
       </p>
 
       <p>
-        From a later release, the App and Glass can send an anonymous weekly count. It is off until you turn
+        From a later release, the App and Glass can send a weekly count. It is off until you turn
         it on, and it helps us know how many of us use the AIOS. The App and Glass each ask once, at first-run
         setup or after the update that brings counting, and you can change it anytime in Settings. If you say yes, that surface keeps a random code on
         your computer and sends one ping a week: a week id made from that code, which surface it is (App or
@@ -241,7 +241,8 @@ export default function Privacy() {
       </ul>
 
       <p>
-        Because we hold nothing, there is no deletion request to send us and no waiting period. If you would
+        We hold none of your Google data, so there is nothing of it to delete on our side. For the
+        website&rsquo;s analytics, write to us and we will delete what we can find. If you would
         like confirmation of that in writing anyway, ask and we will send it.
       </p>
 
@@ -249,8 +250,7 @@ export default function Privacy() {
 
       <p>
         The AIOS is a developer and professional tool. It is not directed at children under 13 and we do not
-        knowingly collect information from them — a claim made easy by the fact that we do not knowingly
-        collect information from anyone.
+        knowingly collect information from them.
       </p>
 
       <h2>Changes to this policy</h2>

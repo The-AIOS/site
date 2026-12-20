@@ -40,7 +40,7 @@ export default function Terms() {
 
       <p>
         The AIOS is not a hosted product. There is no account to create and no session for us to terminate. It
-        talks to a server of ours only if you use the Forum, and, from a later release, to send an anonymous
+        talks to a server of ours only if you use the Forum, and, from a later release, to send a
         weekly count, if you turn it on. Our <a href="/privacy">privacy policy</a> describes it. Practically:
       </p>
 
