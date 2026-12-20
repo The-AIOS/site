@@ -18,7 +18,7 @@ export default function Privacy() {
     <LegalPage
       title={TITLE}
       standfirst="Most privacy policies explain what a company does with the data it collects. This one says exactly what little we collect, and why we cannot see the rest."
-      updated="16 December 2026"
+      updated="20 December 2026"
     >
       <div className="callout">
         <p>
@@ -167,7 +167,8 @@ export default function Privacy() {
         setup or after the update that brings counting, and you can change it anytime in Settings. If you say yes, that surface keeps a random code on
         your computer and sends one ping a week: a week id made from that code, which surface it is (App or
         Glass) and its version, the framework release, and the week. The week id changes every week. Turning
-        it off deletes the code. While{" "}
+        it off deletes the code. Our server sees your IP address, as any connection does, and does not keep
+        it; each week&rsquo;s pings are folded into totals and deleted when the week closes. While{" "}
         <code>DO_NOT_TRACK</code> is set, and in Glass while your editor&rsquo;s telemetry is off, it does not
         ask and sends nothing, even if you said yes; it picks up again when the setting is lifted.
       </p>
