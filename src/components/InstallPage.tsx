@@ -3,15 +3,14 @@ import { CopyBlock } from "@/components/CopyBlock";
 import { DownloadPanel } from "@/components/DownloadCTA";
 import { SETUP_LINE } from "@/components/HomePage";
 import { CONTENT } from "@/content";
-import { INSTALL, INSTALL_PATHS } from "@/data/install";
+import { CHECKED, INSTALL, INSTALL_PATHS } from "@/data/install";
 import { SKILLS, SKILLS_PATHS } from "@/data/skills";
 import { LOCALE_LABELS, LOCALES, type Locale } from "@/messages";
 import "./skills.css";
 import "./install.css";
 
-/* /install — unlisted. Nothing on the site links here; see src/data/install.ts.
- * Shares the climb's header, hero and paste-block styles (skills.css) so the two
- * workshop pages read as one set. */
+/* /install — the install guide; see src/data/install.ts.
+ * Shares the climb's header, hero and paste-block styles (skills.css). */
 export function InstallPage({ locale }: { locale: Locale }) {
   const c = INSTALL[locale];
   const site = CONTENT[locale];
@@ -39,11 +38,19 @@ export function InstallPage({ locale }: { locale: Locale }) {
               {c.h1[2]}
             </h1>
             <p className="sk-lede">{c.lede}</p>
+            <p className="in-checked">{c.checked.replace("{app}", CHECKED.app).replace("{framework}", CHECKED.framework)}</p>
           </div>
         </section>
 
         <div className="container sk-narrow in-body">
-          {/* 1 — pre-work check */}
+          {/* 0 — the old pre-workshop sheet, now the top note */}
+          <aside className="sk-card in-workshop" aria-labelledby="in-workshop">
+            <h2 id="in-workshop" className="in-h3">{c.workshop.title}</h2>
+            <p>{c.workshop.body}</p>
+            <p className="in-workshop-cta"><a href={SKILLS_PATHS[locale]}>{c.workshop.cta}</a></p>
+          </aside>
+
+          {/* 1 — what you need */}
           <section aria-labelledby="in-needs">
             <h2 id="in-needs" className="in-h2">{c.needsTitle}</h2>
             <div className="sk-rules in-needs">
@@ -69,15 +76,26 @@ export function InstallPage({ locale }: { locale: Locale }) {
                       <li key={i} className="in-step">
                         <span className="in-step-num" aria-hidden="true">{i + 1}</span>
                         <div className="in-step-body">
-                          <p>{s}</p>
-                          {p.id === "app" && i === 0 ? (
+                          {typeof s === "string" ? (
+                            <p>{s}</p>
+                          ) : (
                             <>
-                              <div className="in-download">
-                                <DownloadPanel copy={site.downloads} />
-                              </div>
-                              <p className="sk-hint">{site.downloads.soonBody}</p>
+                              <p><strong>{s.t}.</strong> {s.b}</p>
+                              {p.id === "app" && i === 0 ? (
+                                <>
+                                  <div className="in-download">
+                                    <DownloadPanel copy={site.downloads} />
+                                  </div>
+                                  <p className="sk-hint">{site.downloads.soonBody}</p>
+                                </>
+                              ) : null}
+                              {s.notes ? (
+                                <ul className="in-notes">
+                                  {s.notes.map((n) => <li key={n}>{n}</li>)}
+                                </ul>
+                              ) : null}
                             </>
-                          ) : null}
+                          )}
                           {p.id === "cli" && i === 1 ? (
                             <CopyBlock text={SETUP_LINE} label={c.labels.copy} done={c.labels.copied} />
                           ) : null}
@@ -103,7 +121,21 @@ export function InstallPage({ locale }: { locale: Locale }) {
             <p className="sk-hint">{c.done.after}</p>
           </section>
 
-          {/* 4 — forward only. The climb does not link back here. */}
+          {/* 4 — when something gets in the way: the App's own button first */}
+          <section aria-labelledby="in-trouble">
+            <h2 id="in-trouble" className="in-h2">{c.trouble.title}</h2>
+            <p className="in-trouble-lead">{c.trouble.lead}</p>
+            <dl className="in-trouble">
+              {c.trouble.rows.map((r) => (
+                <div key={r.when} className="in-trouble-row">
+                  <dt>{r.when}</dt>
+                  <dd>{r.fix}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          {/* 5 — forward only. The climb does not link back here. */}
           <section className="in-next">
             <p className="sk-close">{c.next.lead}</p>
             <p className="in-next-cta">

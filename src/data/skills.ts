@@ -107,7 +107,7 @@ export type SkillsCopy = {
   lede: string;
   rules: { starts: [string, string]; ends: [string, string] };
   honest: string;
-  install: [string, string]; // lead-in, link text — the link goes to the unlisted /install
+  install: [string, string]; // lead-in, link text — the link goes to /install
   labels: { copy: string; copied: string; gets: string; time: string; needs: string; station: string; rung: string; summit: string; day: string; leave: string };
   rungs: Record<RungId, { name: string; proves: string; leave: string }>; // leave: the artifacts a station leaves in the vault
   cards: Record<CardId, Card>;

@@ -15,6 +15,13 @@ import { useState } from "react";
 import type { Locale } from "@/messages";
 import type { Content } from "@/content";
 import { ARTIFACTS, RELEASED } from "@/downloads";
+import { INSTALL_PATHS } from "@/data/install";
+
+const GUIDE: Record<Locale, string> = {
+  en: "The install guide, step by step →",
+  es: "La guía de instalación, paso a paso →",
+  pt: "O guia de instalação, passo a passo →",
+};
 import type { DownloadCopy } from "./DownloadCTA";
 import { GitHubLink } from "./GitHubLink";
 
@@ -98,6 +105,8 @@ export function SetupDoors({
             <h3 className="path-q">{front.q}</h3>
             <p className="door-version">AIOS App {RELEASED.app}</p>
             <p className="door-b">{front.b}</p>
+            {/* The install guide, the one front door for installing (site#27). ES/PT labels: aios-marketing signs. */}
+            <p className="door-guide"><a href={INSTALL_PATHS[locale]}>{GUIDE[locale]}</a></p>
           </div>
           <div className="door-actions">
             <a href={ARTIFACTS.mac.href} className="btn-primary door-btn">{downloads.mac}</a>

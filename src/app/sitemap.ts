@@ -1,6 +1,6 @@
 /* sitemap.xml — the public, indexable pages only.
  *
- * Unlisted pages (/climb, /install and their locales, /co-create,
+ * Unlisted pages (/climb and its locales, /co-create,
  * /avatar-seeds) carry noindex and stay out of here on purpose: listing them
  * would reveal them. URLs use the www host, which is the canonical one (the
  * apex 308-redirects to it), so every entry matches its page's canonical tag. */
@@ -11,7 +11,7 @@ export const dynamic = "force-static";
 
 const BASE = "https://www.the-aios.com";
 
-const LOCALIZED = ["", "/standards", "/disruption-index"];
+const LOCALIZED = ["", "/standards", "/disruption-index", "/install"];
 const PREFIXES = ["", "/es", "/pt"];
 const EN_ONLY = ["/privacy", "/terms"];
 
