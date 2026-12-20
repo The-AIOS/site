@@ -153,8 +153,8 @@ export default function Privacy() {
       <h2>What we collect</h2>
 
       <p>
-        <strong>From the software: nothing, unless you turn on the count below.</strong> The AIOS contains no
-        crash reporting and no tracking of what you do in it.
+        <strong>From the software: nothing, unless you turn on the count below,</strong> which tells us that an
+        install ran that week. The AIOS contains no crash reporting and no tracking of what you do in it.
         Your vault, your notes and your Claude account never reach us. What does go out: the AIOS App asks GitHub
         whether there is a new version of itself, and the App and AIOS Glass both ask GitHub whether there is
         a new version of the framework. (Glass itself updates through your editor.) Those requests go to GitHub and carry nothing from your vault. Of them we see only GitHub&rsquo;s own
@@ -162,15 +162,25 @@ export default function Privacy() {
       </p>
 
       <p>
-        From a later release, the App and Glass can send a weekly count. It is off until you turn
-        it on, and it helps us know how many of us use the AIOS. The App and Glass each ask once, at first-run
-        setup or after the update that brings counting, and you can change it anytime in Settings. If you say yes, that surface keeps a random code on
-        your computer and sends one ping a week: a week id made from that code, which surface it is (App or
-        Glass) and its version, the framework release, and the week. The week id changes every week. Turning
+        From a later release, the AIOS App can send a weekly count. It is off until you turn it on, and it
+        helps us know how many of us use the AIOS. The App asks once, at first-run setup or after the update
+        that brings counting, and you can change it anytime in Settings. If you say yes, the App keeps a random
+        code on your computer and sends one ping a week: a week id made from that code, which surface it is
+        (the App) and its version, the framework release, and the week. The week id changes every week. Turning
         it off deletes the code. Our server sees your IP address, as any connection does, and does not keep
         it; each week&rsquo;s pings are folded into totals and deleted when the week closes. While{" "}
-        <code>DO_NOT_TRACK</code> is set, and in Glass while your editor&rsquo;s telemetry is off, it does not
-        ask and sends nothing, even if you said yes; it picks up again when the setting is lifted.
+        <code>DO_NOT_TRACK</code> is set, it does not ask and sends nothing, even if you said yes; it picks up
+        again when the setting is lifted. Glass will ask the same question when it adds counting, and will also
+        stay off while your editor&rsquo;s telemetry is off.
+      </p>
+
+      <p>
+        <strong>From the Forum, if you join it:</strong> our server keeps your account (we create it, with no
+        email or phone number), your display name, the rooms you are in, the identity credentials you
+        publish, and your messages, which are encrypted so the server cannot read them. None of this has a set
+        end date. It keeps the name and last IP address of each device you sign in from until you remove the
+        device, the IP addresses you connect from for 28 days, and its system log for 14 days; the web
+        server&rsquo;s access logs, which also record IP addresses, have no fixed limit yet.
       </p>
 
       <p>
@@ -243,8 +253,7 @@ export default function Privacy() {
 
       <p>
         We hold none of your Google data, so there is nothing of it to delete on our side. For the
-        website&rsquo;s analytics, write to us and we will delete what we can find. If you would
-        like confirmation of that in writing anyway, ask and we will send it.
+        website&rsquo;s analytics, write to us and we will delete what we can find.
       </p>
 
       <h2>Children</h2>
