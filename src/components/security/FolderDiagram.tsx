@@ -1,6 +1,6 @@
 /* "A folder, not a service": the brief's page-2 diagram as real HTML. Your computer on the
- * left (~/aios, plain files), the only three things it talks to on the right, and the line
- * that says that is all. Same wording as the brief (EN/ES); PT translated from it. */
+ * left (~/aios, plain files), the three things it talks to on the right, and the line
+ * that says what else it reaches if you choose it. Same wording as the brief (EN/ES); PT translated from it. */
 
 import type { Locale } from "@/messages";
 import { HooksCard } from "./HooksCard";
@@ -21,37 +21,37 @@ const D: Record<Locale, D> = {
   en: {
     label: "A folder, not a service",
     computer: "Your computer",
-    body: "Everything lives here, as plain-text files you can open and read. The AIOS has no server of its own and no telemetry.",
+    body: "Everything lives here, as plain-text files you can open and read. The AIOS needs no server of ours.",
     links: [
       { title: "Your Claude account", body: "Does the thinking. What a session reads is handled here, like any Claude chat." },
       { title: "Your private GitHub", body: "A backup of every change, and the update check." },
       { title: "Tools you connect", body: "Calendar, Gmail, Slack… one by one. ", strong: "Off until you connect them.", optional: true },
     ],
-    footStrong: "That is everything it talks to over the internet.",
+    footStrong: "That is everything it talks to over the internet, unless you join the Forum or turn on the App's weekly count.",
     foot: "Nothing runs in the background unless you add it.",
   },
   es: {
     label: "Una carpeta, no un servicio",
     computer: "Tu computadora",
-    body: "Todo vive aquí, en archivos de texto que puedes abrir y leer. El AIOS no tiene servidor propio ni telemetría.",
+    body: "Todo vive aquí, en archivos de texto que puedes abrir y leer. El AIOS no necesita ningún servidor nuestro.",
     links: [
       { title: "Tu cuenta de Claude", body: "Es quien piensa. Lo que lee una sesión se procesa aquí, como cualquier conversación con Claude." },
       { title: "Tu GitHub privado", body: "Un respaldo de cada cambio, y la revisión de actualizaciones." },
       { title: "Herramientas que conectes", body: "Calendario, Gmail, Slack… una por una. ", strong: "Apagadas hasta que las conectes.", optional: true },
     ],
-    footStrong: "Es todo con lo que se comunica por internet.",
+    footStrong: "Es todo con lo que se comunica por internet, salvo que te unas al Forum o actives el conteo semanal de la App.",
     foot: "Nada corre en segundo plano a menos que tú lo agregues.",
   },
   pt: {
     label: "Uma pasta, não um serviço",
     computer: "Seu computador",
-    body: "Tudo fica aqui, em arquivos de texto que você pode abrir e ler. O AIOS não tem servidor próprio nem telemetria.",
+    body: "Tudo fica aqui, em arquivos de texto que você pode abrir e ler. O AIOS não precisa de nenhum servidor nosso.",
     links: [
       { title: "Sua conta do Claude", body: "É quem pensa. O que uma sessão lê é processado aqui, como em qualquer conversa com o Claude." },
       { title: "Seu GitHub privado", body: "Um backup de cada mudança, e a verificação de atualizações." },
       { title: "Ferramentas que você conectar", body: "Agenda, Gmail, Slack… uma por uma. ", strong: "Desligadas até você conectar.", optional: true },
     ],
-    footStrong: "Isso é tudo com que ele se comunica pela internet.",
+    footStrong: "Isso é tudo com que ele se comunica pela internet, exceto se você entrar no Forum ou ativar a contagem semanal do App.",
     foot: "Nada roda em segundo plano a menos que você adicione.",
   },
 };

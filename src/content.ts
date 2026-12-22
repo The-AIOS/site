@@ -931,7 +931,7 @@ const en: Content = {
   },
   meta: {
     title: "The AIOS — AI as a team, not a tool",
-    description: "The AI Operating System. Turn AI into a team of co-workers, governed by your intent, compounding every session. Open source, GPL-2.0. No backend, no telemetry — auditable before it runs.",
+    description: "The AI Operating System. Turn AI into a team of co-workers, governed by your intent, compounding every session. Open source, GPL-2.0. Files on your machine, not ours — auditable before it runs.",
   },
 };
 
@@ -1569,7 +1569,7 @@ const es: Content = {
   },
   meta: {
     title: "The AIOS — IA como un equipo, no una herramienta",
-    description: "El sistema operativo de IA. Convierte la IA en un equipo de compañeros, gobernado por tu intención, capitalizando cada sesión. Código abierto, GPL-2.0. Sin backend, sin telemetría — auditable antes de correr.",
+    description: "El sistema operativo de IA. Convierte la IA en un equipo de compañeros, gobernado por tu intención, capitalizando cada sesión. Código abierto, GPL-2.0. Archivos en tu máquina, no en la nuestra — auditable antes de correr.",
   },
 };
 
@@ -2207,7 +2207,7 @@ const pt: Content = {
   },
   meta: {
     title: "The AIOS — IA como um time, não uma ferramenta",
-    description: "O sistema operacional de IA. Transforme a IA num time de colegas, governado pela sua intenção, capitalizando a cada sessão. Código aberto, GPL-2.0. Sem backend, sem telemetria — auditável antes de rodar.",
+    description: "O sistema operacional de IA. Transforme a IA num time de colegas, governado pela sua intenção, capitalizando a cada sessão. Código aberto, GPL-2.0. Arquivos na sua máquina, não na nossa — auditável antes de rodar.",
   },
 };
 
