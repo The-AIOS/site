@@ -53,9 +53,9 @@ export default function Privacy() {
       </p>
 
       <p>
-        The AIOS connects to Google using an <strong>installed-application OAuth client</strong> whose only
-        redirect address is <code>http://localhost</code> — an address that means <em>this computer</em>. When
-        you approve access, Google sends the authorization code to a small server running on your own machine,
+        The AIOS connects to Google using an <strong>installed-application OAuth client</strong> that you
+        create in your own Google Cloud project during setup. Its only redirect address is{" "}
+        <code>http://localhost</code> — an address that means <em>this computer</em>. When you approve access, Google sends the authorization code to a small server running on your own machine,
         which exchanges it for a token and writes that token to your own disk, at{" "}
         <code>~/.google_workspace_mcp/credentials/</code>.
       </p>
@@ -70,19 +70,9 @@ export default function Privacy() {
       </div>
 
       <p>
-        There is no step in that sequence where your content reaches us. Our Google Cloud project supplies the
-        app&rsquo;s <strong>identity</strong> — the name and logo you see on the consent screen — and nothing
-        else. It is a nameplate, not a pipe.
-      </p>
-
-      <h3>What we can see, stated honestly</h3>
-
-      <p>
-        Because the OAuth client belongs to our Google Cloud project, Google shows us{" "}
-        <strong>aggregate API metrics</strong> for that project: how many requests were made to each Google API
-        and how many failed. That is a count, not content. We cannot see who made them, from which account, or
-        what they contained. We mention it because a policy claiming <em>absolutely no visibility</em> would be
-        slightly untrue, and a policy you catch being slightly untrue is worth nothing.
+        There is no step in that sequence where your content reaches us. The Google Cloud project, the
+        consent screen and the client are yours, so Google shows the usage numbers of that project to you, not
+        to us.
       </p>
 
       <h2>Where your information actually lives</h2>

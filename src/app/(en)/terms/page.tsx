@@ -31,8 +31,7 @@ export default function Terms() {
       <h2>1. What you are agreeing to</h2>
 
       <p>
-        These terms cover this website and the OAuth client we publish for connecting Google Workspace. The
-        software itself is governed by its licence — <strong>GNU General Public License, version 2</strong> —
+        These terms cover this website. The software itself is governed by its licence — <strong>GNU General Public License, version 2</strong> —
         and where these terms and that licence disagree about the software, <strong>the licence wins</strong>.
       </p>
 
@@ -60,32 +59,13 @@ export default function Terms() {
         </li>
       </ul>
 
-      <h2>3. The shared Google OAuth client</h2>
+      <h2>3. Your Google connection</h2>
 
       <p>
-        To spare you an hour in the Google Cloud Console, we may publish an OAuth client so the Google
-        connector works without you creating your own project. Using it is a convenience, and it comes with
-        conditions:
+        To connect Google, you create your own OAuth client in your own Google Cloud project; setup walks you
+        through it. Your use of Google APIs is governed by Google&rsquo;s terms and your agreement with them.
+        We are not a party to it and cannot act on your behalf.
       </p>
-
-      <ul>
-        <li>
-          <strong>It is offered, not guaranteed.</strong> We may rotate, restrict or withdraw it — for example
-          if it is abused, or if Google requires it. The connector will always support your own OAuth client,
-          and switching to one is documented.
-        </li>
-        <li>
-          <strong>Do not use it for anything other than running the AIOS.</strong> Specifically: no
-          impersonating this application, no reselling access, no automated bulk access, no using its identity
-          on a consent screen for software that is not this software. That identity is shared by everyone who
-          uses the AIOS, and abuse of it takes the connector away from all of them.
-        </li>
-        <li>
-          <strong>Your relationship with Google is your own.</strong> Your use of Google APIs is governed by
-          Google&rsquo;s terms and your agreement with them. We are not a party to it and cannot act on your
-          behalf.
-        </li>
-      </ul>
 
       <h2>4. No warranty</h2>
 
@@ -127,7 +107,7 @@ export default function Terms() {
       <p>
         The GPL covers the code, not the name. &ldquo;The AIOS&rdquo; and its logo identify this project —
         please do not use them in a way that suggests a modified version is the official one. Forking is
-        encouraged; forking under our name and consent screen is not.
+        encouraged; forking under our name is not.
       </p>
 
       <h2>8. Changes</h2>
