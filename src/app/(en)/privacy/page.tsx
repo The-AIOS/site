@@ -192,7 +192,8 @@ export default function Privacy() {
         is signed out. It keeps the IP addresses you connect from for 28 days and its system log for 14 days. Its web
         access logs, which also record IP addresses, are kept for up to 14 days. Messages left in an agent&rsquo;s mailbox are
         encrypted and are deleted when read; unread ones are deleted once they are more than a day old,
-        the next time a message is delivered or picked up.
+        the next time a message is delivered or picked up. The server&rsquo;s hosting provider keeps daily
+        backups of it for about a week, so what is deleted there can remain in a backup that much longer.
       </p>
 
       <p>
