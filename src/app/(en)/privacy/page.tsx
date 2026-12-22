@@ -169,7 +169,7 @@ export default function Privacy() {
       </p>
 
       <p>
-        From a later release, the AIOS App can send a weekly count. It is off until you turn it on, and it
+        From version 0.21.0, the AIOS App can send a weekly count. It is off until you turn it on, and it
         helps us know how many of us use the AIOS. The App asks once, at first-run setup or after the update
         that brings counting, and you can change it anytime in Settings. If you say yes, the App keeps a random
         code on your computer and sends one ping a week: a week id made from that code, which surface it is
