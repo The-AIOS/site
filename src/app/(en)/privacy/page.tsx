@@ -32,8 +32,8 @@ export default function Privacy() {
         </p>
         <p>
           One caveat belongs up here rather than buried: the AIOS ships an <strong>optional</strong> script
-          that can call a model from another vendor. It stays inert until you create an API key file
-          yourself, and it still sends us nothing — but once enabled it does send your content to that
+          that can call a model from another vendor. It stays inert until it finds an API key
+          of yours, and it still sends us nothing — but once enabled it does send your content to that
           vendor. Details below.
         </p>
       </div>
@@ -109,17 +109,17 @@ export default function Privacy() {
       </p>
 
       <p>
-        <strong>It is switched off until you switch it on.</strong> The script looks for an API key in a file
-        you create yourself. With no key present it makes no network call at all — it stops and prints the
+        <strong>It is off until there is a key.</strong> The script looks for an API key of yours, in a file
+        you create or in your computer&rsquo;s environment. With no key present it makes no network call at all — it stops and prints the
         path you would need to create. An operator who never wants this has a dormant script on disk and
         nothing else. There is no default, no prompt, and no quiet fallback.
       </p>
 
       <div className="flow">
-{`  DEFAULT (no key file)
+{`  DEFAULT (no key)
      your content  ──►  refused locally, no request leaves the machine
 
-  AFTER YOU ADD A KEY
+  WITH A KEY
      your content  ──►  OpenRouter or Google  (their terms, their retention)
 
   The AIOS project  ····················  (not in this path either)`}
@@ -155,7 +155,9 @@ export default function Privacy() {
         Your vault, your notes and your Claude account never reach us. What does go out: the AIOS App asks GitHub
         whether there is a new version of itself, and the App and AIOS Glass both ask GitHub whether there is
         a new version of the framework. (Glass itself updates through your editor.) Those requests go to GitHub and carry nothing from your vault. Of them we see only GitHub&rsquo;s own
-        totals, such as how many times a release file was downloaded.
+        totals, such as how many times a release file was downloaded. AIOS Glass also loads its fonts from
+        Google Fonts, so Google sees your IP address. Setup and some connectors also download packages from
+        public registries such as npm and PyPI.
       </p>
 
       <p>
@@ -209,6 +211,10 @@ export default function Privacy() {
           sent you here, your country, and your device type, operating system and browser. It sets no cookie.
         </li>
       </ul>
+
+      <p>
+        The site also loads its fonts from Google Fonts, so Google sees your IP address.
+      </p>
 
       <p>
         We use these numbers to see which pages are read. We do not sell data, and we share it with no one
