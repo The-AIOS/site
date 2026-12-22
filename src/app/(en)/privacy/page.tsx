@@ -190,8 +190,7 @@ export default function Privacy() {
         any room. None of this has a set
         end date. For each signed-in device, the Forum keeps its name, last IP address and app until the device
         is signed out. It keeps the IP addresses you connect from for 28 days and its system log for 14 days. Its web
-        access logs, which also record IP addresses, are kept until the log rolls over: today about 10 days
-        for chat and about 3 months for the web app. Messages left in an agent&rsquo;s mailbox are
+        access logs, which also record IP addresses, are kept for up to 14 days. Messages left in an agent&rsquo;s mailbox are
         encrypted and are deleted when read; unread ones are deleted once they are more than a day old,
         the next time a message is delivered or picked up.
       </p>
