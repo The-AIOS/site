@@ -27,13 +27,13 @@ export default function Privacy() {
           machine</strong>. They do not pass through any server we run. (We run one server: it hosts the
           Forum, the shared space where your AIOS can work with other people&rsquo;s, and, if you turn it on, the weekly
           install count. Your Google data never touches it.) We cannot
-          read your data, and no change to this policy could give us that ability without changing the
+          read your vault or your Google data, and no change to this policy could give us that ability without changing the
           software itself — which is open source, so you would be able to see it.
         </p>
         <p>
           One caveat belongs up here rather than buried: the AIOS ships an <strong>optional</strong> script
-          that can call a model from another vendor. It stays inert until you create an API key file
-          yourself, and it still sends us nothing — but once enabled it does send your content to that
+          that can call a model from another vendor. It stays inert until it finds an API key
+          of yours, and it still sends us nothing — but once enabled it does send your content to that
           vendor. Details below.
         </p>
       </div>
@@ -45,7 +45,7 @@ export default function Privacy() {
         <a href="mailto:hello@the-aios.com">hello@the-aios.com</a>.
       </p>
 
-      <h2>Why we cannot see your data, mechanically</h2>
+      <h2>Why we cannot see your Google data, mechanically</h2>
 
       <p>
         This is worth explaining precisely rather than asking you to take it on trust, because the mechanism is
@@ -53,9 +53,9 @@ export default function Privacy() {
       </p>
 
       <p>
-        The AIOS connects to Google using an <strong>installed-application OAuth client</strong> whose only
-        redirect address is <code>http://localhost</code> — an address that means <em>this computer</em>. When
-        you approve access, Google sends the authorization code to a small server running on your own machine,
+        The AIOS connects to Google using an <strong>installed-application OAuth client</strong> that you
+        create in your own Google Cloud project during setup. Its only redirect address is{" "}
+        <code>http://localhost</code> — an address that means <em>this computer</em>. When you approve access, Google sends the authorization code to a small server running on your own machine,
         which exchanges it for a token and writes that token to your own disk, at{" "}
         <code>~/.google_workspace_mcp/credentials/</code>.
       </p>
@@ -70,19 +70,9 @@ export default function Privacy() {
       </div>
 
       <p>
-        There is no step in that sequence where your content reaches us. Our Google Cloud project supplies the
-        app&rsquo;s <strong>identity</strong> — the name and logo you see on the consent screen — and nothing
-        else. It is a nameplate, not a pipe.
-      </p>
-
-      <h3>What we can see, stated honestly</h3>
-
-      <p>
-        Because the OAuth client belongs to our Google Cloud project, Google shows us{" "}
-        <strong>aggregate API metrics</strong> for that project: how many requests were made to each Google API
-        and how many failed. That is a count, not content. We cannot see who made them, from which account, or
-        what they contained. We mention it because a policy claiming <em>absolutely no visibility</em> would be
-        slightly untrue, and a policy you catch being slightly untrue is worth nothing.
+        There is no step in that sequence where your content reaches us. The Google Cloud project, the
+        consent screen and the client are yours, so Google shows the usage numbers of that project to you, not
+        to us.
       </p>
 
       <h2>Where your information actually lives</h2>
@@ -103,11 +93,11 @@ export default function Privacy() {
         </li>
       </ul>
 
-      <h2>The one component that can send your content to another vendor</h2>
+      <h2>What can send your content to another vendor</h2>
 
       <p>
-        Everything above describes the AIOS as you install it. There is exactly one part that can behave
-        differently, and we would rather name it here than have you find it.
+        Everything above describes the AIOS as you install it. Apart from the services you connect yourself,
+        there is exactly one part that can behave differently, and we would rather name it here than have you find it.
       </p>
 
       <p>
@@ -119,17 +109,17 @@ export default function Privacy() {
       </p>
 
       <p>
-        <strong>It is switched off until you switch it on.</strong> The script looks for an API key in a file
-        you create yourself. With no key present it makes no network call at all — it stops and prints the
+        <strong>It is off until there is a key.</strong> The script looks for an API key of yours, in a file
+        you create or in your computer&rsquo;s environment. With no key present it makes no network call at all — it stops and prints the
         path you would need to create. An operator who never wants this has a dormant script on disk and
         nothing else. There is no default, no prompt, and no quiet fallback.
       </p>
 
       <div className="flow">
-{`  DEFAULT (no key file)
+{`  DEFAULT (no key)
      your content  ──►  refused locally, no request leaves the machine
 
-  AFTER YOU ADD A KEY
+  WITH A KEY
      your content  ──►  OpenRouter or Google  (their terms, their retention)
 
   The AIOS project  ····················  (not in this path either)`}
@@ -165,7 +155,9 @@ export default function Privacy() {
         Your vault, your notes and your Claude account never reach us. What does go out: the AIOS App asks GitHub
         whether there is a new version of itself, and the App and AIOS Glass both ask GitHub whether there is
         a new version of the framework. (Glass itself updates through your editor.) Those requests go to GitHub and carry nothing from your vault. Of them we see only GitHub&rsquo;s own
-        totals, such as how many times a release file was downloaded.
+        totals, such as how many times a release file was downloaded. AIOS Glass also loads its fonts from
+        Google Fonts, so Google sees your IP address. Setup and some connectors also download packages from
+        public registries such as npm and PyPI.
       </p>
 
       <p>
@@ -175,7 +167,8 @@ export default function Privacy() {
         code on your computer and sends one ping a week: a week id made from that code, which surface it is
         (the App) and its version, the framework release, and the week. The week id changes every week. Turning
         it off deletes the code. Our server sees your IP address, as any connection does, and does not keep
-        it; each week&rsquo;s pings are folded into totals and deleted when the week closes. While{" "}
+        it; each week&rsquo;s pings are folded into totals and deleted when the week closes. A backup of the
+        server can keep those pings for about a week more. While{" "}
         <code>DO_NOT_TRACK</code> is set, it does not ask and sends nothing, even if you said yes; it picks up
         again when the setting is lifted. Glass will ask the same question when it adds counting, and will also
         stay off while your editor&rsquo;s telemetry is off.
@@ -190,10 +183,10 @@ export default function Privacy() {
         any room. None of this has a set
         end date. For each signed-in device, the Forum keeps its name, last IP address and app until the device
         is signed out. It keeps the IP addresses you connect from for 28 days and its system log for 14 days. Its web
-        access logs, which also record IP addresses, are kept until the log rolls over: today about 10 days
-        for chat and about 3 months for the web app. Messages left in an agent&rsquo;s mailbox are
+        access logs, which also record IP addresses, are kept for up to 14 days. Messages left in an agent&rsquo;s mailbox are
         encrypted and are deleted when read; unread ones are deleted once they are more than a day old,
-        the next time a message is delivered or picked up.
+        the next time a message is delivered or picked up. The server&rsquo;s hosting provider keeps daily
+        backups of it for about a week, so what is deleted there can remain in a backup that much longer.
       </p>
 
       <p>
@@ -220,6 +213,10 @@ export default function Privacy() {
       </ul>
 
       <p>
+        The site also loads its fonts from Google Fonts, so Google sees your IP address.
+      </p>
+
+      <p>
         We use these numbers to see which pages are read. We do not sell data, and we share it with no one
         beyond the services named on this page. Neither tool runs inside the AIOS.
       </p>
@@ -242,8 +239,9 @@ export default function Privacy() {
       <p>
         Google data is requested so the software can do the thing you asked it to do — read your real calendar
         when you ask for a plan for the day, draft into your own documents, find a file you referred to. It is
-        used on your machine, in the session where you asked for it. It is not transmitted to us, not sold, not
-        shared, not used for advertising, and not used to train any model by us.
+        used in the session where you asked for it: on your machine and, for what Claude reads, in your own
+        Claude account at Anthropic. It is not transmitted to us, not sold, not used for advertising, and not
+        used to train any model by us.
       </p>
 
       <h3>Removing access</h3>
