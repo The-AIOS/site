@@ -1589,6 +1589,7 @@ a.rm-card:hover .rm-link { text-decoration: underline; text-underline-offset: 2p
 .fd-link-body strong { color: var(--color-ink); font-weight: 600; }
 .fd-foot { margin: 1rem 0 0; padding-top: 0.875rem; border-top: 1px dashed var(--color-hairline); color: var(--color-ink-muted); font-size: 0.9375rem; line-height: 1.5; }
 .fd-foot strong { color: var(--color-ink); }
+.fd-foot a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 720px) {
   .fd-grid { grid-template-columns: minmax(0, 1fr); }
   .fd-links { padding-left: 1.25rem; border-left: 1.5px solid var(--color-accent); margin-left: 1.25rem; }

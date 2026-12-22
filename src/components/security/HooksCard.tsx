@@ -1,12 +1,12 @@
 /* Inside "A folder, not a service", under the line that says what it talks to.
- * The brief's page-07 card: every hook the AIOS installs, one line each. Same wording as
+ * The brief's page-07 card: what the AIOS's hooks do, one line each. Same wording as
  * the brief (EN/ES); PT translated from it. */
 
 import type { Locale } from "@/messages";
 
 const H: Record<Locale, { label: string; rows: [string, string][] }> = {
   en: {
-    label: "Every hook it installs, and none of them goes online",
+    label: "What its hooks do. None of them goes online.",
     rows: [
       ["The clock", "every message carries the real date and time"],
       ["Context at start", "a session in your vault gets your contract and learnings"],
@@ -19,7 +19,7 @@ const H: Record<Locale, { label: string; rows: [string, string][] }> = {
     ],
   },
   es: {
-    label: "Cada hook que instala, y ninguno sale a internet",
+    label: "Qué hacen sus hooks. Ninguno sale a internet.",
     rows: [
       ["El reloj", "cada mensaje lleva la fecha y hora reales"],
       ["Contexto al inicio", "una sesión en tu vault recibe tu contrato y aprendizajes"],
@@ -32,7 +32,7 @@ const H: Record<Locale, { label: string; rows: [string, string][] }> = {
     ],
   },
   pt: {
-    label: "Cada hook que ele instala, e nenhum acessa a internet",
+    label: "O que os hooks dele fazem. Nenhum acessa a internet.",
     rows: [
       ["O relógio", "cada mensagem leva a data e a hora reais"],
       ["Contexto ao iniciar", "uma sessão no seu vault recebe seu contrato e aprendizados"],

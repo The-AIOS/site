@@ -1,6 +1,6 @@
 /* "A folder, not a service": the brief's page-2 diagram as real HTML. Your computer on the
  * left (~/aios, plain files), the three things it talks to on the right, and the line
- * that says what else it reaches if you choose it. Same wording as the brief (EN/ES); PT translated from it. */
+ * that points to /privacy for what goes out. Same wording as the brief (EN/ES); PT translated from it. */
 
 import type { Locale } from "@/messages";
 import { HooksCard } from "./HooksCard";
@@ -12,7 +12,8 @@ type D = {
   body: string;
   links: Link[];
   footStrong: string;
-  foot: string;
+  /** Text before the /privacy link, the link's words, text after it. */
+  foot: [string, string, string];
 };
 
 const FILES = ["INTENT.md", "CLAUDE.md", "USER.md", "vault/", "hooks/", "agents/"];
@@ -27,8 +28,8 @@ const D: Record<Locale, D> = {
       { title: "Your private GitHub", body: "A backup of every change, and the update check." },
       { title: "Tools you connect", body: "Calendar, Gmail, Slack… one by one. ", strong: "Off until you connect them.", optional: true },
     ],
-    footStrong: "That is everything it talks to over the internet, unless you join the Forum or turn on the App's weekly count.",
-    foot: "Nothing runs in the background unless you add it.",
+    footStrong: "This is what it talks to day to day.",
+    foot: ["The ", "privacy page", " explains what goes out and to whom. Nothing runs in the background unless you add it."],
   },
   es: {
     label: "Una carpeta, no un servicio",
@@ -39,8 +40,8 @@ const D: Record<Locale, D> = {
       { title: "Tu GitHub privado", body: "Un respaldo de cada cambio, y la revisión de actualizaciones." },
       { title: "Herramientas que conectes", body: "Calendario, Gmail, Slack… una por una. ", strong: "Apagadas hasta que las conectes.", optional: true },
     ],
-    footStrong: "Es todo con lo que se comunica por internet, salvo que te unas al Forum o actives el conteo semanal de la App.",
-    foot: "Nada corre en segundo plano a menos que tú lo agregues.",
+    footStrong: "Con esto se comunica en el día a día.",
+    foot: ["La ", "página de privacidad", " (en inglés) explica qué sale y hacia quién. Nada corre en segundo plano a menos que tú lo agregues."],
   },
   pt: {
     label: "Uma pasta, não um serviço",
@@ -51,8 +52,8 @@ const D: Record<Locale, D> = {
       { title: "Seu GitHub privado", body: "Um backup de cada mudança, e a verificação de atualizações." },
       { title: "Ferramentas que você conectar", body: "Agenda, Gmail, Slack… uma por uma. ", strong: "Desligadas até você conectar.", optional: true },
     ],
-    footStrong: "Isso é tudo com que ele se comunica pela internet, exceto se você entrar no Forum ou ativar a contagem semanal do App.",
-    foot: "Nada roda em segundo plano a menos que você adicione.",
+    footStrong: "É com isso que ele se comunica no dia a dia.",
+    foot: ["A ", "página de privacidade", " (em inglês) explica o que sai e para quem. Nada roda em segundo plano a menos que você adicione."],
   },
 };
 
@@ -82,7 +83,7 @@ export function FolderDiagram({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </div>
-      <p className="fd-foot"><strong>{d.footStrong}</strong> {d.foot}</p>
+      <p className="fd-foot"><strong>{d.footStrong}</strong> {d.foot[0]}<a href="/privacy">{d.foot[1]}</a>{d.foot[2]}</p>
       <HooksCard locale={locale} />
     </figure>
   );

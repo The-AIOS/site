@@ -83,7 +83,7 @@ table.who tr:last-child td{border-bottom:0}
 .tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:6.5pt;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:3px;padding:1px 5px;margin-right:4px;vertical-align:1px}
 .tag.an{background:#ecebe4;color:#5a5640}.tag.ai{background:var(--accent-glow);color:var(--accent-soft);border:1px solid rgba(255,93,77,.25)}
 .layer h4{font-size:10pt}
-.layer ul{padding-left:12px}.layer li{font-size:8.2pt;line-height:1.45}.layer li+li{margin-top:4px}
+.layer ul{padding-left:12px}.layer li{font-size:8pt;line-height:1.28}.layer li+li{margin-top:1.5px}
 .layer li strong{color:var(--ink);font-weight:600}
 .tag.on{background:#e6f2ea;color:#1f6b3e}.tag.you{background:#fff4d6;color:#7a5a00}
 .faq{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -144,7 +144,7 @@ table.who tr:last-child td{border-bottom:0}
 .strip .b.an{border-top-color:#8a8566}
 .strip .b .n{display:block;font-family:"JetBrains Mono",monospace;font-size:8.5pt;color:var(--ink-subtle);margin-bottom:2px}
 .qa{background:var(--surface-1);border:1px solid var(--hairline);border-radius:8px;padding:2px 15px}
-.qa .row{display:grid;grid-template-columns:50mm 1fr;gap:14px;padding:8px 0;border-bottom:1px solid var(--hairline)}
+.qa .row{display:grid;grid-template-columns:50mm 1fr;gap:14px;padding:7px 0;border-bottom:1px solid var(--hairline)}
 .qa .row:last-child{border-bottom:0}
 .qa h5{font-size:9pt;font-weight:600;color:var(--ink);line-height:1.38}
 .qa p{font-size:8.4pt;line-height:1.5;color:var(--ink-muted)}
@@ -198,7 +198,7 @@ table.who tr:last-child td{border-bottom:0}
       <div><svg width="18" height="10" viewBox="0 0 18 10"><path d="M4 1L1 5l3 4M14 1l3 4-3 4M1 5h16" fill="none" stroke="#ff5d4d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="node"><div class="t"><span lang="es">Tu GitHub privado</span></div><div class="d"><span lang="es">Un respaldo de cada cambio, en tu propia cuenta.</span></div></div>
       <div><svg width="18" height="10" viewBox="0 0 18 10"><path d="M4 1L1 5l3 4M14 1l3 4-3 4M1 5h16" fill="none" stroke="#ff5d4d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="node dash"><div class="t"><span lang="es">Herramientas que conectes</span></div><div class="d"><span lang="es">Calendario, Gmail, Slack… una por una. <strong>Apagadas hasta que las conectes.</strong></span></div></div>
     </div>
-    <div class="netnote"><span lang="es"><b>Es todo con lo que se comunica por internet:</b> tu cuenta de Claude, GitHub (tu respaldo y la revisión de actualizaciones) y, solo si los eliges, las herramientas que conectes, el Forum y el conteo semanal de la App. Nada corre en segundo plano a menos que tú lo agregues.</span></div>
+    <div class="netnote"><span lang="es"><b>Con qué se comunica por internet:</b> tu cuenta de Claude, GitHub (tu respaldo y la revisión de actualizaciones) y, solo si los eliges, las herramientas que conectes, el Forum y el conteo semanal de la App. La página de privacidad explica qué sale y hacia quién: <a href="https://www.the-aios.com/privacy" style="color:inherit;text-decoration:underline">the-aios.com/privacy</a> (en inglés). Nada corre en segundo plano a menos que tú lo agregues.</span></div>
   </div>
   <div class="grid2" style="align-items:start">
     <div class="card"><div class="card-eyebrow"><span lang="es">Tú decides cuánto hace por su cuenta</span></div><p><span lang="es">Un archivo, INTENT.md, dice qué hace por su cuenta, qué te deja en borrador y qué siempre te pregunta antes.</span></p></div>
@@ -379,13 +379,13 @@ table.who tr:last-child td{border-bottom:0}
         <li><span lang="es">Los agentes se coordinan por una carpeta: <strong>ningún puerto abierto</strong>, nada entra.</span></li>
         <li><span lang="es">Un comando mal escrito se <strong>rechaza, no se adivina</strong>; los no entregados aparecen en tu plan del día.</span></li>
         <li><span lang="es">Los tableros laterales se muestran en un <strong>marco cerrado</strong>: sin scripts, sin red.</span></li>
-        <li><span lang="es"><strong>Firmada y verificada por Apple (notarización)</strong>; una actualización se instala solo si su firma se verifica.</span></li>
+        <li><span lang="es"><strong>Firmada en Mac y Windows</strong>, y notarizada por Apple en Mac; en las dos, una actualización se instala solo si su firma se verifica. En Linux la App ofrece la descarga, que no está firmada, y no instala actualizaciones por su cuenta.</span></li>
       </ul>
     </div>
   </div>
   <div class="pullquote" style="margin-top:10px"><span lang="es">La capa 1 es la base firme: reglas que una sesión no puede esquivar con palabras. Las capas 2 y 3 hacen el sistema <span class="accent">visible y corregible</span>. Ninguna sustituye las decisiones de la sección 07.</span></div>
   <div class="card" style="margin-top:8px">
-    <div class="card-eyebrow"><span lang="es">Cada hook que instala, y ninguno sale a internet</span></div>
+    <div class="card-eyebrow"><span lang="es">Qué hacen sus hooks. Ninguno sale a internet.</span></div>
     <div class="hooks">
       <div><b><span lang="es">El reloj</span></b> · <span lang="es">cada mensaje lleva la fecha y hora reales</span></div>
       <div><b><span lang="es">Contexto al inicio</span></b> · <span lang="es">una sesión en tu vault recibe tu contrato y aprendizajes</span></div>
@@ -496,7 +496,7 @@ table.who tr:last-child td{border-bottom:0}
   <h2 class="display-lg" style="margin-bottom:10px"><span lang="es">Lo que preguntará <span class="accent">el área de sistemas</span>.</span></h2>
   <div class="qa">
     <div class="row"><h5><span class="i">01</span><span lang="es">¿Puede gastar mi dinero?</span></h5><p><span lang="es">No trae ninguna herramienta de pagos. Pero el conector del navegador actúa como tú en cualquier sitio con sesión abierta, así que si el perfil del agente tiene sesión en una tienda o en tu banco, podría. Usa un perfil sin ellos, pon el dinero en <em>preguntar</em> y agrega una regla de negar como freno duro.</span></p></div>
-    <div class="row"><h5><span class="i">02</span><span lang="es">¿Anthropic ve mis notas?</span></h5><p><span lang="es">Las partes que una sesión lee las procesa tu propia cuenta de Claude, como cualquier conversación con Claude; esa cuenta y su privacidad son entre tú y Anthropic. El AIOS no nos envía nada, salvo que te unas al Forum o actives el conteo semanal de la App, y el conteo no incluye nada de tus notas.</span></p></div>
+    <div class="row"><h5><span class="i">02</span><span lang="es">¿Anthropic ve mis notas?</span></h5><p><span lang="es">Las partes que una sesión lee las procesa tu propia cuenta de Claude, como cualquier conversación con Claude; esa cuenta y su privacidad son entre tú y Anthropic. El AIOS no nos envía nada, salvo que te unas al Forum, actives el conteo semanal de la App o apruebes enviarnos un reporte, y el conteo no incluye nada de tus notas.</span></p></div>
     <div class="row"><h5><span class="i">03</span><span lang="es">¿Y si lee un correo malicioso?</span></h5><p><span lang="es">Puede traer instrucciones dirigidas a la IA, como con cualquier asistente de IA. Hay tres barreras: la etiqueta de procedencia, el entrenamiento del modelo para negarse y tus reglas de permisos (sección 03). Menos herramientas en la sesión que lee correo desconocido lo acota aún más.</span></p></div>
     <div class="row"><h5><span class="i">04</span><span lang="es">¿Y si creo que hizo algo mal?</span></h5><p><span lang="es">Cierra la sesión. Cada cambio es un commit de git que puedes ver y deshacer, y la transcripción muestra qué leyó y qué hizo. Si una cuenta pudo verse afectada, quita ahí el acceso del AIOS. ¿Encontraste una falla? Repórtala en privado (contraportada).</span></p></div>
     <div class="row"><h5><span class="i">05</span><span lang="es">¿Puede mandar correos o mensajes como yo?</span></h5><p><span lang="es">Si conectas Gmail o Slack, sí; en Slack publica con tu nombre. En INTENT.md puedes dejar los envíos en borrador, para que tú presiones enviar. Para un límite duro, pon esas herramientas en <em>preguntar</em> en los permisos de Claude Code.</span></p></div>
