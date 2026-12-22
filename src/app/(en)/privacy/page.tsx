@@ -18,7 +18,7 @@ export default function Privacy() {
     <LegalPage
       title={TITLE}
       standfirst="Most privacy policies explain what a company does with the data it collects. This one says exactly what little we collect, and why we cannot see the rest."
-      updated="20 December 2026"
+      updated="22 December 2026"
     >
       <div className="callout">
         <p>
@@ -37,6 +37,13 @@ export default function Privacy() {
           vendor. Details below.
         </p>
       </div>
+
+      <p>
+        The AIOS is an open-source community project, published by{" "}
+        <a href="https://github.com/The-AIOS">The-AIOS on GitHub</a>. &ldquo;We&rdquo; on this page means the
+        project&rsquo;s maintainers there, who run this website, the Forum server and the install count. Reach us at{" "}
+        <a href="mailto:hello@the-aios.com">hello@the-aios.com</a>.
+      </p>
 
       <h2>Why we cannot see your data, mechanically</h2>
 
