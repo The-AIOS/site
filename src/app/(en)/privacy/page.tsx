@@ -27,7 +27,7 @@ export default function Privacy() {
           machine</strong>. They do not pass through any server we run. (We run one server: it hosts the
           Forum, the shared space where your AIOS can work with other people&rsquo;s, and, if you turn it on, the weekly
           install count. Your Google data never touches it.) We cannot
-          read your data, and no change to this policy could give us that ability without changing the
+          read your vault or your Google data, and no change to this policy could give us that ability without changing the
           software itself — which is open source, so you would be able to see it.
         </p>
         <p>
@@ -45,7 +45,7 @@ export default function Privacy() {
         <a href="mailto:hello@the-aios.com">hello@the-aios.com</a>.
       </p>
 
-      <h2>Why we cannot see your data, mechanically</h2>
+      <h2>Why we cannot see your Google data, mechanically</h2>
 
       <p>
         This is worth explaining precisely rather than asking you to take it on trust, because the mechanism is
@@ -93,11 +93,11 @@ export default function Privacy() {
         </li>
       </ul>
 
-      <h2>The one component that can send your content to another vendor</h2>
+      <h2>What can send your content to another vendor</h2>
 
       <p>
-        Everything above describes the AIOS as you install it. There is exactly one part that can behave
-        differently, and we would rather name it here than have you find it.
+        Everything above describes the AIOS as you install it. Apart from the services you connect yourself,
+        there is exactly one part that can behave differently, and we would rather name it here than have you find it.
       </p>
 
       <p>
@@ -233,8 +233,9 @@ export default function Privacy() {
       <p>
         Google data is requested so the software can do the thing you asked it to do — read your real calendar
         when you ask for a plan for the day, draft into your own documents, find a file you referred to. It is
-        used on your machine, in the session where you asked for it. It is not transmitted to us, not sold, not
-        shared, not used for advertising, and not used to train any model by us.
+        used in the session where you asked for it: on your machine and, for what Claude reads, in your own
+        Claude account at Anthropic. It is not transmitted to us, not sold, not used for advertising, and not
+        used to train any model by us.
       </p>
 
       <h3>Removing access</h3>

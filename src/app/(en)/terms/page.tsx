@@ -24,7 +24,7 @@ export default function Terms() {
         <p>
           <strong>The short version.</strong> The AIOS is open-source software under GPL-2.0. You download it,
           it runs on your computer, and you own everything it produces. We do not host it, we cannot see your
-          data, and we make no promise that it will work — it is offered as-is, like all free software.
+          vault or your Google data, and we make no promise that it will work — it is offered as-is, like all free software.
         </p>
       </div>
 
@@ -114,8 +114,8 @@ export default function Terms() {
 
       <p>
         If these terms change, the date at the top changes with them, and the change is visible in this
-        website&rsquo;s public git history. Continuing to use the AIOS after a change means you accept it; if
-        you do not, stop using it — there is nothing to cancel.
+        website&rsquo;s public git history. Continuing to use this website after a change means you accept
+        it; if you do not, stop using it.
       </p>
 
       <h2>9. Governing law</h2>
