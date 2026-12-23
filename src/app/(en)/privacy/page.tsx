@@ -18,7 +18,7 @@ export default function Privacy() {
     <LegalPage
       title={TITLE}
       standfirst="Most privacy policies explain what a company does with the data it collects. This one says exactly what little we collect, and why we cannot see the rest."
-      updated="22 December 2026"
+      updated="23 December 2026"
     >
       <div className="callout">
         <p>
@@ -166,11 +166,13 @@ export default function Privacy() {
         that brings counting, and you can change it anytime in Settings. If you say yes, the App keeps a random
         code on your computer and sends one ping a week: a week id made from that code, which surface it is
         (the App) and its version, the framework release, and the week. The week id changes every week. Turning
-        it off deletes the code. Our server sees your IP address, as any connection does, and does not keep
+        it off deletes the code. Turning it off and on again in the same week can count your install twice
+        that week. Our server sees your IP address, as any connection does, and does not keep
         it; each week&rsquo;s pings are folded into totals and deleted when the week closes. A backup of the
         server can keep those pings for about a week more. While{" "}
-        <code>DO_NOT_TRACK</code> is set, it does not ask and sends nothing, even if you said yes; it picks up
-        again when the setting is lifted. Glass will ask the same question when it adds counting, and will also
+        <code>DO_NOT_TRACK=1</code> is set, it does not ask and sends nothing, even if you said yes; it picks up
+        again when the setting is lifted. The App reads it from its own environment and from your bash or zsh
+        login shell, not from other shells such as fish. Glass will ask the same question when it adds counting, and will also
         stay off while your editor&rsquo;s telemetry is off.
       </p>
 
