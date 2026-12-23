@@ -849,7 +849,7 @@ const en: Content = {
   },
   glass: {
     eyebrow: "Glass", h: ["Two graphical ", "front doors", "."],
-    appBold: "The AIOS App", appRest: " is the standalone surface: the panel, real terminals, a vault explorer and one-click rituals in a desktop app for macOS, Windows and Linux (signed and notarized on Mac) — four guided steps from nothing installed to a working AIOS.",
+    appBold: "The AIOS App", appRest: " is the standalone surface: the panel, real terminals, a vault explorer and one-click rituals in a desktop app for macOS, Windows and Linux (signed on Mac and Windows, and notarized by Apple on Mac) — four guided steps from nothing installed to a working AIOS.",
     bodyBold: "AIOS Glass", bodyRest: " runs inside VS Code and Google Antigravity: slash commands become buttons, arguments become forms, spawn becomes a click. Non-developers operate their full AIOS without ever typing a command.",
     appCaption: "The AIOS App — standalone, signed on Mac and Windows.",
     glassCaption: "AIOS Glass — inside VS Code and Antigravity.",
@@ -1487,7 +1487,7 @@ const es: Content = {
   },
   glass: {
     eyebrow: "Glass", h: ["Dos puertas de entrada ", "gráficas", "."],
-    appBold: "La AIOS App", appRest: " es la superficie independiente: el panel, terminales reales, explorador del vault y rituales a un clic en una app de escritorio para macOS, Windows y Linux (firmada y notarizada en Mac) — cuatro pasos guiados desde cero hasta un AIOS funcionando.",
+    appBold: "La AIOS App", appRest: " es la superficie independiente: el panel, terminales reales, explorador del vault y rituales a un clic en una app de escritorio para macOS, Windows y Linux (firmada en Mac y Windows, y notarizada por Apple en Mac) — cuatro pasos guiados desde cero hasta un AIOS funcionando.",
     bodyBold: "AIOS Glass", bodyRest: " corre dentro de VS Code y Google Antigravity: los slash commands se vuelven botones, los argumentos se vuelven formularios, spawn se vuelve un clic. Los no-desarrolladores operan todo su AIOS sin escribir un solo comando.",
     appCaption: "La AIOS App — independiente, firmada en Mac y Windows.",
     glassCaption: "AIOS Glass — dentro de VS Code y Antigravity.",
@@ -2125,7 +2125,7 @@ const pt: Content = {
   },
   glass: {
     eyebrow: "Glass", h: ["Duas portas de entrada ", "gráficas", "."],
-    appBold: "O AIOS App", appRest: " é a superfície independente: o painel, terminais reais, explorador do vault e rituais a um clique num app de desktop para macOS, Windows e Linux (assinado e notarizado no Mac) — quatro passos guiados do zero até um AIOS funcionando.",
+    appBold: "O AIOS App", appRest: " é a superfície independente: o painel, terminais reais, explorador do vault e rituais a um clique num app de desktop para macOS, Windows e Linux (assinado no Mac e no Windows, e notarizado pela Apple no Mac) — quatro passos guiados do zero até um AIOS funcionando.",
     bodyBold: "AIOS Glass", bodyRest: " roda dentro do VS Code e do Google Antigravity: os slash commands viram botões, os argumentos viram formulários, spawn vira um clique. Não-desenvolvedores operam todo o seu AIOS sem digitar um único comando.",
     appCaption: "O AIOS App — independente, assinado no Mac e no Windows.",
     glassCaption: "AIOS Glass — dentro do VS Code e do Antigravity.",
