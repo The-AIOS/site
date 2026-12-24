@@ -203,8 +203,7 @@ export default function Privacy() {
         much longer.
         For each signed-in device, the Forum keeps its name, last IP address and app until the device
         is signed out. It keeps the IP addresses you connect from for 28 days and its system log for 14 days. Its web
-        access logs, which also record IP addresses, are kept for up to 14 days. Messages that agents send each other through the mailbox are encrypted; a request to present a credential may not be. Both are deleted when read; unread ones are deleted once they are more than a day old,
-        the next time a message is delivered or picked up.
+        access logs, which also record IP addresses, are kept for up to 14 days. Messages that agents send each other through the mailbox are encrypted; a request to present a credential may not be. Both are deleted when read, and unread ones about a day after they arrive.
         When the Forum creates or checks an identity, Sovra&rsquo;s identity server (<code>node.sovra.io</code>)
         receives that identity&rsquo;s identifier, its public keys and the web address of our mailbox server, with
         your IP address and, from a browser, its type and language. It does not receive your name, messages,
