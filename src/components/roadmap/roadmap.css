@@ -126,6 +126,8 @@ html[data-theme="light"] .rw { --dawn: #0b6e78; --hum: #945800; --coral: #c03621
 .rw-rels a { color: var(--color-accent-text); text-decoration: none; }
 .rw-rels a:hover { text-decoration: underline; }
 
+.rw-fig { margin: 0; }
+.rw-fig figcaption { margin-top: 0.4rem; font-size: 0.75rem; line-height: 1.45; color: var(--color-ink-subtle); }
 .rw-scene { border: 1px solid var(--color-hairline); border-radius: 12px; overflow: hidden; background: var(--color-canvas); }
 .rw-scene-stage { position: relative; display: grid; }
 .rw-scene-stage img { grid-area: 1 / 1; width: 100%; height: auto; max-height: 52vh; object-fit: contain; object-position: top center; opacity: 0; transition: opacity 0.5s ease; }

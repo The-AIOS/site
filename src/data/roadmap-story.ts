@@ -31,7 +31,7 @@ export type Words = {
   /** The coloured words of each title, by screen. */
   accent: Record<string, string>;
   ui: Record<"start" | "today" | "earlier" | "later" | "count" | "open" | "close" | "tryIt" | "copy" | "copied" | "play" | "releaseNotes"
-    | "goTo" | "track" | "shipment" | "shipped" | "privacy" | "terms", string> & { /** cards, shipments, card, shipment */ fold: string[] };
+    | "goTo" | "track" | "shipment" | "shipped" | "privacy" | "terms" | "madeUp", string> & { /** cards, shipments, card, shipment */ fold: string[] };
 };
 export type Story = Words & {
   eras: Era[];

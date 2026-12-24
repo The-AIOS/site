@@ -95,6 +95,7 @@ function ScenePlayer({ c }: { c: CardView }) {
   }, [frames.length, run]);
   if (!s) return null;
   return (
+    <figure className="rw-fig">
     <div className="rw-scene">
       <div className="rw-scene-stage">
         {frames.map((f, k) => (
@@ -113,6 +114,8 @@ function ScenePlayer({ c }: { c: CardView }) {
         </div>
       )}
     </div>
+    <figcaption>{UI.madeUp}</figcaption>
+    </figure>
   );
 }
 

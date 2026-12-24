@@ -60,7 +60,7 @@ function rel(r: Rel, where: string, t: Story): RelView {
 // The same money words build.py refuses in the public build, checked again on what this section renders.
 const MONEY = [
   /\b(rounds?|raise[sd]?|raising|investors?|valuations?|cap[ -]tables?)\b/i, /\bSAFEs?\b/,
-  /\b(rondas?|rodadas?|inversionistas?|inversores?|investidore?s?|valuaci[oó]n|captaç(ão|ões))\b/i,
+  /\b(rondas?|rodadas?|inversionistas?|inversor(es)?|investidore?s?|valuaci[oó]n|valuaç(ão|ões)|captaç(ão|ões))\b/i,
 ];
 function guard(text: string, where: string) {
   if (/\bAI-\d+\b/.test(text)) throw new Error(`roadmap story: a private key in ${where}`);

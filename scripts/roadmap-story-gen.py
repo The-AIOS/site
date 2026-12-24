@@ -34,7 +34,7 @@ EN = {
  "accent": {"start": "what ships next", "era-0": "is born", "era-1": "published", "era-2": "more than one session", "era-3": "measures itself",
             "era-4": "knowing you", "era-5": "a team", "shipments": "shipments", "here": "a team you can trust", "ahead": "in order"},
 }
-UI = "start today earlier later count open close tryIt copy copied play releaseNotes goTo track shipment shipped privacy terms".split()
+UI = "start today earlier later count open close tryIt copy copied play releaseNotes goTo track shipment shipped privacy terms madeUp".split()
 
 def fields(block):
     return {m.group(1): m.group(2).strip() for m in re.finditer(r"^- `([a-z]+)`[^:`]*: (.+)$", block, re.M)}
