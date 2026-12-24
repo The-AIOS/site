@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
+import { CookieSettings } from "@/components/CookieSettings";
 
 /**
  * Shell for the legal pages. Deliberately plain: these exist to be READ — by an
@@ -85,6 +86,7 @@ export function LegalPage({
           <span style={{ display: "flex", gap: "1rem" }}>
             <a href="/privacy" className="footer-link">Privacy</a>
             <a href="/terms" className="footer-link">Terms</a>
+            <CookieSettings locale="en" />
             <a href="https://github.com/The-AIOS/aios" className="footer-link">GitHub</a>
           </span>
         </div>

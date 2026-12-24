@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
+import { CookieSettings } from "@/components/CookieSettings";
 import { PulseLine } from "@/components/standards/PulseLine";
 import ReceiptChain from "@/components/standards/ReceiptChain";
 import EmptyLane from "@/components/standards/EmptyLane";
@@ -514,7 +515,8 @@ export function StandardsPage({ locale }: { locale: Locale }) {
             ·{" "}
             <a href="https://the-aios.org" className="footer-link" style={{ fontSize: "0.8125rem" }}>
               {t.footer.guardian}
-            </a>
+            </a>{" "}
+            · <CookieSettings locale={locale} />
           </p>
         </div>
       </footer>

@@ -16,8 +16,10 @@
  */
 
 import { Analytics } from "@/components/Analytics";
+import { DEFAULT_LOCALE, LOCALES, LOCALE_HTML_LANG } from "@/messages";
 
 export function RootShell({ lang, children }: { lang: string; children: React.ReactNode }) {
+  const locale = LOCALES.find((l) => LOCALE_HTML_LANG[l] === lang) ?? DEFAULT_LOCALE;
   return (
     /* suppressHydrationWarning is for the no-flash theme script below, which sets
      * data-theme on <html> during parse — before React hydrates. React then sees
@@ -60,8 +62,9 @@ export function RootShell({ lang, children }: { lang: string; children: React.Re
       </head>
       <body>
         <span id="top" aria-hidden="true" />
+        {/* Before the page, so the keyboard and a screen reader reach the cookie box first. */}
+        <Analytics locale={locale} />
         {children}
-        <Analytics />
       </body>
     </html>
   );

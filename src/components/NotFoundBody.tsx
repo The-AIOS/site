@@ -6,6 +6,8 @@
 /* Plain <a>, not next/link: "/" is a different root layout from the 404 shell,
  * so this is a full load anyway, and a prefetched cross-root <Link> target is
  * what crashed Chrome's renderer — see LocaleSwitcher. */
+import { CookieSettings } from "@/components/CookieSettings";
+
 export function NotFoundBody() {
   return (
     <main style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -22,6 +24,9 @@ export function NotFoundBody() {
         <a href="/" className="btn-primary">
           Back to home →
         </a>
+        <p style={{ margin: "2.5rem 0 0" }}>
+          <CookieSettings locale="en" />
+        </p>
       </div>
     </main>
   );

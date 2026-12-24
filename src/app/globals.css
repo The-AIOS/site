@@ -798,6 +798,28 @@ img, svg { max-width: 100%; height: auto; }
 }
 .footer-link:hover { color: var(--color-accent-text); }
 
+/* ---------- Cookie box ---------- */
+.cookie-settings { padding: 0; border: 0; background: none; font-size: 0.8125rem; text-align: left; cursor: pointer; }
+.cookie-settings:focus-visible, .cookie-box .btn-secondary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.cookie-box {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 90;
+  max-width: 25rem;
+  margin-left: auto;
+  padding: 1rem;
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-hairline);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+.cookie-box:focus { outline: none; }
+.cookie-box p { margin: 0 0 0.875rem; color: var(--color-ink-muted); font-size: 0.875rem; line-height: 1.55; }
+.cookie-box-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
+.cookie-box-actions .btn-secondary { justify-content: center; cursor: pointer; }
+
 /* ---------- Hero terminal — animated install one-liner ----------
    Pure CSS typewriter: the real command text stays in the DOM (SEO / no-JS),
    a monospace `ch`-stepped width reveal types it out, then a blinking caret.

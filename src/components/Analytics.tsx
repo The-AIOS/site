@@ -5,12 +5,12 @@
  *   - allow_google_signals: false      (no cross-device / demographics from Google ads)
  *   - allow_ad_personalization_signals: false
  *
- * These settings keep us out of the EU/GDPR cookie-consent banner requirement
- * while still measuring traffic, engagement, and conversion. The Measurement ID
- * is public (visible in any page source on every site that uses GA) — not a secret.
+ * In the EU, Iceland, Liechtenstein, Norway and the UK, and when the country isn't
+ * known, GA4 loads only after the visitor accepts (CookieBox). Elsewhere it loads
+ * as soon as /region.json says so. An answer, once given, decides everywhere.
+ * The Measurement ID is public, not a secret.
  *
- * Vercel Web Analytics is first-party, privacy-preserving by design, no consent
- * banner needed. It's complementary to GA4: faster, lower-fidelity, near-real-time.
+ * Vercel Web Analytics is first-party and sets no cookie, so it always loads.
  *
  * Configure the Measurement ID via NEXT_PUBLIC_GA_MEASUREMENT_ID env var
  * (set in Vercel project settings for production). Falls back to the literal
@@ -20,11 +20,14 @@
 "use client";
 
 import Script from "next/script";
-import { Suspense, useEffect } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
-
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "G-8EBR2LPQDZ";
+import type { Locale } from "@/messages";
+import { CookieBox } from "./CookieBox";
+import {
+  GA_ID, OPEN_EVENT, deleteAnalyticsCookies, mayLoadWithoutAsking, readChoice, saveChoice, type Choice,
+} from "./cookieChoice";
 
 declare global {
   interface Window {
@@ -40,7 +43,7 @@ function PageTracker() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    if (!GA_ID || typeof window === "undefined" || typeof window.gtag !== "function") return;
+    if (typeof window === "undefined" || typeof window.gtag !== "function") return;
     const query = searchParams?.toString();
     const url = pathname + (query ? `?${query}` : "");
     window.gtag("config", GA_ID, { page_path: url });
@@ -49,9 +52,62 @@ function PageTracker() {
   return null;
 }
 
-export function Analytics() {
-  if (!GA_ID) return null;
+/** Google's own switch: while true, a loaded gtag.js sends nothing and sets no cookie. */
+function pauseGoogle(paused: boolean) {
+  (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = paused;
+}
 
+export function Analytics({ locale }: { locale: Locale }) {
+  const [google, setGoogle] = useState(false);
+  const [box, setBox] = useState<"closed" | "first-visit" | "from-footer">("closed");
+
+  useEffect(() => {
+    const open = () => setBox("from-footer");
+    window.addEventListener(OPEN_EVENT, open);
+    let left = false;
+    const choice = readChoice();
+    if (choice === "yes") setGoogle(true);
+    if (!choice) {
+      mayLoadWithoutAsking().then((ok) => {
+        /* The visitor may have answered from the footer while we waited. */
+        if (left || readChoice()) return;
+        if (ok) setGoogle(true);
+        else setBox((now) => (now === "closed" ? "first-visit" : now));
+      });
+    }
+    return () => {
+      left = true;
+      window.removeEventListener(OPEN_EVENT, open);
+    };
+  }, []);
+
+  const close = useCallback(() => setBox("closed"), []);
+
+  function answer(choice: Choice) {
+    saveChoice(choice);
+    pauseGoogle(choice === "no");
+    if (choice === "yes") setGoogle(true);
+    else deleteAnalyticsCookies();
+    close();
+  }
+
+  return (
+    <>
+      <div aria-live="polite">
+        {box !== "closed" && (
+          <CookieBox locale={locale} focus={box === "from-footer"} onChoice={answer} onClose={close} />
+        )}
+      </div>
+
+      {google && <GoogleAnalytics />}
+
+      {/* Vercel Web Analytics — first-party, privacy-preserving, complementary to GA4. */}
+      <VercelAnalytics />
+    </>
+  );
+}
+
+function GoogleAnalytics() {
   return (
     <>
       {/* GA4 — gtag.js loaded after first interactive paint so it never blocks LCP. */}
@@ -78,9 +134,6 @@ export function Analytics() {
       <Suspense fallback={null}>
         <PageTracker />
       </Suspense>
-
-      {/* Vercel Web Analytics — first-party, privacy-preserving, complementary to GA4. */}
-      <VercelAnalytics />
     </>
   );
 }
