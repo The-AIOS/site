@@ -83,7 +83,7 @@ table.who tr:last-child td{border-bottom:0}
 .tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:6.5pt;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:3px;padding:1px 5px;margin-right:4px;vertical-align:1px}
 .tag.an{background:#ecebe4;color:#5a5640}.tag.ai{background:var(--accent-glow);color:var(--accent-soft);border:1px solid rgba(255,93,77,.25)}
 .layer h4{font-size:10pt}
-.layer ul{padding-left:12px}.layer li{font-size:8.2pt;line-height:1.45}.layer li+li{margin-top:4px}
+.layer ul{padding-left:12px}.layer li{font-size:8pt;line-height:1.28}.layer li+li{margin-top:1.5px}
 .layer li strong{color:var(--ink);font-weight:600}
 .tag.on{background:#e6f2ea;color:#1f6b3e}.tag.you{background:#fff4d6;color:#7a5a00}
 .faq{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -144,7 +144,7 @@ table.who tr:last-child td{border-bottom:0}
 .strip .b.an{border-top-color:#8a8566}
 .strip .b .n{display:block;font-family:"JetBrains Mono",monospace;font-size:8.5pt;color:var(--ink-subtle);margin-bottom:2px}
 .qa{background:var(--surface-1);border:1px solid var(--hairline);border-radius:8px;padding:2px 15px}
-.qa .row{display:grid;grid-template-columns:50mm 1fr;gap:14px;padding:8px 0;border-bottom:1px solid var(--hairline)}
+.qa .row{display:grid;grid-template-columns:50mm 1fr;gap:14px;padding:7px 0;border-bottom:1px solid var(--hairline)}
 .qa .row:last-child{border-bottom:0}
 .qa h5{font-size:9pt;font-weight:600;color:var(--ink);line-height:1.38}
 .qa p{font-size:8.4pt;line-height:1.5;color:var(--ink-muted)}
@@ -193,12 +193,12 @@ table.who tr:last-child td{border-bottom:0}
   <div class="card" style="margin-bottom:10px">
     <div class="card-eyebrow"><span lang="en">Files you own, not a service</span></div>
     <div class="map">
-      <div class="node home"><div class="t"><span lang="en">Your computer</span></div><div class="path">~/aios</div><div class="d"><span lang="en">Everything lives here, as plain-text files you can open and read. The AIOS has no server of its own and no telemetry.</span></div><div class="chips"><span class="chip">INTENT.md</span><span class="chip">CLAUDE.md</span><span class="chip">USER.md</span><span class="chip">vault/</span><span class="chip">hooks/</span><span class="chip">agents/</span></div></div>
+      <div class="node home"><div class="t"><span lang="en">Your computer</span></div><div class="path">~/aios</div><div class="d"><span lang="en">Everything lives here, as plain-text files you can open and read. The AIOS needs no server of ours.</span></div><div class="chips"><span class="chip">INTENT.md</span><span class="chip">CLAUDE.md</span><span class="chip">USER.md</span><span class="chip">vault/</span><span class="chip">hooks/</span><span class="chip">agents/</span></div></div>
       <div><svg width="18" height="10" viewBox="0 0 18 10"><path d="M4 1L1 5l3 4M14 1l3 4-3 4M1 5h16" fill="none" stroke="#ff5d4d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="node"><div class="t"><span lang="en">Your Claude account</span></div><div class="d"><span lang="en">Does the thinking. What a session reads is handled here, like any Claude chat.</span></div></div>
       <div><svg width="18" height="10" viewBox="0 0 18 10"><path d="M4 1L1 5l3 4M14 1l3 4-3 4M1 5h16" fill="none" stroke="#ff5d4d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="node"><div class="t"><span lang="en">Your private GitHub</span></div><div class="d"><span lang="en">A backup of every change, in your own account.</span></div></div>
       <div><svg width="18" height="10" viewBox="0 0 18 10"><path d="M4 1L1 5l3 4M14 1l3 4-3 4M1 5h16" fill="none" stroke="#ff5d4d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="node dash"><div class="t"><span lang="en">Tools you connect</span></div><div class="d"><span lang="en">Calendar, Gmail, Slack… one by one. <strong>Off until you connect them.</strong></span></div></div>
     </div>
-    <div class="netnote"><span lang="en"><b>That is everything it talks to over the internet:</b> your Claude account, GitHub (your backup and the update check), and only the tools you connect. Nothing runs in the background unless you add it.</span></div>
+    <div class="netnote"><span lang="en"><b>What it talks to over the internet:</b> your Claude account, GitHub (your backup and the update check) and, only if you choose them, the tools you connect, the Forum and the App's weekly count. The privacy page explains what goes out and to whom: <a href="https://www.the-aios.com/privacy" style="color:inherit;text-decoration:underline">the-aios.com/privacy</a>. Nothing runs in the background unless you add it.</span></div>
   </div>
   <div class="grid2" style="align-items:start">
     <div class="card"><div class="card-eyebrow"><span lang="en">You set how much it does alone</span></div><p><span lang="en">One file, INTENT.md, says what it does by itself, what it drafts for you, and what it always asks first.</span></p></div>
@@ -227,7 +227,7 @@ table.who tr:last-child td{border-bottom:0}
     <div class="verdict"><b class="t"><span lang="en">True</span></b><span><span lang="en">It can run commands and read files on your machine. That is the point: an assistant that can't touch your work can't do your work.</span></span></div>
     <div class="verdict"><b class="t"><span lang="en">True</span></b><span><span lang="en">Connected to Slack or your browser, it acts <strong>as you</strong>. The AIOS documentation says so in its first table, not in the small print.</span></span></div>
     <div class="verdict"><b class="m"><span lang="en">Missing</span></b><span><span lang="en"><strong>Who decides.</strong> Nothing is connected unless you connect it. Claude Code's permission system decides which commands run without asking, and you set it.</span></span></div>
-    <div class="verdict"><b class="m"><span lang="en">Missing</span></b><span><span lang="en"><strong>Where things live.</strong> The AIOS has no server of its own and no telemetry, and never sends your credentials anywhere. What a session reads to answer you is processed by your own Claude account, as in any Claude conversation.</span></span></div>
+    <div class="verdict"><b class="m"><span lang="en">Missing</span></b><span><span lang="en"><strong>Where things live.</strong> The AIOS needs no server of ours and, by design, sends each credential only to the service it is for. What a session reads to answer you is processed by your own Claude account, as in any Claude conversation.</span></span></div>
     <div class="verdict"><b class="m"><span lang="en">Missing</span></b><span><span lang="en"><strong>The comparison.</strong> Your email, browser and cloud drive each already hold part of this access. What's new is one assistant holding them together, and being influenced by what it reads. The real question is whether that is described honestly and controlled by you.</span></span></div>
   </div>
   <div class="pullquote" style="margin-top:12px"><span lang="en">The useful question isn't <em>“can it touch my machine?”</em> It's <span class="accent">“what can it reach, as whom, and who decides?”</span></span></div>
@@ -379,13 +379,13 @@ table.who tr:last-child td{border-bottom:0}
         <li><span lang="en">Agents coordinate through a folder: <strong>no listening port</strong>, nothing inbound.</span></li>
         <li><span lang="en">A misspelled command is <strong>refused, not guessed</strong>; undelivered ones show up in your daily plan.</span></li>
         <li><span lang="en">Sidebar boards render in a <strong>locked frame</strong>: no scripts, no network.</span></li>
-        <li><span lang="en"><strong>Signed and Apple-notarized</strong>; an update installs only if its signature verifies.</span></li>
+        <li><span lang="en"><strong>Signed on Mac and Windows</strong>, and notarized by Apple on Mac; on both, an update installs only if its signature verifies. On Linux the App offers the download, which is not signed, and does not install updates itself.</span></li>
       </ul>
     </div>
   </div>
   <div class="pullquote" style="margin-top:10px"><span lang="en">Layer 1 is the hard floor: rules a session cannot talk its way around. Layers 2 and 3 make the system <span class="accent">visible and correctable</span>. None of them replaces the choices in section 07.</span></div>
   <div class="card" style="margin-top:8px">
-    <div class="card-eyebrow"><span lang="en">Every hook it installs, and none of them goes online</span></div>
+    <div class="card-eyebrow"><span lang="en">What its hooks do. None of them goes online.</span></div>
     <div class="hooks">
       <div><b><span lang="en">The clock</span></b> · <span lang="en">every message carries the real date and time</span></div>
       <div><b><span lang="en">Context at start</span></b> · <span lang="en">a session in your vault gets your contract and learnings</span></div>
@@ -476,7 +476,7 @@ table.who tr:last-child td{border-bottom:0}
   <h2 class="display-lg"><span lang="en">Its limits, <span class="accent">and how you manage each one</span>.</span></h2>
   <p class="body-text" style="margin-bottom:12px"><span lang="en">Every tool that acts for you has limits. These are the AIOS's, in plain words, and each one pairs with a lever in 07.</span></p>
   <div class="qa">
-    <div class="row"><h5><span class="i">01</span><span lang="en">Your Claude account is where the AIOS ends</span></h5><p><span lang="en">The AIOS has no server. What a session reads is processed by your own Claude account at Anthropic, under the plan and privacy settings you chose there.</span></p></div>
+    <div class="row"><h5><span class="i">01</span><span lang="en">Your Claude account is where the AIOS ends</span></h5><p><span lang="en">The AIOS needs no server of ours. What a session reads is processed by your own Claude account at Anthropic, under the plan and privacy settings you chose there. We run one server, for the Forum and the App's weekly count; the AIOS uses it only if you choose one of them.</span></p></div>
     <div class="row"><h5><span class="i">02</span><span lang="en">Updates are automatic; installing asks you</span></h5><p><span lang="en">Your daily plan keeps the AIOS current. When an update has something to install, it asks for your consent, and you can ask it to explain first. An update shows you each changed hook, status line and git hook, with what changed, and asks once before any of it runs; with nobody present, they wait. Updates aren't signed yet: they come from the public repository, where changes land by reviewed pull request.</span></p></div>
     <div class="row"><h5><span class="i">03</span><span lang="en">One connector doesn't lock its version</span></h5><p><span lang="en">Stitch fetches its latest version at launch and discloses it before connecting. Google Workspace (the one that reads Gmail and Drive) and Obsidian are now pinned.</span></p></div>
     <div class="row"><h5><span class="i">04</span><span lang="en">Agent requests are trusted by folder, not signature</span></h5><p><span lang="en">Sessions leave each other requests in a folder on your machine that only you write to. Safe for one person; signed requests come before an inbox is ever shared.</span></p></div>
@@ -496,7 +496,7 @@ table.who tr:last-child td{border-bottom:0}
   <h2 class="display-lg" style="margin-bottom:10px"><span lang="en">The questions <span class="accent">IT will ask</span>.</span></h2>
   <div class="qa">
     <div class="row"><h5><span class="i">01</span><span lang="en">Can it spend my money?</span></h5><p><span lang="en">No payment tool comes with it. But the browser connector acts as you on any site you're logged into, so if the agent's profile is logged into a shop or bank, it could. Use a profile without them, set money to <em>ask</em>, and add a deny rule for a hard stop.</span></p></div>
-    <div class="row"><h5><span class="i">02</span><span lang="en">Does Anthropic see my notes?</span></h5><p><span lang="en">The parts a session reads are processed by your own Claude account, like any Claude conversation; that account and its privacy settings are between you and Anthropic. The AIOS has no server, no telemetry, and sends nothing anywhere else.</span></p></div>
+    <div class="row"><h5><span class="i">02</span><span lang="en">Does Anthropic see my notes?</span></h5><p><span lang="en">The parts a session reads are processed by your own Claude account, like any Claude conversation; that account and its privacy settings are between you and Anthropic. The AIOS sends us nothing unless you join the Forum, turn on the App's weekly count or approve a feedback report, and the count carries nothing from your notes.</span></p></div>
     <div class="row"><h5><span class="i">03</span><span lang="en">What if it reads a malicious email?</span></h5><p><span lang="en">It can carry instructions aimed at the AI, as it can for any AI assistant. Three things stand in the way: the provenance label, the model's training to refuse, and your permission rules (section 03). Fewer tools on the session that reads unknown mail narrows it further.</span></p></div>
     <div class="row"><h5><span class="i">04</span><span lang="en">What if I think it did something wrong?</span></h5><p><span lang="en">Close the session. Every change is a git commit you can see and undo, and the transcript shows what it read and did. If an account may be affected, remove the AIOS's access there. Found a flaw? Report it privately (back cover).</span></p></div>
     <div class="row"><h5><span class="i">05</span><span lang="en">Can it send emails or messages as me?</span></h5><p><span lang="en">If you connect Gmail or Slack, yes; Slack posts under your own name. INTENT.md can keep sending in draft, so you press send. For a hard limit, set those tools to <em>ask</em> in Claude Code's permissions.</span></p></div>
