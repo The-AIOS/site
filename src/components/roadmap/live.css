@@ -1,0 +1,222 @@
+/* The live scenes of /roadmap (Live.tsx). A window in the App's own look: tabs, a chat, mono names.
+   Colours come from the site's tokens and the stretch's --c, so both themes hold. */
+.lv { margin: 0; width: 100%; min-width: 0; text-align: left; }
+.lv-win { border: 1px solid color-mix(in srgb, var(--c) 30%, var(--color-hairline)); border-radius: 14px; overflow: hidden; background: var(--color-surface-1); box-shadow: 0 24px 60px -34px color-mix(in srgb, var(--c) 70%, #000); }
+:where(.lv) :where(p, ul) { margin: 0; padding: 0; list-style: none; }
+.lv-bar { display: flex; align-items: center; gap: 0.35rem; min-height: 2.25rem; padding: 0.3rem 0.75rem; border-bottom: 1px solid var(--color-hairline); background: var(--color-canvas); font-family: var(--font-mono); font-size: 0.6875rem; color: var(--color-ink-subtle); overflow: hidden; }
+.lv-bar > i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--color-hairline); }
+.lv-bar > i + span { margin-left: 0.5rem; }
+.lv-tab { display: inline-flex; align-items: center; gap: 0.35rem; flex: 0 0 auto; padding: 0.25rem 0.55rem; border-radius: 7px; color: var(--color-ink-muted); white-space: nowrap; }
+.lv-tab.on { color: var(--color-ink); background: var(--color-surface-2); box-shadow: inset 0 -2px 0 var(--color-accent); }
+.lv-tab.lv-new { border: 1px solid color-mix(in srgb, var(--c) 40%, var(--color-hairline)); }
+.lv-dot { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #3fbf74; flex: 0 0 auto; }
+
+.lv-body { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.9rem; font-size: 0.8125rem; line-height: 1.45; color: var(--color-ink); }
+.lv-me { align-self: flex-end; max-width: 88%; padding: 0.45rem 0.8rem; border-radius: 14px 14px 4px 14px; background: var(--color-primary-fill); color: var(--color-on-primary); }
+.lv-ai { align-self: flex-start; max-width: 92%; padding: 0.45rem 0.8rem; border-radius: 14px 14px 14px 4px; background: var(--color-surface-2); color: var(--color-ink-muted); }
+.lv-prompt { font-family: var(--font-mono); padding: 0.45rem 0.75rem; border: 1px solid var(--color-hairline); border-radius: 9px; background: var(--color-canvas); }
+.lv-prompt b { color: var(--c); }
+.lv-mono { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--color-ink-subtle); }
+.lv-mono b { color: var(--c); font-weight: 600; }
+.lv-end { font-size: 0.8125rem; font-weight: 600; color: var(--color-ink); text-align: center; }
+/* no kerning: the text is as wide in two parts as in one, so a line never breaks elsewhere */
+.lv-type { font-kerning: none; font-variant-ligatures: none; }
+.lv-rest { opacity: 0; }
+/* out of the line, so it never makes a place to break it */
+.lv-caret { position: absolute; width: 0.45em; height: 1em; margin: 0.2em 0 0 1px; background: currentColor; }
+
+/* the team */
+.lv-org { display: flex; flex-direction: column; align-items: center; }
+.lv-role { position: relative; display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; padding: 0.5rem 0.65rem; border: 1px solid var(--color-hairline); border-radius: 10px; background: var(--color-canvas); }
+.lv-chief { width: min(17rem, 100%); border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 14%, transparent); }
+.lv-role-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.4rem; }
+.lv-role-top { flex-wrap: wrap; gap: 0 0.5rem; }
+.lv-role-top b { font-weight: 700; font-size: 0.8125rem; }
+.lv-role-top small { font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-ink-subtle); }
+.lv-role code { font: inherit; white-space: nowrap; color: var(--c); }
+.lv-owns { font-size: 0.75rem; line-height: 1.35; color: var(--color-ink-muted); }
+.lv-work { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.4rem; margin-top: 0.15rem; font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-ink-muted); }
+.lv-members .lv-work { margin-top: auto; padding-top: 0.15rem; }
+.lv-members { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; width: 100%; }
+.lv-wires { position: relative; width: 100%; height: 1.75rem; }
+.lv-v, .lv-h { position: absolute; background: color-mix(in srgb, var(--c) 60%, var(--color-hairline)); }
+.lv-v { width: 2px; height: 50%; margin-left: -1px; transform-origin: top; }
+.lv-h { left: 25%; right: 25%; top: calc(50% - 1px); height: 2px; }
+.lv-packet { position: absolute; width: 0.6rem; height: 0.6rem; margin: -0.3rem 0 0 -0.3rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent); opacity: 0; }
+
+/* the prospect */
+.lv-lenses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+.lv-lens { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.5rem; border: 1px solid var(--color-hairline); border-radius: 10px; background: var(--color-canvas); font-size: 0.6875rem; line-height: 1.3; color: var(--color-ink-muted); }
+.lv-lens svg { width: 100%; height: auto; display: block; }
+.lv-lens rect { fill: var(--c); opacity: 0.2; }
+.lv-lens rect.lit { opacity: 1; }
+.lv-agree { border-color: var(--c); }
+.lv-found { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.6rem 0.8rem; border-radius: 10px; border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 10%, var(--color-surface-1)); }
+.lv-found small { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--c); }
+.lv-found b { font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
+.lv-found span { font-size: 0.75rem; color: var(--color-ink-muted); }
+.lv-leads { display: flex; flex-direction: column; gap: 0.45rem; }
+.lv-leads li { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 0.75rem; }
+.lv-score { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--c); font-variant-numeric: tabular-nums; min-width: 5ch; text-align: right; }
+.lv-meter { grid-column: 1 / -1; display: block; height: 5px; border-radius: 99px; background: var(--color-surface-3); overflow: hidden; }
+.lv-meter i { display: block; height: 100%; border-radius: inherit; background: var(--c); transform: scaleX(var(--v)); transform-origin: left; }
+
+/* the sidebar and its card */
+.lv-app { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); }
+.lv-app .lv-body { padding: 1rem; }
+.lv-side { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.75rem; border-right: 1px solid var(--color-hairline); background: var(--color-canvas); }
+.lv-ghost { display: flex; flex-direction: column; gap: 0.45rem; padding: 0.7rem; border: 1px solid var(--color-hairline); border-radius: 10px; }
+.lv-ghost i { height: 0.4rem; border-radius: 99px; background: var(--color-surface-3); } .lv-ghost i:first-child { width: 45%; } .lv-ghost i:last-child { width: 80%; }
+.lv-board { padding: 0.6rem 0.75rem; border: 1px solid var(--color-hairline); border-radius: 10px; background: var(--color-surface-1); font-size: 0.75rem; line-height: 1.4; display: flex; flex-direction: column; }
+.lv-new-board { border-color: var(--c); background: color-mix(in srgb, var(--c) 9%, var(--color-surface-1)); }
+.lv-old .lv-num { color: var(--color-ink-muted); }
+.lv-board-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.lv-board-top b { font-size: 0.8125rem; }
+.lv-num { font-size: 1.5rem; line-height: 1.1; font-weight: 700; color: var(--c); font-variant-numeric: tabular-nums; }
+.lv-board li { display: grid; border-top: 1px solid var(--color-hairline); }
+.lv-board li span { overflow: hidden; padding: 0.3rem 0; }
+.lv-board .lv-gone { display: none; }
+.lv-rows { display: grid; } .lv-rows > ul { grid-area: 1 / 1; } .lv-twin { visibility: hidden; }
+.lv-board small { margin-top: auto; padding-top: 0.35rem; font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-ink-subtle); }
+/* the agent's card, as the App draws it */
+.lv-robot { display: inline-block; width: 1.15em; height: 1.15em; flex: 0 0 auto; fill: none; stroke: var(--color-accent-text); stroke-width: 1.8; stroke-linecap: round; vertical-align: -0.2em; }
+.lv-hat { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: auto; padding: 0.2rem 0.6rem; border: 1px solid var(--color-accent); border-radius: 999px; color: var(--color-ink); }
+.lv-agent { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; padding: 0.75rem 0.9rem; border: 1px solid color-mix(in srgb, var(--color-accent) 60%, var(--color-hairline)); border-radius: 12px; background: color-mix(in srgb, var(--color-accent) 7%, var(--color-surface-1)); }
+.lv-agent small { font-size: 0.6875rem; color: var(--color-ink-subtle); }
+.lv-agent > b { font-size: 1rem; font-weight: 700; } .lv-agent > span { color: var(--color-ink-muted); } .lv-agent > span b { font-weight: 600; }
+.lv-agent .lv-off { margin-top: 0.15rem; padding: 0.15rem 0.7rem; border: 1px solid var(--color-hairline); border-radius: 999px; font-size: 0.6875rem; color: var(--color-ink); }
+.lv-slot { position: relative; }
+.lv-think { position: absolute; left: 0.8rem; top: 0.7rem; display: none; gap: 0.3rem; }
+.lv-think i { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--color-ink-subtle); }
+.lv[data-mode="play"] .lv-think { display: flex; animation: lv-think 1.05s linear var(--at) both; }
+.lv[data-mode="play"] .lv-think i { animation: lv-beat 0.7s ease-in-out infinite; } .lv-think i:nth-child(2) { animation-delay: 0.15s !important; } .lv-think i:nth-child(3) { animation-delay: 0.3s !important; }
+@keyframes lv-think { 0%, 100% { opacity: 0; } 15%, 85% { opacity: 1; } }
+
+/* the quick bar over another app, and the chat it opens */
+.lv-desk { position: relative; display: grid; place-items: center; padding: 1.5rem 1rem; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 18%, var(--color-canvas)), var(--color-canvas) 70%); }
+.lv-other { position: absolute; inset: 0.9rem 12% 0; display: flex; flex-direction: column; gap: 0.6rem; padding: 0.9rem; border: 1px solid var(--color-hairline); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--color-surface-1); opacity: 0.7; }
+.lv-other i { height: 0.4rem; border-radius: 99px; background: var(--color-surface-3); } .lv-other i:nth-child(1) { width: 35%; } .lv-other i:nth-child(3) { width: 82%; } .lv-other i:nth-child(4) { width: 60%; }
+.lv-quick { position: relative; width: min(26rem, 100%); display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 0.75rem; border: 1px solid var(--color-accent); border-radius: 14px; background: var(--color-surface-1); box-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.55); font-size: 0.875rem; }
+.lv-field { display: block; width: 100%; padding: 0.45rem 0.7rem; border: 1px solid var(--color-hairline); border-radius: 9px; background: var(--color-canvas); color: var(--color-ink); }
+.lv-hint { color: var(--color-ink-subtle); }
+/* the hint lies over the room the question will take, so the bar never grows */
+.lv-quick .lv-field { position: relative; } .lv-over { position: absolute; left: 0.7rem; top: 0.45rem; }
+.lv-to { padding: 0.1rem 0.6rem; border: 1px solid var(--color-hairline); border-radius: 999px; font-size: 0.6875rem; color: var(--color-ink-muted); }
+.lv-chat { border-top: 1px solid var(--color-hairline); }
+.lv-plain { padding: 0 0.2rem; color: var(--color-ink); }
+.lv-body .lv-next { margin-top: 0.25rem; padding: 0.5rem 0.75rem; border-radius: 12px; }
+
+/* the morning plan: four things read, then the day */
+.lv-reads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.lv-reads li { display: flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.6rem; border: 1px solid var(--color-hairline); border-radius: 9px; background: var(--color-surface-1); font-size: 0.75rem; color: var(--color-ink-muted); }
+.lv-tick { width: 1em; height: 1em; flex: 0 0 auto; fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.lv-day { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.75rem 0.9rem; border: 1px solid var(--c); border-radius: 12px; background: color-mix(in srgb, var(--c) 8%, var(--color-surface-1)); }
+.lv-day p { color: var(--color-ink-muted); } .lv-day .lv-ship { font-size: 0.9375rem; font-weight: 600; color: var(--color-ink); }
+@media (max-width: 560px) { .lv-reads { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* conversations told beat by beat */
+.lv-cmd { font-family: var(--font-mono); }
+.lv-slot > .lv-ai { width: fit-content; }
+.lv-files { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.lv-files li { display: flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.55rem; border: 1px solid var(--color-hairline); border-radius: 7px; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--color-ink-muted); }
+.lv-kept { align-self: center; display: flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.8rem; border: 1px solid var(--c); border-radius: 9px; background: color-mix(in srgb, var(--c) 8%, var(--color-surface-1)); font-weight: 600; }
+.lv-page { width: 1.1em; height: 1.1em; flex: 0 0 auto; fill: none; stroke: var(--c); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.lv-cash { display: block; width: 100%; height: 4.5rem; fill: color-mix(in srgb, var(--c) 45%, var(--color-surface-3)); }
+.lv-cash .low { fill: var(--c); }
+
+/* the App's four steps, and the list of sessions */
+.lv-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin: 0 0 0.3rem; padding: 0; list-style: none; }
+.lv-steps li { display: flex; align-items: center; gap: 0.55rem; padding: 0.4rem 0.6rem; border: 1px solid var(--color-hairline); border-radius: 9px; font-weight: 600; }
+.lv-n { position: relative; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; flex: 0 0 auto; border-radius: 50%; background: var(--color-surface-3); font-size: 0.6875rem; }
+.lv-n > i { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: var(--c); font-size: 0.75rem; }
+.lv-n .lv-tick { stroke: var(--color-canvas); }
+.lv-sessions li { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.5rem 0.65rem; border: 1px solid var(--color-hairline); border-radius: 10px; background: var(--color-surface-1); font-size: 0.75rem; }
+.lv-sessions b { font-family: var(--font-mono); font-weight: 600; }
+.lv-sessions small { display: flex; align-items: center; gap: 0.35rem; font-size: 0.6875rem; color: var(--color-ink-muted); }
+.lv-sessions i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #3fbf74; }
+.lv-sessions .lv-is-work i { background: #e0a030; }
+.lv-sessions .lv-is-wait { border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 14%, transparent); } .lv-sessions .lv-is-wait i { background: var(--color-accent); }
+.lv-copy span { display: inline-block; padding: 0.2rem 0.7rem; border: 1px solid var(--color-hairline); border-radius: 999px; font-size: 0.6875rem; color: var(--color-ink-muted); }
+@media (max-width: 560px) { .lv-steps { grid-template-columns: minmax(0, 1fr); } .lv-app.lv-app-list { flex-direction: column; } .lv-app-list .lv-side { border-top: 0; border-bottom: 1px solid var(--color-hairline); gap: 0.4rem; } }
+
+/* a card of your own: its place, the App's button, three ideas */
+.lv-seat { border-radius: 10px; outline: 1px dashed var(--color-hairline); }
+.lv-add { width: 100%; justify-content: center; border-style: dashed; font-size: 0.75rem; }
+.lv[data-mode="play"] .lv-add { animation: lv-press 0.5s ease-in-out 0.4s both; }
+@keyframes lv-press { 45% { transform: scale(0.95); background: color-mix(in srgb, var(--c) 25%, transparent); } }
+.lv-ideas { display: flex; flex-direction: column; gap: 0.35rem; }
+.lv-ideas li { padding: 0.35rem 0.7rem; border: 1px solid var(--color-hairline); border-radius: 9px; }
+
+/* two sessions side by side, and a protected one */
+.lv-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .lv-pair > div + div { border-left: 1px solid var(--color-hairline); }
+.lv-busy { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: auto; } .lv-busy i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #3fbf74; } .lv-busy i.on { background: #e0a030; }
+.lv-msg { align-self: stretch; display: flex; flex-direction: column; padding: 0.4rem 0.7rem; border-left: 3px solid var(--c); border-radius: 4px 9px 9px 4px; background: color-mix(in srgb, var(--c) 8%, var(--color-surface-1)); }
+.lv-msg small { font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-ink-muted); }
+.lv-open { align-self: center; display: flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.9rem; border: 1px solid var(--c); border-radius: 999px; font-weight: 600; }
+.lv-given { align-self: flex-end; font-family: var(--font-mono); font-weight: 400; }
+.lv-strong { color: var(--color-ink); font-weight: 600; }
+@media (max-width: 560px) { .lv-pair { grid-template-columns: minmax(0, 1fr); } .lv-pair > div + div { border-left: 0; border-top: 1px solid var(--color-hairline); } }
+
+.lv-later { align-self: center; margin: 0.35rem 0; padding: 0.2rem 0.75rem; border-top: 1px solid var(--color-hairline); border-bottom: 1px solid var(--color-hairline); font-size: 0.75rem; color: var(--color-ink-subtle); text-align: center; }
+
+.lv figcaption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.5rem; font-size: 0.75rem; line-height: 1.4; color: var(--color-ink-subtle); }
+.lv figcaption b { color: var(--color-ink); font-weight: 600; margin-right: 0.5rem; }
+/* hidden from the eye and from screen readers, still as wide */
+.lv figcaption button span { grid-area: 1 / 1; }
+.lv figcaption button .off { visibility: hidden; }
+.lv figcaption button { display: grid; justify-items: center; flex: 0 0 auto; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--color-ink); background: var(--color-surface-1); border: 1px solid var(--color-hairline); border-radius: 999px; padding: 0.3rem 0.75rem; cursor: pointer; }
+.lv figcaption button:hover { border-color: var(--c); }
+.lv figcaption button i { font-style: normal; color: var(--c); }
+
+/* waiting: the window is there, its parts are not yet */
+.lv[data-mode="armed"] .lv-lens rect.lit { opacity: 0.2; }
+.lv[data-mode="armed"] :is(.lv-a, .lv-draw-x, .lv-draw-y) { opacity: 0; }
+.lv[data-mode="armed"] .lv-meter i { transform: scaleX(0); }
+
+.lv[data-mode="play"] .lv-a { animation: lv-pop 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.15) var(--at) both; }
+.lv[data-mode="play"] .lv-draw-x { animation: lv-x 0.4s ease-out var(--at) both; }
+.lv[data-mode="play"] .lv-draw-y { animation: lv-y 0.3s ease-out var(--at) both; }
+.lv[data-mode="play"] .lv-meter i { animation: lv-grow 1s cubic-bezier(0.2, 0.8, 0.2, 1) var(--at) both; }
+.lv[data-mode="play"] .lv-dot { animation: lv-beat 1.1s ease-in-out infinite; }
+.lv[data-mode="play"] .lv-caret { animation: lv-blink 0.9s steps(1) infinite; }
+.lv[data-mode="play"] .lv-packet { animation: lv-packet 0.95s ease-in-out var(--at) both; }
+.lv[data-mode="play"] .lv-lens rect { animation: lv-scan 0.55s ease-out var(--at) both; }
+.lv[data-mode="play"] .lv-lens rect.lit { animation-name: lv-lit; }
+.lv[data-mode="play"] .lv-agree { animation: lv-pop 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.15) var(--at) both, lv-agree 0.5s ease-out var(--hit) both; }
+.lv:is([data-mode="armed"], [data-mode="play"]) .lv-board .lv-gone { display: grid; }
+.lv[data-mode="play"] .lv-board .lv-gone { animation: lv-pop 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.15) var(--at) both, lv-gone 0.5s ease-in var(--gone) forwards; }
+.lv[data-mode="play"] .lv-new-board .lv-num { animation: lv-beat-once 0.6s ease-out var(--at) both; }
+@keyframes lv-beat-once { 40% { transform: scale(1.5); } }
+.lv[data-mode="play"] .lv-new-board { animation-name: lv-land; animation-duration: 0.7s; }
+@keyframes lv-land { from { opacity: 0; transform: translateX(-24px); box-shadow: 0 0 0 8px color-mix(in srgb, var(--c) 30%, transparent); } }
+@keyframes lv-gone { 40% { opacity: 0; transform: translateX(16px); max-height: 3.2rem; } to { opacity: 0; max-height: 0; border-width: 0; } }
+@keyframes lv-pop { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+@keyframes lv-x { from { transform: scaleX(0); } }
+@keyframes lv-y { from { transform: scaleY(0); } }
+@keyframes lv-grow { from { transform: scaleX(0); } }
+@keyframes lv-beat { 50% { opacity: 0.35; } }
+@keyframes lv-blink { 50% { opacity: 0; } }
+@keyframes lv-scan { 35% { opacity: 0.85; } }
+@keyframes lv-lit { from { opacity: 0.2; } }
+@keyframes lv-agree { from { border-color: var(--color-hairline); } }
+@keyframes lv-packet {
+  0% { left: var(--x); top: 100%; opacity: 0; } 12% { opacity: 1; } 30% { left: var(--x); top: 50%; }
+  72% { left: 50%; top: 50%; opacity: 1; } 92% { left: 50%; top: 0; opacity: 1; } 100% { left: 50%; top: 0; opacity: 0; }
+}
+
+@media (max-width: 560px) {
+  .lv-app { display: flex; flex-direction: column-reverse; } .lv-app .lv-body { padding: 0.75rem; gap: 0.45rem; } .lv-new-board { padding: 0.5rem 0.75rem; } .lv-old { display: none; } .lv-side { border-right: 0; border-top: 1px solid var(--color-hairline); } .lv-app .lv-ghost { display: none; }
+  .lv-body { padding: 0.75rem; }
+  .lv-lenses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lv-members { gap: 0.4rem; } .lv-role { padding: 0.45rem; }
+}
+@media (min-width: 821px) {
+  .lv-leads li { grid-template-columns: 1fr 9rem auto; align-items: center; }
+  .lv-meter { grid-area: 1 / 2; } .lv-score { grid-area: 1 / 3; }
+}
+@media (min-width: 821px) and (max-height: 800px) {
+  .lv-body { gap: 0.45rem; padding: 0.65rem 0.8rem; font-size: 0.75rem; line-height: 1.35; }
+  .lv-wires { height: 1.25rem; } .lv-role { padding: 0.35rem 0.6rem; } .lv-owns { font-size: 0.6875rem; }
+  .lv-found b { font-size: 0.9375rem; } .lv-lens { padding: 0.4rem; } .lv-leads { gap: 0.3rem; } .lv-bar { min-height: 1.65rem; }
+  .lv-prompt { padding: 0.3rem 0.7rem; } .lv figcaption { margin-top: 0.35rem; font-size: 0.6875rem; line-height: 1.3; }
+}

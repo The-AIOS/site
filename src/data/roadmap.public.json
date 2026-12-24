@@ -1,0 +1,1345 @@
+{
+ "generated": "2026-12-24T10:55:34Z",
+ "shipments": [
+  {
+   "n": 1,
+   "title": "Ready work lands",
+   "value": "Fixes already built and reviewed stop waiting in line: the framework, the App and Glass release together.",
+   "status": "shipped",
+   "shipped_on": "2026-11-30",
+   "releases": {
+    "aios": "v0.8.21",
+    "app": "App 0.18.0",
+    "glass": "Glass 0.5.18"
+   },
+   "milestones": {
+    "aios": {
+     "url": "https://github.com/The-AIOS/aios/milestone/17"
+    },
+    "aios-app": {
+     "url": "https://github.com/The-AIOS/aios-app/milestone/16"
+    },
+    "aios-glass": {
+     "url": "https://github.com/The-AIOS/aios-glass/milestone/5"
+    },
+    "site": {
+     "url": "https://github.com/The-AIOS/site/milestone/7"
+    }
+   }
+  },
+  {
+   "n": 2,
+   "title": "Safe by default",
+   "value": "The security fixes the team filed for itself ship first, and the Windows blockers real users hit are gone.",
+   "status": "shipped",
+   "shipped_on": "2026-12-02",
+   "releases": {
+    "aios": "v0.8.22",
+    "app": "App 0.18.1",
+    "glass": "Glass 0.5.19"
+   },
+   "milestones": {
+    "aios": {
+     "url": "https://github.com/The-AIOS/aios/milestone/8"
+    },
+    "aios-app": {
+     "url": "https://github.com/The-AIOS/aios-app/milestone/8"
+    },
+    "aios-glass": {
+     "url": "https://github.com/The-AIOS/aios-glass/milestone/3"
+    },
+    "site": {
+     "url": "https://github.com/The-AIOS/site/milestone/3"
+    },
+    "org": {
+     "url": "https://github.com/The-AIOS/org/milestone/1"
+    },
+    ".github": {
+     "url": "https://github.com/The-AIOS/.github/milestone/1"
+    }
+   }
+  },
+  {
+   "n": 3,
+   "title": "Heard",
+   "value": "The daily rituals and the sessions behave the way operators reported they should: the pains filed in November, fixed.",
+   "status": "shipped",
+   "shipped_on": "2026-12-07",
+   "releases": {
+    "aios": "v0.8.23",
+    "app": "App 0.18.2",
+    "glass": "Glass 0.5.20",
+    "surface-core": "@the-aios/surface-core 0.1.0"
+   },
+   "milestones": {
+    "aios": {
+     "url": "https://github.com/The-AIOS/aios/milestone/9"
+    },
+    "aios-app": {
+     "url": "https://github.com/The-AIOS/aios-app/milestone/9"
+    },
+    "aios-glass": {
+     "url": "https://github.com/The-AIOS/aios-glass/milestone/7"
+    },
+    "surface-core": {
+     "url": "https://github.com/The-AIOS/surface-core/milestone/1"
+    },
+    "site": {
+     "url": "https://github.com/The-AIOS/site/milestone/4"
+    }
+   }
+  },
+  {
+   "n": 4,
+   "title": "One front door",
+   "value": "Install and setup cannot drift from the real App, and the Forum listener is fenced before anyone outside the team relies on it.",
+   "status": "shipped",
+   "shipped_on": "2026-12-12",
+   "releases": {
+    "aios": "v0.8.24",
+    "app": "App 0.18.3",
+    "glass": "Glass 0.5.21",
+    "site": "the-aios.com"
+   },
+   "milestones": {
+    "aios": {
+     "url": "https://github.com/The-AIOS/aios/milestone/10"
+    },
+    "aios-app": {
+     "url": "https://github.com/The-AIOS/aios-app/milestone/10"
+    },
+    "aios-glass": {
+     "url": "https://github.com/The-AIOS/aios-glass/milestone/8"
+    },
+    "site": {
+     "url": "https://github.com/The-AIOS/site/milestone/5"
+    },
+    "org": {
+     "url": "https://github.com/The-AIOS/org/milestone/2"
+    }
+   }
+  },
+  {
+   "n": 5,
+   "title": "One core, two surfaces",
+   "value": "The App and Glass decide the same things from one shared package, and the bus gains its fifth verb on both at once.",
+   "status": "shipped",
+   "shipped_on": "2026-12-16",
+   "releases": {
+    "aios": "v0.8.25",
+    "app": "App 0.20.0",
+    "glass": "Glass 0.6.0"
+   },
+   "milestones": {
+    "aios": {
+     "url": "https://github.com/The-AIOS/aios/milestone/11"
+    },
+    "aios-app": {
+     "url": "https://github.com/The-AIOS/aios-app/milestone/11"
+    },
+    "aios-glass": {
+     "url": "https://github.com/The-AIOS/aios-glass/milestone/6"
+    },
+    "surface-core": {
+     "url": "https://github.com/The-AIOS/surface-core/milestone/2"
+    },
+    "site": {
+     "url": "https://github.com/The-AIOS/site/milestone/8"
+    }
+   }
+  },
+  {
+   "n": 6,
+   "title": "Business unblocked",
+   "value": "Something you don't trust opens in a protected session, you see how protected your AIOS is, and a session stopped on its usage limit can carry on with your next account.",
+   "status": "shipped",
+   "shipped_on": "2026-12-23",
+   "releases": {
+    "aios": "v0.8.27",
+    "app": "App 0.21.0",
+    "glass": "Glass 0.7.0",
+    "site": "the-aios.com"
+   },
+   "milestones": {
+    "aios": {
+     "url": "https://github.com/The-AIOS/aios/milestone/12"
+    },
+    "aios-app": {
+     "url": "https://github.com/The-AIOS/aios-app/milestone/12"
+    },
+    "aios-glass": {
+     "url": "https://github.com/The-AIOS/aios-glass/milestone/10"
+    },
+    "surface-core": {
+     "url": "https://github.com/The-AIOS/surface-core/milestone/3"
+    },
+    "site": {
+     "url": "https://github.com/The-AIOS/site/milestone/6"
+    }
+   }
+  },
+  {
+   "n": 7,
+   "title": "Teams that report",
+   "value": "A team shows its proposal, launch and reports as cards, led by one coordinator, and your main session gets a face.",
+   "status": "planned",
+   "milestones": {
+    "aios": {
+     "url": "https://github.com/The-AIOS/aios/milestone/13"
+    },
+    "aios-app": {
+     "url": "https://github.com/The-AIOS/aios-app/milestone/13"
+    },
+    "aios-glass": {
+     "url": "https://github.com/The-AIOS/aios-glass/milestone/4"
+    },
+    "surface-core": {
+     "url": "https://github.com/The-AIOS/surface-core/milestone/4"
+    },
+    "site": {
+     "url": "https://github.com/The-AIOS/site/milestone/9"
+    },
+    "org": {
+     "url": "https://github.com/The-AIOS/org/milestone/3"
+    }
+   }
+  },
+  {
+   "n": 8,
+   "title": "Context that compounds",
+   "value": "The learning rule is written down, and the first week teaches itself.",
+   "status": "planned",
+   "milestones": {
+    "aios": {
+     "url": "https://github.com/The-AIOS/aios/milestone/14"
+    },
+    "aios-app": {
+     "url": "https://github.com/The-AIOS/aios-app/milestone/19"
+    }
+   }
+  },
+  {
+   "n": 9,
+   "title": "Forum v1 begins",
+   "value": "The identity seam and receipts log start the Forum's road into the App; the evals measure whether context compounds.",
+   "status": "planned",
+   "milestones": {
+    "aios": {
+     "url": "https://github.com/The-AIOS/aios/milestone/15"
+    },
+    "aios-app": {
+     "url": "https://github.com/The-AIOS/aios-app/milestone/14"
+    },
+    "company-template": {
+     "url": "https://github.com/The-AIOS/company-template/milestone/1"
+    }
+   }
+  },
+  {
+   "n": 10,
+   "title": "Measured",
+   "value": "Evals per skill and command, the compounding test, and the maker kit's first package: measuring whether your context really compounds.",
+   "status": "planned",
+   "milestones": {
+    "aios": {
+     "url": "https://github.com/The-AIOS/aios/milestone/16"
+    },
+    "aios-app": {
+     "url": "https://github.com/The-AIOS/aios-app/milestone/15"
+    }
+   }
+  }
+ ],
+ "releases": [
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.1.0",
+   "date": "2026-05-21",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.1.0",
+   "name": "v0.1.0 — First tagged release",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.2.0",
+   "date": "2026-05-25",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.2.0",
+   "name": "v0.2.0 — Auto-apply discipline + agents/aios/ restructure + Anthropic-shape",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.1.1",
+   "date": "2026-05-31",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.1.1",
+   "name": "AIOS Glass 0.1.1",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.1.2",
+   "date": "2026-05-31",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.1.2",
+   "name": "AIOS Glass 0.1.2",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.1.3",
+   "date": "2026-05-31",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.1.3",
+   "name": "AIOS Glass 0.1.3",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.1.4",
+   "date": "2026-06-01",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.1.4",
+   "name": "AIOS Glass 0.1.4",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.1.5",
+   "date": "2026-06-01",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.1.5",
+   "name": "AIOS Glass 0.1.5",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.1.6",
+   "date": "2026-06-05",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.1.6",
+   "name": "AIOS Glass 0.1.6",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.1.7",
+   "date": "2026-06-08",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.1.7",
+   "name": "AIOS Glass 0.1.7",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.1.8",
+   "date": "2026-06-11",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.1.8",
+   "name": "AIOS Glass 0.1.8",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.2.0",
+   "date": "2026-06-18",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.2.0",
+   "name": "v0.2.0 — Light theme + AIOS Explorer",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.2.1",
+   "date": "2026-06-18",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.2.1",
+   "name": "v0.2.1 — AIOS themes + smart theme co-switch + live Explorer",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.4.1",
+   "date": "2026-07-21",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.4.1",
+   "name": "AIOS Glass v0.4.1 — Close all",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.4.3",
+   "date": "2026-07-23",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.4.3",
+   "name": "AIOS Glass v0.4.3 — command-bus hardening",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.4.0",
+   "date": "2026-07-25",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.4.0",
+   "name": "v0.4.0 — Multiplayer, orchestrated, and honest about its own state",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.4.4",
+   "date": "2026-07-25",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.4.4",
+   "name": "AIOS Glass v0.4.4 — the spawn-inbox documents itself",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.4.5",
+   "date": "2026-07-25",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.4.5",
+   "name": "AIOS Glass v0.4.5 — fulfiller-neutral inbox README + contract trailer",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.4.6",
+   "date": "2026-07-25",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.4.6",
+   "name": "AIOS Glass v0.4.6 — send waits for idle + verifies delivery",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.4.7",
+   "date": "2026-07-25",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.4.7",
+   "name": "AIOS Glass v0.4.7 — the request file is the queue",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.0",
+   "date": "2026-07-25",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.0",
+   "name": "AIOS Glass v0.5.0 — inbox contract 2 (addressing, claim ownership, sibling handoff)",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.1",
+   "date": "2026-07-25",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.1",
+   "name": "AIOS Glass v0.5.1 — baseline-count verification + shared protocol timings",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.6.0",
+   "date": "2026-07-26",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.6.0",
+   "name": "AIOS 0.6.0 — the newcomer test passes",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.7.0",
+   "date": "2026-07-27",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.7.0",
+   "name": "AIOS 0.7.0 — the first update that ships itself",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.7.1",
+   "date": "2026-07-27",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.7.1",
+   "name": "AIOS 0.7.1 — the first update that ships itself",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.7.2",
+   "date": "2026-07-27",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.7.2",
+   "name": "AIOS 0.7.2 — terminals stay legible while they work",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.2",
+   "date": "2026-07-27",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.2",
+   "name": "AIOS Glass v0.5.2 — four ways a message was lost on the command bus",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.8.0",
+   "date": "2026-07-30",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.8.0",
+   "name": "AIOS 0.8.0 — seven operator reports, and the checks that catch them",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.8.1",
+   "date": "2026-07-31",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.8.1",
+   "name": "AIOS 0.8.1 — settings that only tell you what they read",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.5.0",
+   "date": "2026-08-12",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.5.0",
+   "name": "v0.5.0 — The release where the framework learned to catch itself",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.8.2",
+   "date": "2026-08-12",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.8.2",
+   "name": "AIOS 0.8.2 — Linux, and a bus that stops sending the same thing twice",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.8.3",
+   "date": "2026-08-13",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.8.3",
+   "name": "AIOS v0.8.3",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.8.4",
+   "date": "2026-08-14",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.8.4",
+   "name": "AIOS v0.8.4",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.8.5",
+   "date": "2026-08-14",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.8.5",
+   "name": "AIOS v0.8.5",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.8.6",
+   "date": "2026-08-14",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.8.6",
+   "name": "AIOS v0.8.6",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.3",
+   "date": "2026-08-14",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.3",
+   "name": "AIOS Glass v0.5.3 — the moving baseline Glass also had, and a slash command typed once",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.4",
+   "date": "2026-08-14",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.4",
+   "name": "AIOS Glass v0.5.4 — the surfaces hand work to each other, and know where they are",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.8.7",
+   "date": "2026-08-17",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.8.7",
+   "name": "AIOS v0.8.7",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.9.0",
+   "date": "2026-08-29",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.9.0",
+   "name": "AIOS 0.9.0 — connectors you can see, and a setup with no terminal in it",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.6.0",
+   "date": "2026-09-04",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.6.0",
+   "name": "v0.6.0 — Four ladders",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.6.1",
+   "date": "2026-09-04",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.6.1",
+   "name": "v0.6.1 — the dogfood patch",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.6.2",
+   "date": "2026-09-04",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.6.2",
+   "name": "v0.6.2 — action items a session can execute",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.9.1",
+   "date": "2026-09-04",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.9.1",
+   "name": "AIOS 0.9.1 — closing a session now asks you how",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.9.2",
+   "date": "2026-09-07",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.9.2",
+   "name": "AIOS 0.9.2 — the tier dial actually turns",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.5",
+   "date": "2026-09-07",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.5",
+   "name": "AIOS Glass v0.5.5",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.6",
+   "date": "2026-09-07",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.6",
+   "name": "AIOS Glass v0.5.6",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.9.3",
+   "date": "2026-09-08",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.9.3",
+   "name": "AIOS 0.9.3 — two terminals side by side",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.9.4",
+   "date": "2026-09-09",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.9.4",
+   "name": "AIOS 0.9.4 — Capture & close closes, and Windows gets its scrollback",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.9.5",
+   "date": "2026-09-11",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.9.5",
+   "name": "AIOS v0.9.5",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.7",
+   "date": "2026-09-11",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.7",
+   "name": "AIOS Glass v0.5.7",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.7.0",
+   "date": "2026-09-13",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.7.0",
+   "name": "v0.7.0 — Sessions that prove they learned from the last one",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.7.1",
+   "date": "2026-09-13",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.7.1",
+   "name": "v0.7.1 — one loading spec, and a floor that reads a rule library as a rule library",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.9.6",
+   "date": "2026-09-13",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.9.6",
+   "name": "AIOS v0.9.6",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.8",
+   "date": "2026-09-13",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.8",
+   "name": "AIOS Glass v0.5.8",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.9.7",
+   "date": "2026-09-15",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.9.7",
+   "name": "AIOS v0.9.7",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.9",
+   "date": "2026-09-15",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.9",
+   "name": "AIOS Glass v0.5.9",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.0",
+   "date": "2026-09-22",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.0",
+   "name": "v0.8.0 — Fixes for failures that never raised an error, and Opus 5.5 by default",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.1",
+   "date": "2026-09-22",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.1",
+   "name": "v0.8.1 — the floor reads your rule library; reports measure their pages",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.2",
+   "date": "2026-09-22",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.2",
+   "name": "v0.8.2 — on macOS, /aios:update could report \"current\" without comparing anything",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.9.8",
+   "date": "2026-09-22",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.9.8",
+   "name": "AIOS v0.9.8",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.3",
+   "date": "2026-09-23",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.3",
+   "name": "v0.8.3 — sessions that keep going, a first install that works everywhere, contained headless runs",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.9.9",
+   "date": "2026-09-23",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.9.9",
+   "name": "AIOS v0.9.9",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.4",
+   "date": "2026-09-24",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.4",
+   "name": "v0.8.4 — a security audit for your code, routines that stay inside the sandbox, a morning plan that checks two weeks out",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.5",
+   "date": "2026-09-25",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.5",
+   "name": "v0.8.5 — the MCPs you run are the versions AIOS names, and eleven fixes for failures nobody saw",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.10.0",
+   "date": "2026-09-25",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.10.0",
+   "name": "AIOS v0.10.0",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.10",
+   "date": "2026-09-25",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.10",
+   "name": "AIOS Glass v0.5.10",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.6",
+   "date": "2026-09-29",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.6",
+   "name": "v0.8.6 — commits that can't undo each other, and a morning plan that stops reopening finished work",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.10.1",
+   "date": "2026-10-01",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.10.1",
+   "name": "AIOS v0.10.1",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.7",
+   "date": "2026-10-02",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.7",
+   "name": "v0.8.7 — every session starts with its full context, newest learnings first, and Remote Control comes back after an account change",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.8",
+   "date": "2026-10-04",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.8",
+   "name": "v0.8.8 — a two-machine vault reconciles itself, sessions know whose words they are reading, and a lighter floor",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.10",
+   "date": "2026-10-11",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.10",
+   "name": "v0.8.10 — read parts that fit, plugin re-resolve, role-log gaps",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.9",
+   "date": "2026-10-11",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.9",
+   "name": "v0.8.9 — Every session starts knowing what you decided, four new agents, videos you can direct, and no JSON at setup",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.11",
+   "date": "2026-10-12",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.11",
+   "name": "v0.8.11 — a moved or renamed hook can no longer lock you out, and feedback finds its right form",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.11.0",
+   "date": "2026-10-12",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.11.0",
+   "name": "AIOS v0.11.0",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.11",
+   "date": "2026-10-12",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.11",
+   "name": "AIOS Glass v0.5.11",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.11.1",
+   "date": "2026-10-13",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.11.1",
+   "name": "AIOS v0.11.1",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.12",
+   "date": "2026-10-16",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.12",
+   "name": "v0.8.12 — Find what to offer and who to offer it to, scheduled jobs that report when they go quiet, and safer spawning",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.12.0",
+   "date": "2026-10-16",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.12.0",
+   "name": "AIOS v0.12.0",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.12",
+   "date": "2026-10-16",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.12",
+   "name": "AIOS Glass v0.5.12",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.13",
+   "date": "2026-10-28",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.13",
+   "name": "v0.8.13 — Two machines that sync cleanly, work that finishes outside a session that closes, and sessions that read what they are handed",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.13.0",
+   "date": "2026-10-28",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.13.0",
+   "name": "AIOS v0.13.0",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.13",
+   "date": "2026-10-28",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.13",
+   "name": "AIOS Glass v0.5.13 — Greek, safer bus",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.14",
+   "date": "2026-11-01",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.14",
+   "name": "v0.8.14 — Account rotation that never lands on a login screen, a floor that no longer goes silent on a Mac, and old lessons you can search",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.14.0",
+   "date": "2026-11-01",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.14.0",
+   "name": "AIOS v0.14.0",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.14",
+   "date": "2026-11-01",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.14",
+   "name": "AIOS Glass v0.5.14",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.15",
+   "date": "2026-11-02",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.15",
+   "name": "v0.8.15: contributions that land once, in the right place",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.14.1",
+   "date": "2026-11-02",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.14.1",
+   "name": "AIOS v0.14.1",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.15",
+   "date": "2026-11-02",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.15",
+   "name": "AIOS Glass v0.5.15",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.16",
+   "date": "2026-11-06",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.16",
+   "name": "v0.8.16: boards, tab groups and several computers, plus Google setup fixes",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.15.0",
+   "date": "2026-11-06",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.15.0",
+   "name": "AIOS v0.15.0",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.16",
+   "date": "2026-11-06",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.16",
+   "name": "AIOS Glass v0.5.16",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.17",
+   "date": "2026-11-11",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.17",
+   "name": "v0.8.17: files in the right place, contributions that land once, and fixes from contributors",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.15.1",
+   "date": "2026-11-11",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.15.1",
+   "name": "AIOS v0.15.1",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.18",
+   "date": "2026-11-14",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.18",
+   "name": "v0.8.18: sessions wear the right hat, and agents suggest themselves",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.15.2",
+   "date": "2026-11-14",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.15.2",
+   "name": "AIOS v0.15.2",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.19",
+   "date": "2026-11-17",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.19",
+   "name": "v0.8.19: agents speak up, teams from one sentence, a tidy hooks/",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.16.0",
+   "date": "2026-11-17",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.16.0",
+   "name": "AIOS v0.16.0",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.20",
+   "date": "2026-11-22",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.20",
+   "name": "v0.8.20: leftover notes stop becoming tasks, a guided uninstall, and the security docs say what leaves your machine",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.17.0",
+   "date": "2026-11-22",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.17.0",
+   "name": "AIOS v0.17.0",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.17",
+   "date": "2026-11-22",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.17",
+   "name": "AIOS Glass v0.5.17",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.20.1",
+   "date": "2026-11-23",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.20.1",
+   "name": "v0.8.20.1: security fix, the Playwright cookie import keeps only each site's own cookies",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.17.1",
+   "date": "2026-11-23",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.17.1",
+   "name": "AIOS v0.17.1",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.18.0",
+   "date": "2026-11-30",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.18.0",
+   "name": "AIOS v0.18.0",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.18",
+   "date": "2026-11-30",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.18",
+   "name": "AIOS Glass v0.5.18",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.21",
+   "date": "2026-12-01",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.21",
+   "name": "v0.8.21: one name per session, a spawn-kill that closes only what you name, and the same model whichever surface starts it",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.22",
+   "date": "2026-12-02",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.22",
+   "name": "v0.8.22: an update shows you a changed hook before it runs, connectors on fixed versions, and vault history that git push sends only to your backup",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.18.1",
+   "date": "2026-12-02",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.18.1",
+   "name": "AIOS v0.18.1",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.19",
+   "date": "2026-12-02",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.19",
+   "name": "AIOS Glass v0.5.19",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.23",
+   "date": "2026-12-07",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.23",
+   "name": "v0.8.23: Remote Control re-attaches a session once per drop, /today reads Slack unreads from an app token, and every hook finds itself through a symlink",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.18.2",
+   "date": "2026-12-07",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.18.2",
+   "name": "AIOS v0.18.2",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.20",
+   "date": "2026-12-07",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.20",
+   "name": "AIOS Glass v0.5.20",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.24",
+   "date": "2026-12-12",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.24",
+   "name": "v0.8.24: An update asks before replacing what your scheduled jobs run, a company's agents are suggested by meaning, and a financial modeler builds your model with you",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.18.3",
+   "date": "2026-12-12",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.18.3",
+   "name": "AIOS v0.18.3",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.5.21",
+   "date": "2026-12-12",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.5.21",
+   "name": "AIOS Glass v0.5.21",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.25",
+   "date": "2026-12-16",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.25",
+   "name": "v0.8.25: Every message one session sends another arrives, a key in a tool's output stays out of the conversation, and a note saved from outside content keeps its label",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.20.0",
+   "date": "2026-12-16",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.20.0",
+   "name": "AIOS v0.20.0",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.6.0",
+   "date": "2026-12-16",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.6.0",
+   "name": "AIOS Glass v0.6.0",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.26",
+   "date": "2026-12-17",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.26",
+   "name": "v0.8.26: A spawned session opens on its task, every computer sharing a vault runs its own update steps, and a session no longer answers its own name after an account change",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.20.1",
+   "date": "2026-12-17",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.20.1",
+   "name": "AIOS v0.20.1",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.27",
+   "date": "2026-12-23",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.27",
+   "name": "v0.8.27: Open what you don't trust in a protected session, raise your AIOS's defenses, have an update remove deleted files without stopping, and push vault commits from a sandboxed session",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.21.0",
+   "date": "2026-12-23",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.21.0",
+   "name": "AIOS v0.21.0",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.7.0",
+   "date": "2026-12-23",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.7.0",
+   "name": "AIOS Glass v0.7.0",
+   "prerelease": false
+  }
+ ],
+ "contributors": 23
+}

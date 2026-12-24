@@ -1,0 +1,769 @@
+{
+ "_": "Generated from final-en.md by scripts/roadmap-story-gen.py. Edit the words there, not here.",
+ "page": {
+  "browserTitle": "Roadmap · The AIOS",
+  "description": "How the AIOS began, what it has shipped since 21 May 2026, where it stands today, and what ships next, in order.",
+  "eyebrow": "The road",
+  "h": "From a folder of notes to what ships next.",
+  "opening": "The AIOS has shipped in the open since 21 May 2026.",
+  "intro": "First came the framework, then Glass, then the App. Walk the road: what each stretch brought that you can use today, where it stands now, and what ships next, in order.",
+  "footnote": "Built by one founder to run his own work, in daily use since March 2026. Open source since 21 May 2026."
+ },
+ "eras": [
+  {
+   "id": "era-0",
+   "months": "February to May 2026",
+   "title": "The framework is born.",
+   "sub": "Before any release, and before it had a window of its own: plain files, a few commands, and an AI that reads them before it starts.",
+   "cards": [
+    {
+     "id": "e0-notes",
+     "title": "It starts as a folder of notes",
+     "line": "One founder's projects and notes, in a private vault of plain files.",
+     "body": "The first version is saved on 28 February 2026: notes about work and projects, in files any editor can open. It isn't a product yet. Two days later it gets the part that turns it into a framework.",
+     "on": "2026-02-28"
+    },
+    {
+     "id": "e0-framework",
+     "title": "The vault learns to brief an AI",
+     "line": "Instructions every session reads, a first set of commands, and two kinds of knowledge kept apart: what you tell it and what it learns about you.",
+     "body": "In one day the vault gets the pieces the AIOS still stands on: instructions every session reads first, commands for the morning and the evening, and a folder for each kind of knowledge. It has been in daily use since that month. On 21 May 2026 the framework is taken out of the vault and published. The vault stays private.",
+     "tryIt": "I'm meeting [someone] tomorrow. What should I keep in mind?",
+     "on": "2026-03-02"
+    },
+    {
+     "id": "e0-alone",
+     "title": "It still works on its own",
+     "line": "No App and no Glass needed: paste one line into the Code tab of the Claude app on your computer, or into a terminal with Claude Code, and Claude sets up the AIOS with you.",
+     "body": "The framework is files and commands, so a Claude Code session can run it, in the Claude app or in a terminal. Glass and the App came later, as easier ways to see and use the same thing. Claude offers you the App first, because it is the simplest; say you'd rather stay where you are, and the setup goes on there.",
+     "tryIt": "Set up my AI-OS from https://github.com/The-AIOS/aios",
+     "on": "today"
+    }
+   ]
+  },
+  {
+   "id": "era-1",
+   "months": "May to June",
+   "title": "One person's system, published.",
+   "sub": "The framework, open source: your context in plain files, the daily rituals, agents and skills, and a first face in the editor.",
+   "cards": [
+    {
+     "id": "e1-vault",
+     "title": "A vault that remembers",
+     "line": "Your context in plain files you own, read by every session. A morning plan and a close of day that write back what they learned.",
+     "body": "Most people use AI with no context, so every session starts from zero. Here each session builds on the last: what you tell it and what it learns stay in plain files you own. The first release shipped 24 commands, 28 agents and 10 connectors.",
+     "tryIt": "Close my day.",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.1.0",
+       "date": "2026-05-21"
+      }
+     ]
+    },
+    {
+     "id": "e1-update",
+     "title": "Updates that apply themselves",
+     "line": "One command brings the framework's changes. Your notes, your context and your own agents stay as they are.",
+     "body": "The framework updates itself from one command. It applies what changed and never touches what you wrote. If you had changed one of the framework's own files, it saves your version before replacing it, rather than asking you to merge. Every release since has reached its operators this way.",
+     "tryIt": "/aios:update",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.2.0",
+       "date": "2026-05-25"
+      }
+     ]
+    },
+    {
+     "id": "e1-glass",
+     "title": "Your AIOS gets a face",
+     "line": "AIOS Glass, a panel in the editor: run the rituals, launch the agents your daily note suggests, see the sessions running.",
+     "body": "Glass is a layer over the framework you run from the terminal; it reimplements nothing. One panel runs the daily rituals, spawns the agents your daily note lists under \"Agents can handle\", and shows your named sessions live. Five days later came Ask AIOS: type what you need, and it matches your ask to the right context and tools and puts them to work.",
+     "rel": [
+      {
+       "repo": "aios-glass",
+       "tag": "v0.1.1",
+       "date": "2026-05-31"
+      },
+      {
+       "repo": "aios-glass",
+       "tag": "v0.1.6",
+       "date": "2026-06-05"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "era-2",
+   "months": "July to August",
+   "title": "An App, and more than one session.",
+   "sub": "Sessions that message each other. A company's context, mounted. Then the App: setup in four steps without a terminal, on a Mac, then Linux and Windows.",
+   "also": "Also in v0.4.0: a race-safe close of a session, one sanctioned commit path, and keyed roadmaps whose status flips the moment work ships.",
+   "cards": [
+    {
+     "id": "e2-app",
+     "title": "The App: four steps, no terminal",
+     "line": "Install what you need, sign in to Claude, sign in to GitHub, set up your AIOS. A stranger reached a working, personalised AIOS unassisted.",
+     "body": "The first public App, on a Mac. The last of the four steps is a conversation: it builds your vault, connects your tools and asks who you are and what you run. The next day the App delivered its first update to itself. Linux followed on 12 August and Windows on 13 August.",
+     "rel": [
+      {
+       "repo": "aios-app",
+       "tag": "v0.6.0",
+       "date": "2026-07-26"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.7.1",
+       "date": "2026-07-27"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.8.2",
+       "date": "2026-08-12"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.8.3",
+       "date": "2026-08-13"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.8.7",
+       "date": "2026-08-17"
+      }
+     ],
+     "scene": {
+      "frames": [
+       {
+        "src": "/hill/download-setup.webp",
+        "w": 1484,
+        "h": 1420,
+        "alt": "The AIOS App's setup: four steps, each checked as it finishes. Install what I need is done; Log in to Claude is next."
+       }
+      ]
+     }
+    },
+    {
+     "id": "e2-bus",
+     "title": "Sessions that message each other",
+     "line": "A session spawns a named worker, sends it a prompt, closes it, through a small inbox that Glass, and then the App, serve.",
+     "body": "An orchestrating session writes one small request, and the surface opens a named worker, types a prompt into a live one, or closes it. Workers are sessions of their own, visible in the running list, with their transcript kept. A worker takes a model by the weight of its work.",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.4.0",
+       "date": "2026-07-25"
+      },
+      {
+       "repo": "aios-glass",
+       "tag": "v0.4.3",
+       "date": "2026-07-23"
+      }
+     ]
+    },
+    {
+     "id": "e2-company",
+     "title": "A company, mounted",
+     "line": "Mount a company's context beside your own, and open a shared space with a collaborator.",
+     "body": "A company's context lives in its own repository and mounts into your vault with one command, its agents and templates namespaced so they never collide with yours. A collaboration space does the same for a project you share with someone outside.",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.4.0",
+       "date": "2026-07-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "era-3",
+   "months": "August to September",
+   "title": "It measures itself.",
+   "sub": "Every fix ships with the test that catches it; judgement calls get ladders; every session proves it read your context.",
+   "also": "Also: a session says what it will do in one line, then does it, and still stops before anything irreversible or yours to decide (v0.8.3, 23 Sep); a security audit for your own code (v0.8.4, 24 Sep); Opus 5.5 became the default engine (v0.8.0, 22 Sep).",
+   "cards": [
+    {
+     "id": "e3-proof",
+     "title": "Every fix ships with its proof",
+     "line": "The release where the framework learned to catch itself.",
+     "body": "Almost every entry in this release was the same bug in a different costume: a check that could not see the thing it existed to catch. Each was found by measuring rather than assuming, and each fix ships with a test that fails on the old code, because a guard that passes on the bug it guards is worse than none. The same release took the account-rotation autopilot to Linux and the commit checks to Windows.",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.5.0",
+       "date": "2026-08-12"
+      }
+     ]
+    },
+    {
+     "id": "e3-ladders",
+     "title": "Four ladders",
+     "line": "Which writing tells to keep, which Claude model to spend, how contained your machine is, what to build first.",
+     "body": "Four judgement calls that used to be made by feel got a rung you can locate yourself on. A voice gate that reports machine-written constructions in anything shipping in your name, against your own baseline, and never rewrites. Four model tiers, the top and bottom about 22 times apart in cost. Six containment rungs, from the default install to a two-machine build, with the cheap ones doing most of the work. And the build order for a product: admin tooling and seed data before the product itself.",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.6.0",
+       "date": "2026-09-04"
+      }
+     ]
+    },
+    {
+     "id": "e3-floor",
+     "title": "Sessions that prove they read your context",
+     "line": "Measured: workers had loaded anywhere from none of your context files to all of them, and nothing said so.",
+     "body": "Across 26 working sessions on a live vault, some had read nothing and still produced work under their operator's name: fluent, correct, and not theirs. Now every session starts from the same floor: your trust contract, an index of what it knows about you, and the newest things it learned. From there it opens what the work needs.",
+     "tryIt": "Draft a reply to this, the way I write: [paste a message]",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.7.1",
+       "date": "2026-09-13"
+      }
+     ],
+     "scene": {
+      "frames": [
+       {
+        "src": "/landing/c6-about-you.webp",
+        "w": 2264,
+        "h": 956,
+        "alt": "The App's ABOUT YOU card, declared 5 and observed 9, with INTENT.md and USER.md under them; beside it the observed file preferences.md, updated today, open at two entries dated 2026-12-12."
+       }
+      ]
+     }
+    },
+    {
+     "id": "e3-app",
+     "title": "The App learns from a stranger's install",
+     "line": "A connectors card with each one's real state; setup as four plain steps, every action a guided session; two terminals side by side.",
+     "body": "Watching someone install the AIOS on a clean Mac and finish without opening a terminal surfaced most of this. A Connectors card lists every connector with its real state: connected, drifted, needs a key, needs installing. Every setup action is a prompted Claude session, so nothing drops you at a shell prompt. Ten days later, two terminals side by side, and a What's New tab that opens itself after an update, because release notes that live only on a web page are notes an auto-updating app never shows you.",
+     "rel": [
+      {
+       "repo": "aios-app",
+       "tag": "v0.9.0",
+       "date": "2026-08-29"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.9.3",
+       "date": "2026-09-08"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "era-4",
+   "months": "October",
+   "title": "It starts knowing you.",
+   "sub": "Every session opens with what you decided and what it learned. Setup does the technical steps. Sessions say what they are doing.",
+   "also": "Also: talk to a session through your microphone (App 0.10.1, 1 Oct); set up without being handed settings to paste (v0.8.8, 4 Oct); a short 3D video from a one-line ask (v0.8.9, 11 Oct); name a session as you ask, and a Health card that offers to fix a job that went quiet (App 0.12.0, 16 Oct); one vault on two machines that reconcile themselves (v0.8.8).",
+   "cards": [
+    {
+     "id": "e4-context",
+     "title": "Every session starts with your context",
+     "line": "The floor arrives at the start of every session, newest learnings first, so you stop re-explaining your business every morning.",
+     "body": "On a heavily used vault the floor runs long, and a session used to see its first part and lose the end, which held the newest things your closes had learned. Now the floor writes itself to a file the session reads whole, with the newest learnings right after your trust contract, and it is delivered at the start of every session rather than left to the session to fetch. Your morning plan stops reopening work you finished elsewhere.",
+     "tryIt": "/aios:today",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.8.6",
+       "date": "2026-09-29"
+      },
+      {
+       "repo": "aios",
+       "tag": "v0.8.7",
+       "date": "2026-10-02"
+      },
+      {
+       "repo": "aios",
+       "tag": "v0.8.9",
+       "date": "2026-10-11"
+      }
+     ],
+     "scene": {
+      "frames": [
+       {
+        "src": "/landing/c2-plan.webp",
+        "w": 1312,
+        "h": 1184,
+        "alt": "Today's plan, written by the plan session: what is due, what is overdue, the two calls that matter, and the cash line the accountant updated."
+       }
+      ]
+     }
+    },
+    {
+     "id": "e4-status",
+     "title": "Sessions say what they are doing",
+     "line": "Working, waiting on you (and for what), or done, straight from Claude. Copy the last answer cleanly into a message or a mail.",
+     "body": "Every session in the App shows whether it is working, waiting on you and for what, or done. Right-click a tab to copy its last answer as plain paragraphs, ready to paste. A message to a busy session waits for it, in order.",
+     "rel": [
+      {
+       "repo": "aios-app",
+       "tag": "v0.11.0",
+       "date": "2026-10-12"
+      }
+     ],
+     "scene": {
+      "frames": [
+       {
+        "src": "/landing/c1-home.webp",
+        "w": 1408,
+        "h": 1722,
+        "alt": "The AIOS App: today's plan open in the editor, and below it three sessions running as tabs, accountant, lawyer and writer, the accountant reporting the new cash figure."
+       }
+      ]
+     }
+    },
+    {
+     "id": "e4-prospect",
+     "title": "What could you sell that you haven't named?",
+     "line": "/aios:prospect reads your own notes for offerings you never put a name on; a lead agent then finds and scores who to offer them to. It never sends anything.",
+     "body": "Four readings of your notes work apart, and a fifth asks what they missed. You get a short list, with the evidence for each idea. Pick one, and an agent looks for people you could offer it to, only in the sources you have connected, and shows why each one scored as it did.",
+     "tryIt": "What could I sell that I haven't named yet?",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.8.12",
+       "date": "2026-10-16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "era-5",
+   "months": "November",
+   "title": "It becomes a team.",
+   "sub": "The App becomes the cockpit; agents speak up as you type; one sentence launches a team; what leaves your machine, in writing.",
+   "also": "Also: with rotation on, it moves between your own Claude accounts near a usage cap, and never lands on a login screen (v0.8.14, 1 Nov); a weekly growth session that remembers last week's commitment (v0.8.13, 28 Oct); French and Greek (App 0.17.0, 22 Nov; App 0.13.0, 28 Oct); a home for operators on Discord (v0.8.13).",
+   "cards": [
+    {
+     "id": "e5-team",
+     "title": "Teams from one sentence",
+     "line": "Describe a project; it proposes the roles, a model for each, a charter and exactly one chief of staff. Nothing starts until you say yes.",
+     "body": "The plan goes into your project's note: what the team is for, who is in it, what each one owns and their first task. Exactly one member leads. After your yes, each one opens in its own session, together in one tab group of the App.",
+     "tryIt": "I want to [your project, in one sentence]. Put together a team for it.",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.8.19",
+       "date": "2026-11-17"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.16.0",
+       "date": "2026-11-17"
+      }
+     ],
+     "scene": {
+      "frames": [
+       {
+        "src": "/landing/c5a-sentence.webp",
+        "w": 1240,
+        "h": 454,
+        "alt": "The App's Ask AIOS box with the sentence typed: I want to open a small bakery. It goes to a new session named bakery-launch."
+       },
+       {
+        "src": "/landing/c5b-proposal.webp",
+        "w": 1660,
+        "h": 550,
+        "alt": "The session's proposal: three sessions, bakery-consultant, bakery-finance and bakery-market, with what each one owns. Nothing has started."
+       },
+       {
+        "src": "/landing/c5b-approve.webp",
+        "w": 1670,
+        "h": 530,
+        "alt": "The owner replies Approve, and the session starts its first action."
+       },
+       {
+        "src": "/landing/c5c-bakery-consultant.webp",
+        "w": 880,
+        "h": 1550,
+        "alt": "The bakery-consultant session's first result: four weeks to a go or no-go on a lease, one line per week."
+       }
+      ]
+     }
+    },
+    {
+     "id": "e5-boards",
+     "title": "Cards on your sidebar",
+     "line": "Say what you want to keep in sight, and a session makes it a card on the App's sidebar: what's waiting on you, this week's orders, tomorrow's deliveries.",
+     "body": "A card can show anything your AIOS can read. Ask for it to be refreshed every hour, or each time you close your day. If the updates stop, it dims and says since when. To change it or remove it, just ask. Cards show in the App, not in Glass.",
+     "tryIt": "Put what's waiting on me on my sidebar.",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.8.16",
+       "date": "2026-11-06"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.15.0",
+       "date": "2026-11-06"
+      }
+     ]
+    },
+    {
+     "id": "e5-hookg",
+     "title": "Agents speak up as you type",
+     "line": "When your request clearly fits one of your specialists, that agent joins mid-session and says so in one line. Say no, and it steps back.",
+     "body": "Ask about an invoice, a contract or a deck in any session, and the agent that knows the work joins. You don't need its name: it goes by what you mean. If two fit equally well, neither joins. An agent from a company's shared AIOS asks you first. And a session you name accountant starts with that expertise.",
+     "tryIt": "A client hasn't paid their invoice. Help me write a reminder.",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.8.19",
+       "date": "2026-11-17"
+      },
+      {
+       "repo": "aios",
+       "tag": "v0.8.18",
+       "date": "2026-11-14"
+      },
+      {
+       "repo": "aios",
+       "tag": "v0.8.24",
+       "date": "2026-12-12"
+      }
+     ],
+     "scene": {
+      "frames": [
+       {
+        "src": "/landing/e5-hookg-ask.webp",
+        "w": 1240,
+        "h": 824,
+        "alt": "In the middle of a session, the owner asks which invoices are overdue; the session answers with a table of four."
+       },
+       {
+        "src": "/landing/e5-hookg-card.webp",
+        "w": 1240,
+        "h": 996,
+        "alt": "Under the same answer, a card: Suggested agent, invoice-tracker, overdue client invoices. The session is wearing it; the other two buttons are Open as its own session and Take it off."
+       }
+      ]
+     }
+    },
+    {
+     "id": "e5-cockpit",
+     "title": "The App becomes the cockpit",
+     "line": "A chat view over any session, for everyone the terminal kept out. On a Mac, session status in the menu bar, and a quick bar to ask from any app.",
+     "body": "The chat view sits over any Claude session, and the terminal is still there underneath. On a Mac, the menu bar shows what each session is doing, and a quick bar asks the AIOS from any app. Setup finishes on its own, listing each change before it makes it.",
+     "tryIt": "What did I decide about [a topic]?",
+     "rel": [
+      {
+       "repo": "aios-app",
+       "tag": "v0.14.0",
+       "date": "2026-11-01"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.15.0",
+       "date": "2026-11-06"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.13.0",
+       "date": "2026-10-28"
+      }
+     ],
+     "scene": {
+      "frames": [
+       {
+        "src": "/landing/c3-lead-generator.webp",
+        "w": 880,
+        "h": 1300,
+        "alt": "The lead-generator session leaving four names to call this week, with the reason for each."
+       }
+      ]
+     }
+    },
+    {
+     "id": "e5-security",
+     "title": "What leaves your machine, in writing",
+     "line": "The security docs say plainly what stays on your computer and what goes out; a guided uninstall removes the AIOS one confirmed step at a time.",
+     "body": "SECURITY.md says what leaves your machine, and since December opens with a trust model: the one boundary that is enforced, the heuristics named as heuristics, and what counts as a reportable vulnerability. If you ever want out, a guided uninstall removes the AIOS one confirmed, verifiable step at a time. And a session commits only its own work, never another session's unfinished files.",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.8.20",
+       "date": "2026-11-22"
+      },
+      {
+       "repo": "aios",
+       "tag": "v0.8.22",
+       "date": "2026-12-02"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "shipmentsEra": {
+  "months": "Since 30 November",
+  "title": "It ships in shipments.",
+  "sub": "One shipment is one release across every repository it touches. The shipped ones, then where we are, then what is next, in order."
+ },
+ "shipmentCards": {
+  "2": {
+   "id": "s02-change",
+   "title": "You see a change before it runs",
+   "line": "An update shows each changed automation with its difference and asks you once; connectors run on fixed versions; the morning plan says when your vault has no backup.",
+   "body": "An update shows you each changed hook, status line and git hook with its diff, and asks once before any of it runs; with nobody present they wait, and the morning plan says so. Connectors are pinned to named versions, and an update moves a floating registration to the pin on your yes. The morning plan also says when your vault has no backup, a public one, or one your pushes stopped reaching.",
+   "tryIt": "/aios:update",
+   "rel": [
+    {
+     "repo": "aios",
+     "tag": "v0.8.22",
+     "date": "2026-12-02"
+    }
+   ]
+  },
+  "3": {
+   "id": "s03-morning",
+   "title": "Your morning plan reads Slack",
+   "line": "/aios:today builds the day from your calendar, your mail, your notes and your Slack unreads. Updating the App brings the matching framework along.",
+   "body": "The plan reads your last seven days of Slack beside your calendar and mail, and says so if Slack can't be read. Remote Control, which lets you steer a session from your phone, reconnects by itself after a server drop. And updating the App now brings the matching framework along.",
+   "tryIt": "Plan my day, and tell me what I missed on Slack.",
+   "rel": [
+    {
+     "repo": "aios",
+     "tag": "v0.8.23",
+     "date": "2026-12-07"
+    },
+    {
+     "repo": "aios-app",
+     "tag": "v0.18.2",
+     "date": "2026-12-07"
+    }
+   ],
+   "scene": {
+    "frames": [
+     {
+      "src": "/landing/s03-morning.webp",
+      "w": 1220,
+      "h": 1520,
+      "alt": "A morning plan written by /aios:today: today's calendar, a Slack triage table with who wrote, what they need and by when, the mail that needs an answer, and the one thing to ship today."
+     }
+    ]
+   }
+  },
+  "4": {
+   "id": "s04-model",
+   "title": "\"Build me a financial model\"",
+   "line": "An agent builds the model with you from how your business works, then corrects it each month from your actuals.",
+   "body": "It asks in plain language about your customers, what they pay, how long they stay, the team and the money. Then it builds the workbook: five years by month, the three statements, and a test of what moves your cash. A Google Sheet when Google Workspace is connected, else an Excel file. Each month it sets what happened beside the forecast and corrects the assumptions, never the results. The same shipment made updates ask before they replace what your scheduled jobs run.",
+   "tryIt": "Build me a financial model for my business.",
+   "rel": [
+    {
+     "repo": "aios",
+     "tag": "v0.8.24",
+     "date": "2026-12-12"
+    }
+   ],
+   "scene": {
+    "frames": [
+     {
+      "src": "/landing/s04-model-known.webp",
+      "w": 1240,
+      "h": 1340,
+      "alt": "The financial-modeler agent shows what it already understood from the owner's notes: a table of figures, each with how solid it is."
+     },
+     {
+      "src": "/landing/s04-model-ask.webp",
+      "w": 1240,
+      "h": 540,
+      "alt": "Then it asks its first three questions about the business, and says rough answers are fine."
+     }
+    ]
+   }
+  },
+  "5": {
+   "id": "s05-sends",
+   "title": "Nothing you send is lost",
+   "line": "Three messages to a busy session arrive, in order, when it is free. A session can show you a file in the App. The App and Glass decide the same things from one shared core.",
+   "body": "Messages to a session that is working wait until it is free. Several from the same session arrive together, each part saying who sent it and how long it waited. A session can open a file from your framework folder in the App or Glass, read-only. And if the App window's page stops, it comes back by itself and your terminals keep running.",
+   "tryIt": "Tell [another session] that [your message].",
+   "rel": [
+    {
+     "repo": "aios",
+     "tag": "v0.8.25",
+     "date": "2026-12-16"
+    },
+    {
+     "repo": "aios-app",
+     "tag": "v0.20.0",
+     "date": "2026-12-16"
+    },
+    {
+     "repo": "aios-glass",
+     "tag": "v0.6.0",
+     "date": "2026-12-16"
+    }
+   ],
+   "scene": {
+    "frames": [
+     {
+      "src": "/landing/s05-sends-1.webp",
+      "w": 1240,
+      "h": 988,
+      "alt": "A message from the lawyer session reaches the calle-luna session, which answers it."
+     },
+     {
+      "src": "/landing/s05-sends-2.webp",
+      "w": 1240,
+      "h": 1284,
+      "alt": "The accountant's and the writer's messages follow, in the order they were sent, each one marked with who sent it."
+     }
+    ]
+   }
+  },
+  "6": {
+   "id": "s06-apart",
+   "title": "Don't trust it? Open it apart.",
+   "line": "A file or a project from someone you don't know opens in a protected session, while your others keep working. And when a session stops on its usage limit, the App moves on to your next Claude account.",
+   "body": "In a protected session, commands have no internet, can't open the files where your connectors keep their keys, and can't change your AIOS. Your connectors are off there. Commands can still read your other files, and the session can't tell you that something is safe. Tested on a Mac, not yet on Linux, and not available on Windows. Ask how protected your AIOS is, and it tells you what more protection would change. When a session stops on its usage limit and your rotation is on, the App switches to your next available account and tells each stopped session to continue, once.",
+   "tryIt": "How protected is my AIOS?",
+   "rel": [
+    {
+     "repo": "aios",
+     "tag": "v0.8.27",
+     "date": "2026-12-23"
+    },
+    {
+     "repo": "aios-app",
+     "tag": "v0.21.0",
+     "date": "2026-12-23"
+    },
+    {
+     "repo": "aios-glass",
+     "tag": "v0.7.0",
+     "date": "2026-12-23"
+    }
+   ]
+  },
+  "7": {
+   "id": "s07-own",
+   "title": "A card of your own, and a face",
+   "line": "Press Add your own card, and a session brings ideas from your notes and makes it with you. Teams show their plan, their launch and each report as cards too.",
+   "body": "Your main session can have an animated face that shows what it is doing. A new team has a lead that hands out the work and leaves the doing to its members, and you see each report as it comes in and who is still missing. Today's tasks for agents start with one click. A message from another session waits until you have sent what you are typing. The cards and the face show in the App, not in Glass.",
+   "tryIt": "Give my AIOS a face.",
+   "rel": [
+    {
+     "repo": "aios",
+     "tag": "v0.8.28",
+     "date": "open"
+    },
+    {
+     "repo": "aios-app",
+     "tag": "v0.22.0",
+     "date": "open"
+    },
+    {
+     "repo": "aios-glass",
+     "tag": "v0.7.1",
+     "date": "open"
+    }
+   ]
+  }
+ },
+ "here": {
+  "eyebrow": "Where we are",
+  "h": "Here today: a team you can trust.",
+  "sub": "For macOS, Windows and Linux. On macOS and Windows the App updates itself; on Linux it offers the download."
+ },
+ "ahead": {
+  "eyebrow": "Where we're going",
+  "h": "What ships next, in order.",
+  "line": "Each one is a milestone on GitHub you can open.",
+  "link": "The whole roadmap, every item linked",
+  "href": "https://github.com/orgs/The-AIOS/projects/1"
+ },
+ "marks": [
+  {
+   "id": "mark-muse",
+   "date": "2026-11-06",
+   "text": "An outside read by Muse, Meta's personal agent, after reading the framework and the App. One of its sentences became the line we use to say how a team you build differs from an assistant you hire."
+  },
+  {
+   "id": "mark-duet",
+   "date": "2026-12-10",
+   "text": "An outside review by Claude Duet: 26 documents, from positioning to the shipments ahead. One finding gave every surface the same opening line."
+  }
+ ],
+ "people": "And {n} contributors on GitHub.",
+ "accent": {
+  "start": "what ships next",
+  "era-0": "is born",
+  "era-1": "published",
+  "era-2": "more than one session",
+  "era-3": "measures itself",
+  "era-4": "knowing you",
+  "era-5": "a team",
+  "shipments": "shipments",
+  "here": "a team you can trust",
+  "ahead": "in order"
+ },
+ "ui": {
+  "start": "Start in February 2026",
+  "today": "Today",
+  "earlier": "Earlier",
+  "later": "Later",
+  "count": "{n} of {N}",
+  "open": "Open",
+  "close": "Close",
+  "tryIt": "Try it",
+  "copy": "Copy",
+  "copied": "Copied",
+  "play": "Play",
+  "releaseNotes": "Release notes",
+  "goTo": "Go to {milestone}",
+  "track": "Milestones",
+  "shipment": "Shipment",
+  "shipped": "shipped",
+  "privacy": "Privacy",
+  "terms": "Terms",
+  "madeUp": "The names and figures in the App's pictures are made up.",
+  "fold": [
+   "cards",
+   "shipments",
+   "card",
+   "shipment"
+  ]
+ },
+ "months": {
+  "long": [
+   "January",
+   "February",
+   "March",
+   "April",
+   "May",
+   "June",
+   "July",
+   "August",
+   "September",
+   "October",
+   "November",
+   "December"
+  ],
+  "short": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov",
+   "Dec"
+  ],
+  "title": "{month} {year}"
+ }
+}
