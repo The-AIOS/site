@@ -96,10 +96,10 @@ export default function Privacy() {
       <h2>What can send your content to another vendor</h2>
 
       <p>
-        Everything above describes the AIOS as you install it. Some parts send content to
-        another vendor once you set them up. One is a script, described below. Three add-ons do it too: Nano
-        Banana (images), Stitch (screen designs) and NotebookLM (research notebooks) send what you give them to
-        Google.
+        Everything above describes the AIOS as you install it. Apart from the services you connect yourself,
+        some parts send content to another vendor once you set them up. One is a script, described below. Three
+        add-ons do it too: Nano Banana (images), Stitch (screen designs) and NotebookLM (research notebooks) send
+        what you give them to Google.
       </p>
 
       <p>
@@ -192,6 +192,10 @@ export default function Privacy() {
         encrypted and are deleted when read; unread ones are deleted once they are more than a day old,
         the next time a message is delivered or picked up. The server&rsquo;s hosting provider keeps daily
         backups of it for about a week, so what is deleted there can remain in a backup that much longer.
+        When the Forum creates or checks an identity, Sovra&rsquo;s identity server (<code>node.sovra.io</code>)
+        receives that identity&rsquo;s identifier, its public keys and the web address of our mailbox server, with
+        your IP address and, from a browser, its type and language. It does not receive your name, messages,
+        contacts or credentials. Closing your Forum account does not remove the identity from that server.
       </p>
 
       <p>
@@ -207,8 +211,8 @@ export default function Privacy() {
           other sites and file downloads. It sets
           cookies on this site (<code>_ga</code> and <code>_ga_8EBR2LPQDZ</code>) so it can tell a returning
           visitor from a new one. We have turned off Google signals and ad personalization. If you visit
-          from the EU, Iceland, Liechtenstein, Norway or the UK, it loads after you accept, and &ldquo;Cookie
-          settings&rdquo; at the foot of every page changes your answer. To opt out, use
+          from the EU, Iceland, Liechtenstein, Norway or the UK, Google Analytics loads after you accept, and &ldquo;Cookie
+          settings&rdquo; at the foot of this page changes your answer. To opt out, use
           Google&rsquo;s{" "}
           <a href="https://tools.google.com/dlpage/gaoptout">opt-out browser add-on</a>, or block cookies or
           scripts from <code>googletagmanager.com</code> in your browser.

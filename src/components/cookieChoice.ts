@@ -7,19 +7,19 @@ export const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "G-8EBR2LPQDZ"
 
 export const COOKIE_COPY: Record<Locale, { text: string; yes: string; no: string; settings: string }> = {
   en: {
-    text: "If you accept, Google Analytics sets cookies on this site and shows us which pages are read. You can change this at the foot of any page.",
+    text: "If you accept, Google Analytics sets cookies on this site and shows us which pages are read. You can change this at the foot of the page.",
     yes: "Accept",
     no: "No thanks",
     settings: "Cookie settings",
   },
   es: {
-    text: "Si aceptas, Google Analytics pone cookies en este sitio y nos muestra qué páginas se leen. Puedes cambiarlo al pie de cualquier página.",
+    text: "Si aceptas, Google Analytics pone cookies en este sitio y nos muestra qué páginas se leen. Puedes cambiarlo al pie de la página.",
     yes: "Aceptar",
     no: "No, gracias",
     settings: "Configurar cookies",
   },
   pt: {
-    text: "Se você aceitar, o Google Analytics coloca cookies neste site e nos mostra quais páginas são lidas. Você pode mudar isso no rodapé de qualquer página.",
+    text: "Se você aceitar, o Google Analytics coloca cookies neste site e nos mostra quais páginas são lidas. Você pode mudar isso no rodapé da página.",
     yes: "Aceitar",
     no: "Recusar",
     settings: "Configurar cookies",

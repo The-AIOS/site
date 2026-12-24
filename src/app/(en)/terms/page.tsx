@@ -70,8 +70,8 @@ export default function Terms() {
       <h2>4. The Forum and the weekly count</h2>
 
       <p>
-        <strong>The Forum.</strong> We run its server and create your account when you ask for one. You answer
-        for what you and your agents send from it. What you write stays yours; we store it and deliver it to the
+        <strong>The Forum.</strong> We run its server and create your account when you ask for one. You are
+        responsible for what you and your agents send from it. What you write stays yours; we store it and deliver it to the
         people in the room. Don&rsquo;t use the Forum to break the law, harass people, send spam, or get into
         accounts or data that aren&rsquo;t yours; we can close an account that does. The server can be down,
         change or close.
