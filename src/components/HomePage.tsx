@@ -20,6 +20,7 @@
 import { DiscordInvite, DISCORD_INVITE } from "@/components/DiscordInvite";
 import { SetupDoors } from "@/components/SetupDoors";
 import { SiteHeader } from "@/components/SiteHeader";
+import { CookieSettings } from "@/components/CookieSettings";
 import { TeamsBand } from "@/components/TeamsBand";
 import { SecuritySection } from "@/components/security/SecuritySection";
 import { HarnessFig } from "@/components/HarnessFig";
@@ -889,6 +890,7 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
           <hr className="hairline" style={{ marginBottom: "1.5rem" }} />
           <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", justifyContent: "space-between", alignItems: "center" }}>
             <span className="caption" style={{ textTransform: "none", letterSpacing: 0 }}>{c.footer.copyright}</span>
+            <CookieSettings locale={locale} />
             <GitHubLink href={ORG} surface="footer-copyright" className="footer-link">github.com/The-AIOS</GitHubLink>
           </div>
         </div>

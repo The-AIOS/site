@@ -1,4 +1,5 @@
 import { SiteHeader } from "@/components/SiteHeader";
+import { CookieSettings } from "@/components/CookieSettings";
 import { CopyBlock } from "@/components/CopyBlock";
 import { HarnessFig } from "@/components/HarnessFig";
 import { StationIcon } from "@/components/StationIcon";
@@ -107,7 +108,7 @@ export function SkillsPage({ locale }: { locale: Locale }) {
 
           <p className="sk-close">{c.close}</p>
           <p className="sk-back">
-            <a href={locale === "en" ? "/" : `/${locale}`}>{c.back}</a>
+            <a href={locale === "en" ? "/" : `/${locale}`}>{c.back}</a> · <CookieSettings locale={locale} />
           </p>
         </div>
       </main>

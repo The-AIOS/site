@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
+import { CookieSettings } from "@/components/CookieSettings";
 import DisruptionIndex from "@/components/DisruptionIndex";
 import DisruptionQuadrant from "@/components/DisruptionQuadrant";
 import EmergentOpportunities from "@/components/EmergentOpportunities";
@@ -150,7 +151,7 @@ export function DisruptionIndexPage({ locale }: { locale: Locale }) {
             <a href={home} className="footer-link" style={{ fontSize: "0.8125rem" }}>
               the-aios.com
             </a>{" "}
-            · {t.footer.first}
+            · <CookieSettings locale={locale} /> · {t.footer.first}
           </p>
         </div>
       </footer>
