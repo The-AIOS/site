@@ -28,26 +28,26 @@ export const COOKIE_COPY: Record<Locale, { text: string; yes: string; no: string
 
 export const OPEN_EVENT = "cookie-settings";
 
-const KEY = "analytics-cookies";
+export const CHOICE_KEY = "analytics-cookies";
 const MONTHS_KEPT = 6;
 
 export type Choice = "yes" | "no";
 
 export function readChoice(): Choice | null {
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? "null");
+    const saved = JSON.parse(localStorage.getItem(CHOICE_KEY) ?? "null");
     if (saved?.choice !== "yes" && saved?.choice !== "no") return null;
     const until = new Date(saved.at);
     until.setMonth(until.getMonth() + MONTHS_KEPT);
     if (until.getTime() > Date.now()) return saved.choice;
-    localStorage.removeItem(KEY);
+    localStorage.removeItem(CHOICE_KEY);
   } catch {}
   return null;
 }
 
 export function saveChoice(choice: Choice) {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ choice, at: Date.now() }));
+    localStorage.setItem(CHOICE_KEY, JSON.stringify({ choice, at: Date.now() }));
   } catch {}
 }
 

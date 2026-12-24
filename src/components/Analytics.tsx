@@ -26,7 +26,7 @@ import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import type { Locale } from "@/messages";
 import { CookieBox } from "./CookieBox";
 import {
-  GA_ID, OPEN_EVENT, deleteAnalyticsCookies, mayLoadWithoutAsking, readChoice, saveChoice, type Choice,
+  CHOICE_KEY, GA_ID, OPEN_EVENT, deleteAnalyticsCookies, mayLoadWithoutAsking, readChoice, saveChoice, type Choice,
 } from "./cookieChoice";
 
 declare global {
@@ -61,9 +61,22 @@ export function Analytics({ locale }: { locale: Locale }) {
   const [google, setGoogle] = useState(false);
   const [box, setBox] = useState<"closed" | "first-visit" | "from-footer">("closed");
 
+  const apply = useCallback((choice: Choice) => {
+    pauseGoogle(choice === "no");
+    if (choice === "yes") setGoogle(true);
+    else deleteAnalyticsCookies();
+    setBox("closed");
+  }, []);
+
   useEffect(() => {
     const open = () => setBox("from-footer");
     window.addEventListener(OPEN_EVENT, open);
+    /* An answer in one tab holds in the others: the browser tells them here. */
+    const follow = (e: StorageEvent) => {
+      const answered = e.key === CHOICE_KEY && readChoice();
+      if (answered) apply(answered);
+    };
+    window.addEventListener("storage", follow);
     let left = false;
     const choice = readChoice();
     if (choice === "yes") setGoogle(true);
@@ -71,24 +84,27 @@ export function Analytics({ locale }: { locale: Locale }) {
       mayLoadWithoutAsking().then((ok) => {
         /* The visitor may have answered from the footer while we waited. */
         if (left || readChoice()) return;
-        if (ok) setGoogle(true);
-        else setBox((now) => (now === "closed" ? "first-visit" : now));
+        if (ok) {
+          setGoogle(true);
+          return;
+        }
+        /* No answer counts as no, also for the cookies of an earlier visit. */
+        deleteAnalyticsCookies();
+        setBox((now) => (now === "closed" ? "first-visit" : now));
       });
     }
     return () => {
       left = true;
       window.removeEventListener(OPEN_EVENT, open);
+      window.removeEventListener("storage", follow);
     };
-  }, []);
+  }, [apply]);
 
   const close = useCallback(() => setBox("closed"), []);
 
   function answer(choice: Choice) {
     saveChoice(choice);
-    pauseGoogle(choice === "no");
-    if (choice === "yes") setGoogle(true);
-    else deleteAnalyticsCookies();
-    close();
+    apply(choice);
   }
 
   return (
