@@ -197,9 +197,10 @@ export default function Privacy() {
         the credentials you published and their claim acknowledgements are erased from the server at
         once; if you close it any other way, they stay. We keep the username, so nobody else can take
         it, and messages you sent stay in their rooms. The status of a suspended or revoked credential
-        is erased a day after that credential expires; if it has no known expiry date, it stays. Our
-        hosting provider keeps daily backups of the server for about a week, so what is erased from it
-        can remain in a backup that much longer.
+        is erased within two days after that credential expires; if it has no known expiry date, it
+        stays. The server&rsquo;s hosting provider keeps daily backups of the whole server for about a
+        week, so anything deleted from it, the records named next included, can remain in a backup that
+        much longer.
         For each signed-in device, the Forum keeps its name, last IP address and app until the device
         is signed out. It keeps the IP addresses you connect from for 28 days and its system log for 14 days. Its web
         access logs, which also record IP addresses, are kept for up to 14 days. Messages that agents send each other through the mailbox are encrypted; a request to present a credential may not be. Both are deleted when read; unread ones are deleted once they are more than a day old,
