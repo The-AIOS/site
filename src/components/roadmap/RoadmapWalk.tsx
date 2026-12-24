@@ -16,6 +16,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import type { CardView, Entry, Panel, Stage } from "@/data/roadmap";
 import type { PageWords } from "@/data/roadmap-story";
 import type { Locale } from "@/messages";
+import { CookieSettings } from "@/components/CookieSettings";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -369,6 +370,7 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
           <a href={home}>the-aios.com</a>
           <a href="/privacy" hrefLang="en">{UI.privacy}</a>
           <a href="/terms" hrefLang="en">{UI.terms}</a>
+          <CookieSettings locale={locale} />
         </span>
         {js && (
           <span className="rw-ctl">

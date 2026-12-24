@@ -117,9 +117,17 @@ html[data-theme="light"] .rw { --dawn: #0b6e78; --hum: #945800; --coral: #c03621
 
 /* the coral rule closes the page */
 .rw-bar { position: sticky; bottom: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; padding: 0.4rem 1.5rem; border-bottom: 4px solid var(--color-accent); background: color-mix(in srgb, var(--color-canvas) 97%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-ink-subtle); }
-.rw-links { display: flex; gap: 1.25rem; }
-.rw-links a { color: var(--color-ink-subtle); text-decoration: none; }
-.rw-links a:hover { color: var(--color-ink); text-decoration: underline; }
+.rw-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.rw-links :is(a, button) { font: inherit; color: var(--color-ink-subtle); text-decoration: none; }
+.rw-links :is(a, button):hover { color: var(--color-ink); text-decoration: underline; }
+/* The cookie box stands above the bar, so the arrows stay in reach. The room it asks for at the end
+   of the page (CookieBox) goes above the bar too: the bar stays last, and nothing on a screen moves. */
+@media (min-width: 821px) {
+  body:has(.rw-bar) .cookie-box { bottom: 4.5rem; }
+  body:has(.rw-bar):has(.cookie-box) { --room: 13.5rem; padding-bottom: 0 !important; }
+  body:has(.cookie-box) .rw { min-height: calc(100svh + var(--room)); }
+  body:has(.cookie-box) .rw-bar { margin-top: var(--room); }
+}
 .rw-ctl { display: flex; align-items: center; gap: 0.6rem; }
 .rw-ctl button { width: 2.25rem; height: 2.25rem; border-radius: 999px; border: 1px solid var(--color-hairline); background: var(--color-surface-1); color: var(--color-ink); font-size: 1rem; line-height: 1; cursor: pointer; }
 .rw-ctl button:hover:not(:disabled) { border-color: var(--color-accent); color: var(--color-accent-text); }
