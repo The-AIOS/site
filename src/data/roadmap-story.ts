@@ -7,6 +7,7 @@
  * Where we are and where we're going come from the data, so the page stays true after a shipment. */
 
 import type { Locale } from "@/messages";
+import type { SceneWords } from "./roadmap-scenes";
 import en from "./roadmap-story/en.json";
 import es from "./roadmap-story/es.json";
 import pt from "./roadmap-story/pt.json";
@@ -33,6 +34,8 @@ export type Words = {
   ui: Record<"start" | "today" | "earlier" | "later" | "count" | "open" | "close" | "tryIt" | "copy" | "copied" | "play" | "releaseNotes"
     | "goTo" | "track" | "shipment" | "shipped" | "privacy" | "terms" | "madeUp", string> & { /** cards, shipments, card, shipment */ fold: string[] };
 };
+/** What the page needs in the browser: the words, and those of the live scenes. */
+export type PageWords = Words & { scenes: SceneWords };
 export type Story = Words & {
   eras: Era[];
   shipmentsEra: { months: string; title: string; sub: string };

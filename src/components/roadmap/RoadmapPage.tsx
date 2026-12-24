@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import RoadmapWalk from "./RoadmapWalk";
 import { buildRoad } from "@/data/roadmap";
+import { SCENE_WORDS } from "@/data/roadmap-scenes";
 import { STORIES } from "@/data/roadmap-story";
 import type { Locale } from "@/messages";
 
@@ -23,5 +24,5 @@ export function roadmapMetadata(locale: Locale): Metadata {
 
 export function RoadmapPage({ locale }: { locale: Locale }) {
   const { page, here, ahead, accent, ui } = STORIES[locale];
-  return <RoadmapWalk locale={locale} paths={PATHS} words={{ page, here, ahead, accent, ui }} {...buildRoad(locale)} />;
+  return <RoadmapWalk locale={locale} paths={PATHS} words={{ page, here, ahead, accent, ui, scenes: SCENE_WORDS[locale] }} {...buildRoad(locale)} />;
 }

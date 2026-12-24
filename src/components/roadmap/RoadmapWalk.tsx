@@ -3,21 +3,24 @@
 /* /roadmap: the road from the first release to the shipments ahead, one screen per stretch.
  *
  * It borrows the design of our slides: the grid paper, a small mono line over a tight headline,
- * one colour per stretch, the line of stops across the top, and screens that change at once
- * while their content rises in. It stays a web page: the left and right arrow keys, Home and
+ * one colour per stretch, the line of stops across the top, and a road that glides from one
+ * screen to the next (useRoad.tsx). A stretch can play a live scene of its strongest card
+ * (Live.tsx). It stays a web page: the left and right arrow keys, Home and
  * End work anywhere on it, the wheel and a trackpad are never taken over, a screen taller than
  * the window scrolls with the page, and every stop is a link. Every word is server-rendered;
  * each card is a <details> that opens in place without scripts, and with scripts opens a
  * dialog with its scene. On a phone the road runs down the page and each stretch folds. With
  * reduced motion nothing moves by itself. */
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { CardView, Entry, Panel, Stage } from "@/data/roadmap";
-import type { Words } from "@/data/roadmap-story";
+import type { PageWords } from "@/data/roadmap-story";
 import type { Locale } from "@/messages";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { Live } from "./Live";
+import { useRoad } from "./useRoad";
 import "./roadmap.css";
 
 const PHONE = "(max-width: 820px)";
@@ -30,13 +33,16 @@ function Title({ as: Tag = "h2", text, accent }: { as?: "h1" | "h2"; text: strin
   return <Tag className="rw-title">{text.slice(0, at)}<em>{accent}</em>{text.slice(at + accent.length)}</Tag>;
 }
 /** The page's words in its language, filled in where they carry a number or a name. */
-const WordsOf = createContext<Words>(null as unknown as Words);
+const WordsOf = createContext<PageWords>(null as unknown as PageWords);
 const useUI = () => useContext(WordsOf).ui;
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k]));
 
 function reduced(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
+
+/** Where the road crosses a screen (useRoad.tsx). */
+const Node = () => <span className="rw-node" data-node aria-hidden="true" />;
 
 function Rels({ rels }: { rels: CardView["rels"] }) {
   return (
@@ -67,7 +73,7 @@ function CardBox({ c, eyebrow, nested, onOpen }: { c: CardView; eyebrow?: string
         {!nested && <span className="rw-card-line">{c.line}</span>}
         <span className="rw-card-foot">
           {!nested && <span className="rw-rel">{c.rels.map((r) => r.label).join(" · ")}</span>}
-          <span className="rw-open" aria-hidden="true">{c.scene ? "▶" : "+"}</span>
+          <span className="rw-open" aria-hidden="true">{c.scene || c.live ? "▶" : "+"}</span>
         </span>
       </summary>
       {/* Read without scripts: the same detail the dialog shows. */}
@@ -156,7 +162,7 @@ function EntryBox({ e, onOpen }: { e: Entry; onOpen: (c: CardView) => void }) {
 }
 
 export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
-  locale: Locale; paths: Record<Locale, string>; words: Words; panels: Panel[]; stages: Stage[];
+  locale: Locale; paths: Record<Locale, string>; words: PageWords; panels: Panel[]; stages: Stage[];
 }) {
   const { page: PAGE, here: HERE, ahead: AHEAD, accent: ACCENT, ui: UI } = words;
   const home = locale === "en" ? "/" : `/${locale}`;
@@ -166,7 +172,7 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
   const [open, setOpen] = useState<CardView | null>(null);
   const [at, setAt] = useState(0);
   // The screen a key, a button or a stop just opened: its content rises in, once.
-  const [entered, setEntered] = useState<string | null>(null);
+  const [entered, setEntered] = useState<{ id: string; dir: number } | null>(null);
   // On a phone each stretch folds under its title. Without scripts nothing folds.
   const [js, setJs] = useState(false);
   const [unfolded, setUnfolded] = useState<Set<string>>(() => new Set());
@@ -179,7 +185,7 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
     if (!t) return 0;
     if (!window.matchMedia(PHONE).matches) return Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
     let k = 0;
-    Array.from(t.children).forEach((el, n) => { if (el.getBoundingClientRect().top < window.innerHeight / 2) k = n; });
+    Array.from(t.querySelectorAll(".rw-panel")).forEach((el, n) => { if (el.getBoundingClientRect().top < window.innerHeight / 2) k = n; });
     return k;
   }, []);
   useEffect(() => {
@@ -194,31 +200,35 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
   }, [where]);
 
   /** `focus`: the keys and the stops move the reader into the screen; the two buttons keep the focus. */
+  const { road, go: glideTo, heading } = useRoad(track, panels.length, panels.findIndex((p) => p.kind === "here"), PHONE, panels.map((p) => p.stage), at);
+  /** The screen in view, or the one a glide is on its way to. */
+  const now = useCallback(() => heading() ?? where(), [heading, where]);
   const go = useCallback((k: number, focus = false) => {
     const t = track.current;
-    const to = Math.min(panels.length - 1, Math.max(0, k));
-    if (!t || to === where()) return;
-    t.scrollTo({ left: to * t.clientWidth, behavior: "instant" });
-    window.scrollTo({ top: 0, behavior: "instant" });
+    const to = Math.min(panels.length - 1, Math.max(0, k)), from = now();
+    if (!t || to === from) return;
+    if (reduced()) t.scrollTo({ left: to * t.clientWidth, behavior: "instant" });
+    else glideTo(to);
+    window.scrollTo({ top: 0, behavior: reduced() ? "instant" : "smooth" });
     if (focus) (t.children[to] as HTMLElement).focus({ preventScroll: true });
     window.history.replaceState(window.history.state, "", `#${panels[to].id}`);
-    setEntered(panels[to].id);
-    setAt(to);
-  }, [panels, where]);
+    setEntered({ id: panels[to].id, dir: Math.sign(to - from) });
+    if (reduced()) setAt(to);
+  }, [glideTo, now, panels]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (dialog.current?.open || window.matchMedia(PHONE).matches) return;
       if ((e.target as HTMLElement).closest?.("input, textarea, select, [contenteditable]")) return;
-      const to = { ArrowRight: where() + 1, ArrowLeft: where() - 1, Home: 0, End: panels.length - 1 }[e.key];
+      const to = { ArrowRight: now() + 1, ArrowLeft: now() - 1, Home: 0, End: panels.length - 1 }[e.key];
       if (to === undefined) return;
       e.preventDefault();
       go(to, true);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, panels.length, where]);
+  }, [go, panels.length, now]);
 
   const openCard = (c: CardView) => {
     opener.current = document.activeElement as HTMLElement | null;
@@ -243,7 +253,7 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
           <Title as="h1" text={PAGE.h} accent={ACCENT.start} />
           <p className="rw-opening">{PAGE.opening}</p>
           <p className="rw-lede">{PAGE.intro}</p>
-          <a className="rw-start" href={stages[0].href} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(1, true); }}>{UI.start} →</a>
+          <a className="rw-start" href={stages[0].href} data-node onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(1, true); }}>{UI.start} →</a>
           <p className="rw-foot">{PAGE.footnote}</p>
         </>
       );
@@ -254,6 +264,7 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
           <p className="rw-eyebrow"><b>{HERE.eyebrow}</b></p>
           <Title text={HERE.h} accent={ACCENT.here} />
           <p className="rw-lede">{HERE.sub}</p>
+          <Node />
           <ul className="rw-now">{p.versions.map((v) => <li key={v}>{v}</li>)}</ul>
           {p.shipment && <p className="rw-foot">{p.shipment}</p>}
           {p.people && <p className="rw-foot">{p.people}</p>}
@@ -266,6 +277,7 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
           <p className="rw-eyebrow"><b>{AHEAD.eyebrow}</b></p>
           <Title text={AHEAD.h} accent={ACCENT.ahead} />
           <p className="rw-lede">{AHEAD.line}</p>
+          <Node />
           <ol className="rw-grid rw-next">
             {p.items.map((s) => (
               <li key={s.n}>
@@ -281,21 +293,31 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
     }
     const shut = js && !unfolded.has(p.id);
     const month = p.kind === "month";
+    const stageCard = p.kind === "era" ? p.stageCard : undefined;
     const count = month ? p.count : p.entries.filter((e) => e.kind === "card").length;
     return (
       <>
         <p className="rw-eyebrow"><b>{stages[p.stage].label}</b></p>
         {p.title ? <Title text={p.title} accent={ACCENT[month ? "shipments" : p.id]} /> : <h2 className="rw-title">{month && p.label}</h2>}
         {p.sub && <p className="rw-lede">{p.sub}</p>}
+        <Node />
+        <div className={stageCard ? "rw-duo" : "rw-solo"}>
+        {stageCard?.live && <Live id={stageCard.live} words={words.scenes} title={stageCard.title} rest={!!open} />}
         {js && (
           <button type="button" className="rw-fold" aria-expanded={!shut} onClick={() => toggle(p.id)}>
             {fill(`{n} ${UI.fold[(count === 1 ? 2 : 0) + (month ? 1 : 0)]}`, { n: count })} <span aria-hidden="true">{shut ? "▾" : "▴"}</span>
           </button>
         )}
         <ol className={`rw-grid rw-n${p.entries.length}${shut ? " rw-shut" : ""}`}>
-          {p.entries.map((e) => <EntryBox key={e.kind === "card" ? e.card.id : e.kind === "mark" ? e.id : e.n} e={e} onOpen={openCard} />)}
+          {p.entries.filter((e) => !stageCard || e.kind !== "mark").map((e) => <EntryBox key={e.kind === "card" ? e.card.id : e.kind === "mark" ? e.id : e.n} e={e} onOpen={openCard} />)}
         </ol>
+        {stageCard && p.entries.some((e) => e.kind === "mark") && (
+          <ul className={`rw-grid rw-aside${shut ? " rw-shut" : ""}`}>
+            {p.entries.map((e) => e.kind === "mark" && <EntryBox key={e.id} e={e} onOpen={openCard} />)}
+          </ul>
+        )}
         {p.kind === "era" && p.also && <p className={`rw-also${shut ? " rw-shut" : ""}`}>{p.also}</p>}
+        </div>
       </>
     );
   };
@@ -328,10 +350,11 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
 
       <ol ref={track} className="rw-track">
         {panels.map((p) => (
-          <li key={p.id} id={p.id} tabIndex={-1} className={`rw-panel rw-${p.kind} rw-s${p.stage}${entered === p.id ? " rw-in" : ""}`}>
+          <li key={p.id} id={p.id} tabIndex={-1} className={`rw-panel rw-${p.kind} rw-s${p.stage}${entered?.id === p.id ? " rw-in" : ""}`} style={entered?.id === p.id ? { "--dir": entered.dir } as CSSProperties : undefined}>
             <div className="rw-inner">{screen(p)}</div>
           </li>
         ))}
+        {road}
       </ol>
 
       <footer className="rw-bar">
@@ -342,9 +365,9 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
         </span>
         {js && (
           <span className="rw-ctl">
-            <button type="button" title={UI.earlier} aria-label={fill(UI.goTo, { milestone: label(at - 1) })} disabled={at <= 0} onClick={() => go(at - 1)}>←</button>
+            <button type="button" title={UI.earlier} aria-label={fill(UI.goTo, { milestone: label(at - 1) })} disabled={at <= 0} onClick={() => go(now() - 1)}>←</button>
             <span className="rw-count" aria-live="polite">{fill(UI.count, { n: at + 1, N: panels.length })}</span>
-            <button type="button" title={UI.later} aria-label={fill(UI.goTo, { milestone: label(at + 1) })} disabled={at >= panels.length - 1} onClick={() => go(at + 1)}>→</button>
+            <button type="button" title={UI.later} aria-label={fill(UI.goTo, { milestone: label(at + 1) })} disabled={at >= panels.length - 1} onClick={() => go(now() + 1)}>→</button>
           </span>
         )}
       </footer>
@@ -363,7 +386,7 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
             <h3 id="rw-d-title">{open.title}</h3>
             <p className="rw-d-line">{open.line}</p>
             {open.body && <p>{open.body}</p>}
-            <ScenePlayer key={open.id} c={open} />
+            {open.scene ? <ScenePlayer key={open.id} c={open} /> : open.live && <Live key={open.id} id={open.live} words={words.scenes} />}
             {open.tryIt && <TryIt text={open.tryIt} />}
           </div>
         )}

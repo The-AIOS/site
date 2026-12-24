@@ -12,6 +12,7 @@
 
 import type { Locale } from "@/messages";
 import data from "./roadmap.public.json";
+import { ON_STAGE, SCENE_OF, SCENE_WORDS, type SceneId } from "./roadmap-scenes";
 import { STORIES, type Card, type Rel, type Repo, type Scene, type Story } from "./roadmap-story";
 
 type Release = { repo: string; tag: string; date: string; url: string; name: string; prerelease?: boolean };
@@ -24,14 +25,14 @@ const CONTRIBUTORS = RAW.contributors ?? 0;
 const BY_TAG = new Map(RELEASES.map((r) => [`${r.repo}:${r.tag}`, r]));
 
 export type RelView = { label: string; date: string; day: string; url: string };
-export type CardView = { id: string; title: string; line: string; body: string; tryIt?: string; scene?: Scene; rels: RelView[]; date: string };
+export type CardView = { id: string; title: string; line: string; body: string; tryIt?: string; scene?: Scene; live?: SceneId; rels: RelView[]; date: string };
 /** A dated thing on a screen, in date order: a story card, or a mark from outside the AIOS. */
 export type Entry = { date: string; dateLabel: string } & ({ kind: "card"; card: CardView } | { kind: "mark"; id: string; text: string }
   | { kind: "shipment"; n: number; title: string; value: string; versions: string[]; url?: string; card?: CardView });
 /** One screen of the walk. `stage` is the stop it belongs to on the line across the top. */
 export type Panel = { id: string; stage: number } & (
   | { kind: "cover" }
-  | { kind: "era"; title: string; sub: string; also?: string; entries: Entry[] }
+  | { kind: "era"; title: string; sub: string; also?: string; entries: Entry[]; /** the card whose scene plays on the screen itself */ stageCard?: CardView }
   | { kind: "month"; label: string; title?: string; sub?: string; count: number; entries: Entry[] }
   | { kind: "here"; versions: string[]; shipment: string | null; people: string | null }
   | { kind: "ahead"; items: { n: number; title: string; value: string; url?: string }[] }
@@ -78,7 +79,7 @@ function card(c: Card, t: Story, era?: string): CardView {
     if (rels.length || !c.on) throw new Error(`roadmap story: card ${c.id} is before the first release: it needs a day and cites none`);
     if (c.on !== "today" && c.on >= FIRST_RELEASE) throw new Error(`roadmap story: card ${c.id} is dated ${c.on}, not before the first release (${FIRST_RELEASE})`);
   } else if (!rels.length || c.on) throw new Error(`roadmap story: card ${c.id} must cite a release`);
-  return { id: c.id, title: c.title, line: c.line, body: c.body, tryIt: c.tryIt, scene: c.scene, rels, date: c.on ?? rels.map((r) => r.date).sort()[0] };
+  return { id: c.id, title: c.title, line: c.line, body: c.body, tryIt: c.tryIt, scene: c.scene, live: SCENE_OF[c.id], rels, date: c.on ?? rels.map((r) => r.date).sort()[0] };
 }
 
 function shipmentUrl(s: Shipment): string | undefined {
@@ -104,6 +105,7 @@ function newest(): string[] {
 export function buildRoad(locale: Locale): { panels: Panel[]; stages: Stage[] } {
   const t = STORIES[locale];
   guard([...Object.values(t.page), ...Object.values(t.here), ...Object.values(t.ahead), t.shipmentsEra.title, t.shipmentsEra.sub].join(" "), "the page's own words");
+  guard(JSON.stringify(SCENE_WORDS[locale]), "the live scenes");
   const month = (iso: string) => t.months.title.replace("{month}", t.months.long[Number(iso.slice(5, 7)) - 1]).replace("{year}", iso.slice(0, 4));
   // The shipments' words are the data's. A translation stands only while the English it was made from does.
   const shipments = SHIPMENTS.map((s) => {
@@ -133,9 +135,11 @@ export function buildRoad(locale: Locale): { panels: Panel[]; stages: Stage[] } 
     guard([era.title, era.sub, era.also ?? ""].join(" "), era.id);
     const cards: Entry[] = era.cards.map((c) => card(c, t, era.id)).map((c) => ({ kind: "card", card: c, date: c.date, dateLabel: "" }));
     const months = new Set(cards.map((c) => c.date.slice(0, 7)));
+    const stageCard = cards.flatMap((e) => (e.kind === "card" && e.card.id === ON_STAGE[era.id] ? [e.card] : []))[0];
+    if (ON_STAGE[era.id] && !stageCard?.live) throw new Error(`roadmap story: ${era.id} has no card with a live scene called ${ON_STAGE[era.id]}`);
     stages.push({ label: era.months, href: `#${era.id}` });
     panels.push({
-      kind: "era", id: era.id, stage: stages.length - 1, title: era.title, sub: era.sub, also: era.also,
+      kind: "era", id: era.id, stage: stages.length - 1, title: era.title, sub: era.sub, also: era.also, stageCard,
       entries: [...cards, ...take((m) => months.has(m))].sort(byDate),
     });
   }
