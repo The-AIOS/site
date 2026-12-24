@@ -412,7 +412,7 @@
      "id": "e5-hookg",
      "title": "Agents speak up as you type",
      "line": "When your request clearly fits one of your specialists, that agent joins mid-session and says so in one line. Say no, and it steps back.",
-     "body": "Ask about invoices, a contract or a deck in the middle of any session, and the agent that fits is suggested in one line, which the App shows as a card. It matches your request against your agents' names, aliases and keywords, stays quiet for small talk, slash commands, ties and the hat you already wear, and since December it matches by meaning, a mounted company's agents included, those worn only on your yes. A session named for its job, such as accountant-acme, wears that expertise from the start and says so in one line.",
+     "body": "Ask about invoices, a contract or a deck in the middle of any session, and the agent that fits joins with one line, which the App shows as a card. It matches your request against your agents' names, aliases and keywords, stays quiet for small talk, slash commands, ties and the hat you already wear, and since December it matches by meaning, a mounted company's agents included, those worn only on your yes. A session named for its job, such as accountant-acme, wears that expertise from the start and says so in one line.",
      "tryIt": "A client hasn't paid their invoice. Help me write a reminder.",
      "rel": [
       {

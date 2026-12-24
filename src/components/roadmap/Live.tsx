@@ -205,9 +205,34 @@ const Robot = () => (
   <svg className="lv-robot" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7V3.5M5 8h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 8ZM9 12.5v2M15 12.5v2M1.5 12v3M22.5 12v3" /></svg>
 );
 
+/* ---------- Ask from any app ---------- */
+function Cockpit({ w }: { w: SceneWords["cockpit"] }) {
+  return (
+    <>
+      <div className="lv-bar"><i /><i /><i /></div>
+      <div className="lv-desk">
+        <div className="lv-other" aria-hidden="true"><i /><i /><i /><i /></div>
+        <div className="lv-quick lv-a" style={at(0.5)}>
+          <span className="lv-field"><Type text={w.ask} from={1.35} seconds={1.5} /><Until at={1.3} first={<span className="lv-hint lv-over">{w.bar}</span>} then={null} /></span>
+          <span className="lv-to">→ {w.to}</span>
+        </div>
+      </div>
+      <div className="lv-body lv-chat lv-a" style={at(3.4)}>
+        <p className="lv-me lv-a" style={at(3.7)}>{w.ask}</p>
+        <div className="lv-slot">
+          <p className="lv-plain lv-a" style={at(5.2)}><Type text={w.answer} from={5.25} seconds={2.2} /></p>
+          <p className="lv-think" style={at(4.1)} aria-hidden="true"><i /><i /><i /></p>
+        </div>
+        <p className="lv-field lv-next"><span className="lv-hint lv-a" style={at(8)}>{w.next}</span></p>
+      </div>
+    </>
+  );
+}
+
 const SCENES: Record<SceneId, { seconds: number; draw: (w: SceneWords) => ReactNode }> = {
   team: { seconds: 11.2, draw: (w) => <Team w={w.team} /> },
   boards: { seconds: 9.6, draw: (w) => <Boards w={w.boards} /> },
+  cockpit: { seconds: 9, draw: (w) => <Cockpit w={w.cockpit} /> },
   hookg: { seconds: 9.5, draw: (w) => <Hookg w={w.hookg} /> },
   prospect: { seconds: 11.4, draw: (w) => <Prospect w={w.prospect} /> },
 };

@@ -6,9 +6,9 @@
 
 import type { Locale } from "@/messages";
 
-export type SceneId = "team" | "prospect" | "boards" | "hookg";
+export type SceneId = "team" | "prospect" | "boards" | "hookg" | "cockpit";
 /** The scene each card opens. */
-export const SCENE_OF: Record<string, SceneId> = { "e4-prospect": "prospect", "e5-team": "team", "e5-boards": "boards", "e5-hookg": "hookg" };
+export const SCENE_OF: Record<string, SceneId> = { "e4-prospect": "prospect", "e5-team": "team", "e5-boards": "boards", "e5-hookg": "hookg", "e5-cockpit": "cockpit" };
 /** The card whose scene plays on the stretch itself. */
 export const ON_STAGE: Record<string, string> = { "era-4": "e4-prospect", "era-5": "e5-team" };
 
@@ -21,6 +21,7 @@ export type SceneWords = {
   prospect: { lenses: string; four: [string, string, string, string]; found: string; offer: string; why: string; pick: string; who: string; leads: [string, string, string]; end: string };
   boards: { ask: string; done: string; yes: string; card: string; rows: [string, string, string]; at: [string, string]; later: string; card2: string; rows2: [string, string] };
   hookg: { ask: string; label: string; worn: string; off: string; draft: string; end: string };
+  cockpit: { bar: string; to: string; ask: string; answer: string; next: string };
 };
 
 export const SCENE_WORDS: Record<Locale, SceneWords> = {
@@ -55,6 +56,13 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       draft: "Hi, a quick reminder that last month's invoice is still open. Could you tell me when to expect the payment? Thank you.",
       end: "It's a draft. You decide when it goes.",
     },
+    cockpit: {
+      bar: "Ask AIOS anything…",
+      to: "New session",
+      ask: "What did I decide about the oven?",
+      answer: "To repair it, and look at a new one in spring. Your reason: the second bakery comes first.",
+      next: "Remind me of it in March.",
+    },
   },
   es: {
     replay: "Repetir", skip: "Saltar", note: "Una ilustración con un negocio inventado, no una grabación. Tu AIOS responde con sus propias palabras.",
@@ -87,6 +95,13 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       draft: "Hola, te recuerdo que la factura del mes pasado sigue pendiente. ¿Me dices para cuándo sería el pago? Gracias.",
       end: "Es un borrador. Tú decides cuándo sale.",
     },
+    cockpit: {
+      bar: "Pídele algo a AIOS…",
+      to: "Sesión nueva",
+      ask: "¿Qué decidí sobre el horno?",
+      answer: "Repararlo, y ver uno nuevo en primavera. Tu razón: primero va la segunda panadería.",
+      next: "Recuérdamelo en marzo.",
+    },
   },
   pt: {
     replay: "Repetir", skip: "Pular", note: "Uma ilustração com um negócio inventado, não uma gravação. O seu AIOS responde com as próprias palavras.",
@@ -118,6 +133,13 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       label: "Agente sugerido", worn: "Seu AIOS pôs o chapéu de invoice-tracker e seguiu trabalhando.", off: "Tirar",
       draft: "Olá! Passando para lembrar que a fatura do mês passado ainda está em aberto. Você consegue me dizer quando sai o pagamento? Agradeço desde já.",
       end: "É um rascunho. Você decide quando ele sai.",
+    },
+    cockpit: {
+      bar: "Peça algo ao AIOS…",
+      to: "Nova sessão",
+      ask: "O que eu decidi sobre o forno?",
+      answer: "Consertar, e ver um novo na primavera. O seu motivo: a segunda padaria vem primeiro.",
+      next: "Lembre-me disso em março.",
     },
   },
 };

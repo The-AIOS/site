@@ -412,7 +412,7 @@
      "id": "e5-hookg",
      "title": "Os agentes se manifestam enquanto você escreve",
      "line": "Quando o que você pede é claramente de um dos seus especialistas, esse agente entra no meio da sessão e diz isso em uma linha. Diga não, e ele se retira.",
-     "body": "Pergunte sobre faturas, um contrato ou uma apresentação no meio de qualquer sessão, e o agente certo se propõe em uma linha, que o App mostra como cartão. Ele compara o que você pede com os nomes, apelidos e palavras-chave dos seus agentes, e fica em silêncio na conversa casual, nos comandos, nos empates e no chapéu que você já está usando. Desde dezembro também compara pelo significado, e inclui os agentes de uma empresa montada, que só entram com o seu sim. Uma sessão com nome de ofício, como accountant-acme, traz essa especialidade desde o início e diz isso em uma linha.",
+     "body": "Pergunte sobre faturas, um contrato ou uma apresentação no meio de qualquer sessão, e o agente certo entra com uma linha, que o App mostra como cartão. Ele compara o que você pede com os nomes, apelidos e palavras-chave dos seus agentes, e fica em silêncio na conversa casual, nos comandos, nos empates e no chapéu que você já está usando. Desde dezembro também compara pelo significado, e inclui os agentes de uma empresa montada, que só entram com o seu sim. Uma sessão com nome de ofício, como accountant-acme, traz essa especialidade desde o início e diz isso em uma linha.",
      "tryIt": "Um cliente não pagou a fatura. Ajude-me a escrever para ele.",
      "rel": [
       {

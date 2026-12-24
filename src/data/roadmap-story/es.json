@@ -412,7 +412,7 @@
      "id": "e5-hookg",
      "title": "Los agentes intervienen mientras escribes",
      "line": "Cuando lo que pides es claramente de uno de tus especialistas, ese agente se suma a media sesión y lo dice en una línea. Di que no, y se retira.",
-     "body": "Pregunta por facturas, un contrato o una presentación en medio de cualquier sesión, y el agente adecuado se propone en una línea, que la App muestra como tarjeta. Compara lo que pides con los nombres, alias y palabras clave de tus agentes, y guarda silencio en la charla casual, los comandos, los empates y el sombrero que ya llevas puesto. Desde diciembre también compara por significado, e incluye a los agentes de una empresa montada, que solo entran con tu sí. Una sesión con nombre de oficio, como accountant-acme, lleva esa especialidad desde el inicio y lo dice en una línea.",
+     "body": "Pregunta por facturas, un contrato o una presentación en medio de cualquier sesión, y el agente adecuado se suma con una línea, que la App muestra como tarjeta. Compara lo que pides con los nombres, alias y palabras clave de tus agentes, y guarda silencio en la charla casual, los comandos, los empates y el sombrero que ya llevas puesto. Desde diciembre también compara por significado, e incluye a los agentes de una empresa montada, que solo entran con tu sí. Una sesión con nombre de oficio, como accountant-acme, lleva esa especialidad desde el inicio y lo dice en una línea.",
      "tryIt": "Un cliente no ha pagado su factura. Ayúdame a escribirle.",
      "rel": [
       {
