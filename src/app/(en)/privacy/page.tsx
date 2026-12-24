@@ -96,8 +96,10 @@ export default function Privacy() {
       <h2>What can send your content to another vendor</h2>
 
       <p>
-        Everything above describes the AIOS as you install it. Apart from the services you connect yourself,
-        there is exactly one part that can behave differently, and we would rather name it here than have you find it.
+        Everything above describes the AIOS as you install it. Some parts send content to
+        another vendor once you set them up. One is a script, described below. Three add-ons do it too: Nano
+        Banana (images), Stitch (screen designs) and NotebookLM (research notebooks) send what you give them to
+        Google.
       </p>
 
       <p>
@@ -162,8 +164,9 @@ export default function Privacy() {
 
       <p>
         From version 0.21.0, the AIOS App can send a weekly count. It is off until you turn it on, and it
-        helps us know how many of us use the AIOS. The App asks once, at first-run setup or after the update
-        that brings counting, and you can change it anytime in Settings. If you say yes, the App keeps a random
+        helps us know how many of us use the AIOS. The App asks at first-run setup, or after the update
+        that brings counting. If you close the question without answering, it can ask once more after the next
+        update. You can change it anytime in Settings. If you say yes, the App keeps a random
         code on your computer and sends one ping a week: a week id made from that code, which surface it is
         (the App) and its version, the framework release, and the week. The week id changes every week. Turning
         it off deletes the code. Turning it off and on again in the same week can count your install twice
@@ -203,7 +206,9 @@ export default function Privacy() {
           operating system, browser, screen size and language, and how you interact with the pages, such as scrolling, clicks on links to
           other sites and file downloads. It sets
           cookies on this site (<code>_ga</code> and <code>_ga_8EBR2LPQDZ</code>) so it can tell a returning
-          visitor from a new one. We have turned off Google signals and ad personalization. To opt out, use
+          visitor from a new one. We have turned off Google signals and ad personalization. If you visit
+          from the EU, Iceland, Liechtenstein, Norway or the UK, it loads after you accept, and &ldquo;Cookie
+          settings&rdquo; at the foot of every page changes your answer. To opt out, use
           Google&rsquo;s{" "}
           <a href="https://tools.google.com/dlpage/gaoptout">opt-out browser add-on</a>, or block cookies or
           scripts from <code>googletagmanager.com</code> in your browser.
