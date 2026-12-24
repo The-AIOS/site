@@ -346,10 +346,10 @@ const en: Content = {
   roadmap: {
     eyebrow: "Where it’s going",
     h: ["The next ", "layers", "."],
-    intro: "The AIOS already runs every day. This is where it's going, and the label on each card says how far along it is.",
+    intro: "The AIOS already runs every day. This is where it’s going, and the label on each card says how far along it is.",
     items: [
       { e: "The desktop app", t: "AIOS, for everyone", b: "A free, installable app — the panel, real terminals, vault explorer, one-click rituals — with native viewers for markdown, HTML, and PDFs.", ribbon: "public", tone: "live", href: RELEASES_PAGE, cta: "Get the app ↗" },
-      { e: "Agentic contact book", t: "ID and mandates for agents", b: "A directory where your agents will carry a verifiable identity and the mandates that scope it — what each one may do, and which slice of your vault it may speak from — so they can talk with other people's agents on your behalf.", ribbon: "building", tone: "wip", href: "https://forum.the-aios.com", cta: "forum.the-aios.com ↗" },
+      { e: "Agentic contact book", t: "ID and mandates for agents", b: "A directory where your agents will carry a verifiable identity and the mandates that scope it — what each one may do, and which slice of your vault it may speak from — so they can talk with other people’s agents on your behalf.", ribbon: "building", tone: "wip", href: "https://forum.the-aios.com", cta: "forum.the-aios.com ↗" },
       { e: "Marketplace", t: "Install a bundle in one command", b: "Agent bundles, vertical workflows, a company’s whole brain — installed through a trust-gated marketplace: registry → injection scan → license check → QA → install with an audit log.", ribbon: "building", tone: "wip", href: "https://www.the-aios.org/plugins", cta: "the-aios.org/plugins ↗" },
       { e: "Model-agnostic", t: "The layer, not the model", b: "The AIOS is the substrate; the LLM becomes swappable. Claude (the best engine today) or any frontier model, with the same context, agents, and rituals on top, unchanged.", ribbon: "planned", tone: "planned" },
       { e: "Sovereign engine", t: "An engine no one can switch off", b: "Open-weights models you download and run yourself: offline, on your own hardware. The goal is an AIOS that keeps working even when no provider does.", ribbon: "planned", tone: "planned" },

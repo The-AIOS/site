@@ -305,6 +305,7 @@ export const MARKS = [
 export const PEOPLE = (n: number) => `And ${n} contributors on GitHub.`;
 
 export const UI = {
+  start: "Start in May 2026",
   earlier: "Earlier",
   later: "Later",
   count: (n: number, total: number) => `${n} of ${total}`,

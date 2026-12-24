@@ -34,7 +34,7 @@ const ACCENT: Record<string, string> = {
 };
 
 function reduced(): boolean {
-  return typeof window !== "undefined" && window.matchMedia("(preferw-reduced-motion: reduce)").matches;
+  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 function Rels({ rels }: { rels: CardView["rels"] }) {
@@ -231,7 +231,7 @@ export default function RoadmapWalk({ panels, stages }: { panels: Panel[]; stage
           <Title as="h1" text={PAGE.h} accent={ACCENT.start} />
           <p className="rw-opening">{PAGE.opening}</p>
           <p className="rw-lede">{PAGE.intro}</p>
-          <a className="rw-start" href={stages[0].href} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(1, true); }}>{UI.goTo(stages[0].label)} →</a>
+          <a className="rw-start" href={stages[0].href} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(1, true); }}>{UI.start} →</a>
           <p className="rw-foot">{PAGE.footnote}</p>
         </>
       );
