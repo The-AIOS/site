@@ -229,9 +229,34 @@ function Cockpit({ w }: { w: SceneWords["cockpit"] }) {
   );
 }
 
+/* ---------- The morning plan ---------- */
+function Morning({ w }: { w: SceneWords["morning"] }) {
+  return (
+    <>
+      <div className="lv-bar"><i /><i /><i /><span>my-aios</span></div>
+      <div className="lv-body">
+        <p className="lv-me lv-a" style={at(0.1)}><Type text={w.ask} from={0.35} seconds={1.8} /></p>
+        <ul className="lv-reads">
+          {w.reads.map((r, i) => (
+            <li key={r} className="lv-a" style={at(2.6 + i * 0.45)}>
+              <svg className="lv-tick" viewBox="0 0 24 24" aria-hidden="true"><path className="lv-a" style={at(2.95 + i * 0.45)} d="M5 12.5l4.5 4.5L19 7.5" /></svg>{r}
+            </li>
+          ))}
+        </ul>
+        <div className="lv-day lv-a" style={at(4.8)}>
+          <p className="lv-ship"><Type text={w.ship} from={5} seconds={1.6} /></p>
+          <p className="lv-a" style={at(7)}>{w.slack}</p>
+        </div>
+        <p className="lv-end lv-a" style={at(8.4)}>{w.end}</p>
+      </div>
+    </>
+  );
+}
+
 const SCENES: Record<SceneId, { seconds: number; draw: (w: SceneWords) => ReactNode }> = {
   team: { seconds: 11.2, draw: (w) => <Team w={w.team} /> },
   boards: { seconds: 9.6, draw: (w) => <Boards w={w.boards} /> },
+  morning: { seconds: 9.2, draw: (w) => <Morning w={w.morning} /> },
   cockpit: { seconds: 9, draw: (w) => <Cockpit w={w.cockpit} /> },
   hookg: { seconds: 9.5, draw: (w) => <Hookg w={w.hookg} /> },
   prospect: { seconds: 11.4, draw: (w) => <Prospect w={w.prospect} /> },

@@ -6,9 +6,9 @@
 
 import type { Locale } from "@/messages";
 
-export type SceneId = "team" | "prospect" | "boards" | "hookg" | "cockpit";
+export type SceneId = "team" | "prospect" | "boards" | "hookg" | "cockpit" | "morning";
 /** The scene each card opens. */
-export const SCENE_OF: Record<string, SceneId> = { "e4-prospect": "prospect", "e5-team": "team", "e5-boards": "boards", "e5-hookg": "hookg", "e5-cockpit": "cockpit" };
+export const SCENE_OF: Record<string, SceneId> = { "e4-prospect": "prospect", "e5-team": "team", "e5-boards": "boards", "e5-hookg": "hookg", "e5-cockpit": "cockpit", "s03-morning": "morning" };
 /** The card whose scene plays on the stretch itself. */
 export const ON_STAGE: Record<string, string> = { "era-4": "e4-prospect", "era-5": "e5-team" };
 
@@ -22,6 +22,7 @@ export type SceneWords = {
   boards: { ask: string; done: string; yes: string; card: string; rows: [string, string, string]; at: [string, string]; later: string; card2: string; rows2: [string, string] };
   hookg: { ask: string; label: string; worn: string; off: string; draft: string; end: string };
   cockpit: { bar: string; to: string; ask: string; answer: string; next: string };
+  morning: { ask: string; reads: [string, string, string, string]; ship: string; slack: string; end: string };
 };
 
 export const SCENE_WORDS: Record<Locale, SceneWords> = {
@@ -63,6 +64,13 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       answer: "To repair it, and look at a new one in spring. Your reason: the second bakery comes first.",
       next: "Remind me of it in March.",
     },
+    morning: {
+      ask: "Plan my day, and tell me what I missed on Slack.",
+      reads: ["calendar", "mail", "notes", "Slack"],
+      ship: "Today you ship one thing: the café's quote, before your 11:00 tasting.",
+      slack: "Two things on Slack wait for you: who opens on Saturday, and the photos for the new menu.",
+      end: "Saved as today's note",
+    },
   },
   es: {
     replay: "Repetir", skip: "Saltar", note: "Una ilustración con un negocio inventado, no una grabación. Tu AIOS responde con sus propias palabras.",
@@ -102,6 +110,13 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       answer: "Repararlo, y ver uno nuevo en primavera. Tu razón: primero va la segunda panadería.",
       next: "Recuérdamelo en marzo.",
     },
+    morning: {
+      ask: "Planea mi día, y dime qué no he leído en Slack.",
+      reads: ["calendario", "correo", "notas", "Slack"],
+      ship: "Hoy sacas una cosa: la cotización de la cafetería, antes de tu degustación de las 11:00.",
+      slack: "En Slack te esperan dos cosas: quién abre el sábado y las fotos del menú nuevo.",
+      end: "Guardado como la nota de hoy",
+    },
   },
   pt: {
     replay: "Repetir", skip: "Pular", note: "Uma ilustração com um negócio inventado, não uma gravação. O seu AIOS responde com as próprias palavras.",
@@ -140,6 +155,13 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       ask: "O que eu decidi sobre o forno?",
       answer: "Consertar, e ver um novo na primavera. O seu motivo: a segunda padaria vem primeiro.",
       next: "Lembre-me disso em março.",
+    },
+    morning: {
+      ask: "Planeje o meu dia, e diga o que eu não li no Slack.",
+      reads: ["calendário", "e-mail", "notas", "Slack"],
+      ship: "Hoje você entrega uma coisa: o orçamento da cafeteria, antes da sua degustação das 11h.",
+      slack: "No Slack, duas coisas esperam você: quem abre no sábado e as fotos do cardápio novo.",
+      end: "Salvo como a nota de hoje",
     },
   },
 };

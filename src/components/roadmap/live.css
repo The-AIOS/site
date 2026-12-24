@@ -106,6 +106,14 @@
 .lv-plain { padding: 0 0.2rem; color: var(--color-ink); }
 .lv-body .lv-next { margin-top: 0.25rem; padding: 0.5rem 0.75rem; border-radius: 12px; }
 
+/* the morning plan: four things read, then the day */
+.lv-reads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.lv-reads li { display: flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.6rem; border: 1px solid var(--color-hairline); border-radius: 9px; background: var(--color-surface-1); font-size: 0.75rem; color: var(--color-ink-muted); }
+.lv-tick { width: 1em; height: 1em; flex: 0 0 auto; fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.lv-day { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.75rem 0.9rem; border: 1px solid var(--c); border-radius: 12px; background: color-mix(in srgb, var(--c) 8%, var(--color-surface-1)); }
+.lv-day p { color: var(--color-ink-muted); } .lv-day .lv-ship { font-size: 0.9375rem; font-weight: 600; color: var(--color-ink); }
+@media (max-width: 560px) { .lv-reads { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 .lv-later { align-self: center; margin: 0.35rem 0; padding: 0.2rem 0.75rem; border-top: 1px solid var(--color-hairline); border-bottom: 1px solid var(--color-hairline); font-size: 0.75rem; color: var(--color-ink-subtle); text-align: center; }
 
 .lv figcaption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.5rem; font-size: 0.75rem; line-height: 1.4; color: var(--color-ink-subtle); }
