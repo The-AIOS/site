@@ -48,7 +48,7 @@ _Counts as of framework v0.8.14 and App v0.14.0._
 
 ## What has shipped and what ships next
 
-https://www.the-aios.com/roadmap: what the AIOS has shipped since 21 May 2026, where it stands today, and what ships next, in order. Every shipment links to its milestone on GitHub, which is the source of truth: https://github.com/orgs/The-AIOS/projects/1
+https://www.the-aios.com/roadmap: how the AIOS began, what it has shipped since 21 May 2026, where it stands today, and what ships next, in order. Every shipment links to its milestone on GitHub, which is the source of truth: https://github.com/orgs/The-AIOS/projects/1
 
 ## Three featured commands worth knowing
 

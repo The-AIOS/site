@@ -132,7 +132,7 @@ export type Content = {
        "wip" is being built in the open and you can watch · "planned" is decided but
        not yet being built. */
     items: (CardT & { ribbon?: string; tone?: "live" | "soon" | "wip" | "planned"; href?: string; cta?: string })[];
-    /* The link under the cards, to /roadmap. That page is only in English for now. */
+    /* The link under the cards, to /roadmap in the same language. */
     more: string;
   };
   /* Act 5 — Manual: the Step 0 / Step 1 setup story. */
@@ -277,7 +277,7 @@ const nav = (labels: [string, string, string, string, string], learn: [string, s
       { href: "#manual", label: learn[0] },
       { href: `${prefix}/disruption-index`, label: learn[1] },
       { href: `${prefix}/standards`, label: learn[2] },
-      { href: "/roadmap", label: "Roadmap" },
+      { href: `${prefix}/roadmap`, label: "Roadmap" },
       // Its own site, so it opens in a new tab. A product name: same in every language.
       { href: "https://forum.the-aios.com", label: "The Agentic Forum ↗", external: true },
     ],
@@ -1010,7 +1010,7 @@ const es: Content = {
       { e: "Motor soberano", t: "Un motor que nadie puede apagar", b: "Modelos de pesos abiertos que descargas y corres tú mismo: sin conexión, en tu propio hardware. La meta es un AIOS que siga funcionando aunque ningún proveedor lo haga.", ribbon: "planeado", tone: "planned" },
       { e: "Controles corporativos", t: "Agentes gobernados a escala de empresa", b: "Contexto cifrado en reposo, permisos de lectura por agente, trazas de auditoría e identidad de agente verificable — INTENT como política, aplicada criptográficamente. La capa de administración para correr una flota dentro de una organización.", ribbon: "planeado", tone: "planned" },
     ],
-    more: "Ver el camino hasta hoy y lo que sigue (en inglés) →",
+    more: "Ver el camino hasta hoy y lo que sigue →",
   },
   setup: {
     eyebrow: "Configúralo",
@@ -1649,7 +1649,7 @@ const pt: Content = {
       { e: "Motor soberano", t: "Um motor que ninguém pode desligar", b: "Modelos de pesos abertos que você baixa e roda por conta própria: offline, no seu próprio hardware. A meta é um AIOS que continue funcionando mesmo que nenhum provedor funcione.", ribbon: "planejado", tone: "planned" },
       { e: "Controles corporativos", t: "Agentes governados em escala de empresa", b: "Contexto criptografado em repouso, permissões de leitura por agente, trilhas de auditoria e identidade de agente verificável — INTENT como política, aplicada criptograficamente. A camada de administração para rodar uma frota dentro de uma organização.", ribbon: "planejado", tone: "planned" },
     ],
-    more: "Ver o caminho até aqui e o que vem a seguir (em inglês) →",
+    more: "Ver o caminho até aqui e o que vem a seguir →",
   },
   setup: {
     eyebrow: "Configure",

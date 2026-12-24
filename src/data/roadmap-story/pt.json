@@ -1,0 +1,809 @@
+{
+ "_": "Generated from final-pt.md by scripts/roadmap-story-gen.py. Edit the words there, not here.",
+ "page": {
+  "browserTitle": "Roadmap · The AIOS",
+  "description": "Como The AIOS começou, o que publicou desde 21 de maio de 2026, onde está hoje e o que vem a seguir, em ordem.",
+  "eyebrow": "O caminho",
+  "h": "De uma pasta de notas ao que vem a seguir.",
+  "opening": "The AIOS é publicado em aberto desde 21 de maio de 2026.",
+  "intro": "Primeiro veio o framework, depois o Glass, depois o App. Percorra o caminho: o que cada trecho trouxe que você pode usar hoje, onde está agora e o que vem a seguir, em ordem.",
+  "footnote": "Feito por um fundador para o seu próprio trabalho, em uso diário desde março de 2026. Código aberto desde 21 de maio de 2026."
+ },
+ "eras": [
+  {
+   "id": "era-0",
+   "months": "Fevereiro a maio de 2026",
+   "title": "Nasce o framework.",
+   "sub": "Antes de qualquer versão, e antes de ter a sua própria janela: arquivos simples, uns poucos comandos e uma IA que os lê antes de começar.",
+   "cards": [
+    {
+     "id": "e0-notes",
+     "title": "Começa como uma pasta de notas",
+     "line": "Os projetos e as notas de um fundador, em um vault privado de arquivos simples.",
+     "body": "A primeira versão é salva em 28 de fevereiro de 2026: notas de trabalho e de projetos, em arquivos que qualquer editor abre. Ainda não é um produto. Dois dias depois, recebe a parte que o transforma em um framework.",
+     "on": "2026-02-28"
+    },
+    {
+     "id": "e0-framework",
+     "title": "O vault aprende a situar uma IA",
+     "line": "Instruções que cada sessão lê, os primeiros comandos, e dois tipos de conhecimento separados: o que você conta e o que ele aprende sobre você.",
+     "body": "Em um dia o vault recebe as peças sobre as quais o AIOS ainda se apoia: um arquivo de instruções que cada sessão lê primeiro, comandos para o plano da manhã e o fechamento do dia, e uma pasta para cada tipo de conhecimento. Está em uso diário desde aquele mês. Em 21 de maio de 2026 o framework sai do vault e é publicado. O vault continua privado.",
+     "on": "2026-03-02"
+    },
+    {
+     "id": "e0-alone",
+     "title": "Ainda funciona sozinho",
+     "line": "Sem App e sem Glass: cole uma linha na aba Code do app do Claude no seu computador, ou em um terminal com o Claude Code, e o Claude configura o AIOS com você.",
+     "body": "O framework são arquivos e comandos, então uma sessão do Claude Code consegue rodá-lo, no app do Claude ou em um terminal. O Glass e o App vieram depois, como formas mais fáceis de ver e usar a mesma coisa. O Claude oferece primeiro o App, porque é o mais simples; diga que prefere ficar onde está, e a configuração segue ali.",
+     "tryIt": "Set up my AI-OS from https://github.com/The-AIOS/aios",
+     "on": "today"
+    }
+   ]
+  },
+  {
+   "id": "era-1",
+   "months": "Maio a junho",
+   "title": "O sistema de uma pessoa, publicado.",
+   "sub": "O framework, de código aberto: seu contexto em arquivos simples, os rituais diários, agentes e skills, e um primeiro rosto no editor.",
+   "cards": [
+    {
+     "id": "e1-vault",
+     "title": "Um vault que lembra",
+     "line": "Seu contexto em arquivos simples que são seus e que cada sessão lê. Um plano de manhã e um fechamento do dia que anotam o que aprenderam.",
+     "body": "Quase todo mundo usa a IA sem contexto, então cada sessão começa do zero. The AIOS guarda em arquivos simples dois tipos de conhecimento sobre você: o que você conta e o que ele aprende trabalhando com você. Cada sessão constrói sobre a anterior. A primeira versão trouxe 24 comandos, 28 agentes em seis pacotes e 10 conectores.",
+     "tryIt": "/aios:today",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.1.0",
+       "date": "2026-05-21"
+      }
+     ]
+    },
+    {
+     "id": "e1-update",
+     "title": "Atualizações que se aplicam sozinhas",
+     "line": "Um comando traz as mudanças do framework. Suas notas, seu contexto e seus próprios agentes ficam como estão.",
+     "body": "O framework se atualiza com um comando. Ele aplica o que mudou e nunca toca no que você escreveu. Se você tinha alterado um arquivo do próprio framework, ele salva a sua versão antes de substituí-lo, em vez de pedir que você junte as mudanças. Desde então, cada versão chegou assim aos seus operadores.",
+     "tryIt": "/aios:update",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.2.0",
+       "date": "2026-05-25"
+      }
+     ]
+    },
+    {
+     "id": "e1-glass",
+     "title": "Seu AIOS ganha um rosto",
+     "line": "AIOS Glass, um painel no editor: rode os rituais, lance os agentes que a sua nota do dia sugere e veja as sessões abertas.",
+     "body": "O Glass é uma camada sobre o framework que você roda no terminal; ele não reimplementa nada. Um só painel roda os rituais diários, lança os agentes que a sua nota do dia propõe em \"Os agentes podem cuidar\" e mostra ao vivo as suas sessões com nome. Cinco dias depois chegou o Pergunte ao AIOS: você escreve o que precisa, e ele encontra o contexto e as ferramentas certas e as põe para trabalhar.",
+     "rel": [
+      {
+       "repo": "aios-glass",
+       "tag": "v0.1.1",
+       "date": "2026-05-31"
+      },
+      {
+       "repo": "aios-glass",
+       "tag": "v0.1.6",
+       "date": "2026-06-05"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "era-2",
+   "months": "Julho a agosto",
+   "title": "Um App, e mais de uma sessão.",
+   "sub": "Sessões que escrevem umas às outras. O contexto de uma empresa, montado. E depois o App: configuração em quatro passos e sem terminal, primeiro no Mac, depois no Linux e no Windows.",
+   "also": "Também na v0.4.0: um fechamento de sessão que não esbarra nos outros, um só caminho autorizado para salvar mudanças, e roadmaps com chaves cujo status muda assim que o trabalho sai.",
+   "cards": [
+    {
+     "id": "e2-app",
+     "title": "O App: quatro passos, sem terminal",
+     "line": "Instale o que você precisa, entre no Claude, entre no GitHub, configure o seu AIOS. Uma pessoa que não conhecíamos chegou sem ajuda a um AIOS funcionando e do jeito dela.",
+     "body": "O primeiro App público, no Mac: baixar, abrir, arrastar para Aplicativos. Quatro passos, e o último é uma sessão do Claude que monta o seu vault, conecta as suas ferramentas e entrevista você sobre quem você é e o que você conduz. No dia seguinte, ele entregou a si mesmo a primeira atualização. O Linux veio em 12 de agosto, o Windows em 13 de agosto, e o download para Windows entrou no site em 17 de agosto.",
+     "rel": [
+      {
+       "repo": "aios-app",
+       "tag": "v0.6.0",
+       "date": "2026-07-26"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.7.1",
+       "date": "2026-07-27"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.8.2",
+       "date": "2026-08-12"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.8.3",
+       "date": "2026-08-13"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.8.7",
+       "date": "2026-08-17"
+      }
+     ],
+     "scene": {
+      "frames": [
+       {
+        "src": "/hill/download-setup.webp",
+        "w": 1484,
+        "h": 1420,
+        "alt": "A configuração do App: quatro passos, cada um verificado ao terminar. \"Install what I need\" está pronto; o próximo é \"Log in to Claude\"."
+       }
+      ]
+     }
+    },
+    {
+     "id": "e2-bus",
+     "title": "Sessões que escrevem umas às outras",
+     "line": "Uma sessão abre outra com nome, manda uma mensagem e a fecha, por uma pequena caixa de entrada que o Glass e, depois, o App atendem.",
+     "body": "A sessão que orquestra escreve um pedido curto, e o App ou o Glass abre uma sessão com nome, escreve em uma que já está aberta ou a fecha. São sessões próprias, visíveis na lista das que estão rodando, e a transcrição delas é mantida. Cada uma usa um modelo de acordo com o peso do seu trabalho.",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.4.0",
+       "date": "2026-07-25"
+      },
+      {
+       "repo": "aios-glass",
+       "tag": "v0.4.3",
+       "date": "2026-07-23"
+      }
+     ]
+    },
+    {
+     "id": "e2-company",
+     "title": "Uma empresa, montada",
+     "line": "Monte o contexto de uma empresa ao lado do seu, e abra um espaço compartilhado com alguém que colabora com você.",
+     "body": "O contexto de uma empresa vive no seu próprio repositório e é montado no seu vault com um comando; os agentes e modelos dela levam o próprio nome, então nunca se chocam com os seus. Um espaço de colaboração faz o mesmo com um projeto que você compartilha com alguém de fora.",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.4.0",
+       "date": "2026-07-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "era-3",
+   "months": "Agosto a setembro",
+   "title": "Mede a si mesmo.",
+   "sub": "Cada correção sai com o teste que a detecta; as decisões de critério ganham sua escada; cada sessão prova que leu o seu contexto.",
+   "also": "Também: uma sessão diz em uma linha o que vai fazer e faz, e ainda para antes do que é irreversível ou cabe a você decidir (v0.8.3, 23 set); uma auditoria de segurança para o seu próprio código (v0.8.4, 24 set); o Opus 5.5 virou o motor padrão (v0.8.0, 22 set).",
+   "cards": [
+    {
+     "id": "e3-proof",
+     "title": "Cada correção sai com a sua prova",
+     "line": "A versão em que o framework aprendeu a detectar as próprias falhas.",
+     "body": "Quase tudo nesta versão era o mesmo erro com outra fantasia: uma verificação que não conseguia ver aquilo para que existia. Cada um foi encontrado medindo, não supondo, e cada correção sai com um teste que falha no código antigo, porque uma proteção que deixa passar o erro que vigia é pior do que nenhuma. A mesma versão levou a rotação automática de contas ao Linux e as verificações antes de salvar mudanças ao Windows.",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.5.0",
+       "date": "2026-08-12"
+      }
+     ]
+    },
+    {
+     "id": "e3-ladders",
+     "title": "Quatro escadas",
+     "line": "Que traços da sua escrita manter, que modelo do Claude gastar, quão contida está a sua máquina, o que construir primeiro.",
+     "body": "Quatro decisões que eram tomadas por intuição agora têm degraus em que você pode se localizar. Uma revisão de voz que aponta as construções de máquina no que sai com o seu nome, em comparação com o seu próprio jeito de escrever, e nunca reescreve. Quatro níveis de modelo, com cerca de 22 vezes de diferença de custo entre o mais alto e o mais baixo. Seis degraus de contenção, da instalação normal a uma montagem com duas máquinas, em que os baratos fazem quase todo o trabalho. E a ordem para construir um produto: a administração e os dados de exemplo antes do próprio produto.",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.6.0",
+       "date": "2026-09-04"
+      }
+     ]
+    },
+    {
+     "id": "e3-floor",
+     "title": "Sessões que provam que leram o seu contexto",
+     "line": "Medimos: umas sessões tinham lido todos os seus arquivos de contexto e outras nenhum, e nada dizia isso.",
+     "body": "Entre 26 sessões de trabalho em um vault real, algumas não tinham lido nada e mesmo assim produziram trabalho em nome do operador; o texto era fluente, correto e não era dele. Agora cada sessão começa com uma base: o seu índice, todos os títulos do seu contexto declarado e observado, as entradas mais novas de cada arquivo observado, completas, e o seu contrato de confiança. Acima dessa base não há níveis: a sessão abre o que o trabalho pede.",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.7.1",
+       "date": "2026-09-13"
+      }
+     ],
+     "scene": {
+      "frames": [
+       {
+        "src": "/landing/c6-about-you.webp",
+        "w": 2264,
+        "h": 956,
+        "alt": "O cartão ABOUT YOU do App, com 5 arquivos declarados e 9 observados, e INTENT.md e USER.md abaixo; ao lado, o arquivo observado preferences.md, atualizado hoje, aberto em duas entradas com data 2026-12-12."
+       }
+      ]
+     }
+    },
+    {
+     "id": "e3-app",
+     "title": "O App aprende com a instalação de um desconhecido",
+     "line": "Um cartão de conexões com o estado real de cada uma; configuração em quatro passos claros, cada ação uma sessão guiada; dois terminais lado a lado.",
+     "body": "Quase tudo isso saiu de ver alguém instalar o AIOS em um Mac limpo e terminar sem abrir um terminal. Um cartão de Conexões mostra cada conector com o seu estado real: conectado, desajustado, falta uma chave, falta instalar. Cada ação da configuração é uma sessão do Claude já encaminhada, então nada deixa você diante de uma linha de comando. Dez dias depois, dois terminais lado a lado e uma aba de Novidades que se abre sozinha após atualizar, porque um app que se atualiza sozinho nunca mostra notas que só vivem em uma página da web.",
+     "rel": [
+      {
+       "repo": "aios-app",
+       "tag": "v0.9.0",
+       "date": "2026-08-29"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.9.3",
+       "date": "2026-09-08"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "era-4",
+   "months": "Outubro",
+   "title": "Começa a conhecer você.",
+   "sub": "Cada sessão abre com o que você decidiu e o que ela aprendeu. A configuração faz os passos técnicos. As sessões dizem o que estão fazendo.",
+   "also": "Também: fale com uma sessão pelo microfone (App 0.10.1, 1 out); configure tudo sem receber ajustes para colar (v0.8.8, 4 out); um vídeo curto em 3D a partir de uma linha (v0.8.9, 11 out); dê nome a uma sessão ao pedi-la, e um cartão de Saúde que se oferece para consertar uma tarefa que parou de dar notícia (App 0.12.0, 16 out); um vault em duas máquinas que se acertam sozinhas (v0.8.8).",
+   "cards": [
+    {
+     "id": "e4-context",
+     "title": "Cada sessão começa com o seu contexto",
+     "line": "A base chega no início de cada sessão, com o que aprendeu de mais novo primeiro, para você parar de explicar o seu negócio toda manhã.",
+     "body": "Em um vault muito usado a base é longa, e uma sessão via a primeira parte e perdia o fim, justo onde estava o que os seus fechamentos aprenderam de mais novo. Agora a base se escreve em um arquivo que a sessão lê inteiro, com o mais novo logo depois do seu contrato de confiança, e chega no início de cada sessão em vez de esperar que a sessão vá buscá-la. O seu plano da manhã para de reabrir trabalho que você terminou em outro lugar.",
+     "tryIt": "/aios:today",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.8.6",
+       "date": "2026-09-29"
+      },
+      {
+       "repo": "aios",
+       "tag": "v0.8.7",
+       "date": "2026-10-02"
+      },
+      {
+       "repo": "aios",
+       "tag": "v0.8.9",
+       "date": "2026-10-11"
+      }
+     ],
+     "scene": {
+      "frames": [
+       {
+        "src": "/landing/c2-plan.webp",
+        "w": 1312,
+        "h": 1184,
+        "alt": "O plano de hoje, escrito pela sessão do plano: o que vence, o que está atrasado, as duas ligações que importam e a linha de caixa que o contador atualizou."
+       }
+      ]
+     }
+    },
+    {
+     "id": "e4-status",
+     "title": "As sessões dizem o que estão fazendo",
+     "line": "Trabalhando, esperando você (e para quê) ou pronta, direto do Claude. Copie a última resposta, limpa, para uma mensagem ou um e-mail.",
+     "body": "Cada sessão do App mostra se está trabalhando, se espera você e para quê exatamente, ou se terminou, e quais skills e agentes usou no último turno. Clique com o botão direito em uma aba e copie a última resposta em parágrafos simples, com os acentos, pronta para colar. O App abre no modo claro ou escuro do seu Mac, e uma mensagem para uma sessão ocupada espera a sua vez, em ordem.",
+     "rel": [
+      {
+       "repo": "aios-app",
+       "tag": "v0.11.0",
+       "date": "2026-10-12"
+      }
+     ],
+     "scene": {
+      "frames": [
+       {
+        "src": "/landing/c1-home.webp",
+        "w": 1408,
+        "h": 1722,
+        "alt": "O App: o plano de hoje aberto no editor e, abaixo, três sessões em abas, accountant, lawyer e writer; a primeira informa o novo número do caixa."
+       }
+      ]
+     }
+    },
+    {
+     "id": "e4-prospect",
+     "title": "O que você poderia vender e ainda não nomeou?",
+     "line": "/aios:prospect lê as suas próprias notas e procura ofertas a que você nunca deu nome; depois, um agente de prospecção encontra e pontua para quem oferecê-las. Ele nunca envia nada.",
+     "body": "Quatro olhares independentes leem o seu vault sem ver uns aos outros, um crítico pergunta o que passou batido, e você recebe um menu curto e ordenado com a evidência de cada opção. Depois um agente de prospecção parte de uma ficha de cliente ideal que propõe para você aprovar, usa só as fontes que você conectou, nunca tenta vender a quem já tem uma conversa aberta com você, e pontua cada contato com evidência citada. O que não se sabe fica como não sabido, e nada é enviado.",
+     "tryIt": "/aios:prospect",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.8.12",
+       "date": "2026-10-16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "era-5",
+   "months": "Novembro",
+   "title": "Vira um time.",
+   "sub": "O App vira a cabine; os agentes se manifestam enquanto você escreve; uma frase lança um time; o que sai da sua máquina, por escrito.",
+   "also": "Também: com a rotação ligada, ele passa entre as suas próprias contas do Claude quando um limite de uso se aproxima, e nunca deixa você em uma tela de login (v0.8.14, 1 nov); uma sessão semanal de crescimento que lembra o compromisso da semana passada (v0.8.13, 28 out); francês e grego (App 0.17.0, 22 nov; App 0.13.0, 28 out); um lugar para os operadores no Discord (v0.8.13).",
+   "cards": [
+    {
+     "id": "e5-team",
+     "title": "Times a partir de uma frase",
+     "line": "Descreva um projeto; ele propõe os papéis, um modelo para cada um, um acordo de time e um só coordenador. Nada começa até você dizer sim.",
+     "body": "Diga em uma frase do que trata o projeto. O montador de times escreve o plano na nota do projeto: um acordo curto que cada integrante lê primeiro, e depois uma linha por integrante com o seu agente, o nível de modelo, se fica ou faz um só trabalho, do que cuida, a quem responde e a primeira tarefa. Uma verificação confirma que os agentes existem e que há um só coordenador. Só depois do seu sim ele abre uma sessão por integrante, juntas em um grupo de abas do App.",
+     "tryIt": "Monte um time para: [seu projeto, em uma frase]",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.8.19",
+       "date": "2026-11-17"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.16.0",
+       "date": "2026-11-17"
+      }
+     ],
+     "scene": {
+      "frames": [
+       {
+        "src": "/landing/c5a-sentence.webp",
+        "w": 1240,
+        "h": 454,
+        "alt": "A caixa Ask AIOS do App com a frase escrita, em inglês: quero abrir uma pequena padaria. Ela vai para uma sessão nova chamada bakery-launch."
+       },
+       {
+        "src": "/landing/c5b-proposal.webp",
+        "w": 1660,
+        "h": 550,
+        "alt": "A proposta da sessão: três sessões, bakery-consultant, bakery-finance e bakery-market, com o que cabe a cada uma. Nada começou."
+       },
+       {
+        "src": "/landing/c5b-approve.webp",
+        "w": 1670,
+        "h": 530,
+        "alt": "A pessoa responde Approve, e a sessão começa a primeira ação."
+       },
+       {
+        "src": "/landing/c5c-bakery-consultant.webp",
+        "w": 880,
+        "h": 1550,
+        "alt": "O primeiro resultado da sessão bakery-consultant: quatro semanas para decidir se o ponto é alugado ou não, uma linha por semana."
+       }
+      ]
+     }
+    },
+    {
+     "id": "e5-hookg",
+     "title": "Os agentes se manifestam enquanto você escreve",
+     "line": "Quando o que você pede é claramente de um dos seus especialistas, esse agente se propõe em uma linha, no meio da sessão.",
+     "body": "Pergunte sobre faturas, um contrato ou uma apresentação no meio de qualquer sessão, e o agente certo se propõe em uma linha, que o App mostra como cartão. Ele compara o que você pede com os nomes, apelidos e palavras-chave dos seus agentes, e fica em silêncio na conversa casual, nos comandos, nos empates e no chapéu que você já está usando. Desde dezembro também compara pelo significado, e inclui os agentes de uma empresa montada, que só entram com o seu sim. Uma sessão com nome de ofício, como accountant-acme, traz essa especialidade desde o início e diz isso em uma linha.",
+     "tryIt": "/aios:agent accountant",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.8.19",
+       "date": "2026-11-17"
+      },
+      {
+       "repo": "aios",
+       "tag": "v0.8.18",
+       "date": "2026-11-14"
+      },
+      {
+       "repo": "aios",
+       "tag": "v0.8.24",
+       "date": "2026-12-12"
+      }
+     ],
+     "scene": {
+      "frames": [
+       {
+        "src": "/landing/e5-hookg-ask.webp",
+        "w": 1240,
+        "h": 824,
+        "alt": "No meio de uma sessão, a dona pergunta quais faturas estão vencidas; a sessão responde com uma tabela de quatro."
+       },
+       {
+        "src": "/landing/e5-hookg-card.webp",
+        "w": 1240,
+        "h": 996,
+        "alt": "Abaixo da mesma resposta, um cartão: Suggested agent, invoice-tracker, faturas de clientes vencidas. A sessão já está usando esse agente; os outros dois botões o abrem em sua própria sessão ou o retiram."
+       }
+      ]
+     }
+    },
+    {
+     "id": "e5-cockpit",
+     "title": "O App vira a cabine",
+     "line": "Uma visualização de chat sobre qualquer sessão, para quem o terminal deixava de fora. Cartões na barra lateral que qualquer sessão pode montar. O estado das sessões na barra de menus, e uma barra rápida para perguntar de qualquer app.",
+     "body": "Uma visualização de chat opcional cobre qualquer sessão do Claude: as suas mensagens em balões coral, a resposta do Claude sem enfeites, a próxima mensagem sugerida a uma tecla. Qualquer sessão pode montar um quadro, um cartão na barra lateral do App com estado ao vivo, escrito como uma página estática que o App mostra em um visualizador restrito. O estado das sessões fica na barra de menus, uma barra rápida pergunta ao AIOS de qualquer app, e a configuração termina sozinha, dizendo cada mudança antes de fazê-la.",
+     "tryIt": "Ponha na minha barra lateral o que está esperando por mim.",
+     "rel": [
+      {
+       "repo": "aios-app",
+       "tag": "v0.14.0",
+       "date": "2026-11-01"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.15.0",
+       "date": "2026-11-06"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.13.0",
+       "date": "2026-10-28"
+      },
+      {
+       "repo": "aios",
+       "tag": "v0.8.16",
+       "date": "2026-11-06"
+      }
+     ],
+     "scene": {
+      "frames": [
+       {
+        "src": "/landing/c3-lead-generator.webp",
+        "w": 880,
+        "h": 1300,
+        "alt": "A sessão lead-generator deixa quatro nomes para ligar esta semana, com o motivo de cada um."
+       }
+      ]
+     }
+    },
+    {
+     "id": "e5-security",
+     "title": "O que sai da sua máquina, por escrito",
+     "line": "Os documentos de segurança dizem com clareza o que fica no seu computador e o que sai; uma desinstalação guiada remove o AIOS passo a passo, e você confirma cada um.",
+     "body": "O SECURITY.md diz o que sai da sua máquina, e desde dezembro abre com um modelo de confiança: o único limite que é de fato aplicado, as heurísticas chamadas pelo nome, e o que conta como uma vulnerabilidade que se pode relatar. Se um dia você quiser sair, uma desinstalação guiada remove o AIOS passo a passo; você confirma cada um e pode conferir. E uma sessão salva só o próprio trabalho, nunca os arquivos inacabados de outra.",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.8.20",
+       "date": "2026-11-22"
+      },
+      {
+       "repo": "aios",
+       "tag": "v0.8.22",
+       "date": "2026-12-02"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "shipmentsEra": {
+  "months": "Desde 30 de novembro",
+  "title": "Sai em entregas.",
+  "sub": "Uma entrega é uma publicação conjunta em todos os repositórios que ela toca. As que já saíram, depois onde estamos e então o que vem a seguir, em ordem."
+ },
+ "shipmentCards": {
+  "2": {
+   "id": "s02-change",
+   "title": "Você vê uma mudança antes que ela rode",
+   "line": "Uma atualização mostra cada automação que mudou, com as diferenças, e pergunta uma vez; os conectores rodam em versões fixas; o plano da manhã avisa quando o seu vault não tem backup.",
+   "body": "Uma atualização mostra as diferenças de cada hook, linha de status e hook do git que mudou, e pergunta uma vez antes que algo disso rode; se não há ninguém, eles esperam, e o plano da manhã diz isso. Os conectores ficam fixos em versões com nome, e uma atualização passa para a versão fixa um registro que não a tinha, com o seu sim. O plano da manhã também avisa quando o seu vault não tem backup, tem um público ou tem um a que as suas mudanças deixaram de chegar.",
+   "tryIt": "/aios:update",
+   "rel": [
+    {
+     "repo": "aios",
+     "tag": "v0.8.22",
+     "date": "2026-12-02"
+    }
+   ]
+  },
+  "3": {
+   "id": "s03-morning",
+   "title": "O seu plano da manhã lê o Slack",
+   "line": "/aios:today monta o dia com o seu calendário, o seu e-mail, as suas notas e o que você não leu no Slack. Atualizar o App traz também o framework correspondente.",
+   "body": "O plano da manhã lê o que você não leu no Slack nos últimos sete dias, junto com o calendário e o e-mail, e se algo falha ele diz, em vez de informar que não há nada pendente. O controle remoto, que deixa você conduzir uma sessão pelo celular, se reconecta sozinho quando o servidor cai, uma vez por queda, e nunca depois que você mesmo desconecta. E atualizar o App agora traz também o framework correspondente, então uma só atualização mantém tudo em dia.",
+   "tryIt": "/aios:today",
+   "rel": [
+    {
+     "repo": "aios",
+     "tag": "v0.8.23",
+     "date": "2026-12-07"
+    },
+    {
+     "repo": "aios-app",
+     "tag": "v0.18.2",
+     "date": "2026-12-07"
+    }
+   ],
+   "scene": {
+    "frames": [
+     {
+      "src": "/landing/s03-morning.webp",
+      "w": 1220,
+      "h": 1520,
+      "alt": "Um plano da manhã escrito por /aios:today: o calendário de hoje, uma tabela do Slack com quem escreveu, do que precisa e para quando, o e-mail que espera resposta, e a única coisa a entregar hoje."
+     }
+    ]
+   }
+  },
+  "4": {
+   "id": "s04-model",
+   "title": "\"Faça um modelo financeiro para mim\"",
+   "line": "Um agente monta o modelo com você a partir de como o seu negócio funciona, e depois o corrige todo mês com os seus números reais.",
+   "body": "O modelador financeiro entrevista você em linguagem simples: clientes, como cada grupo chega, quanto paga, quanto tempo fica, o time, o dinheiro. Ele escreve uma descrição curta do negócio e com ela monta a planilha: cinco anos por mês, as três demonstrações financeiras, a economia por cliente em cada canal, um painel e um teste de quais alavancas mexem no caixa. Uma planilha do Google se o Google Workspace estiver conectado; se não, um arquivo do Excel. Todo mês ele põe os números reais ao lado da previsão, corrige as premissas que estavam erradas, nunca os resultados, e mostra como a previsão se mexeu. A mesma entrega fez a atualização perguntar antes de substituir o que as suas tarefas agendadas rodam.",
+   "tryIt": "Faça um modelo financeiro para o meu negócio.",
+   "rel": [
+    {
+     "repo": "aios",
+     "tag": "v0.8.24",
+     "date": "2026-12-12"
+    }
+   ],
+   "scene": {
+    "frames": [
+     {
+      "src": "/landing/s04-model-known.webp",
+      "w": 1240,
+      "h": 1340,
+      "alt": "O agente financial-modeler mostra o que já entendeu das notas da dona: uma tabela de números, cada um com o quanto é firme."
+     },
+     {
+      "src": "/landing/s04-model-ask.webp",
+      "w": 1240,
+      "h": 540,
+      "alt": "Depois ele faz as três primeiras perguntas sobre o negócio, e diz que respostas aproximadas servem."
+     }
+    ]
+   }
+  },
+  "5": {
+   "id": "s05-sends",
+   "title": "Nada do que você envia se perde",
+   "line": "Três mensagens para uma sessão ocupada chegam, em ordem, quando ela fica livre. Uma sessão pode mostrar um arquivo a você no App. O App e o Glass decidem o mesmo a partir de um núcleo compartilhado.",
+   "body": "As mensagens para uma sessão que está trabalhando esperam até ela ficar livre e chegam na ordem em que foram enviadas. Várias da mesma sessão chegam juntas, e cada parte diz quem a enviou e quanto esperou. Uma sessão pode abrir no App ou no Glass um arquivo da pasta do seu framework, só para leitura. Se a página da janela do App parar, ela volta sozinha e os seus terminais continuam rodando. E o App e o Glass agora decidem com o mesmo código o que fazer com os pedidos entre sessões, então um pedido nunca é cumprido duas vezes.",
+   "rel": [
+    {
+     "repo": "aios",
+     "tag": "v0.8.25",
+     "date": "2026-12-16"
+    },
+    {
+     "repo": "aios-app",
+     "tag": "v0.20.0",
+     "date": "2026-12-16"
+    },
+    {
+     "repo": "aios-glass",
+     "tag": "v0.6.0",
+     "date": "2026-12-16"
+    }
+   ],
+   "scene": {
+    "frames": [
+     {
+      "src": "/landing/s05-sends-1.webp",
+      "w": 1240,
+      "h": 988,
+      "alt": "Uma mensagem da sessão lawyer chega à sessão calle-luna, que a responde."
+     },
+     {
+      "src": "/landing/s05-sends-2.webp",
+      "w": 1240,
+      "h": 1284,
+      "alt": "Seguem as mensagens de accountant e de writer, na ordem em que foram enviadas, cada uma com o nome de quem a enviou."
+     }
+    ]
+   }
+  },
+  "6": {
+   "id": "s06-apart",
+   "title": "Não confia? Abra à parte.",
+   "line": "Um arquivo ou um projeto de alguém que você não conhece abre em uma sessão protegida, enquanto as outras continuam trabalhando. E quando uma sessão para no limite de uso, o App passa para a sua próxima conta do Claude.",
+   "body": "Em uma sessão protegida, os comandos não têm internet, não podem abrir os arquivos em que os seus conectores guardam as chaves e não podem mudar o seu AIOS. Ali os seus conectores ficam desligados. Os comandos ainda podem ler os seus outros arquivos, e a sessão não pode dizer que algo é seguro. Testada no Mac, ainda não no Linux, e não disponível no Windows. /aios:defenses mostra quão protegido está o seu AIOS e o que mudaria com mais proteção. Quando uma sessão para no limite de uso do Claude Code e a sua rotação está ligada, o App muda para a sua próxima conta disponível e diz a cada sessão parada que continue, uma vez. No App e no Glass, uma reconexão do controle remoto que funcionou já não aparece como falha.",
+   "tryIt": "/aios:defenses",
+   "rel": [
+    {
+     "repo": "aios",
+     "tag": "v0.8.27",
+     "date": "2026-12-23"
+    },
+    {
+     "repo": "aios-app",
+     "tag": "v0.21.0",
+     "date": "2026-12-23"
+    },
+    {
+     "repo": "aios-glass",
+     "tag": "v0.7.0",
+     "date": "2026-12-23"
+    }
+   ]
+  }
+ },
+ "here": {
+  "eyebrow": "Onde estamos",
+  "h": "Hoje, aqui: um time em que você pode confiar.",
+  "sub": "Para macOS, Windows e Linux. No macOS e no Windows o App se atualiza sozinho; no Linux ele oferece o download."
+ },
+ "ahead": {
+  "eyebrow": "Para onde vamos",
+  "h": "O que vem a seguir, em ordem.",
+  "line": "Cada entrega é um milestone no GitHub que você pode abrir.",
+  "link": "O roadmap completo, com cada item linkado (em inglês)",
+  "href": "https://github.com/orgs/The-AIOS/projects/1"
+ },
+ "marks": [
+  {
+   "id": "mark-muse",
+   "date": "2026-11-06",
+   "text": "Uma leitura externa do Muse, o agente pessoal da Meta, depois de ler o framework e o App. Uma das suas frases virou a linha que usamos para dizer no que um time que você constrói difere de um assistente que você contrata."
+  },
+  {
+   "id": "mark-duet",
+   "date": "2026-12-10",
+   "text": "Uma revisão externa do Claude Duet: 26 documentos, do posicionamento às entregas por vir. Um achado deu a cada superfície a mesma linha de abertura."
+  }
+ ],
+ "people": "E {n} contribuidores no GitHub.",
+ "accent": {
+  "start": "que vem a seguir",
+  "era-0": "Nasce",
+  "era-1": "publicado",
+  "era-2": "mais de uma sessão",
+  "era-3": "a si mesmo",
+  "era-4": "conhecer você",
+  "era-5": "um time",
+  "shipments": "entregas",
+  "here": "um time em que você pode confiar",
+  "ahead": "em ordem"
+ },
+ "ui": {
+  "start": "Comece em fevereiro de 2026",
+  "today": "Hoje",
+  "earlier": "Anterior",
+  "later": "Próximo",
+  "count": "{n} de {N}",
+  "open": "Abrir",
+  "close": "Fechar",
+  "tryIt": "Experimente",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "play": "Reproduzir",
+  "releaseNotes": "Notas da versão",
+  "goTo": "Ir para: {milestone}",
+  "track": "Etapas",
+  "shipment": "Entrega",
+  "shipped": "publicada em",
+  "privacy": "Privacidade",
+  "terms": "Termos",
+  "fold": [
+   "cartões",
+   "entregas",
+   "cartão",
+   "entrega"
+  ]
+ },
+ "months": {
+  "long": [
+   "Janeiro",
+   "Fevereiro",
+   "Março",
+   "Abril",
+   "Maio",
+   "Junho",
+   "Julho",
+   "Agosto",
+   "Setembro",
+   "Outubro",
+   "Novembro",
+   "Dezembro"
+  ],
+  "short": [
+   "jan",
+   "fev",
+   "mar",
+   "abr",
+   "mai",
+   "jun",
+   "jul",
+   "ago",
+   "set",
+   "out",
+   "nov",
+   "dez"
+  ],
+  "title": "{month} de {year}"
+ },
+ "shipments": {
+  "1": {
+   "en": {
+    "title": "Ready work lands",
+    "value": "Fixes already built and reviewed stop waiting in line: the framework, the App and Glass release together."
+   },
+   "title": "Sai o que já estava pronto",
+   "value": "As correções já feitas e revisadas deixam de esperar na fila: o framework, o App e o Glass são publicados juntos."
+  },
+  "2": {
+   "en": {
+    "title": "Safe by default",
+    "value": "The security fixes the team filed for itself ship first, and the Windows blockers real users hit are gone."
+   },
+   "title": "Seguro por padrão",
+   "value": "Primeiro saem as correções de segurança que o time anotou para si mesmo, e somem os bloqueios do Windows em que usuários reais esbarraram."
+  },
+  "3": {
+   "en": {
+    "title": "Heard",
+    "value": "The daily rituals and the sessions behave the way operators reported they should: the pains filed in November, fixed."
+   },
+   "title": "Ouvimos",
+   "value": "Os rituais diários e as sessões se comportam como os operadores disseram que deviam: o que relataram em novembro, corrigido."
+  },
+  "4": {
+   "en": {
+    "title": "One front door",
+    "value": "Install and setup cannot drift from the real App, and the Forum listener is fenced before anyone outside the team relies on it."
+   },
+   "title": "Uma só porta de entrada",
+   "value": "A instalação e a configuração não podem mais se afastar do App real, e o processo que escuta o Forum fica delimitado antes que alguém de fora do time dependa dele."
+  },
+  "5": {
+   "en": {
+    "title": "One core, two surfaces",
+    "value": "The App and Glass decide the same things from one shared package, and the bus gains its fifth verb on both at once."
+   },
+   "title": "Um núcleo, duas superfícies",
+   "value": "O App e o Glass decidem o mesmo a partir de um pacote compartilhado, e a caixa de entrada entre sessões ganha a quinta ação nos dois ao mesmo tempo."
+  },
+  "6": {
+   "en": {
+    "title": "Business unblocked",
+    "value": "Something you don't trust opens in a protected session, you see how protected your AIOS is, and a session stopped on its usage limit can carry on with your next account."
+   },
+   "title": "O negócio, sem travas",
+   "value": "O que não inspira confiança abre em uma sessão protegida, você vê quão protegido está o seu AIOS, e uma sessão parada no limite de uso pode seguir com a sua próxima conta."
+  },
+  "7": {
+   "en": {
+    "title": "Teams that report",
+    "value": "A team shows its proposal, launch and reports as cards, led by one coordinator, and your main session gets a face."
+   },
+   "title": "Times que prestam contas",
+   "value": "Um time mostra a proposta, o início e os relatórios em cartões, com um só coordenador à frente, e a sua sessão principal ganha um rosto."
+  },
+  "8": {
+   "en": {
+    "title": "Context that compounds",
+    "value": "The learning rule is written down, and the first week teaches itself."
+   },
+   "title": "Contexto que se acumula",
+   "value": "A regra de aprendizado fica por escrito, e a primeira semana se ensina sozinha."
+  },
+  "9": {
+   "en": {
+    "title": "Forum v1 begins",
+    "value": "The identity seam and receipts log start the Forum's road into the App; the evals measure whether context compounds."
+   },
+   "title": "Começa o Forum v1",
+   "value": "A camada de identidade e o registro de recibos abrem o caminho do Forum até o App; as avaliações medem se o contexto se acumula."
+  },
+  "10": {
+   "en": {
+    "title": "Measured",
+    "value": "Evals per skill and command, the compounding test, and the maker kit's first package: measuring whether your context really compounds."
+   },
+   "title": "Medido",
+   "value": "Avaliações por skill e por comando, o teste de acumulação e o primeiro pacote do kit para criadores: medir se o seu contexto de fato se acumula."
+  }
+ }
+}

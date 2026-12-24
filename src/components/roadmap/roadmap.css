@@ -3,7 +3,7 @@
    coral are the site's own tokens, so the site's theme switch drives this page too. */
 
 .rw {
-  --hum: #f2b23c; --coral: #ff5d4d; --gov: #0099ff; --trust: #a78bfa; --ok: #3fbf74;
+  --dawn: #35c2c9; --hum: #f2b23c; --coral: #ff5d4d; --gov: #0099ff; --trust: #a78bfa; --ok: #3fbf74;
   --c: var(--coral);
   min-height: 100svh; display: flex; flex-direction: column; color: var(--color-ink); font-family: var(--font-body);
   background:
@@ -12,13 +12,14 @@
     linear-gradient(90deg, color-mix(in srgb, var(--color-hairline) 52%, transparent) 1px, transparent 1px) 0 0 / 50px 50px,
     var(--color-canvas);
 }
-html[data-theme="light"] .rw { --hum: #945800; --coral: #c03621; --gov: #0068b3; --trust: #6d3fe0; --ok: #1a7540; }
-.rw-s0 { --c: var(--hum); } .rw-s1 { --c: var(--coral); } .rw-s2 { --c: var(--gov); } .rw-s3 { --c: var(--trust); } .rw-s4 { --c: var(--ok); }
+html[data-theme="light"] .rw { --dawn: #0b6e78; --hum: #945800; --coral: #c03621; --gov: #0068b3; --trust: #6d3fe0; --ok: #1a7540; }
+.rw-s0 { --c: var(--dawn); } .rw-s1 { --c: var(--hum); } .rw-s2 { --c: var(--coral); } .rw-s3 { --c: var(--gov); } .rw-s4 { --c: var(--trust); } .rw-s5 { --c: var(--ok); }
 
 /* the line of stops */
 .rw-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 1.5rem; background: color-mix(in srgb, var(--color-canvas) 97%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .rw-brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--color-ink); text-decoration: none; white-space: nowrap; }
 .rw-brand b { font-weight: 800; font-size: 0.875rem; letter-spacing: -0.02em; }
+.rw-tools { display: inline-flex; align-items: center; gap: 0.35rem; }
 .rw-stops { display: flex; align-items: center; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .rw-stops a { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0; color: var(--color-ink-subtle); text-decoration: none; white-space: nowrap; }
 .rw-stops a + a::before { content: ""; width: 1.25vw; height: 1px; margin: 0 0.35rem; background: var(--color-ink-subtle); opacity: 0.5; }
@@ -140,8 +141,22 @@ html[data-theme="light"] .rw { --hum: #945800; --coral: #c03621; --gov: #0068b3;
 .rw-try-cmd code { font-family: var(--font-mono); font-size: 0.875rem; color: var(--color-ink); overflow-wrap: anywhere; }
 .rw-try-cmd button { font-family: var(--font-mono); font-size: 0.75rem; background: none; border: 1px solid var(--color-hairline); color: var(--color-ink); border-radius: 6px; padding: 0.2rem 0.6rem; cursor: pointer; flex: 0 0 auto; }
 
-/* between a phone and a wide screen, the stops keep their dots and only the current one its name */
-@media (max-width: 1360px) {
+/* a laptop: nine names in one line, set closer */
+@media (max-width: 1720px) {
+  .rw-stops { letter-spacing: 0.02em; }
+  .rw-stops a + a::before { width: 0.5rem; margin: 0 -0.1rem 0 0.3rem; }
+  .rw-stops span::before { margin-right: 0.35rem; }
+  .rw-brand b { display: none; }
+}
+@media (max-width: 1420px) {
+  .rw-stops { font-size: 0.625rem; }
+  .rw-stops a + a::before { width: 0.3rem; }
+}
+/* between a phone and a small laptop, the stops keep their dots and only the current one its name */
+@media (max-width: 1260px) {
+  .rw-brand b { display: inline; }
+  .rw-stops { font-size: 0.6875rem; }
+  .rw-stops a + a::before { width: 1.25vw; margin: 0 0.35rem; }
   .rw-stops a:not(.on) span { font-size: 0; }
   .rw-stops a:not(.on) span::before { margin-right: 0; }
 }

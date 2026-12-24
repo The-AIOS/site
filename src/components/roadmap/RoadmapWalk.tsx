@@ -11,10 +11,11 @@
  * dialog with its scene. On a phone the road runs down the page and each stretch folds. With
  * reduced motion nothing moves by itself. */
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { CardView, Entry, Panel, Stage } from "@/data/roadmap";
-import { day } from "@/data/roadmap-format";
-import { AHEAD, HERE, PAGE, UI } from "@/data/roadmap-story";
+import type { Words } from "@/data/roadmap-story";
+import type { Locale } from "@/messages";
+import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import "./roadmap.css";
@@ -28,10 +29,10 @@ function Title({ as: Tag = "h2", text, accent }: { as?: "h1" | "h2"; text: strin
   if (at < 0) throw new Error(`roadmap: "${accent}" is not in the title "${text}"`);
   return <Tag className="rw-title">{text.slice(0, at)}<em>{accent}</em>{text.slice(at + accent.length)}</Tag>;
 }
-const ACCENT: Record<string, string> = {
-  start: "what ships next", "era-1": "published", "era-2": "more than one session", "era-3": "measures itself",
-  "era-4": "knowing you", "era-5": "a team", shipments: "shipments", here: "a team you can trust", ahead: "the promise",
-};
+/** The page's words in its language, filled in where they carry a number or a name. */
+const WordsOf = createContext<Words>(null as unknown as Words);
+const useUI = () => useContext(WordsOf).ui;
+const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k]));
 
 function reduced(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -43,7 +44,7 @@ function Rels({ rels }: { rels: CardView["rels"] }) {
       {rels.map((r) => (
         <li key={r.label + r.date}>
           <a href={r.url} target="_blank" rel="noreferrer">
-            <b>{r.label}</b> · {day(r.date)}
+            <b>{r.label}</b> · {r.day}
           </a>
         </li>
       ))}
@@ -52,6 +53,7 @@ function Rels({ rels }: { rels: CardView["rels"] }) {
 }
 
 function CardBox({ c, eyebrow, nested, onOpen }: { c: CardView; eyebrow?: string; nested?: boolean; onOpen: (c: CardView) => void }) {
+  const UI = useUI();
   return (
     <details className={`rw-card${nested ? " rw-nested" : ""}`}>
       <summary
@@ -73,13 +75,14 @@ function CardBox({ c, eyebrow, nested, onOpen }: { c: CardView; eyebrow?: string
         {nested && <p>{c.line}</p>}
         <p>{c.body}</p>
         {c.tryIt && <p>{UI.tryIt}: <code>{c.tryIt}</code></p>}
-        <Rels rels={c.rels} />
+        {c.rels.length > 0 && <Rels rels={c.rels} />}
       </div>
     </details>
   );
 }
 
 function ScenePlayer({ c }: { c: CardView }) {
+  const UI = useUI();
   const s = c.scene;
   const frames = s ? s.frames : [];
   const [i, setI] = useState(() => (reduced() ? Math.max(0, frames.length - 1) : 0));
@@ -114,6 +117,7 @@ function ScenePlayer({ c }: { c: CardView }) {
 }
 
 function TryIt({ text }: { text: string }) {
+  const UI = useUI();
   const [done, setDone] = useState(false);
   return (
     <div className="rw-try">
@@ -134,6 +138,7 @@ function TryIt({ text }: { text: string }) {
 }
 
 function EntryBox({ e, onOpen }: { e: Entry; onOpen: (c: CardView) => void }) {
+  const UI = useUI();
   if (e.kind === "card") return <li><CardBox c={e.card} eyebrow={e.dateLabel} onOpen={onOpen} /></li>;
   if (e.kind === "mark") return <li className="rw-mark"><span className="rw-date">{e.dateLabel}</span><p>{e.text}</p></li>;
   return (
@@ -147,7 +152,11 @@ function EntryBox({ e, onOpen }: { e: Entry; onOpen: (c: CardView) => void }) {
   );
 }
 
-export default function RoadmapWalk({ panels, stages }: { panels: Panel[]; stages: Stage[] }) {
+export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
+  locale: Locale; paths: Record<Locale, string>; words: Words; panels: Panel[]; stages: Stage[];
+}) {
+  const { page: PAGE, here: HERE, ahead: AHEAD, accent: ACCENT, ui: UI } = words;
+  const home = locale === "en" ? "/" : `/${locale}`;
   const track = useRef<HTMLOListElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -243,7 +252,7 @@ export default function RoadmapWalk({ panels, stages }: { panels: Panel[]; stage
           <Title text={HERE.h} accent={ACCENT.here} />
           <p className="rw-lede">{HERE.sub}</p>
           <ul className="rw-now">{p.versions.map((v) => <li key={v}>{v}</li>)}</ul>
-          {p.shipment && <p className="rw-foot">{UI.shipment} {pad(p.shipment.n)} · {p.shipment.title} · {UI.shipped} {day(p.shipment.date, true)}</p>}
+          {p.shipment && <p className="rw-foot">{p.shipment}</p>}
           {p.people && <p className="rw-foot">{p.people}</p>}
         </>
       );
@@ -272,12 +281,12 @@ export default function RoadmapWalk({ panels, stages }: { panels: Panel[]; stage
     const count = month ? p.count : p.entries.filter((e) => e.kind === "card").length;
     return (
       <>
-        <p className="rw-eyebrow"><b>{stages[p.stage].label}</b>{month && p.title && <> · {p.label}</>}</p>
+        <p className="rw-eyebrow"><b>{stages[p.stage].label}</b></p>
         {p.title ? <Title text={p.title} accent={ACCENT[month ? "shipments" : p.id]} /> : <h2 className="rw-title">{month && p.label}</h2>}
         {p.sub && <p className="rw-lede">{p.sub}</p>}
         {js && (
           <button type="button" className="rw-fold" aria-expanded={!shut} onClick={() => toggle(p.id)}>
-            {UI.fold(count, month)} <span aria-hidden="true">{shut ? "▾" : "▴"}</span>
+            {fill(`{n} ${UI.fold[(count === 1 ? 2 : 0) + (month ? 1 : 0)]}`, { n: count })} <span aria-hidden="true">{shut ? "▾" : "▴"}</span>
           </button>
         )}
         <ol className={`rw-grid rw-n${p.entries.length}${shut ? " rw-shut" : ""}`}>
@@ -289,14 +298,16 @@ export default function RoadmapWalk({ panels, stages }: { panels: Panel[]; stage
   };
 
   return (
+    <WordsOf.Provider value={words}>
     <main className="rw">
       <header className="rw-top">
-        <a className="rw-brand" href="/"><Logo size={22} /><b>The AIOS</b></a>
+        <a className="rw-brand" href={home} aria-label="The AIOS"><Logo size={22} /><b>The AIOS</b></a>
         <nav className="rw-stops" aria-label={UI.track}>
           {stages.map((s, k) => (
             <a
               key={s.href}
               href={s.href}
+              title={s.label}
               className={`rw-s${k}${k === stage ? " on" : k < stage ? " past" : ""}`}
               aria-current={k === stage ? "step" : undefined}
               onClick={(e) => {
@@ -309,7 +320,7 @@ export default function RoadmapWalk({ panels, stages }: { panels: Panel[]; stage
             </a>
           ))}
         </nav>
-        <ThemeToggle />
+        <span className="rw-tools"><LocaleSwitcher current={locale} paths={paths} /><ThemeToggle /></span>
       </header>
 
       <ol ref={track} className="rw-track">
@@ -322,15 +333,15 @@ export default function RoadmapWalk({ panels, stages }: { panels: Panel[]; stage
 
       <footer className="rw-bar">
         <span className="rw-links">
-          <a href="/">the-aios.com</a>
-          <a href="/privacy">Privacy</a>
-          <a href="/terms">Terms</a>
+          <a href={home}>the-aios.com</a>
+          <a href="/privacy" hrefLang="en">{UI.privacy}</a>
+          <a href="/terms" hrefLang="en">{UI.terms}</a>
         </span>
         {js && (
           <span className="rw-ctl">
-            <button type="button" title={UI.earlier} aria-label={UI.goTo(label(at - 1))} disabled={at <= 0} onClick={() => go(at - 1)}>←</button>
-            <span className="rw-count" aria-live="polite">{UI.count(at + 1, panels.length)}</span>
-            <button type="button" title={UI.later} aria-label={UI.goTo(label(at + 1))} disabled={at >= panels.length - 1} onClick={() => go(at + 1)}>→</button>
+            <button type="button" title={UI.earlier} aria-label={fill(UI.goTo, { milestone: label(at - 1) })} disabled={at <= 0} onClick={() => go(at - 1)}>←</button>
+            <span className="rw-count" aria-live="polite">{fill(UI.count, { n: at + 1, N: panels.length })}</span>
+            <button type="button" title={UI.later} aria-label={fill(UI.goTo, { milestone: label(at + 1) })} disabled={at >= panels.length - 1} onClick={() => go(at + 1)}>→</button>
           </span>
         )}
       </footer>
@@ -345,7 +356,7 @@ export default function RoadmapWalk({ panels, stages }: { panels: Panel[]; stage
         {open && (
           <div className="rw-d">
             <button type="button" className="rw-d-close" aria-label={UI.close} onClick={() => dialog.current?.close()}>×</button>
-            <Rels rels={open.rels} />
+            {open.rels.length > 0 && <Rels rels={open.rels} />}
             <h3 id="rw-d-title">{open.title}</h3>
             <p className="rw-d-line">{open.line}</p>
             {open.body && <p>{open.body}</p>}
@@ -355,5 +366,6 @@ export default function RoadmapWalk({ panels, stages }: { panels: Panel[]; stage
         )}
       </dialog>
     </main>
+    </WordsOf.Provider>
   );
 }
