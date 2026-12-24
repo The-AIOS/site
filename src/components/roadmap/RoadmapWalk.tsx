@@ -174,7 +174,7 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
   const [open, setOpen] = useState<CardView | null>(null);
   const shown = useRef<CardView | null>(null);
   /** This scene starts from a button of the App, not from a request: its line to try comes after. */
-  const byButton = open?.live === "apart";
+  const byButton = open?.live === "apart" || open?.live === "own";
   const [at, setAt] = useState(0);
   // The screen a key, a button or a stop just opened: its content rises in, once.
   const [entered, setEntered] = useState<{ id: string; dir: number } | null>(null);

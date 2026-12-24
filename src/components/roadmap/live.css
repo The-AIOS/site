@@ -139,6 +139,14 @@
 .lv-copy span { display: inline-block; padding: 0.2rem 0.7rem; border: 1px solid var(--color-hairline); border-radius: 999px; font-size: 0.6875rem; color: var(--color-ink-muted); }
 @media (max-width: 560px) { .lv-steps { grid-template-columns: minmax(0, 1fr); } .lv-app.lv-app-list { flex-direction: column; } .lv-app-list .lv-side { border-top: 0; border-bottom: 1px solid var(--color-hairline); gap: 0.4rem; } }
 
+/* a card of your own: its place, the App's button, three ideas */
+.lv-seat { border-radius: 10px; outline: 1px dashed var(--color-hairline); }
+.lv-add { width: 100%; justify-content: center; border-style: dashed; font-size: 0.75rem; }
+.lv[data-mode="play"] .lv-add { animation: lv-press 0.5s ease-in-out 0.4s both; }
+@keyframes lv-press { 45% { transform: scale(0.95); background: color-mix(in srgb, var(--c) 25%, transparent); } }
+.lv-ideas { display: flex; flex-direction: column; gap: 0.35rem; }
+.lv-ideas li { padding: 0.35rem 0.7rem; border: 1px solid var(--color-hairline); border-radius: 9px; }
+
 /* two sessions side by side, and a protected one */
 .lv-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .lv-pair > div + div { border-left: 1px solid var(--color-hairline); }
 .lv-busy { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: auto; } .lv-busy i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #3fbf74; } .lv-busy i.on { background: #e0a030; }

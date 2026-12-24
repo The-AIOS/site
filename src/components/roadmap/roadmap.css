@@ -101,7 +101,7 @@ html[data-theme="light"] .rw { --dawn: #0b6e78; --hum: #945800; --coral: #c03621
 .rw-next { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; }
 /* a stretch with a live scene: the scene on one side, its cards on the other. It starts at the top,
    so the scene and the line under it are in view. */
-.rw-panel:has(.rw-duo) { align-items: flex-start; }
+.rw-panel:has(.rw-duo), .rw-panel:has(.rw-grid > :nth-child(7)) { align-items: flex-start; } /* and so does a month with three rows */
 .rw-duo { width: 100%; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0.75rem 1.5rem; align-items: start; }
 .rw-duo > .lv { grid-area: 1 / 1; }
 .rw-duo > .rw-grid { grid-area: 1 / 2 / 4 / 3; grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
@@ -180,6 +180,7 @@ html[data-theme="light"] .rw { --dawn: #0b6e78; --hum: #945800; --coral: #c03621
 /* the same request on the card's face */
 .rw-ask { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.45; color: var(--color-ink); }
 .rw-ask::before { content: "› "; color: var(--c); font-weight: 700; }
+.rw-ship .rw-ask { display: none; } /* a shipment's box is small: the request opens with its card */
 .rw-duo .rw-ask { grid-column: 1 / -1; }
 .rw-try-lbl { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-subtle); }
 .rw-try-cmd { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.35rem; padding: 0.6rem 0.75rem; border-radius: 8px; background: var(--color-surface-2); border: 1px solid var(--color-hairline); }

@@ -645,6 +645,30 @@
      "date": "2026-12-23"
     }
    ]
+  },
+  "7": {
+   "id": "s07-own",
+   "title": "Una tarjeta tuya, y una cara",
+   "line": "Pulsa Agrega tu propia tarjeta, y una sesión trae ideas de tus notas y la hace contigo. Los equipos también muestran su plan, su lanzamiento y cada reporte como tarjetas.",
+   "body": "Tu sesión principal puede tener una cara animada que muestra qué está haciendo. Un equipo nuevo tiene a alguien que lo coordina: reparte el trabajo y deja que lo hagan los demás. Tú ves cada reporte cuando llega y quién falta. Las tareas de hoy para agentes empiezan con un clic. Un mensaje de otra sesión espera hasta que envíes lo que estás escribiendo. Las tarjetas y la cara se ven en la App, no en Glass.",
+   "tryIt": "Ponle una cara a mi AIOS.",
+   "rel": [
+    {
+     "repo": "aios",
+     "tag": "v0.8.28",
+     "date": "open"
+    },
+    {
+     "repo": "aios-app",
+     "tag": "v0.22.0",
+     "date": "open"
+    },
+    {
+     "repo": "aios-glass",
+     "tag": "v0.7.1",
+     "date": "open"
+    }
+   ]
   }
  },
  "here": {

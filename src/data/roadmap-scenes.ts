@@ -6,12 +6,12 @@
 
 import type { Locale } from "@/messages";
 
-export type SceneId = "team" | "prospect" | "boards" | "hookg" | "cockpit" | "morning" | TalkId | "sends" | "apart";
+export type SceneId = "team" | "prospect" | "boards" | "hookg" | "cockpit" | "morning" | TalkId | "sends" | "apart" | "own";
 /** Scenes told as a list of beats: who, and what. */
 export type TalkId = "framework" | "vault" | "setup" | "floor" | "status" | "model";
 export type Beat = [who: "you" | "aios" | "reads" | "state" | "row" | "time" | "result", text: string];
 /** The scene each card opens. */
-export const SCENE_OF: Record<string, SceneId> = { "e4-prospect": "prospect", "e5-team": "team", "e5-boards": "boards", "e5-hookg": "hookg", "e5-cockpit": "cockpit", "s03-morning": "morning", "e0-framework": "framework", "e1-vault": "vault", "e2-app": "setup", "e3-floor": "floor", "e4-status": "status", "s04-model": "model", "s05-sends": "sends", "s06-apart": "apart" };
+export const SCENE_OF: Record<string, SceneId> = { "e4-prospect": "prospect", "e5-team": "team", "e5-boards": "boards", "e5-hookg": "hookg", "e5-cockpit": "cockpit", "s03-morning": "morning", "e0-framework": "framework", "e1-vault": "vault", "e2-app": "setup", "e3-floor": "floor", "e4-status": "status", "s04-model": "model", "s05-sends": "sends", "s06-apart": "apart", "s07-own": "own" };
 /** The card whose scene plays on the stretch itself. */
 export const ON_STAGE: Record<string, string> = { "era-4": "e4-prospect", "era-5": "e5-team" };
 
@@ -29,6 +29,7 @@ export type SceneWords = {
   talk: Record<TalkId, Beat[]>;
   sends: { busy: string; ask1: string; ask2: string; wait: string; from: string; msg1: string; msg2: string; answer: string; file: string };
   apart: { open: string; hello: string; ask: string; file: string; found: string; nothing: string; others: string };
+  own: { button: string; ideas: string; idea1: string; idea2: string; idea3: string; pick: string; card: string; row1: string; row2: string; row3: string; at1: string; done: string; yes: string; later: string; row4: string; row5: string; at2: string };
 };
 
 export const SCENE_WORDS: Record<Locale, SceneWords> = {
@@ -154,6 +155,25 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       nothing: "I found nothing that looks wrong. That doesn't prove it's safe.",
       others: "Your other sessions kept working.",
     },
+    own: {
+      button: "Add your own card",
+      ideas: "Here are three cards I could make you now. Which one?",
+      idea1: "What's left today (3 things)",
+      idea2: "How the second bakery is going",
+      idea3: "Your next three meetings",
+      pick: "What's left today.",
+      card: "Left today",
+      row1: "10:00 · Call the flour supplier",
+      row2: "13:00 · Visit the new shop",
+      row3: "Send the café its quote",
+      at1: "updated 9:00",
+      done: "It's in your sidebar now. Shall I refresh it when you plan your day, and again when you close it?",
+      yes: "Yes.",
+      later: "The next morning, with your plan.",
+      row4: "9:30 · Interview for the counter",
+      row5: "Order the new sign",
+      at2: "updated 8:00",
+    },
   },
   es: {
     replay: "Repetir", skip: "Saltar", note: "Una ilustración con un negocio inventado, no una grabación. Tu AIOS responde con sus propias palabras.",
@@ -277,6 +297,25 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       nothing: "No encontré nada que se vea mal. Eso no prueba que sea segura.",
       others: "Tus otras sesiones siguieron trabajando.",
     },
+    own: {
+      button: "Agrega tu propia tarjeta",
+      ideas: "Estas son tres tarjetas que podría hacerte ahora. ¿Cuál?",
+      idea1: "Lo que falta hoy (3 cosas)",
+      idea2: "Cómo va la segunda panadería",
+      idea3: "Tus próximas tres reuniones",
+      pick: "Lo que falta hoy.",
+      card: "Falta hoy",
+      row1: "10:00 · Llamar al proveedor de harina",
+      row2: "13:00 · Visitar el nuevo local",
+      row3: "Enviar la cotización a la cafetería",
+      at1: "actualizada a las 9:00",
+      done: "Ya está en tu barra lateral. ¿La actualizo cuando planees tu día, y otra vez cuando lo cierres?",
+      yes: "Sí.",
+      later: "A la mañana siguiente, con tu plan.",
+      row4: "9:30 · Entrevista para el mostrador",
+      row5: "Encargar el nuevo letrero",
+      at2: "actualizada a las 8:00",
+    },
   },
   pt: {
     replay: "Repetir", skip: "Pular", note: "Uma ilustração com um negócio inventado, não uma gravação. O seu AIOS responde com as próprias palavras.",
@@ -399,6 +438,25 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       found: "É um modelo de site. Li uma cópia e não executei nada dela.",
       nothing: "Não encontrei nada que pareça errado. Isso não prova que seja segura.",
       others: "As suas outras sessões continuaram trabalhando.",
+    },
+    own: {
+      button: "Adicione seu próprio cartão",
+      ideas: "Estes são três cartões que eu poderia fazer agora. Qual?",
+      idea1: "O que falta hoje (3 coisas)",
+      idea2: "Como vai a segunda padaria",
+      idea3: "As suas próximas três reuniões",
+      pick: "O que falta hoje.",
+      card: "Falta hoje",
+      row1: "10h · Ligar para o fornecedor de farinha",
+      row2: "13h · Visitar o novo ponto",
+      row3: "Enviar o orçamento à cafeteria",
+      at1: "atualizado às 9h",
+      done: "Já está na sua barra lateral. Quer que eu o atualize quando você planejar o dia, e de novo quando fechar?",
+      yes: "Sim.",
+      later: "Na manhã seguinte, com o seu plano.",
+      row4: "9h30 · Entrevista para o balcão",
+      row5: "Encomendar a nova placa",
+      at2: "atualizado às 8h",
     },
   },
 };

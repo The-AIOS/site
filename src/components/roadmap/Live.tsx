@@ -75,7 +75,7 @@ function Team({ w }: { w: SceneWords["team"] }) {
         <p className="lv-me lv-a" style={at(0.2)}><Type text={w.ask} from={0.5} seconds={2.2} /></p>
         <p className="lv-ai lv-a" style={at(3.1)}>{w.charter}</p>
         <div className="lv-org">
-          {role(w.lead, "consultant", tabs[0], 4.3, 8.6, " lv-chief")}
+          {role(w.lead, "cos", tabs[0], 4.3, 8.6, " lv-chief")}
           <div className="lv-wires" aria-hidden="true">
             <i className="lv-v lv-draw-y" style={at(4.8, { left: "50%", top: 0 })} />
             <i className="lv-h lv-draw-x" style={at(5)} />
@@ -369,6 +369,42 @@ function Turning({ first, then, last }: { first: ReactNode; then: ReactNode; las
   return <>{finished >= 1 ? last : answered >= 1 ? then : first}</>;
 }
 
+/* ---------- A card of your own ---------- */
+function Own({ w }: { w: SceneWords["own"] }) {
+  const list = (rows: string[], from: number) => <ul>{rows.map((r, i) => <li key={r} className="lv-a" style={at(from + i * 0.25)}><span>{r}</span></li>)}</ul>;
+  const today = [w.row1, w.row2, w.row3], next = [w.row4, w.row5];
+  return (
+    <>
+      <div className="lv-bar"><i /><i /><i /><span>AIOS App</span></div>
+      <div className="lv-app lv-app-list">
+        <div className="lv-side">
+          <div className="lv-ghost" aria-hidden="true"><i /><i /></div>
+          <div className="lv-seat">
+            <div className="lv-board lv-new-board lv-a" style={at(5)}>
+              <div className="lv-board-top"><b>{w.card}</b></div>
+              <div className="lv-rows">
+                <Until at={10.2} first={list(today, 5.3)} then={list(next, 0.1)} />
+                {/* unseen: both days keep their room */}
+                {[today, next].map((rows) => <ul key={rows[0]} className="lv-twin" aria-hidden="true">{rows.map((r) => <li key={r}><span>{r}</span></li>)}</ul>)}
+              </div>
+              <small><Until at={10.2} first={w.at1} then={w.at2} /></small>
+            </div>
+          </div>
+          <p className="lv-open lv-add"><b aria-hidden="true">+</b>{w.button}</p>
+        </div>
+        <div className="lv-body">
+          <p className="lv-ai lv-a" style={at(1.2)}>{w.ideas}</p>
+          <ul className="lv-ideas">{[w.idea1, w.idea2, w.idea3].map((r, i) => <li key={r} className="lv-a" style={at(1.7 + i * 0.25)}>{r}</li>)}</ul>
+          <p className="lv-me lv-a" style={at(3.5)}><Type text={w.pick} from={3.7} seconds={0.7} /></p>
+          <p className="lv-ai lv-a" style={at(6.3)}>{w.done}</p>
+          <p className="lv-me lv-a" style={at(8.3)}>{w.yes}</p>
+          <p className="lv-later lv-a" style={at(9.4)}>{w.later}</p>
+        </div>
+      </div>
+    </>
+  );
+}
+
 /* ---------- Two messages to a session that is busy ---------- */
 function Sends({ w, ready }: { w: SceneWords["sends"]; ready: string }) {
   const [name, working] = w.busy.split(" · ");
@@ -425,6 +461,7 @@ const SCENES: Record<SceneId, { seconds: number | ((w: SceneWords) => number); d
   morning: { seconds: 9.2, draw: (w) => <Morning w={w.morning} /> },
   cockpit: { seconds: 9, draw: (w) => <Cockpit w={w.cockpit} /> },
   hookg: { seconds: 9.5, draw: (w) => <Hookg w={w.hookg} /> },
+  own: { seconds: 11.6, draw: (w) => <Own w={w.own} /> },
   sends: { seconds: 9, draw: (w) => <Sends w={w.sends} ready={w.talk.status.filter(([who]) => who === "state")[1][1]} /> },
   apart: { seconds: 10.4, draw: (w) => <Apart w={w.apart} /> },
   ...talks("framework", "vault", "floor"),

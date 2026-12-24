@@ -645,6 +645,30 @@
      "date": "2026-12-23"
     }
    ]
+  },
+  "7": {
+   "id": "s07-own",
+   "title": "Um cartão seu, e um rosto",
+   "line": "Clique em Adicione seu próprio cartão, e uma sessão traz ideias das suas notas e o faz com você. Os times também mostram o plano, o lançamento e cada relatório como cartões.",
+   "body": "A sua sessão principal pode ter um rosto animado que mostra o que ela está fazendo. Um time novo tem quem o coordene: distribui o trabalho e deixa que os outros o façam. Você vê cada relatório quando chega e quem ainda falta. As tarefas de hoje para agentes começam com um clique. Uma mensagem de outra sessão espera até você enviar o que está escrevendo. Os cartões e o rosto aparecem no App, não no Glass.",
+   "tryIt": "Dê um rosto ao meu AIOS.",
+   "rel": [
+    {
+     "repo": "aios",
+     "tag": "v0.8.28",
+     "date": "open"
+    },
+    {
+     "repo": "aios-app",
+     "tag": "v0.22.0",
+     "date": "open"
+    },
+    {
+     "repo": "aios-glass",
+     "tag": "v0.7.1",
+     "date": "open"
+    }
+   ]
   }
  },
  "here": {

@@ -1,8 +1,10 @@
 """Write src/data/roadmap-story/{en,es,pt}.json from marketing's copy, one file per language.
 Usage: python3 scripts/roadmap-story-gen.py <landing-roadmap folder> src/data/roadmap-story
 Reads final-en.md with home-section-04-and-page.md, and final-es.md and final-pt.md, which hold everything.
+A card of a shipment that is about to ship waits in s0N-card.md, with "(open)" for the dates its releases do not
+have yet; it is read only while the final files have no card for that shipment. The live build refuses an open date.
 Edit the words there, never in the JSON. It stops on anything missing in a language."""
-import json, os, re, sys
+import glob, json, os, re, sys
 
 src, out = sys.argv[1:3]
 read = lambda n: open(os.path.join(src, n), encoding="utf-8").read()
@@ -62,6 +64,11 @@ def story(lang):
         return m.group(1) if m else die(f"no '{label}'")
 
     cards = {m.group(1): fields(b) for m, b in blocks(r"^\*\*([a-z0-9-]+)\*\*.*$")}
+    on_shipment = {m.group(2): m.group(1) for m in re.finditer(r"^\*\*(s0\d-[a-z]+)\*\* \(\D*(\d+)\)", text, re.M)}
+    for path in sorted(glob.glob(os.path.join(src, "s0?-card.md"))):
+        part = re.search(rf"^### {lang}\n(.*?)(?=^##)", read(os.path.basename(path)), re.M | re.S) or die(f"{os.path.basename(path)} has no {lang}")
+        m = re.search(r"^\*\*(s0\d-[a-z]+)\*\* \(\D*(\d+)\)", part.group(1), re.M)
+        if m.group(2) not in on_shipment: cards[m.group(1)] = fields(part.group(1)); on_shipment[m.group(2)] = m.group(1)
 
     # Buttons, dates, coloured words and picture texts: the English ones are here and in § 0, the others in §§ 6 and 7.
     if lang == "en":
@@ -87,7 +94,7 @@ def story(lang):
     if len(strings["fold"]) != 4: die(f"`fold` needs cards, shipments, card, shipment: {strings['fold']}")
 
     def rels(s):
-        r = re.findall(r"(aios-app|aios-glass|aios) (v[\d.]+) \((\d{4}-\d{2}-\d{2})\)", s)
+        r = re.findall(r"(aios-app|aios-glass|aios) (v[\d.]+) \((\d{4}-\d{2}-\d{2}|open)\)", s)
         return [{"repo": a, "tag": b, "date": c} for a, b, c in r] if r else die(f"no release in {s!r}")
     def frame(n):
         folder, w, h, _ = FR[n]
@@ -119,7 +126,7 @@ def story(lang):
                  "opening": first, "intro": sec1["intro"][len(first):].strip(), "footnote": sec1["footnote"]},
         "eras": eras,
         "shipmentsEra": {k: es[k] for k in ("months", "title", "sub")},
-        "shipmentCards": {m.group(2): card(m.group(1)) for m in re.finditer(r"^\*\*(s0\d-[a-z]+)\*\* \(\D*(\d+)\)", text, re.M)},
+        "shipmentCards": {n: card(cid) for n, cid in on_shipment.items()},
         "here": {k: s3[k] for k in ("eyebrow", "h", "sub")},
         "ahead": {**{k: s4[k] for k in ("eyebrow", "h", "line")}, "link": s4["link"].split(" →")[0], "href": re.search(r"`(https://[^`]+)`", s4["link"]).group(1)},
         "marks": [{"id": i, "date": cards[i]["date"].split(",")[0].strip(), "text": cards[i]["text"]} for i in ("mark-muse", "mark-duet")],

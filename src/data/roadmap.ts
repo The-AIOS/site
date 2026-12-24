@@ -4,6 +4,9 @@
  *     build.py): when it was made, the shipments, the release history since v0.1.0 and the
  *     contributor count. scripts/roadmap-data.py copies them; the items stay out.
  *
+ * A shipment about to ship can have its card already, with its releases' dates "open". A preview
+ * shows it as shipped, with "…" for each date; the build of the live site refuses it.
+ *
  * Nothing here is computed from today's date. A shipment moves from "ahead" to the shipped
  * stretch when the data says it shipped, and its story card (if any) appears with it.
  * The build fails, rather than show a wrong page, if a card cites a release that is not in
@@ -18,9 +21,24 @@ import { STORIES, type Card, type Rel, type Repo, type Scene, type Story } from 
 type Release = { repo: string; tag: string; date: string; url: string; name: string; prerelease?: boolean };
 type Shipment = { n: number; title: string; value?: string; status?: string; shipped_on?: string; releases?: Record<string, string>; milestones?: Record<string, { url: string }> };
 
-const RAW = data as unknown as { releases?: Release[]; shipments?: Shipment[]; contributors?: number };
-const RELEASES = RAW.releases ?? [];
-const SHIPMENTS = (RAW.shipments ?? []).slice().sort((x, y) => x.n - y.n);
+const RAW = data as unknown as { generated: string; releases?: Release[]; shipments?: Shipment[]; contributors?: number };
+const LABEL: Record<Repo, (tag: string) => string> = {
+  aios: (t) => t,
+  "aios-app": (t) => `App ${t.replace(/^v/, "")}`,
+  "aios-glass": (t) => `Glass ${t.replace(/^v/, "")}`,
+};
+/** Sorts after every real day of the month the data was made in; `day` writes it "…". */
+const OPEN_DAY = `${RAW.generated.slice(0, 7)}-99`;
+const OPEN_CARDS = Object.entries(STORIES.en.shipmentCards).filter(([, c]) => c.rel?.some((r) => r.date === "open"));
+// On a server only a build that says it is a preview may show an open date.
+if (OPEN_CARDS.length && (process.env.CI || process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== "preview")
+  throw new Error(`roadmap story: ${OPEN_CARDS.map(([, c]) => c.id).join(", ")} cites a release with no date yet: the live page waits for it`);
+const OPEN_RELS = OPEN_CARDS.flatMap(([, c]) => c.rel ?? []).filter((r) => r.date === "open");
+const RELEASES: Release[] = [...(RAW.releases ?? []), ...OPEN_RELS.map((r) => ({ repo: r.repo, tag: r.tag, date: OPEN_DAY, url: `https://github.com/The-AIOS/${r.repo}/releases/tag/${r.tag}`, name: r.tag }))];
+const SHIPMENTS = (RAW.shipments ?? []).map((s): Shipment => {
+  const open = OPEN_CARDS.find(([n]) => Number(n) === s.n)?.[1];
+  return open ? { ...s, status: "shipped", shipped_on: OPEN_DAY, releases: Object.fromEntries((open.rel ?? []).map((r) => [r.repo.replace("aios-", ""), LABEL[r.repo](r.tag)])) } : s;
+}).sort((x, y) => x.n - y.n);
 const CONTRIBUTORS = RAW.contributors ?? 0;
 const BY_TAG = new Map(RELEASES.map((r) => [`${r.repo}:${r.tag}`, r]));
 
@@ -39,14 +57,9 @@ export type Panel = { id: string; stage: number } & (
 );
 export type Stage = { label: string; href: string };
 
-const LABEL: Record<Repo, (tag: string) => string> = {
-  aios: (t) => t,
-  "aios-app": (t) => `App ${t.replace(/^v/, "")}`,
-  "aios-glass": (t) => `Glass ${t.replace(/^v/, "")}`,
-};
-
 /** "17 Nov", or "28 Feb 2026" with the year. From an ISO day; no reader time zone involved. */
 function day(t: Story, iso: string, year = false): string {
+  if (iso === OPEN_DAY) return "…";
   const [y, m, d] = iso.split("-").map(Number);
   return `${d} ${t.months.short[m - 1]}${year ? ` ${y}` : ""}`;
 }
@@ -54,7 +67,7 @@ function day(t: Story, iso: string, year = false): string {
 function rel(r: Rel, where: string, t: Story): RelView {
   const hit = BY_TAG.get(`${r.repo}:${r.tag}`);
   if (!hit) throw new Error(`roadmap story: ${where} cites ${r.repo} ${r.tag}, which is not in the release history (roadmap.public.json)`);
-  if (hit.date !== r.date) throw new Error(`roadmap story: ${where} dates ${r.repo} ${r.tag} ${r.date}; GitHub says ${hit.date}`);
+  if (hit.date !== (r.date === "open" ? OPEN_DAY : r.date)) throw new Error(`roadmap story: ${where} dates ${r.repo} ${r.tag} ${r.date}; GitHub says ${hit.date}`);
   return { label: LABEL[r.repo](r.tag), date: hit.date, day: day(t, hit.date), url: hit.url };
 }
 

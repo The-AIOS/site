@@ -645,6 +645,30 @@
      "date": "2026-12-23"
     }
    ]
+  },
+  "7": {
+   "id": "s07-own",
+   "title": "A card of your own, and a face",
+   "line": "Press Add your own card, and a session brings ideas from your notes and makes it with you. Teams show their plan, their launch and each report as cards too.",
+   "body": "Your main session can have an animated face that shows what it is doing. A new team has a lead that hands out the work and leaves the doing to its members, and you see each report as it comes in and who is still missing. Today's tasks for agents start with one click. A message from another session waits until you have sent what you are typing. The cards and the face show in the App, not in Glass.",
+   "tryIt": "Give my AIOS a face.",
+   "rel": [
+    {
+     "repo": "aios",
+     "tag": "v0.8.28",
+     "date": "open"
+    },
+    {
+     "repo": "aios-app",
+     "tag": "v0.22.0",
+     "date": "open"
+    },
+    {
+     "repo": "aios-glass",
+     "tag": "v0.7.1",
+     "date": "open"
+    }
+   ]
   }
  },
  "here": {

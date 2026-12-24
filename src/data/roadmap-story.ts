@@ -13,6 +13,7 @@ import es from "./roadmap-story/es.json";
 import pt from "./roadmap-story/pt.json";
 
 export type Repo = "aios" | "aios-app" | "aios-glass";
+/** `date` is "open" for a release that is not out yet: previews show it, the live build refuses it. */
 export type Rel = { repo: Repo; tag: string; date: string };
 /** A scene: a short sequence of the App's real screens, with made-up data. A card without one opens to text. */
 export type Frame = { src: string; w: number; h: number; alt: string };
