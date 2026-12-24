@@ -1,4 +1,5 @@
 import { SiteHeader } from "@/components/SiteHeader";
+import { CookieSettings } from "@/components/CookieSettings";
 import { CopyBlock } from "@/components/CopyBlock";
 import { DownloadPanel } from "@/components/DownloadCTA";
 import { SETUP_LINE } from "@/components/HomePage";
@@ -110,7 +111,7 @@ export function InstallPage({ locale }: { locale: Locale }) {
               <a href={SKILLS_PATHS[locale]} className="btn-primary">{c.next.cta}</a>
             </p>
             <p className="sk-back">
-              <a href={home}>{c.back}</a>
+              <a href={home}>{c.back}</a> · <CookieSettings locale={locale} />
             </p>
           </section>
         </div>

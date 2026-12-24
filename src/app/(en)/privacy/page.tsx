@@ -18,7 +18,7 @@ export default function Privacy() {
     <LegalPage
       title={TITLE}
       standfirst="Most privacy policies explain what a company does with the data it collects. This one says exactly what little we collect, and why we cannot see the rest."
-      updated="23 December 2026"
+      updated="24 December 2026"
     >
       <div className="callout">
         <p>
@@ -97,7 +97,9 @@ export default function Privacy() {
 
       <p>
         Everything above describes the AIOS as you install it. Apart from the services you connect yourself,
-        there is exactly one part that can behave differently, and we would rather name it here than have you find it.
+        some parts send content to another vendor once you set them up. One is a script, described below. Three
+        add-ons do it too: Nano Banana (images), Stitch (screen designs) and NotebookLM (research notebooks) send
+        what you give them to Google.
       </p>
 
       <p>
@@ -153,17 +155,22 @@ export default function Privacy() {
         <strong>From the software: nothing, unless you turn on the count below,</strong> which tells us that an
         install ran that week. The AIOS contains no crash reporting and no tracking of what you do in it.
         Your vault, your notes and your Claude account never reach us. What does go out: the AIOS App asks GitHub
-        whether there is a new version of itself, and the App and AIOS Glass both ask GitHub whether there is
-        a new version of the framework. (Glass itself updates through your editor.) Those requests go to GitHub and carry nothing from your vault. Of them we see only GitHub&rsquo;s own
-        totals, such as how many times a release file was downloaded. AIOS Glass also loads its fonts from
-        Google Fonts, so Google sees your IP address. Setup and some connectors also download packages from
-        public registries such as npm and PyPI.
+        whether there is a new version of itself, and the App, AIOS Glass and two of the framework&rsquo;s commands (<code>/aios:today</code> and{" "}
+        <code>/aios:close-day</code>) ask GitHub whether there is a new version of the framework. (Glass itself updates through your editor.) Those requests go to GitHub and carry nothing from your vault.
+        If you mounted a company from a repository, the same check goes to that repository&rsquo;s host. Of the requests
+        to GitHub we see only GitHub&rsquo;s own totals, such as how many times a release file was downloaded. AIOS Glass also loads its fonts from
+        Google Fonts, so Google sees your IP address. Some pages the AIOS makes or opens in your browser load fonts
+        from Google Fonts, or a script or a logo from another site. That site sees your IP address and your
+        browser; nothing from your vault goes with the request. Setup and some tools also download packages from
+        public registries such as npm and PyPI, and the transcription tool downloads its speech model from Hugging
+        Face.
       </p>
 
       <p>
         From version 0.21.0, the AIOS App can send a weekly count. It is off until you turn it on, and it
-        helps us know how many of us use the AIOS. The App asks once, at first-run setup or after the update
-        that brings counting, and you can change it anytime in Settings. If you say yes, the App keeps a random
+        helps us know how many of us use the AIOS. The App asks at first-run setup, or after the update
+        that brings counting. If you close the question without answering, it can ask once more, at least a week
+        later. You can change it anytime in Settings. If you say yes, the App keeps a random
         code on your computer and sends one ping a week: a week id made from that code, which surface it is
         (the App) and its version, the framework release, and the week. The week id changes every week. Turning
         it off deletes the code. Turning it off and on again in the same week can count your install twice
@@ -182,13 +189,25 @@ export default function Privacy() {
         publish, the contacts list you sync (names, DIDs, agents and any note), the status records of
         credentials you issue (suspensions, revocations and claim acknowledgements), and your messages; rooms
         made through the Forum are encrypted by default, and in an encrypted room the server cannot read them. Room names and purposes are not encrypted in
-        any room. None of this has a set
-        end date. For each signed-in device, the Forum keeps its name, last IP address and app until the device
+        any room.
+        Your account, contacts list and credentials stay while the account is open, and messages stay
+        while their room is in use. When a room&rsquo;s owner deletes it, or everyone leaves it and no
+        invitation is open, its messages are erased from the server within 30 days. When you close your
+        account in the Forum&rsquo;s web app, on a device that has your identity, your contacts list,
+        the credentials you published and their claim acknowledgements are erased from the server at
+        once; if you close it any other way, they stay. We keep the username, so nobody else can take
+        it, and messages you sent stay in their rooms. The status of a suspended or revoked credential
+        is erased within two days after that credential expires; if it has no known expiry date, it
+        stays. The server&rsquo;s hosting provider keeps daily backups of the whole server for about a
+        week, so anything deleted from it, the records named next included, can remain in a backup that
+        much longer.
+        For each signed-in device, the Forum keeps its name, last IP address and app until the device
         is signed out. It keeps the IP addresses you connect from for 28 days and its system log for 14 days. Its web
-        access logs, which also record IP addresses, are kept for up to 14 days. Messages left in an agent&rsquo;s mailbox are
-        encrypted and are deleted when read; unread ones are deleted once they are more than a day old,
-        the next time a message is delivered or picked up. The server&rsquo;s hosting provider keeps daily
-        backups of it for about a week, so what is deleted there can remain in a backup that much longer.
+        access logs, which also record IP addresses, are kept for up to 14 days. Messages that agents send each other through the mailbox are encrypted; a request to present a credential may not be. Both are deleted when read, and unread ones about a day after they arrive.
+        When the Forum creates or checks an identity, Sovra&rsquo;s identity server (<code>node.sovra.io</code>)
+        receives that identity&rsquo;s identifier, its public keys and the web address of our mailbox server, with
+        your IP address and, from a browser, its type and language. It does not receive your name, messages,
+        contacts or credentials. Closing your Forum account does not remove the identity from that server.
       </p>
 
       <p>
@@ -203,7 +222,9 @@ export default function Privacy() {
           operating system, browser, screen size and language, and how you interact with the pages, such as scrolling, clicks on links to
           other sites and file downloads. It sets
           cookies on this site (<code>_ga</code> and <code>_ga_8EBR2LPQDZ</code>) so it can tell a returning
-          visitor from a new one. We have turned off Google signals and ad personalization. To opt out, use
+          visitor from a new one. We have turned off Google signals and ad personalization. If you visit
+          from the EU, Iceland, Liechtenstein, Norway or the UK, Google Analytics loads after you accept, and &ldquo;Cookie
+          settings&rdquo; at the foot of this page changes your answer. To opt out, use
           Google&rsquo;s{" "}
           <a href="https://tools.google.com/dlpage/gaoptout">opt-out browser add-on</a>, or block cookies or
           scripts from <code>googletagmanager.com</code> in your browser.
