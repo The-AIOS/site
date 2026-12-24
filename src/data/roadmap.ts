@@ -79,7 +79,7 @@ function card(c: Card, t: Story, era?: string): CardView {
     if (rels.length || !c.on) throw new Error(`roadmap story: card ${c.id} is before the first release: it needs a day and cites none`);
     if (c.on !== "today" && c.on >= FIRST_RELEASE) throw new Error(`roadmap story: card ${c.id} is dated ${c.on}, not before the first release (${FIRST_RELEASE})`);
   } else if (!rels.length || c.on) throw new Error(`roadmap story: card ${c.id} must cite a release`);
-  return { id: c.id, title: c.title, line: c.line, body: c.body, tryIt: c.tryIt, scene: c.scene, live: SCENE_OF[c.id], rels, date: c.on ?? rels.map((r) => r.date).sort()[0] };
+  return { id: c.id, title: c.title, line: c.line, body: c.body, tryIt: c.tryIt, scene: SCENE_OF[c.id] ? undefined : c.scene, live: SCENE_OF[c.id], rels, date: c.on ?? rels.map((r) => r.date).sort()[0] };
 }
 
 function shipmentUrl(s: Shipment): string | undefined {

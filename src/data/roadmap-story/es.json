@@ -28,6 +28,7 @@
      "title": "El vault aprende a poner al tanto a una IA",
      "line": "Instrucciones que cada sesión lee, los primeros comandos, y dos tipos de conocimiento por separado: lo que le cuentas y lo que aprende de ti.",
      "body": "En un día el vault recibe las piezas sobre las que el AIOS sigue en pie: un archivo de instrucciones que cada sesión lee primero, comandos para el plan de la mañana y el cierre del día, y una carpeta para cada tipo de conocimiento. Está en uso diario desde ese mes. El 21 de mayo de 2026 el framework sale del vault y se publica. El vault sigue siendo privado.",
+     "tryIt": "¿Qué sabes de mí hasta ahora, y qué debería corregir?",
      "on": "2026-03-02"
     },
     {
@@ -51,7 +52,7 @@
      "title": "Un vault que recuerda",
      "line": "Tu contexto en archivos sencillos que son tuyos y que cada sesión lee. Un plan por la mañana y un cierre del día que anotan lo que aprendieron.",
      "body": "Casi todos usan la IA sin contexto, así que cada sesión empieza de cero. The AIOS guarda en archivos sencillos dos tipos de conocimiento sobre ti: lo que le cuentas y lo que aprende al trabajar contigo. Cada sesión construye sobre la anterior. La primera versión trajo 24 comandos, 28 agentes en seis paquetes y 10 conectores.",
-     "tryIt": "/aios:today",
+     "tryIt": "Cierra mi día.",
      "rel": [
       {
        "repo": "aios",
@@ -215,6 +216,7 @@
      "title": "Sesiones que demuestran que leyeron tu contexto",
      "line": "Lo medimos: unas sesiones habían leído todos tus archivos de contexto y otras ninguno, y nada lo decía.",
      "body": "Entre 26 sesiones de trabajo en un vault real, algunas no habían leído nada y aun así produjeron trabajo a nombre de su operador; se leía fluido, correcto y ajeno. Ahora cada sesión empieza con una base: tu índice, todos los títulos de tu contexto declarado y observado, las entradas más nuevas de cada archivo observado, completas, y tu contrato de confianza. Sobre esa base no hay niveles: la sesión abre lo que el trabajo pide.",
+     "tryIt": "Redacta una respuesta a esto, como escribo yo: [pega un mensaje]",
      "rel": [
       {
        "repo": "aios",
@@ -322,7 +324,7 @@
      "title": "¿Qué podrías vender que aún no has nombrado?",
      "line": "/aios:prospect lee tus propias notas y busca ofertas a las que nunca les pusiste nombre; después, un agente de prospección encuentra y califica a quién ofrecérselas. Nunca envía nada.",
      "body": "Cuatro miradas independientes leen tu vault sin verse entre sí, un crítico pregunta qué se les pasó, y recibes un menú corto y ordenado con la evidencia de cada opción. Luego un agente de prospección parte de una ficha de cliente ideal que te propone para que la apruebes, usa solo las fuentes que conectaste, nunca le vende a alguien con quien ya tienes una conversación abierta, y califica cada prospecto con evidencia citada. Lo que no se sabe se queda como no sabido, y no se envía nada.",
-     "tryIt": "/aios:prospect",
+     "tryIt": "¿Qué podría vender que todavía no tiene nombre?",
      "rel": [
       {
        "repo": "aios",
@@ -345,7 +347,7 @@
      "title": "Equipos a partir de una frase",
      "line": "Describe un proyecto; propone los roles, un modelo para cada uno, un acuerdo de equipo y un solo coordinador. Nada empieza hasta que digas que sí.",
      "body": "Di en una frase de qué trata el proyecto. El armador de equipos escribe el plan en la nota del proyecto: un acuerdo breve que cada integrante lee primero, y luego una fila por integrante con su agente, su nivel de modelo, si se queda o hace un solo trabajo, de qué se encarga, a quién le reporta y su primera tarea. Una revisión confirma que los agentes existen y que hay un solo coordinador. Solo después de tu sí abre una sesión por integrante, juntas en un grupo de pestañas de la App.",
-     "tryIt": "Arma un equipo para: [tu proyecto, en una frase]",
+     "tryIt": "Quiero [tu proyecto, en una frase]. Arma un equipo para eso.",
      "rel": [
       {
        "repo": "aios",
@@ -388,11 +390,30 @@
      }
     },
     {
+     "id": "e5-boards",
+     "title": "Tarjetas en tu barra lateral",
+     "line": "Di qué quieres tener a la vista, y una sesión lo convierte en una tarjeta en la barra lateral de la App: lo que espera tu respuesta, los pedidos de la semana, las entregas de mañana.",
+     "body": "Una tarjeta puede mostrar cualquier cosa que tu AIOS pueda leer, acomodada para verla de un vistazo. Pide que se actualice cada hora, o cada vez que cierres tu día, y la App muestra la nueva versión en segundos. Si deja de actualizarse, la tarjeta se atenúa y dice desde cuándo. Es para leer, no para hacer clic: no ejecuta código ni carga nada de internet. Para cambiarla o quitarla, solo pídelo. Las tarjetas se ven en la App, no en Glass.",
+     "tryIt": "Pon en mi barra lateral lo que espera mi respuesta.",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.8.16",
+       "date": "2026-11-06"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.15.0",
+       "date": "2026-11-06"
+      }
+     ]
+    },
+    {
      "id": "e5-hookg",
      "title": "Los agentes intervienen mientras escribes",
-     "line": "Cuando lo que pides es claramente de uno de tus especialistas, ese agente se propone en una línea, a media sesión.",
+     "line": "Cuando lo que pides es claramente de uno de tus especialistas, ese agente se suma a media sesión y lo dice en una línea. Di que no, y se retira.",
      "body": "Pregunta por facturas, un contrato o una presentación en medio de cualquier sesión, y el agente adecuado se propone en una línea, que la App muestra como tarjeta. Compara lo que pides con los nombres, alias y palabras clave de tus agentes, y guarda silencio en la charla casual, los comandos, los empates y el sombrero que ya llevas puesto. Desde diciembre también compara por significado, e incluye a los agentes de una empresa montada, que solo entran con tu sí. Una sesión con nombre de oficio, como accountant-acme, lleva esa especialidad desde el inicio y lo dice en una línea.",
-     "tryIt": "/aios:agent accountant",
+     "tryIt": "Un cliente no ha pagado su factura. Ayúdame a escribirle.",
      "rel": [
       {
        "repo": "aios",
@@ -430,9 +451,9 @@
     {
      "id": "e5-cockpit",
      "title": "La App se vuelve la cabina",
-     "line": "Una vista de chat sobre cualquier sesión, para quienes la terminal dejaba fuera. Tarjetas en la barra lateral que cualquier sesión puede armar. El estado de las sesiones en la barra de menú, y una barra rápida para preguntar desde cualquier app.",
-     "body": "Una vista de chat opcional cubre cualquier sesión de Claude: tus mensajes en burbujas coral, la respuesta de Claude sin adornos, el siguiente mensaje sugerido a una tecla. Cualquier sesión puede armar un tablero, una tarjeta en la barra lateral de la App con estado en vivo, escrita como una página estática que la App muestra en un visor restringido. El estado de las sesiones está en la barra de menú, una barra rápida le pregunta al AIOS desde cualquier app, y la configuración termina sola, diciéndote cada cambio antes de hacerlo.",
-     "tryIt": "Pon en mi barra lateral lo que está esperando por mí.",
+     "line": "Una vista de chat sobre cualquier sesión, para quienes la terminal dejaba fuera. En la Mac, el estado de las sesiones en la barra de menú, y una barra rápida para preguntar desde cualquier app.",
+     "body": "Una vista de chat opcional cubre cualquier sesión de Claude: tus mensajes en burbujas coral, la respuesta de Claude sin adornos, el siguiente mensaje sugerido a una tecla. En la Mac, el estado de las sesiones está en la barra de menú, y una barra rápida le pregunta al AIOS desde cualquier app. La configuración termina sola, diciéndote cada cambio antes de hacerlo.",
+     "tryIt": "¿Qué decidí sobre [un tema]?",
      "rel": [
       {
        "repo": "aios-app",
@@ -448,11 +469,6 @@
        "repo": "aios-app",
        "tag": "v0.13.0",
        "date": "2026-10-28"
-      },
-      {
-       "repo": "aios",
-       "tag": "v0.8.16",
-       "date": "2026-11-06"
       }
      ],
      "scene": {
@@ -512,7 +528,7 @@
    "title": "Tu plan de la mañana lee Slack",
    "line": "/aios:today arma el día con tu calendario, tu correo, tus notas y lo que no has leído en Slack. Actualizar la App trae también el framework que le corresponde.",
    "body": "El plan de la mañana lee lo que no has leído en Slack en los últimos siete días, junto con tu calendario y tu correo, y si algo falla lo dice, en vez de reportar que no hay nada pendiente. El control remoto, que te deja dirigir una sesión desde tu teléfono, se vuelve a conectar solo cuando se cae el servidor, una vez por caída, y nunca después de que tú lo desconectes. Y actualizar la App ahora trae también el framework que le corresponde, así que una sola actualización mantiene todo al día.",
-   "tryIt": "/aios:today",
+   "tryIt": "Planea mi día, y dime qué no he leído en Slack.",
    "rel": [
     {
      "repo": "aios",
@@ -571,6 +587,7 @@
    "title": "Nada de lo que envías se pierde",
    "line": "Tres mensajes a una sesión ocupada llegan, en orden, cuando se libera. Una sesión puede mostrarte un archivo en la App. La App y Glass deciden lo mismo desde un núcleo compartido.",
    "body": "Los mensajes a una sesión que está trabajando esperan a que se libere y llegan en el orden en que se enviaron. Varios de la misma sesión llegan juntos, y cada parte dice quién la envió y cuánto esperó. Una sesión puede abrir en la App o en Glass un archivo de la carpeta de tu framework, solo para lectura. Si la página de la ventana de la App se detiene, vuelve sola y tus terminales siguen corriendo. Y la App y Glass ahora deciden con el mismo código qué hacer con las peticiones entre sesiones, así que una petición nunca se cumple dos veces.",
+   "tryIt": "Abre aquí en la App la nota de hoy.",
    "rel": [
     {
      "repo": "aios",
@@ -610,7 +627,7 @@
    "title": "¿No te da confianza? Ábrelo aparte.",
    "line": "Un archivo o un proyecto de alguien que no conoces se abre en una sesión protegida, mientras las demás siguen trabajando. Y cuando una sesión se detiene en su límite de uso, la App pasa a tu siguiente cuenta de Claude.",
    "body": "En una sesión protegida, los comandos no tienen internet, no pueden abrir los archivos donde tus conectores guardan sus claves y no pueden cambiar tu AIOS. Ahí tus conectores están apagados. Los comandos sí pueden leer tus otros archivos, y la sesión no puede decirte que algo es seguro. Probada en Mac, todavía no en Linux, y no disponible en Windows. /aios:defenses muestra qué tan protegido está tu AIOS y qué cambiaría con más protección. Cuando una sesión se detiene en el límite de uso de Claude Code y tienes la rotación activada, la App cambia a tu siguiente cuenta disponible y le dice a cada sesión detenida que continúe, una vez. En la App y en Glass, una reconexión del control remoto que sí funcionó ya no se reporta como fallida.",
-   "tryIt": "/aios:defenses",
+   "tryIt": "¿Qué tan protegido está mi AIOS?",
    "rel": [
     {
      "repo": "aios",

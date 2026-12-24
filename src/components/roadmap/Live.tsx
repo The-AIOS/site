@@ -138,8 +138,77 @@ function Prospect({ w }: { w: SceneWords["prospect"] }) {
   );
 }
 
+/* ---------- A card on the sidebar ---------- */
+/** One thing until a moment of the scene, another after it. */
+function Until({ at: when, first, then }: { at: number; first: ReactNode; then: ReactNode }) {
+  return <>{useSpan(when, 0.05) < 1 ? first : then}</>;
+}
+function Boards({ w }: { w: SceneWords["boards"] }) {
+  return (
+    <>
+      <div className="lv-bar"><i /><i /><i /><span>AIOS App</span></div>
+      <div className="lv-app">
+        <div className="lv-side">
+          <div className="lv-board lv-old">
+            <div className="lv-board-top"><b>{w.card2}</b><span className="lv-num">34</span></div>
+            <ul>{w.rows2.map((r) => <li key={r}><span>{r}</span></li>)}</ul>
+          </div>
+          <div className="lv-board lv-new-board lv-a" style={at(2.2)}>
+            <div className="lv-board-top">
+              <b>{w.card}</b>
+              <span className="lv-num" style={at(8.2)}><Until at={8.2} first="3" then="2" /></span>
+            </div>
+            <div className="lv-rows">
+              <ul>{w.rows.map((r, i) => <li key={r} className={`lv-a${i ? "" : " lv-gone"}`} style={at(2.6 + i * 0.3, { "--gone": `${7.9 * PACE}s` })}><span>{r}</span></li>)}</ul>
+              {/* unseen: it keeps the room of the whole list when a row goes */}
+              <ul className="lv-twin" aria-hidden="true">{w.rows.map((r) => <li key={r}><span>{r}</span></li>)}</ul>
+            </div>
+            <small><Until at={8.4} first={w.at[0]} then={w.at[1]} /></small>
+          </div>
+          <div className="lv-ghost" aria-hidden="true"><i /><i /></div>
+        </div>
+        <div className="lv-body">
+          <p className="lv-me lv-a" style={at(0.1)}><Type text={w.ask} from={0.35} seconds={1.6} /></p>
+          <p className="lv-ai lv-a" style={at(3.8)}>{w.done}</p>
+          <p className="lv-me lv-a" style={at(5.4)}>{w.yes}</p>
+          <p className="lv-later lv-a" style={at(6.7)}>{w.later}</p>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/* ---------- The agent that fits, on its own ---------- */
+function Hookg({ w }: { w: SceneWords["hookg"] }) {
+  const [before, after] = w.worn.split("invoice-tracker");
+  return (
+    <>
+      <div className="lv-bar lv-tabs"><span className="lv-tab on">my-aios</span><span className="lv-hat lv-a" style={at(4)}><Robot /> invoice-tracker</span></div>
+      <div className="lv-body">
+        <p className="lv-me lv-a" style={at(0.1)}><Type text={w.ask} from={0.35} seconds={2} /></p>
+        <div className="lv-agent lv-a" style={at(3)}>
+          <small>{w.label}</small>
+          <b><Robot /> invoice-tracker</b>
+          <span className="lv-a" style={at(4)}>{before}<b>invoice-tracker</b>{after}</span>
+          <span className="lv-off lv-a" style={at(4.4)}>{w.off}</span>
+        </div>
+        <div className="lv-slot">
+          <p className="lv-ai lv-a" style={at(5.8)}><Type text={w.draft} from={5.9} seconds={2.4} /></p>
+          <p className="lv-think" style={at(4.7)} aria-hidden="true"><i /><i /><i /></p>
+        </div>
+        <p className="lv-end lv-a" style={at(8.7)}>{w.end}</p>
+      </div>
+    </>
+  );
+}
+const Robot = () => (
+  <svg className="lv-robot" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7V3.5M5 8h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 8ZM9 12.5v2M15 12.5v2M1.5 12v3M22.5 12v3" /></svg>
+);
+
 const SCENES: Record<SceneId, { seconds: number; draw: (w: SceneWords) => ReactNode }> = {
   team: { seconds: 11.2, draw: (w) => <Team w={w.team} /> },
+  boards: { seconds: 9.6, draw: (w) => <Boards w={w.boards} /> },
+  hookg: { seconds: 9.5, draw: (w) => <Hookg w={w.hookg} /> },
   prospect: { seconds: 11.4, draw: (w) => <Prospect w={w.prospect} /> },
 };
 
@@ -150,18 +219,20 @@ export function Live({ id, words, title, rest = false }: { id: SceneId; words: S
   const [mode, setMode] = useState<Mode>("still");
   const [js, setJs] = useState(false);
 
-  // It plays when most of it has been in view for a moment, once, and rests when it leaves.
+  // It plays once, when most of it has been in view for a moment, and rests when it leaves. On a
+  // phone its top is enough: a scene is about as tall as the window there.
   useEffect(() => {
     setJs(true);
     const el = box.current;
     if (!el || reduced()) return;
     setMode("armed");
+    const enough = window.matchMedia("(max-width: 820px)").matches ? 0.2 : 0.6;
     let played = false, wait: ReturnType<typeof setTimeout> | undefined;
     const io = new IntersectionObserver(([e]) => {
       clearTimeout(wait);
-      if (e.intersectionRatio >= 0.6 && !played) wait = setTimeout(() => { played = true; setMode("play"); }, 220);
+      if (e.intersectionRatio >= enough && !played) wait = setTimeout(() => { played = true; setMode("play"); }, 220);
       else if (e.intersectionRatio < 0.1 && played) setMode("still");
-    }, { threshold: [0, 0.1, 0.6] });
+    }, { threshold: [0, 0.1, enough] });
     io.observe(el);
     return () => { clearTimeout(wait); io.disconnect(); };
   }, []);

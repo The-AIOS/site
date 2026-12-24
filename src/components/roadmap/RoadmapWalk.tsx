@@ -71,6 +71,7 @@ function CardBox({ c, eyebrow, nested, onOpen }: { c: CardView; eyebrow?: string
         {eyebrow && <span className="rw-date">{eyebrow}</span>}
         <span className="rw-card-title">{c.title}</span>
         {!nested && <span className="rw-card-line">{c.line}</span>}
+        {c.live && c.tryIt && <span className="rw-ask">{c.tryIt}</span>}
         <span className="rw-card-foot">
           {!nested && <span className="rw-rel">{c.rels.map((r) => r.label).join(" · ")}</span>}
           <span className="rw-open" aria-hidden="true">{c.scene || c.live ? "▶" : "+"}</span>
@@ -170,6 +171,7 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const [open, setOpen] = useState<CardView | null>(null);
+  const shown = useRef<CardView | null>(null);
   const [at, setAt] = useState(0);
   // The screen a key, a button or a stop just opened: its content rises in, once.
   const [entered, setEntered] = useState<{ id: string; dir: number } | null>(null);
@@ -230,6 +232,8 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
     return () => window.removeEventListener("keydown", onKey);
   }, [go, panels.length, now]);
 
+  /** The stretch a card belongs to: its window keeps that colour. */
+  const stretch = (c: CardView) => panels.find((p) => "entries" in p && p.entries.some((e) => "card" in e && e.card?.id === c.id))?.stage ?? 0;
   const openCard = (c: CardView) => {
     opener.current = document.activeElement as HTMLElement | null;
     setOpen(c);
@@ -238,6 +242,7 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
     const d = dialog.current;
     if (!d) return;
     if (open && !d.open) d.showModal();
+    shown.current = open;
     if (!open && d.open) d.close();
   }, [open]);
 
@@ -376,18 +381,27 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
         ref={dialog}
         className="rw-dialog"
         aria-labelledby="rw-d-title"
-        onClose={() => { setOpen(null); opener.current?.focus(); }}
+        onClose={() => {
+          // The event comes a moment late: a card opened meanwhile stays open.
+          if (dialog.current?.open) return;
+          setOpen((c) => (c === shown.current ? null : c));
+          opener.current?.focus();
+        }}
         onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close(); }}
       >
         {open && (
-          <div className="rw-d">
+          <div className={`rw-d rw-s${stretch(open)}${open.live ? " rw-d-live" : ""}`}>
             <button type="button" className="rw-d-close" aria-label={UI.close} onClick={() => dialog.current?.close()}>×</button>
-            {open.rels.length > 0 && <Rels rels={open.rels} />}
+            {!open.live && open.rels.length > 0 && <Rels rels={open.rels} />}
             <h3 id="rw-d-title">{open.title}</h3>
             <p className="rw-d-line">{open.line}</p>
+            {/* What you can ask, what happens when you do, and only then the detail. */}
+            {open.live && open.tryIt && <TryIt text={open.tryIt} />}
+            {open.live && <Live key={open.id} id={open.live} words={words.scenes} />}
             {open.body && <p>{open.body}</p>}
-            {open.scene ? <ScenePlayer key={open.id} c={open} /> : open.live && <Live key={open.id} id={open.live} words={words.scenes} />}
-            {open.tryIt && <TryIt text={open.tryIt} />}
+            {!open.live && open.scene && <ScenePlayer key={open.id} c={open} />}
+            {!open.live && open.tryIt && <TryIt text={open.tryIt} />}
+            {open.live && open.rels.length > 0 && <Rels rels={open.rels} />}
           </div>
         )}
       </dialog>

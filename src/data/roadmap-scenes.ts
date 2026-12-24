@@ -6,9 +6,9 @@
 
 import type { Locale } from "@/messages";
 
-export type SceneId = "team" | "prospect";
+export type SceneId = "team" | "prospect" | "boards" | "hookg";
 /** The scene each card opens. */
-export const SCENE_OF: Record<string, SceneId> = { "e4-prospect": "prospect", "e5-team": "team" };
+export const SCENE_OF: Record<string, SceneId> = { "e4-prospect": "prospect", "e5-team": "team", "e5-boards": "boards", "e5-hookg": "hookg" };
 /** The card whose scene plays on the stretch itself. */
 export const ON_STAGE: Record<string, string> = { "era-4": "e4-prospect", "era-5": "e5-team" };
 
@@ -19,6 +19,8 @@ export type SceneWords = {
     launch: string; yes: string; working: string;
   };
   prospect: { lenses: string; four: [string, string, string, string]; found: string; offer: string; why: string; pick: string; who: string; leads: [string, string, string]; end: string };
+  boards: { ask: string; done: string; yes: string; card: string; rows: [string, string, string]; at: [string, string]; later: string; card2: string; rows2: [string, string] };
+  hookg: { ask: string; label: string; worn: string; off: string; draft: string; end: string };
 };
 
 export const SCENE_WORDS: Record<Locale, SceneWords> = {
@@ -40,6 +42,19 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       pick: "That one. Who could I offer it to?", who: "scored on fit, need, reach and timing", leads: ["The design studio on your street", "The language school that buys breakfast", "The gym across the square"],
       end: "Nothing was sent. You decide who hears from you.",
     },
+    boards: {
+      ask: "Put what's waiting on me on my sidebar.",
+      done: "It's on your sidebar. Shall I refresh it every hour?", yes: "Yes.",
+      card: "Waiting on me", rows: ["Flour order: approve today", "The café: wants its quote", "Two job applications: to read"], at: ["updated 9:00", "updated 10:00"],
+      later: "An hour later. You've approved the flour order.",
+      card2: "This week's orders", rows2: ["Cakes: 12", "Boxes of bread: 22"],
+    },
+    hookg: {
+      ask: "A client hasn't paid their invoice. Help me write a reminder.",
+      label: "Suggested agent", worn: "Your AIOS put the invoice-tracker hat on and kept going.", off: "Take it off",
+      draft: "Hi, a quick reminder that last month's invoice is still open. Could you tell me when to expect the payment? Thank you.",
+      end: "It's a draft. You decide when it goes.",
+    },
   },
   es: {
     replay: "Repetir", skip: "Saltar", note: "Una ilustración con un negocio inventado, no una grabación. Tu AIOS responde con sus propias palabras.",
@@ -59,6 +74,19 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       pick: "Esa. ¿A quién se la podría ofrecer?", who: "calificados por encaje, necesidad, cercanía y momento", leads: ["El estudio de diseño de tu calle", "La escuela de idiomas que compra desayunos", "El gimnasio del otro lado de la plaza"],
       end: "No se envió nada. Tú decides a quién le escribes.",
     },
+    boards: {
+      ask: "Pon en mi barra lateral lo que espera mi respuesta.",
+      done: "La tarjeta ya está en tu barra lateral. ¿La actualizo cada hora?", yes: "Sí.",
+      card: "Espera mi respuesta", rows: ["Pedido de harina: aprobar hoy", "La cafetería: quiere su cotización", "Dos solicitudes de empleo: por leer"], at: ["actualizada a las 9:00", "actualizada a las 10:00"],
+      later: "Una hora después. Ya aprobaste el pedido de harina.",
+      card2: "Pedidos de la semana", rows2: ["Pasteles: 12", "Cajas de pan: 22"],
+    },
+    hookg: {
+      ask: "Un cliente no ha pagado su factura. Ayúdame a escribirle.",
+      label: "Agente sugerido", worn: "Tu AIOS se puso el sombrero de invoice-tracker y siguió trabajando.", off: "Quitárselo",
+      draft: "Hola, te recuerdo que la factura del mes pasado sigue pendiente. ¿Me dices para cuándo sería el pago? Gracias.",
+      end: "Es un borrador. Tú decides cuándo sale.",
+    },
   },
   pt: {
     replay: "Repetir", skip: "Pular", note: "Uma ilustração com um negócio inventado, não uma gravação. O seu AIOS responde com as próprias palavras.",
@@ -77,6 +105,19 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       found: "Uma oferta que ainda não tem nome", offer: "Aulas de panificação para equipes de empresas", why: "Pedida 3 vezes desde agosto · encontrada por 2 das 4",
       pick: "Essa. Para quem eu poderia oferecer?", who: "pontuados por encaixe, necessidade, proximidade e momento", leads: ["O estúdio de design da sua rua", "A escola de idiomas que compra café da manhã", "A academia do outro lado da praça"],
       end: "Nada foi enviado. Você decide para quem escrever.",
+    },
+    boards: {
+      ask: "Ponha na minha barra lateral o que espera a minha resposta.",
+      done: "O cartão já está na sua barra lateral. Atualizo de hora em hora?", yes: "Sim.",
+      card: "Espera a minha resposta", rows: ["Pedido de farinha: aprovar hoje", "A cafeteria: quer o orçamento", "Dois currículos: para ler"], at: ["atualizado às 9h", "atualizado às 10h"],
+      later: "Uma hora depois. Você já aprovou o pedido de farinha.",
+      card2: "Pedidos da semana", rows2: ["Bolos: 12", "Caixas de pão: 22"],
+    },
+    hookg: {
+      ask: "Um cliente não pagou a fatura. Ajude-me a escrever para ele.",
+      label: "Agente sugerido", worn: "Seu AIOS pôs o chapéu de invoice-tracker e seguiu trabalhando.", off: "Tirar",
+      draft: "Olá! Passando para lembrar que a fatura do mês passado ainda está em aberto. Você consegue me dizer quando sai o pagamento? Agradeço desde já.",
+      end: "É um rascunho. Você decide quando ele sai.",
     },
   },
 };

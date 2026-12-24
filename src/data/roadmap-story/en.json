@@ -28,6 +28,7 @@
      "title": "The vault learns to brief an AI",
      "line": "Instructions every session reads, a first set of commands, and two kinds of knowledge kept apart: what you tell it and what it learns about you.",
      "body": "In one day the vault gets the pieces the AIOS still stands on: a file of instructions that every session reads first, commands for the morning plan and the close of the day, and a folder for each kind of knowledge. It has been in daily use since that month. On 21 May 2026 the framework is taken out of the vault and published. The vault stays private.",
+     "tryIt": "What do you know about me so far, and what should I correct?",
      "on": "2026-03-02"
     },
     {
@@ -51,7 +52,7 @@
      "title": "A vault that remembers",
      "line": "Your context in plain files you own, read by every session. A morning plan and a close of day that write back what they learned.",
      "body": "Most people use AI with no context, so every session starts from zero. The AIOS keeps two kinds of knowledge about you in plain files: what you tell it, and what it learns working with you. Each session builds on the last. The first release shipped 24 commands, 28 agents in six bundles and 10 connectors.",
-     "tryIt": "/aios:today",
+     "tryIt": "Close my day.",
      "rel": [
       {
        "repo": "aios",
@@ -215,6 +216,7 @@
      "title": "Sessions that prove they read your context",
      "line": "Measured: workers had loaded anywhere from none of your context files to all of them, and nothing said so.",
      "body": "Across 26 workers on a live vault, some had read nothing and still produced work under the operator's name; it read fluent, correct, and not theirs. Now every session begins with a floor: your index, every heading of your declared and observed context, the newest entries of every observed file in full, and your trust contract. Above the floor there are no tiers, only fit: the session opens what the work points at.",
+     "tryIt": "Draft a reply to this, the way I write: [paste a message]",
      "rel": [
       {
        "repo": "aios",
@@ -322,7 +324,7 @@
      "title": "What could you sell that you haven't named?",
      "line": "/aios:prospect reads your own notes for offerings you never put a name on; a lead agent then finds and scores who to offer them to. It never sends anything.",
      "body": "Four independent lenses read your vault without seeing each other, a critic asks what they missed, and you get a short ranked menu with the evidence for each. Then a lead agent starts from an ideal-customer card it proposes for your yes, uses only the sources you have connected, never pitches a conversation already open in your pipeline, and scores each lead with cited evidence. Unknown stays unknown, and nothing is sent.",
-     "tryIt": "/aios:prospect",
+     "tryIt": "What could I sell that I haven't named yet?",
      "rel": [
       {
        "repo": "aios",
@@ -345,7 +347,7 @@
      "title": "Teams from one sentence",
      "line": "Describe a project; it proposes the roles, a model for each, a charter and exactly one chief of staff. Nothing starts until you say yes.",
      "body": "Say what the project is in one sentence. The team composer writes a team plan into the project note: a short charter every member reads first, then one row per member with its agent, its model tier, whether it stays or does one job, what it owns, who it reports to and its first task. A check confirms the agents exist and there is exactly one chief of staff. Only after your yes does it open one session per member, together in one tab group of the App.",
-     "tryIt": "Put together a team for: [your project, in one sentence]",
+     "tryIt": "I want to [your project, in one sentence]. Put together a team for it.",
      "rel": [
       {
        "repo": "aios",
@@ -388,11 +390,30 @@
      }
     },
     {
+     "id": "e5-boards",
+     "title": "Cards on your sidebar",
+     "line": "Say what you want to keep in sight, and a session makes it a card on the App's sidebar: what's waiting on you, this week's orders, tomorrow's deliveries.",
+     "body": "A card can show anything your AIOS can read, laid out for a quick look. Ask for it to be refreshed every hour, or each time you close your day, and the App shows the new version within seconds. If the updates stop, the card dims and says since when. It is there to read, not to click: it runs no code and loads nothing from the internet. To change it or remove it, just ask. Cards show in the App, not in Glass.",
+     "tryIt": "Put what's waiting on me on my sidebar.",
+     "rel": [
+      {
+       "repo": "aios",
+       "tag": "v0.8.16",
+       "date": "2026-11-06"
+      },
+      {
+       "repo": "aios-app",
+       "tag": "v0.15.0",
+       "date": "2026-11-06"
+      }
+     ]
+    },
+    {
      "id": "e5-hookg",
      "title": "Agents speak up as you type",
-     "line": "When your request clearly fits one of your specialists, that agent suggests itself in one line, mid-session.",
+     "line": "When your request clearly fits one of your specialists, that agent joins mid-session and says so in one line. Say no, and it steps back.",
      "body": "Ask about invoices, a contract or a deck in the middle of any session, and the agent that fits is suggested in one line, which the App shows as a card. It matches your request against your agents' names, aliases and keywords, stays quiet for small talk, slash commands, ties and the hat you already wear, and since December it matches by meaning, a mounted company's agents included, those worn only on your yes. A session named for its job, such as accountant-acme, wears that expertise from the start and says so in one line.",
-     "tryIt": "/aios:agent accountant",
+     "tryIt": "A client hasn't paid their invoice. Help me write a reminder.",
      "rel": [
       {
        "repo": "aios",
@@ -430,9 +451,9 @@
     {
      "id": "e5-cockpit",
      "title": "The App becomes the cockpit",
-     "line": "A chat view over any session, for everyone the terminal kept out. Cards on the sidebar that any session can build. Session status in the menu bar, and a quick bar to ask from any app.",
-     "body": "An optional chat view sits over any Claude session: your messages as coral bubbles, Claude's reply plain, the suggested prompt one key away. Any session can build a board, a card on the App's sidebar with live state, written as a static page the App shows in a locked-down viewer. Session status sits in the menu bar, a quick bar asks the AIOS from any app, and setup finishes on its own, listing each change before it makes it.",
-     "tryIt": "Put what is waiting on me on my sidebar.",
+     "line": "A chat view over any session, for everyone the terminal kept out. On a Mac, session status in the menu bar, and a quick bar to ask from any app.",
+     "body": "An optional chat view sits over any Claude session: your messages as coral bubbles, Claude's reply plain, the suggested prompt one key away. On a Mac, session status sits in the menu bar, and a quick bar asks the AIOS from any app. Setup finishes on its own, listing each change before it makes it.",
+     "tryIt": "What did I decide about [a topic]?",
      "rel": [
       {
        "repo": "aios-app",
@@ -448,11 +469,6 @@
        "repo": "aios-app",
        "tag": "v0.13.0",
        "date": "2026-10-28"
-      },
-      {
-       "repo": "aios",
-       "tag": "v0.8.16",
-       "date": "2026-11-06"
       }
      ],
      "scene": {
@@ -512,7 +528,7 @@
    "title": "Your morning plan reads Slack",
    "line": "/aios:today builds the day from your calendar, your mail, your notes and your Slack unreads. Updating the App brings the matching framework along.",
    "body": "The morning plan reads your Slack unreads from the last seven days beside your calendar and mail, and names a failure as one instead of reporting no unreads. Remote Control, which lets you steer a session from your phone, re-attaches by itself after a server drop, once per drop, and never after your own disconnect. And updating the App now brings the matching framework along, so one update keeps everything current.",
-   "tryIt": "/aios:today",
+   "tryIt": "Plan my day, and tell me what I missed on Slack.",
    "rel": [
     {
      "repo": "aios",
@@ -571,6 +587,7 @@
    "title": "Nothing you send is lost",
    "line": "Three messages to a busy session arrive, in order, when it is free. A session can show you a file in the App. The App and Glass decide the same things from one shared core.",
    "body": "Messages to a session that is working wait until it is free and arrive in the order they were sent. Several from the same session arrive together, each part saying who sent it and how long it waited. A session can open a file from your framework folder in the App or Glass, read-only. If the App window's page stops, it comes back by itself and your terminals keep running. And the App and Glass now decide what the spawn inbox does with the same code, so a request is never carried out twice.",
+   "tryIt": "Open today's note here in the App.",
    "rel": [
     {
      "repo": "aios",
@@ -610,7 +627,7 @@
    "title": "Don't trust it? Open it apart.",
    "line": "A file or a project from someone you don't know opens in a protected session, while your others keep working. And when a session stops on its usage limit, the App moves on to your next Claude account.",
    "body": "In a protected session, commands have no internet, can't open the files where your connectors keep their keys, and can't change your AIOS. Your connectors are off there. Commands can still read your other files, and the session can't tell you that something is safe. Tested on a Mac, not yet on Linux, and not available on Windows. /aios:defenses shows how protected your AIOS is, and what more protection would change. When a session stops on Claude Code's usage limit and your rotation is on, the App switches to your next available account and tells each stopped session to continue, once. In the App and in Glass, a Remote Control reconnect that worked is no longer reported as failed.",
-   "tryIt": "/aios:defenses",
+   "tryIt": "How protected is my AIOS?",
    "rel": [
     {
      "repo": "aios",

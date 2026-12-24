@@ -99,7 +99,9 @@ html[data-theme="light"] .rw { --dawn: #0b6e78; --hum: #945800; --coral: #c03621
 .rw-grid > .rw-mark { align-self: start; }
 .rw-mark p { font-style: italic; }
 .rw-next { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; }
-/* a stretch with a live scene: the scene on one side, its cards on the other */
+/* a stretch with a live scene: the scene on one side, its cards on the other. It starts at the top,
+   so the scene and the line under it are in view. */
+.rw-panel:has(.rw-duo) { align-items: flex-start; }
 .rw-duo { width: 100%; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0.75rem 1.5rem; align-items: start; }
 .rw-duo > .lv { grid-area: 1 / 1; }
 .rw-duo > .rw-grid { grid-area: 1 / 2 / 4 / 3; grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
@@ -141,9 +143,9 @@ html[data-theme="light"] .rw { --dawn: #0b6e78; --hum: #945800; --coral: #c03621
 }
 .rw-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
 .rw-d { position: relative; padding: 1.5rem 1.5rem 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
-.rw-d h3 { font-size: 1.5rem; line-height: 1.2; margin: 0; padding-right: 2rem; }
-.rw-d p { margin: 0; color: var(--color-ink-muted); line-height: 1.55; }
-.rw-d .rw-d-line { color: var(--color-ink); }
+.rw-d h3 { font-size: 1.5rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin: 0; padding-right: 2rem; }
+.rw-d > p { margin: 0; color: var(--color-ink-muted); line-height: 1.55; }
+.rw-d > .rw-d-line { color: var(--color-ink); }
 .rw-d-close { position: absolute; top: 0.75rem; right: 0.75rem; width: 2.25rem; height: 2.25rem; border-radius: 999px; border: 1px solid var(--color-hairline); background: transparent; color: var(--color-ink); font-size: 1.25rem; cursor: pointer; }
 .rw-rels { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; font-family: var(--font-mono); font-size: 0.75rem; }
 .rw-rels a { color: var(--color-accent-text); text-decoration: none; }
@@ -161,6 +163,16 @@ html[data-theme="light"] .rw { --dawn: #0b6e78; --hum: #945800; --coral: #c03621
 .rw-scene-dots i.on { background: var(--color-accent); }
 .rw-scene-ctl button { font-family: var(--font-mono); font-size: 0.75rem; background: none; border: 1px solid var(--color-hairline); color: var(--color-ink); border-radius: 999px; padding: 0.2rem 0.7rem; cursor: pointer; }
 
+.rw-d-live .rw-rels { margin-top: 0.25rem; }
+.rw-d-live .rw-try { padding: 0.75rem; border: 1px solid var(--c); border-radius: 12px; background: color-mix(in srgb, var(--c) 8%, transparent); }
+.rw-d-live .rw-try-lbl { color: var(--c); }
+.rw-d-live .rw-try-cmd { padding: 0; border: 0; background: none; }
+.rw-d-live .rw-try-cmd code { font-size: 1rem; }
+.rw-d-live .rw-try-cmd button { border-color: var(--c); }
+/* the same request on the card's face */
+.rw-ask { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.45; color: var(--color-ink); }
+.rw-ask::before { content: "› "; color: var(--c); font-weight: 700; }
+.rw-duo .rw-ask { grid-column: 1 / -1; }
 .rw-try-lbl { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-subtle); }
 .rw-try-cmd { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.35rem; padding: 0.6rem 0.75rem; border-radius: 8px; background: var(--color-surface-2); border: 1px solid var(--color-hairline); }
 .rw-try-cmd code { font-family: var(--font-mono); font-size: 0.875rem; color: var(--color-ink); overflow-wrap: anywhere; }
@@ -189,7 +201,7 @@ html[data-theme="light"] .rw { --dawn: #0b6e78; --hum: #945800; --coral: #c03621
 @media (min-width: 821px) and (max-height: 800px) {
   .rw-panel { padding-top: 0.75rem; padding-bottom: 0.75rem; }
   .rw-title { font-size: clamp(1.75rem, 2.9vw, 2.5rem); }
-  .rw-eyebrow { margin-bottom: 0.5rem; } .rw-lede { margin-top: 0.6rem; } .rw-node { height: 2rem; } .rw-grid { gap: 0.75rem; } .rw-also { margin-top: 0.75rem; }
+  .rw-eyebrow { margin-bottom: 0.5rem; } .rw-lede { margin-top: 0.6rem; } .rw-node { height: 1.6rem; } .rw-grid { gap: 0.75rem; } .rw-also { margin-top: 0.75rem; }
 }
 @media (max-width: 1100px) { .rw-n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
