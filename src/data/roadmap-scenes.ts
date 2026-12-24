@@ -18,7 +18,7 @@ export type SceneWords = {
     ask: string; charter: string; lead: { role: string; owns: string }; market: { role: string; owns: string }; costs: { role: string; owns: string };
     launch: string; yes: string; working: string;
   };
-  prospect: { lenses: string; four: [string, string, string, string]; found: string; offer: string; why: string; who: string; leads: [string, string, string]; end: string };
+  prospect: { lenses: string; four: [string, string, string, string]; found: string; offer: string; why: string; pick: string; who: string; leads: [string, string, string]; end: string };
 };
 
 export const SCENE_WORDS: Record<Locale, SceneWords> = {
@@ -37,7 +37,7 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       lenses: "Four readings of your notes. None sees the others.",
       four: ["What you own and don't sell", "What two things make together", "What people keep asking for", "What you once set aside"],
       found: "An offering with no name yet", offer: "Baking classes for company teams", why: "Asked for 3 times since August · found by 2 of the 4",
-      who: "who to offer it to", leads: ["The design studio on your street", "The language school that buys breakfast", "The gym across the square"],
+      pick: "That one. Who could I offer it to?", who: "scored on fit, need, reach and timing", leads: ["The design studio on your street", "The language school that buys breakfast", "The gym across the square"],
       end: "Nothing was sent. You decide who hears from you.",
     },
   },
@@ -54,9 +54,9 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
     },
     prospect: {
       lenses: "Cuatro lecturas de tus notas. Ninguna ve a las otras.",
-      four: ["Lo que tienes y no vendes", "Lo que dos cosas hacen juntas", "Lo que la gente te sigue pidiendo", "Lo que un día dejaste de lado"],
-      found: "Una oferta que aún no tiene nombre", offer: "Clases de panadería para equipos de empresas", why: "Pedida 3 veces desde agosto · la hallaron 2 de las 4",
-      who: "a quién ofrecérsela", leads: ["El estudio de diseño de tu calle", "La escuela de idiomas que compra desayunos", "El gimnasio del otro lado de la plaza"],
+      four: ["Lo que tienes y no vendes", "Lo que sale de juntar dos cosas", "Lo que la gente te sigue pidiendo", "Lo que un día dejaste de lado"],
+      found: "Una oferta que aún no tiene nombre", offer: "Clases de panadería para equipos de empresas", why: "Pedida 3 veces desde agosto · la encontraron 2 de las 4",
+      pick: "Esa. ¿A quién se la podría ofrecer?", who: "calificados por encaje, necesidad, cercanía y momento", leads: ["El estudio de diseño de tu calle", "La escuela de idiomas que compra desayunos", "El gimnasio del otro lado de la plaza"],
       end: "No se envió nada. Tú decides a quién le escribes.",
     },
   },
@@ -73,9 +73,9 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
     },
     prospect: {
       lenses: "Quatro leituras das suas notas. Nenhuma vê as outras.",
-      four: ["O que você tem e não vende", "O que duas coisas fazem juntas", "O que as pessoas vivem pedindo", "O que um dia você deixou de lado"],
-      found: "Uma oferta que ainda não tem nome", offer: "Aulas de pão para equipes de empresas", why: "Pedida 3 vezes desde agosto · 2 das 4 a encontraram",
-      who: "a quem oferecer", leads: ["O estúdio de design da sua rua", "A escola de idiomas que compra café da manhã", "A academia do outro lado da praça"],
+      four: ["O que você tem e não vende", "O que sai de juntar duas coisas", "O que as pessoas vivem pedindo", "O que um dia você deixou de lado"],
+      found: "Uma oferta que ainda não tem nome", offer: "Aulas de panificação para equipes de empresas", why: "Pedida 3 vezes desde agosto · encontrada por 2 das 4",
+      pick: "Essa. Para quem eu poderia oferecer?", who: "pontuados por encaixe, necessidade, proximidade e momento", leads: ["O estúdio de design da sua rua", "A escola de idiomas que compra café da manhã", "A academia do outro lado da praça"],
       end: "Nada foi enviado. Você decide para quem escrever.",
     },
   },

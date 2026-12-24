@@ -121,17 +121,18 @@ function Prospect({ w }: { w: SceneWords["prospect"] }) {
           <b>{w.offer}</b>
           <span>{w.why}</span>
         </div>
-        <p className="lv-mono lv-a" style={at(5.7)}><b>lead-generator</b> · {w.who}</p>
+        <p className="lv-prompt lv-a" style={at(5.9)}><b>›</b> <Type text={w.pick} from={6.1} seconds={1.2} /></p>
+        <p className="lv-mono lv-a" style={at(7.8)}><b>lead-generator</b> · {w.who}</p>
         <ul className="lv-leads">
           {w.leads.map((name, i) => (
-            <li key={name} className="lv-a" style={at(6 + i * 0.3)}>
+            <li key={name} className="lv-a" style={at(8.2 + i * 0.3)}>
               <span>{name}</span>
-              <span className="lv-score"><Count to={SCORES[i]} from={6.2 + i * 0.3} seconds={1} />/20</span>
-              <i className="lv-meter"><i style={at(6.2 + i * 0.3, { "--v": SCORES[i] / 20 })} /></i>
+              <span className="lv-score"><Count to={SCORES[i]} from={8.4 + i * 0.3} seconds={1} />/20</span>
+              <i className="lv-meter"><i style={at(8.4 + i * 0.3, { "--v": SCORES[i] / 20 })} /></i>
             </li>
           ))}
         </ul>
-        <p className="lv-end lv-a" style={at(8.4)}>{w.end}</p>
+        <p className="lv-end lv-a" style={at(10.5)}>{w.end}</p>
       </div>
     </>
   );
@@ -139,7 +140,7 @@ function Prospect({ w }: { w: SceneWords["prospect"] }) {
 
 const SCENES: Record<SceneId, { seconds: number; draw: (w: SceneWords) => ReactNode }> = {
   team: { seconds: 11.2, draw: (w) => <Team w={w.team} /> },
-  prospect: { seconds: 9.2, draw: (w) => <Prospect w={w.prospect} /> },
+  prospect: { seconds: 11.4, draw: (w) => <Prospect w={w.prospect} /> },
 };
 
 /** `rest` stops it on its last frame, for when something else opens over it. */
