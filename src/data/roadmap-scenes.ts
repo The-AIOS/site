@@ -15,23 +15,23 @@ export const ON_STAGE: Record<string, string> = { "era-4": "e4-prospect", "era-5
 export type SceneWords = {
   replay: string; skip: string; note: string;
   team: {
-    ask: string; stage: string; chief: string; owns: { lead: string; finance: string; market: string; words: string };
-    roles: { finance: string; market: string; words: string }; charter: string; yes: string; working: string; report: string;
+    ask: string; charter: string; lead: { role: string; owns: string }; market: { role: string; owns: string }; costs: { role: string; owns: string };
+    launch: string; yes: string; working: string;
   };
   prospect: { lenses: string; four: [string, string, string, string]; found: string; offer: string; why: string; who: string; leads: [string, string, string]; end: string };
 };
 
 export const SCENE_WORDS: Record<Locale, SceneWords> = {
   en: {
-    replay: "Replay", skip: "Skip", note: "An illustration. The names and figures are made up.",
+    replay: "Replay", skip: "Skip", note: "An illustration with a made-up business, not a recording. Your AIOS answers in its own words.",
     team: {
-      ask: "I want to open a small bakery. Put together a team.",
-      stage: "stage: new · three jobs and one chief of staff",
-      chief: "Chief of staff", roles: { finance: "Money", market: "Market", words: "Words" },
-      owns: { lead: "the plan and the decisions", finance: "costs and break-even", market: "customers and location", words: "menu and launch posts" },
-      charter: "The charter is in the project note. Nothing starts until you say yes.",
-      yes: "Yes, launch it.", working: "working",
-      report: "They report to the chief of staff, who reports to you.",
+      ask: "I want to open a second bakery next year. Put together a team for it.",
+      charter: "Here is the team I'd start with. Its charter: open the second bakery without hurting the first.",
+      lead: { role: "Chief of staff", owns: "owns the plan and reports to you" },
+      market: { role: "Research", owns: "compares three neighborhoods" },
+      costs: { role: "Finance", owns: "works out what opening will cost" },
+      launch: "Launch this team? Say yes, or tell me what to change.",
+      yes: "Yes.", working: "working",
     },
     prospect: {
       lenses: "Four readings of your notes. None sees the others.",
@@ -42,15 +42,15 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
     },
   },
   es: {
-    replay: "Repetir", skip: "Saltar", note: "Una ilustración. Los nombres y las cifras son inventados.",
+    replay: "Repetir", skip: "Saltar", note: "Una ilustración con un negocio inventado, no una grabación. Tu AIOS responde con sus propias palabras.",
     team: {
-      ask: "Quiero abrir una panadería pequeña. Arma un equipo.",
-      stage: "etapa: nueva · tres trabajos y un coordinador",
-      chief: "Coordinador", roles: { finance: "Dinero", market: "Mercado", words: "Textos" },
-      owns: { lead: "el plan y las decisiones", finance: "costos y punto de equilibrio", market: "clientes y ubicación", words: "menú y anuncios" },
-      charter: "El acuerdo del equipo está en la nota del proyecto. Nada empieza hasta que digas que sí.",
-      yes: "Sí, lánzalo.", working: "trabajando",
-      report: "Le reportan al coordinador, y el coordinador a ti.",
+      ask: "Quiero abrir otra panadería el próximo año. Arma un equipo para eso.",
+      charter: "Este es el equipo con el que yo empezaría. Su acuerdo: abrir la segunda panadería sin descuidar la primera.",
+      lead: { role: "Coordinador", owns: "lleva el plan y te reporta a ti" },
+      market: { role: "Investigación", owns: "compara tres barrios" },
+      costs: { role: "Finanzas", owns: "calcula cuánto costará abrir" },
+      launch: "¿Lanzo este equipo? Di que sí, o dime qué cambiar.",
+      yes: "Sí.", working: "trabajando",
     },
     prospect: {
       lenses: "Cuatro lecturas de tus notas. Ninguna ve a las otras.",
@@ -61,15 +61,15 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
     },
   },
   pt: {
-    replay: "Repetir", skip: "Pular", note: "Uma ilustração. Os nomes e os números são inventados.",
+    replay: "Repetir", skip: "Pular", note: "Uma ilustração com um negócio inventado, não uma gravação. O seu AIOS responde com as próprias palavras.",
     team: {
-      ask: "Quero abrir uma padaria pequena. Monte um time.",
-      stage: "fase: novo · três trabalhos e um coordenador",
-      chief: "Coordenador", roles: { finance: "Dinheiro", market: "Mercado", words: "Textos" },
-      owns: { lead: "o plano e as decisões", finance: "custos e ponto de equilíbrio", market: "clientes e localização", words: "cardápio e anúncios" },
-      charter: "O acordo do time está na nota do projeto. Nada começa até você dizer sim.",
-      yes: "Sim, pode lançar.", working: "trabalhando",
-      report: "Eles prestam contas ao coordenador, e o coordenador a você.",
+      ask: "Quero abrir outra padaria no ano que vem. Monte um time para isso.",
+      charter: "Este é o time com que eu começaria. O acordo dele: abrir a segunda padaria sem descuidar da primeira.",
+      lead: { role: "Coordenador", owns: "cuida do plano e responde a você" },
+      market: { role: "Pesquisa", owns: "compara três bairros" },
+      costs: { role: "Finanças", owns: "calcula quanto vai custar abrir" },
+      launch: "Lanço este time? Diga sim, ou diga o que mudar.",
+      yes: "Sim.", working: "trabalhando",
     },
     prospect: {
       lenses: "Quatro leituras das suas notas. Nenhuma vê as outras.",

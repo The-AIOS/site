@@ -30,17 +30,18 @@
 .lv-role { position: relative; display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; padding: 0.5rem 0.65rem; border: 1px solid var(--color-hairline); border-radius: 10px; background: var(--color-canvas); }
 .lv-chief { width: min(17rem, 100%); border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 14%, transparent); }
 .lv-role-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.4rem; }
+.lv-role-top { flex-wrap: wrap; gap: 0 0.5rem; }
 .lv-role-top b { font-weight: 700; font-size: 0.8125rem; }
 .lv-role-top small { font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-ink-subtle); }
-.lv-role code { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--c); overflow-wrap: anywhere; }
+.lv-role code { font: inherit; white-space: nowrap; color: var(--c); }
 .lv-owns { font-size: 0.75rem; line-height: 1.35; color: var(--color-ink-muted); }
-.lv-work { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.15rem; font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-ink-muted); }
+.lv-work { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.4rem; margin-top: 0.15rem; font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-ink-muted); }
 .lv-members .lv-work { margin-top: auto; padding-top: 0.15rem; }
-.lv-members { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; width: 100%; }
+.lv-members { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; width: 100%; }
 .lv-wires { position: relative; width: 100%; height: 1.75rem; }
 .lv-v, .lv-h { position: absolute; background: color-mix(in srgb, var(--c) 60%, var(--color-hairline)); }
 .lv-v { width: 2px; height: 50%; margin-left: -1px; transform-origin: top; }
-.lv-h { left: 16.667%; right: 16.667%; top: calc(50% - 1px); height: 2px; }
+.lv-h { left: 25%; right: 25%; top: calc(50% - 1px); height: 2px; }
 .lv-packet { position: absolute; width: 0.6rem; height: 0.6rem; margin: -0.3rem 0 0 -0.3rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent); opacity: 0; }
 
 /* the prospect */
@@ -101,8 +102,7 @@
 @media (max-width: 560px) {
   .lv-body { padding: 0.75rem; }
   .lv-lenses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lv-members { gap: 0.4rem; } .lv-role { padding: 0.45rem; } .lv-role code { font-size: 0.625rem; }
-  .lv-role-top { flex-direction: column; gap: 0; }
+  .lv-members { gap: 0.4rem; } .lv-role { padding: 0.45rem; }
 }
 @media (min-width: 821px) and (max-height: 800px) {
   .lv-body { gap: 0.45rem; padding: 0.65rem 0.8rem; font-size: 0.75rem; line-height: 1.35; }

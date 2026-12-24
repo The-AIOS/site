@@ -52,49 +52,40 @@ function Count({ to, from, seconds }: { to: number; from: number; seconds: numbe
 
 /* ---------- One sentence, a whole team ---------- */
 const MEMBERS = [
-  { key: "finance", session: "bakery-finance", model: "Opus" },
-  { key: "market", session: "bakery-market", model: "Sonnet" },
-  { key: "words", session: "bakery-words", model: "Sonnet" },
+  { key: "market", session: "bakery-market", agent: "market-researcher" },
+  { key: "costs", session: "bakery-costs", agent: "accountant" },
 ] as const;
 
 function Team({ w }: { w: SceneWords["team"] }) {
   const tabs = ["bakery-lead", ...MEMBERS.map((m) => m.session)];
+  const role = (r: { role: string; owns: string }, agent: string, session: string, from: number, starts: number, chief = "") => (
+    <div key={session} className={`lv-role${chief} lv-a`} style={at(from)}>
+      <span className="lv-role-top"><b>{r.role}</b><small>{agent}</small></span>
+      <span className="lv-owns">{r.owns}</span>
+      <span className="lv-work lv-a" style={at(starts)}><i className="lv-dot" /><code>{session}</code><span>{w.working}</span></span>
+    </div>
+  );
   return (
     <>
       <div className="lv-bar lv-tabs" aria-hidden="true">
         <span className="lv-tab on">my-aios</span>
-        {tabs.map((t, i) => <span key={t} className="lv-tab lv-new lv-a" style={at(7.1 + i * 0.22)}><i className="lv-dot" />{t}</span>)}
+        {tabs.map((t, i) => <span key={t} className="lv-tab lv-new lv-a" style={at(8.6 + i * 0.25)}><i className="lv-dot" />{t}</span>)}
       </div>
       <div className="lv-body">
-        <p className="lv-me lv-a" style={at(0.2)}><Type text={w.ask} from={0.5} seconds={1.9} /></p>
-        <p className="lv-mono lv-a" style={at(2.7)}><b>team-composer</b> · {w.stage}</p>
+        <p className="lv-me lv-a" style={at(0.2)}><Type text={w.ask} from={0.5} seconds={2.2} /></p>
+        <p className="lv-ai lv-a" style={at(3.1)}>{w.charter}</p>
         <div className="lv-org">
-          <div className="lv-role lv-chief lv-a" style={at(3.3)}>
-            <span className="lv-role-top"><b>{w.chief}</b><small>Opus</small></span>
-            <code>bakery-lead</code>
-            <span className="lv-owns">{w.owns.lead}</span>
-            <span className="lv-work lv-a" style={at(7.1)}><i className="lv-dot" />{w.working}</span>
-          </div>
+          {role(w.lead, "consultant", tabs[0], 4.3, 8.6, " lv-chief")}
           <div className="lv-wires" aria-hidden="true">
-            <i className="lv-v lv-draw-y" style={at(3.8, { left: "50%", top: 0 })} />
-            <i className="lv-h lv-draw-x" style={at(4)} />
-            {[0, 1, 2].map((i) => <i key={i} className="lv-v lv-draw-y" style={at(4.25, { left: `${(100 / 6) * (2 * i + 1)}%`, top: "50%" })} />)}
-            {[1, 0, 2].map((i, k) => <i key={`p${i}`} className="lv-packet" style={at(8.3 + k * 0.35, { "--x": `${(100 / 6) * (2 * i + 1)}%` })} />)}
+            <i className="lv-v lv-draw-y" style={at(4.8, { left: "50%", top: 0 })} />
+            <i className="lv-h lv-draw-x" style={at(5)} />
+            {[25, 75].map((x) => <i key={x} className="lv-v lv-draw-y" style={at(5.25, { left: `${x}%`, top: "50%" })} />)}
+            {[25, 75].map((x, i) => <i key={`p${x}`} className="lv-packet" style={at(9.7 + i * 0.4, { "--x": `${x}%` })} />)}
           </div>
-          <div className="lv-members">
-            {MEMBERS.map((m, i) => (
-              <div key={m.key} className="lv-role lv-a" style={at(4.4 + i * 0.35)}>
-                <span className="lv-role-top"><b>{w.roles[m.key]}</b><small>{m.model}</small></span>
-                <code>{m.session}</code>
-                <span className="lv-owns">{w.owns[m.key]}</span>
-                <span className="lv-work lv-a" style={at(7.32 + i * 0.22)}><i className="lv-dot" />{w.working}</span>
-              </div>
-            ))}
-          </div>
+          <div className="lv-members">{MEMBERS.map((m, i) => role(w[m.key], m.agent, m.session, 5.4 + i * 0.45, 8.85 + i * 0.25))}</div>
         </div>
-        <p className="lv-ai lv-a" style={at(5.7)}>{w.charter}</p>
-        <p className="lv-me lv-a" style={at(6.6)}>{w.yes}</p>
-        <p className="lv-end lv-a" style={at(9.5)}>{w.report}</p>
+        <p className="lv-ai lv-a" style={at(6.7)}>{w.launch}</p>
+        <p className="lv-me lv-a" style={at(8)}>{w.yes}</p>
       </div>
     </>
   );
@@ -147,7 +138,7 @@ function Prospect({ w }: { w: SceneWords["prospect"] }) {
 }
 
 const SCENES: Record<SceneId, { seconds: number; draw: (w: SceneWords) => ReactNode }> = {
-  team: { seconds: 10.4, draw: (w) => <Team w={w.team} /> },
+  team: { seconds: 11.2, draw: (w) => <Team w={w.team} /> },
   prospect: { seconds: 9.2, draw: (w) => <Prospect w={w.prospect} /> },
 };
 
