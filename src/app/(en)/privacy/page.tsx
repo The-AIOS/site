@@ -61,10 +61,10 @@ export default function Privacy() {
       </p>
 
       <div className="flow">
-{`  Google  ───────────────────────►  your computer
-                                      │
-                                      ├─ token stored at ~/.google_workspace_mcp/credentials/
-                                      └─ your calendar / mail / files, in memory, on your machine
+{`  Google  ─────────►  your computer
+                        │
+                        ├─ token stored at ~/.google_workspace_mcp/credentials/
+                        └─ your calendar / mail / files, in memory, on your machine
 
   The AIOS project  ····················  (not in this path)`}
       </div>

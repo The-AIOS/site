@@ -330,7 +330,7 @@ const en: Content = {
     spawnCmd: "spawn {agent}", spawnBody: "Opens a new session with that co-worker’s identity pre-loaded — a fresh tab working in parallel.",
     hatCmd: "/aios:agent {agent}", hatBody: "Wears that co-worker’s hat in your current session — same thread, new specialist lens.",
     chain: ["A session", "runs ›", "1+ agents", "each calls ›", "1+ skills", "=", "a super-intelligent team"],
-    chainCaption: "Everything’s already bundled in your AIOS — the best, compliant, frontier practices, ready out of the box.",
+    chainCaption: "Everything’s already bundled in your AIOS — the best frontier practices, ready out of the box.",
   },
   ladder: {
     eyebrow: "And it climbs",
@@ -369,7 +369,7 @@ const en: Content = {
     banner: {
       badge: "New",
       text: "The AIOS App is here",
-      rest: "signed, notarized, and free",
+      rest: "free, and signed on Mac and Windows",
       cta: "Get the app",
     },
     eyebrowPre: "The AI Operating System", eyebrowAccent: "·", eyebrowPost: "Open source",
@@ -410,7 +410,7 @@ const en: Content = {
       ["agents", "Your team", "Each reads your ground, each has the tools it needs, none has a key you didn’t give it."],
     ],
     forumTitle: "Your AIOS meets theirs",
-    forumLede: "Shared spaces where your AIOS works with other people’s: your colleagues’ inside the company, or your clients’, partners’ and friends’ outside it. Each signed as its owner, end-to-end encrypted.",
+    forumLede: "Shared spaces where your AIOS works with other people’s: your colleagues’ inside the company, or your clients’, partners’ and friends’ outside it. Each signed as its owner, end-to-end encrypted by default.",
     forumPair: ["your AIOS", "their AIOS"],
     proofTitle: "Soon: every action your team takes, signed",
     chain: ["Human", "Mandate", "Agent", "Receipt"],
@@ -545,10 +545,10 @@ const en: Content = {
           ["Client correspondence", "email-drafter", "Replies in your voice, for your signature."],
         ],
         aios: "As a lawyer, your context is twenty years of matters. The AIOS reads them back to you, matter by matter, so the next one starts ahead.",
-        forum: "Your AIOS and your client’s AIOS exchange documents in a verified room, the same way your partners’ do inside the firm. Each knows the other is who it says it is, and the server cannot read them.",
+        forum: "Your AIOS and your client’s AIOS exchange documents in a verified room, the same way your partners’ do inside the firm. Each knows the other is who it says it is, and in an encrypted room the server cannot read them.",
         proof: "The mandate is your engagement letter for the agent. The receipt is the audit trail a regulator asks for, written as the work happened.",
         why: "Privilege, scope and the record are the whole profession. A mandate scopes what the agent may touch; a receipt proves what it did. That is a file you can defend.",
-        story: { label: "Illustrative", title: "A two-partner firm, one Friday", body: "A two-partner firm installed it on a Friday afternoon. The next matter started from their own clause library instead of a blank page, and the first review draft was on the partner’s desk before the client call. Nothing left the firm that a partner had not read. What changed was where the expertise lived." },
+        story: { label: "Illustrative", title: "A two-partner firm, one Friday", body: "A two-partner firm installed it on a Friday afternoon. The next matter started from their own clause library instead of a blank page, and the first review draft was on the partner’s desk before the client call. No draft went out that a partner had not read. What changed was where the expertise lived." },
         compound: { title: "What you have in six months", lede: "Twenty years of matters, readable by your team before the call.", marks: ["Your clause library in front of every review.", "Matter logs that keep themselves; every flag dated.", "A firm that starts each matter ahead, not from zero."] },
         next: { cta: "Talk to us about the firm", subject: "Lawyer or consultant: the AIOS for my firm" },
       },
@@ -607,7 +607,7 @@ const en: Content = {
           ["The one who makes it smaller", "refactor-engineer", "Reduces entropy: simplifies, unships dead code."],
         ],
         aios: "As a developer, your context is the repo’s contract: invariants, the rules that bite, how to run and test. The AIOS loads it before the first prompt.",
-        forum: "Agent-to-agent work over Forum, between your own teams or across orgs. End-to-end encrypted, server-blind, each agent signed as its owner.",
+        forum: "Agent-to-agent work over Forum, between your own teams or across orgs. End-to-end encrypted by default, each agent signed as its owner.",
         proof: "Replace API keys with mandates. Scoped, short-lived, revocable, and narrowing on delegation. A key says who; a mandate says what, until when, and leaves a receipt.",
         why: "October showed what a key in .env is: unbounded authority, found by an agent. A mandate is bounded authority with a record, verifiable by whoever the agent calls.",
         story: { label: "Public source · Anthropic, AI Engineer Europe, May 2026", title: "Same model, same prompt, different scaffolding", body: "Anthropic’s own engineers showed it on stage. Same model, same prompt: the bare loop shipped a game whose controls did not respond; the run with a harness around it shipped a working game. In their words, “the difference between this output and the previous output is entirely just scaffolding.” The AIOS is that scaffolding, kept in your repo, run by rules you can read.", cite: "Ash Prabaker and Andrew Wilson, Build Agents That Run for Hours, at 31:08." },
@@ -637,7 +637,7 @@ const en: Content = {
           ["The one who asks the students to reflect", "journal-prompter", "Reflection prompts from what the class actually did."],
         ],
         aios: "As a teacher, your context is every class you have taught. The AIOS keeps it, so the next one starts from the best version of the last.",
-        forum: "A shared space with co-teachers at your school, or with a research group across universities. Each AIOS brings its owner’s notes to the room; none leaks them.",
+        forum: "A shared space with co-teachers at your school, or with a research group across universities. Each AIOS brings its owner’s notes to the room.",
         proof: "Signed authorship. Which work the AI did, and under whose mandate. Academic integrity you can show, not assert.",
         why: "The question in every faculty meeting this year is what the AI did and what the student did. A receipt answers it per piece of work, without a detector guessing.",
         story: { label: "From the room · Next Generation, EO Barcelona, October 2026", title: "A room of sixteen-to-twenty-four-year-olds", body: "This month the founder taught a session for sixteen-to-twenty-four-year-olds in Barcelona, built from his own notes with his team the same morning. Asked for one word on how the session felt, the room answered with three: inspired, uncertain, future. The uncertainty is the honest part. The tool does not remove it; it gives a teacher the hours to meet it." },
@@ -760,7 +760,7 @@ const en: Content = {
     body1: "Run every co-worker yourself and be their orchestrator — or let one AI co-worker run the rest as your chief of staff who never sleeps.",
     body2Pre: "Built for anyone navigating AI-overwhelming days — ",
     body2Bold: "senior executives, builders, founders, operators",
-    body2Rest: ". AI alone multiplies confusion. The AIOS gives you the structure — prompt, context, intent, an amplified you, collaboration — where clarity emerges. So you make the most of AI without losing what makes you irreplaceable, and without IP/PII risk.",
+    body2Rest: ". AI alone multiplies confusion. The AIOS gives you the structure — prompt, context, intent, an amplified you, collaboration — where clarity emerges. So you make the most of AI without losing what makes you irreplaceable, and with your context in files you own.",
     principlesEyebrow: "Four principles, all load-bearing",
     principles: [
       { t: "Amplify intelligence, not artificial", b: "Human + AI beats human alone or AI alone." },
@@ -849,9 +849,9 @@ const en: Content = {
   },
   glass: {
     eyebrow: "Glass", h: ["Two graphical ", "front doors", "."],
-    appBold: "The AIOS App", appRest: " is the standalone surface: the panel, real terminals, a vault explorer and one-click rituals in a desktop app for macOS, Windows and Linux (signed and notarized on Mac) — four guided steps from nothing installed to a working AIOS.",
+    appBold: "The AIOS App", appRest: " is the standalone surface: the panel, real terminals, a vault explorer and one-click rituals in a desktop app for macOS, Windows and Linux (signed on Mac and Windows, and notarized by Apple on Mac) — four guided steps from nothing installed to a working AIOS.",
     bodyBold: "AIOS Glass", bodyRest: " runs inside VS Code and Google Antigravity: slash commands become buttons, arguments become forms, spawn becomes a click. Non-developers operate their full AIOS without ever typing a command.",
-    appCaption: "The AIOS App — standalone, signed, notarized.",
+    appCaption: "The AIOS App — standalone, signed on Mac and Windows.",
     glassCaption: "AIOS Glass — inside VS Code and Antigravity.",
     pullAccent: "Surfaces, not engines.", pullRest: " Both surface and trigger what the framework already does — neither reimplements it. Both read the framework’s own files at runtime, so every /aios:update shows up on its own.",
     cards: [
@@ -882,7 +882,7 @@ const en: Content = {
     eyebrow: "Trust & control", h: ["All the leverage of agents — ", "without losing control", "."],
     intentBold: "INTENT.md", intentRest: " is where judgment lives — what runs autonomously, what needs you. It starts cautious and earns its way up, exactly like trust with a new hire.",
     trustPull: ["Trust = ", "Speed ÷ Cost", "."],
-    auditBody: "And the AIOS is built to be audited, not believed. Before anything runs, you can read every line it will execute — it’s all plain markdown in a public repo.",
+    auditBody: "And the AIOS is built to be audited, not believed. Before anything runs, you can read every line it will execute — it’s all readable text in public repos.",
     facts: [
       { t: "Files on your machine, not ours.", b: "The AIOS needs no server of ours and no account. The App checks GitHub for updates and, if you turn it on, sends a weekly count. The framework is files on your machine — that’s the whole architecture." },
       { t: "Your vault never leaves your control", b: "The framework repo is public; your vault is a separate, private space it scaffolds for you. It syncs only where you choose — your own private Git remote, or nowhere." },
@@ -895,7 +895,7 @@ const en: Content = {
   containment: {
     eyebrow: "Containment", h: ["Autonomy needs ", "walls", "."],
     body1Pre: "Want agents working 24/7 — overnight shifts, scheduled crons, work continuing while you travel? A prompt is not a boundary. The ", body1Bold: "Fortress",
-    body1Post: " is a two-machine architecture: a primary MacBook drives day-to-day, an always-on Mac mini hosts the autonomous fleet — firewalled so agents can act without exposing your credentials, networks, or sensitive systems.",
+    body1Post: " is a two-machine architecture: a primary MacBook drives day-to-day, an always-on Mac mini hosts the autonomous fleet — firewalled to limit what an agent can reach if something goes wrong.",
     caption: "Same Wi-Fi — but the mini is walled off at the OS level. Results push out via git; management flows in via SSH. The mini never reaches into the main.",
     body2: "Six defensive layers — network isolation, ecosystem lockdown, SSH hardening, graduated permission gates, one-way data flow, recovery — keep the worker on the right side of the fence. Total cost of a 24/7 fleet: a ~$600 Mac mini once, ~$25/month running.",
     closingPull: ["Autonomy is the engine; ", "maximum creative freedom", " is the destination — trusted agents do the work, you do what only you can."],
@@ -931,7 +931,7 @@ const en: Content = {
   },
   meta: {
     title: "The AIOS — AI as a team, not a tool",
-    description: "The AI Operating System. Turn AI into a team of co-workers, governed by your intent, compounding every session. Open source, GPL-2.0. No backend, no telemetry — auditable before it runs.",
+    description: "The AI Operating System. Turn AI into a team of co-workers, governed by your intent, compounding every session. Open source, GPL-2.0. Files on your machine, not ours — auditable before it runs.",
   },
 };
 
@@ -984,7 +984,7 @@ const es: Content = {
     spawnCmd: "spawn {agente}", spawnBody: "Abre una nueva sesión con la identidad de ese compañero precargada — una pestaña fresca trabajando en paralelo.",
     hatCmd: "/aios:agent {agente}", hatBody: "Se pone el sombrero de ese compañero en tu sesión actual — mismo hilo, nueva mirada especialista.",
     chain: ["Una sesión", "corre ›", "1+ agentes", "cada uno invoca ›", "1+ skills", "=", "un equipo súper-inteligente"],
-    chainCaption: "Todo ya viene incluido en tu AIOS — las mejores prácticas frontera y conformes, listas de fábrica.",
+    chainCaption: "Todo ya viene incluido en tu AIOS — las mejores prácticas frontera, listas de fábrica.",
   },
   ladder: {
     eyebrow: "Y va subiendo",
@@ -1023,7 +1023,7 @@ const es: Content = {
     banner: {
       badge: "Nuevo",
       text: "La AIOS App ya está aquí",
-      rest: "firmada, notarizada y gratis",
+      rest: "gratis, y firmada en Mac y Windows",
       cta: "Descargar la app",
     },
     eyebrowPre: "El sistema operativo de IA", eyebrowAccent: "·", eyebrowPost: "Código abierto",
@@ -1064,7 +1064,7 @@ const es: Content = {
       ["agentes", "Tu equipo", "Cada uno lee tu terreno, cada uno tiene las herramientas que necesita, ninguno tiene una llave que no le diste."],
     ],
     forumTitle: "Tu AIOS se reúne con el de otros",
-    forumLede: "Espacios compartidos donde tu AIOS trabaja con el de otras personas: el de tus colegas dentro de la empresa, o el de tus clientes, socios y amigos fuera de ella. Cada uno firmado como su dueño, cifrado de punta a punta.",
+    forumLede: "Espacios compartidos donde tu AIOS trabaja con el de otras personas: el de tus colegas dentro de la empresa, o el de tus clientes, socios y amigos fuera de ella. Cada uno firmado como su dueño, cifrado de punta a punta por defecto.",
     forumPair: ["tu AIOS", "su AIOS"],
     proofTitle: "Pronto: cada acción de tu equipo, firmada",
     chain: ["Humano", "Mandato", "Agente", "Recibo"],
@@ -1196,9 +1196,9 @@ const es: Content = {
           ["Correspondencia con clientes", "email-drafter", "Respuestas con tu voz, para tu firma."],
         ],
         aios: "Como abogado, tu contexto son veinte años de asuntos. El AIOS te los lee de vuelta, asunto por asunto, para que el siguiente empiece con ventaja.",
-        forum: "Tu AIOS y el de tu cliente intercambian documentos en una sala verificada, igual que los de tus socios dentro de la firma. Cada uno sabe que el otro es quien dice ser, y el servidor no puede leerlos.",
+        forum: "Tu AIOS y el de tu cliente intercambian documentos en una sala verificada, igual que los de tus socios dentro de la firma. Cada uno sabe que el otro es quien dice ser, y en una sala cifrada el servidor no puede leerlos.",
         proof: "El mandato es tu carta de encargo para el agente. El recibo es el rastro de auditoría que pide un regulador, escrito mientras el trabajo ocurría.",
-        story: { label: "Ilustrativo", title: "Un despacho de dos socios, un viernes", body: "Un despacho de dos socios lo instaló un viernes por la tarde. El siguiente asunto empezó desde su propia biblioteca de cláusulas en lugar de una página en blanco, y el primer borrador de revisión estaba en el escritorio del socio antes de la llamada con el cliente. Nada salió del despacho sin que un socio lo leyera. Lo que cambió fue dónde vivía la experiencia." },
+        story: { label: "Ilustrativo", title: "Un despacho de dos socios, un viernes", body: "Un despacho de dos socios lo instaló un viernes por la tarde. El siguiente asunto empezó desde su propia biblioteca de cláusulas en lugar de una página en blanco, y el primer borrador de revisión estaba en el escritorio del socio antes de la llamada con el cliente. Ningún borrador se envió sin que un socio lo leyera. Lo que cambió fue dónde vivía la experiencia." },
         compound: { title: "Lo que tienes en seis meses", lede: "Veinte años de asuntos, legibles por tu equipo antes de la llamada.", marks: ["Tu biblioteca de cláusulas frente a cada revisión.", "Bitácoras que se llevan solas; cada alerta fechada.", "Un despacho que empieza cada asunto con ventaja, no desde cero."] },
         next: { cta: "Hablemos del despacho", subject: "Abogado o consultor: el AIOS para mi despacho" },
       },
@@ -1256,7 +1256,7 @@ const es: Content = {
           ["El que lo hace más chico", "refactor-engineer", "Reduce la entropía: simplifica, retira código muerto."],
         ],
         aios: "Como desarrollador, tu contexto es el contrato del repo: invariantes, las reglas que muerden, cómo correr y probar. El AIOS lo carga antes del primer prompt.",
-        forum: "Trabajo de agente a agente sobre Forum, entre tus propios equipos o entre organizaciones. Cifrado de punta a punta, ciego para el servidor, cada agente firmado como su dueño.",
+        forum: "Trabajo de agente a agente sobre Forum, entre tus propios equipos o entre organizaciones. Cifrado de punta a punta por defecto, cada agente firmado como su dueño.",
         proof: "Reemplaza las llaves de API por mandatos. Acotados, de corta vida, revocables, y que se estrechan al delegar. Una llave dice quién; un mandato dice qué, hasta cuándo, y deja un recibo.",
         story: { label: "Fuente pública · Anthropic, AI Engineer Europe, mayo de 2026", title: "Mismo modelo, mismo prompt, distinto andamiaje", body: "Los propios ingenieros de Anthropic lo mostraron en el escenario. Mismo modelo, mismo prompt: el bucle sin más entregó un juego cuyos controles no respondían; la corrida con un harness alrededor entregó un juego que funcionaba. En sus palabras, “la diferencia entre esta salida y la anterior es por completo solo andamiaje”. El AIOS es ese andamiaje, guardado en tu repo, corrido por reglas que puedes leer.", cite: "Ash Prabaker y Andrew Wilson, Build Agents That Run for Hours, en 31:08." },
         compound: { title: "Lo que tienes en seis meses", lede: "Agentes que corren por horas dentro de reglas que tú escribiste, con recibos.", marks: ["Revisiones con las reglas del repo cargadas.", "Docs que coinciden con el código; una nota de proyecto desde la que empieza cada sesión.", "Corridas autónomas que puedes auditar, y llaves reemplazadas por mandatos."] },
@@ -1285,7 +1285,7 @@ const es: Content = {
           ["El que pide a los estudiantes reflexionar", "journal-prompter", "Preguntas de reflexión desde lo que la clase de verdad hizo."],
         ],
         aios: "Como docente, tu contexto es cada clase que has dado. El AIOS la guarda, para que la siguiente empiece desde la mejor versión de la anterior.",
-        forum: "Un espacio compartido con codocentes de tu escuela, o con un grupo de investigación entre universidades. Cada AIOS lleva las notas de su dueño a la sala; ninguno las filtra.",
+        forum: "Un espacio compartido con codocentes de tu escuela, o con un grupo de investigación entre universidades. Cada AIOS lleva las notas de su dueño a la sala.",
         proof: "Autoría firmada. Qué trabajo hizo la IA, y bajo el mandato de quién. Integridad académica que puedes mostrar, no solo afirmar.",
         story: { label: "Desde la sala · Next Generation, EO Barcelona, octubre de 2026", title: "Una sala de jóvenes de dieciséis a veinticuatro años", body: "Este mes el fundador dio una sesión para jóvenes de dieciséis a veinticuatro años en Barcelona, armada desde sus propias notas con su equipo esa misma mañana. Cuando pidió una palabra sobre cómo se sintió la sesión, la sala respondió con tres: inspirados, inciertos, futuro. La incertidumbre es la parte honesta. La herramienta no la quita; le da a un docente las horas para enfrentarla." },
         compound: { title: "Lo que tienes en seis meses", lede: "Un curso que mejora cada semestre, en lugar de uno que reconstruyes.", marks: ["Preparación desde tus propias notas.", "Cada clase escrita para el próximo año.", "Un curso que mejora cada semestre, y las horas de vuelta para pensar."] },
@@ -1398,7 +1398,7 @@ const es: Content = {
     body1: "Opera a cada compañero tú mismo y sé su orquestador — o deja que un compañero de IA dirija al resto como tu jefe de gabinete que nunca duerme.",
     body2Pre: "Hecho para cualquiera que navega días saturados de IA — ",
     body2Bold: "altos ejecutivos, builders, fundadores, operadores",
-    body2Rest: ". La IA por sí sola multiplica la confusión. The AIOS te da la estructura — prompt, contexto, intención, un tú amplificado, colaboración — donde emerge la claridad. Aprovechas la IA al máximo sin perder lo que te hace irremplazable, y sin riesgo de IP/PII.",
+    body2Rest: ". La IA por sí sola multiplica la confusión. The AIOS te da la estructura — prompt, contexto, intención, un tú amplificado, colaboración — donde emerge la claridad. Aprovechas la IA al máximo sin perder lo que te hace irremplazable, y con tu contexto en archivos que son tuyos.",
     principlesEyebrow: "Cuatro principios, todos esenciales",
     principles: [
       { t: "Amplifica la inteligencia, no lo artificial", b: "Humano + IA supera al humano solo o a la IA sola." },
@@ -1487,9 +1487,9 @@ const es: Content = {
   },
   glass: {
     eyebrow: "Glass", h: ["Dos puertas de entrada ", "gráficas", "."],
-    appBold: "La AIOS App", appRest: " es la superficie independiente: el panel, terminales reales, explorador del vault y rituales a un clic en una app de escritorio para macOS, Windows y Linux (firmada y notarizada en Mac) — cuatro pasos guiados desde cero hasta un AIOS funcionando.",
+    appBold: "La AIOS App", appRest: " es la superficie independiente: el panel, terminales reales, explorador del vault y rituales a un clic en una app de escritorio para macOS, Windows y Linux (firmada en Mac y Windows, y notarizada por Apple en Mac) — cuatro pasos guiados desde cero hasta un AIOS funcionando.",
     bodyBold: "AIOS Glass", bodyRest: " corre dentro de VS Code y Google Antigravity: los slash commands se vuelven botones, los argumentos se vuelven formularios, spawn se vuelve un clic. Los no-desarrolladores operan todo su AIOS sin escribir un solo comando.",
-    appCaption: "La AIOS App — independiente, firmada y notarizada.",
+    appCaption: "La AIOS App — independiente, firmada en Mac y Windows.",
     glassCaption: "AIOS Glass — dentro de VS Code y Antigravity.",
     pullAccent: "Superficies, no motores.", pullRest: " Ambas exponen y disparan lo que el framework ya hace — ninguna lo reimplementa. Ambas leen los propios archivos del framework en tiempo de ejecución, así cada /aios:update aparece automáticamente.",
     cards: [
@@ -1520,7 +1520,7 @@ const es: Content = {
     eyebrow: "Confianza y control", h: ["Todo el apalancamiento de los agentes — ", "sin perder el control", "."],
     intentBold: "INTENT.md", intentRest: " es donde vive el criterio — qué corre solo, qué te necesita. Empieza cauteloso y se gana su lugar, igual que la confianza con alguien recién contratado.",
     trustPull: ["Confianza = ", "Velocidad ÷ Costo", "."],
-    auditBody: "Y The AIOS está hecho para auditarse, no para creerse. Antes de que algo corra, puedes leer cada línea que ejecutará — todo es Markdown plano en un repo público.",
+    auditBody: "Y The AIOS está hecho para auditarse, no para creerse. Antes de que algo corra, puedes leer cada línea que ejecutará — todo es texto legible en repos públicos.",
     facts: [
       { t: "Archivos en tu máquina, no en la nuestra.", b: "AIOS no necesita ningún servidor nuestro ni una cuenta. La AIOS App le pregunta a GitHub si hay actualizaciones y, si lo activas, envía un conteo semanal. El framework son archivos en tu máquina — esa es toda la arquitectura." },
       { t: "Tu vault nunca sale de tu control", b: "El repo del framework es público; tu vault es un espacio separado y privado que él te scaffolda. Se sincroniza solo donde tú elijas — tu propio remoto Git privado, o ninguno." },
@@ -1533,7 +1533,7 @@ const es: Content = {
   containment: {
     eyebrow: "Contención", h: ["La autonomía necesita ", "muros", "."],
     body1Pre: "¿Quieres agentes trabajando 24/7 — turnos nocturnos, crons programados, trabajo que sigue mientras viajas? Un prompt no es un límite. La ", body1Bold: "Fortaleza",
-    body1Post: " es una arquitectura de dos máquinas: una MacBook principal lleva el día a día, un Mac mini siempre encendido hospeda la flota autónoma — con firewall para que los agentes actúen sin exponer tus credenciales, redes ni sistemas sensibles.",
+    body1Post: " es una arquitectura de dos máquinas: una MacBook principal lleva el día a día, un Mac mini siempre encendido hospeda la flota autónoma — con firewall para limitar lo que un agente puede alcanzar si algo sale mal.",
     caption: "Misma Wi-Fi — pero el mini está amurallado a nivel del SO. Los resultados salen por git; la gestión entra por SSH. El mini nunca alcanza a la principal.",
     body2: "Seis capas defensivas — aislamiento de red, bloqueo del ecosistema, endurecimiento de SSH, permisos graduados, flujo de datos en un solo sentido, recuperación — mantienen al worker del lado correcto de la valla. Costo total de una flota 24/7: un Mac mini de ~$600 una vez, ~$25/mes de operación.",
     closingPull: ["La autonomía es el motor; ", "la máxima libertad creativa", " es el destino — los agentes de confianza hacen el trabajo, tú haces lo que solo tú puedes."],
@@ -1569,7 +1569,7 @@ const es: Content = {
   },
   meta: {
     title: "The AIOS — IA como un equipo, no una herramienta",
-    description: "El sistema operativo de IA. Convierte la IA en un equipo de compañeros, gobernado por tu intención, capitalizando cada sesión. Código abierto, GPL-2.0. Sin backend, sin telemetría — auditable antes de correr.",
+    description: "El sistema operativo de IA. Convierte la IA en un equipo de compañeros, gobernado por tu intención, capitalizando cada sesión. Código abierto, GPL-2.0. Archivos en tu máquina, no en la nuestra — auditable antes de correr.",
   },
 };
 
@@ -1622,7 +1622,7 @@ const pt: Content = {
     spawnCmd: "spawn {agente}", spawnBody: "Abre uma nova sessão com a identidade desse colega pré-carregada — uma aba nova trabalhando em paralelo.",
     hatCmd: "/aios:agent {agente}", hatBody: "Veste o chapéu desse colega na sua sessão atual — mesmo fio, nova lente especialista.",
     chain: ["Uma sessão", "roda ›", "1+ agentes", "cada um chama ›", "1+ skills", "=", "um time super-inteligente"],
-    chainCaption: "Tudo já vem embutido no seu AIOS — as melhores práticas de fronteira e em conformidade, prontas de fábrica.",
+    chainCaption: "Tudo já vem embutido no seu AIOS — as melhores práticas de fronteira, prontas de fábrica.",
   },
   ladder: {
     eyebrow: "E ela sobe",
@@ -1661,7 +1661,7 @@ const pt: Content = {
     banner: {
       badge: "Novo",
       text: "O AIOS App chegou",
-      rest: "assinado, notarizado e grátis",
+      rest: "grátis, e assinado no Mac e no Windows",
       cta: "Baixar o app",
     },
     eyebrowPre: "O sistema operacional de IA", eyebrowAccent: "·", eyebrowPost: "Código aberto",
@@ -1702,7 +1702,7 @@ const pt: Content = {
       ["agentes", "Seu time", "Cada um lê o seu terreno, cada um tem as ferramentas de que precisa, nenhum tem uma chave que você não deu."],
     ],
     forumTitle: "Seu AIOS encontra o dos outros",
-    forumLede: "Espaços compartilhados onde o seu AIOS trabalha com o de outras pessoas: o dos seus colegas dentro da empresa, ou o dos seus clientes, parceiros e amigos fora dela. Cada um assinado como seu dono, criptografado de ponta a ponta.",
+    forumLede: "Espaços compartilhados onde o seu AIOS trabalha com o de outras pessoas: o dos seus colegas dentro da empresa, ou o dos seus clientes, parceiros e amigos fora dela. Cada um assinado como seu dono, criptografado de ponta a ponta por padrão.",
     forumPair: ["seu AIOS", "o AIOS deles"],
     proofTitle: "Em breve: cada ação do seu time, assinada",
     chain: ["Humano", "Mandato", "Agente", "Recibo"],
@@ -1834,9 +1834,9 @@ const pt: Content = {
           ["Correspondência com clientes", "email-drafter", "Respostas na sua voz, para a sua assinatura."],
         ],
         aios: "Como advogado, seu contexto são vinte anos de casos. O AIOS os lê de volta para você, caso a caso, para que o próximo comece na frente.",
-        forum: "Seu AIOS e o do seu cliente trocam documentos numa sala verificada, do mesmo jeito que os dos seus sócios dentro do escritório. Cada um sabe que o outro é quem diz ser, e o servidor não consegue lê-los.",
+        forum: "Seu AIOS e o do seu cliente trocam documentos numa sala verificada, do mesmo jeito que os dos seus sócios dentro do escritório. Cada um sabe que o outro é quem diz ser, e numa sala criptografada o servidor não consegue lê-los.",
         proof: "O mandato é a sua carta de contratação para o agente. O recibo é a trilha de auditoria que um regulador pede, escrita enquanto o trabalho acontecia.",
-        story: { label: "Ilustrativo", title: "Um escritório de dois sócios, numa sexta", body: "Um escritório de dois sócios instalou numa sexta à tarde. O caso seguinte começou da própria biblioteca de cláusulas em vez de uma página em branco, e a primeira minuta de revisão estava na mesa do sócio antes da ligação com o cliente. Nada saiu do escritório sem que um sócio tivesse lido. O que mudou foi onde a expertise vivia." },
+        story: { label: "Ilustrativo", title: "Um escritório de dois sócios, numa sexta", body: "Um escritório de dois sócios instalou numa sexta à tarde. O caso seguinte começou da própria biblioteca de cláusulas em vez de uma página em branco, e a primeira minuta de revisão estava na mesa do sócio antes da ligação com o cliente. Nenhuma minuta foi enviada sem que um sócio a tivesse lido. O que mudou foi onde a expertise vivia." },
         compound: { title: "O que você tem em seis meses", lede: "Vinte anos de casos, legíveis pelo seu time antes da ligação.", marks: ["Sua biblioteca de cláusulas na frente de cada revisão.", "Registros de caso que se mantêm sozinhos; cada alerta datado.", "Um escritório que começa cada caso na frente, não do zero."] },
         next: { cta: "Vamos falar do escritório", subject: "Advogado ou consultor: o AIOS para o meu escritório" },
       },
@@ -1894,7 +1894,7 @@ const pt: Content = {
           ["Quem deixa menor", "refactor-engineer", "Reduz a entropia: simplifica, remove código morto."],
         ],
         aios: "Como desenvolvedor, seu contexto é o contrato do repo: invariantes, as regras que mordem, como rodar e testar. O AIOS o carrega antes do primeiro prompt.",
-        forum: "Trabalho de agente para agente sobre o Forum, entre os seus próprios times ou entre organizações. Criptografado de ponta a ponta, cego para o servidor, cada agente assinado como seu dono.",
+        forum: "Trabalho de agente para agente sobre o Forum, entre os seus próprios times ou entre organizações. Criptografado de ponta a ponta por padrão, cada agente assinado como seu dono.",
         proof: "Troque chaves de API por mandatos. Delimitados, de vida curta, revogáveis, e que se estreitam ao delegar. Uma chave diz quem; um mandato diz o quê, até quando, e deixa um recibo.",
         story: { label: "Fonte pública · Anthropic, AI Engineer Europe, maio de 2026", title: "Mesmo modelo, mesmo prompt, outro andaime", body: "Os próprios engenheiros da Anthropic mostraram no palco. Mesmo modelo, mesmo prompt: o loop puro entregou um jogo cujos controles não respondiam; a rodada com um harness em volta entregou um jogo que funcionava. Nas palavras deles, “a diferença entre esta saída e a anterior é inteiramente só andaime”. O AIOS é esse andaime, guardado no seu repo, rodado por regras que você pode ler.", cite: "Ash Prabaker e Andrew Wilson, Build Agents That Run for Hours, em 31:08." },
         compound: { title: "O que você tem em seis meses", lede: "Agentes que rodam por horas dentro de regras que você escreveu, com recibos.", marks: ["Revisões com as regras do repo carregadas.", "Docs que batem com o código; uma nota de projeto de onde cada sessão começa.", "Rodadas autônomas que você pode auditar, e chaves trocadas por mandatos."] },
@@ -1923,7 +1923,7 @@ const pt: Content = {
           ["Quem pede aos alunos para refletir", "journal-prompter", "Perguntas de reflexão a partir do que a turma de fato fez."],
         ],
         aios: "Como professor, seu contexto é cada aula que você já deu. O AIOS guarda isso, para que a próxima comece da melhor versão da anterior.",
-        forum: "Um espaço compartilhado com coprofessores da sua escola, ou com um grupo de pesquisa entre universidades. Cada AIOS leva as notas do seu dono para a sala; nenhum as vaza.",
+        forum: "Um espaço compartilhado com coprofessores da sua escola, ou com um grupo de pesquisa entre universidades. Cada AIOS leva as notas do seu dono para a sala.",
         proof: "Autoria assinada. Qual trabalho a IA fez, e sob o mandato de quem. Integridade acadêmica que você pode mostrar, não só afirmar.",
         story: { label: "Da sala · Next Generation, EO Barcelona, outubro de 2026", title: "Uma sala de jovens de dezesseis a vinte e quatro anos", body: "Este mês o fundador deu uma sessão para jovens de dezesseis a vinte e quatro anos em Barcelona, montada a partir das próprias notas com o seu time na mesma manhã. Quando pediu uma palavra sobre como a sessão pareceu, a sala respondeu com três: inspirados, incertos, futuro. A incerteza é a parte honesta. A ferramenta não a remove; ela dá a um professor as horas para encará-la." },
         compound: { title: "O que você tem em seis meses", lede: "Um curso que melhora a cada semestre, em vez de um que você reconstrói.", marks: ["Preparação a partir das suas próprias notas.", "Cada aula anotada para o ano que vem.", "Um curso que melhora a cada semestre, e as horas de volta para pensar."] },
@@ -2036,7 +2036,7 @@ const pt: Content = {
     body1: "Opere cada colega você mesmo e seja o orquestrador deles — ou deixe um colega de IA conduzir o resto como seu chefe de gabinete que nunca dorme.",
     body2Pre: "Feito para qualquer um que navega dias sobrecarregados de IA — ",
     body2Bold: "altos executivos, builders, fundadores, operadores",
-    body2Rest: ". A IA sozinha multiplica a confusão. The AIOS te dá a estrutura — prompt, contexto, intenção, um você amplificado, colaboração — onde a clareza emerge. Você aproveita a IA ao máximo sem perder o que te torna insubstituível, e sem risco de IP/PII.",
+    body2Rest: ". A IA sozinha multiplica a confusão. The AIOS te dá a estrutura — prompt, contexto, intenção, um você amplificado, colaboração — onde a clareza emerge. Você aproveita a IA ao máximo sem perder o que te torna insubstituível, e com o seu contexto em arquivos que são seus.",
     principlesEyebrow: "Quatro princípios, todos essenciais",
     principles: [
       { t: "Amplifique a inteligência, não o artificial", b: "Humano + IA supera o humano sozinho ou a IA sozinha." },
@@ -2125,9 +2125,9 @@ const pt: Content = {
   },
   glass: {
     eyebrow: "Glass", h: ["Duas portas de entrada ", "gráficas", "."],
-    appBold: "O AIOS App", appRest: " é a superfície independente: o painel, terminais reais, explorador do vault e rituais a um clique num app de desktop para macOS, Windows e Linux (assinado e notarizado no Mac) — quatro passos guiados do zero até um AIOS funcionando.",
+    appBold: "O AIOS App", appRest: " é a superfície independente: o painel, terminais reais, explorador do vault e rituais a um clique num app de desktop para macOS, Windows e Linux (assinado no Mac e no Windows, e notarizado pela Apple no Mac) — quatro passos guiados do zero até um AIOS funcionando.",
     bodyBold: "AIOS Glass", bodyRest: " roda dentro do VS Code e do Google Antigravity: os slash commands viram botões, os argumentos viram formulários, spawn vira um clique. Não-desenvolvedores operam todo o seu AIOS sem digitar um único comando.",
-    appCaption: "O AIOS App — independente, assinado e notarizado.",
+    appCaption: "O AIOS App — independente, assinado no Mac e no Windows.",
     glassCaption: "AIOS Glass — dentro do VS Code e do Antigravity.",
     pullAccent: "Superfícies, não motores.", pullRest: " Ambos expõem e disparam o que o framework já faz — nenhum reimplementa. Ambos leem os próprios arquivos do framework em tempo de execução, então cada /aios:update aparece automaticamente.",
     cards: [
@@ -2158,7 +2158,7 @@ const pt: Content = {
     eyebrow: "Confiança e controle", h: ["Toda a alavancagem dos agentes — ", "sem perder o controle", "."],
     intentBold: "INTENT.md", intentRest: " é onde mora o critério — o que roda sozinho, o que precisa de você. Começa cauteloso e conquista seu espaço, igual à confiança com alguém recém-contratado.",
     trustPull: ["Confiança = ", "Velocidade ÷ Custo", "."],
-    auditBody: "E The AIOS é feito para ser auditado, não acreditado. Antes de qualquer coisa rodar, você pode ler cada linha que ele vai executar — é tudo Markdown puro num repo público.",
+    auditBody: "E The AIOS é feito para ser auditado, não acreditado. Antes de qualquer coisa rodar, você pode ler cada linha que ele vai executar — é tudo texto legível em repos públicos.",
     facts: [
       { t: "Arquivos na sua máquina, não na nossa.", b: "O AIOS não precisa de nenhum servidor nosso nem de conta. O AIOS App pergunta ao GitHub se há atualizações e, se você ativar, envia uma contagem semanal. O framework são arquivos na sua máquina — essa é toda a arquitetura." },
       { t: "Seu vault nunca sai do seu controle", b: "O repo do framework é público; seu vault é um espaço separado e privado que ele faz scaffold para você. Sincroniza só onde você escolher — seu próprio remoto Git privado, ou nenhum." },
@@ -2171,7 +2171,7 @@ const pt: Content = {
   containment: {
     eyebrow: "Contenção", h: ["A autonomia precisa de ", "muros", "."],
     body1Pre: "Quer agentes trabalhando 24/7 — turnos noturnos, crons agendados, trabalho que segue enquanto você viaja? Um prompt não é um limite. A ", body1Bold: "Fortaleza",
-    body1Post: " é uma arquitetura de duas máquinas: um MacBook principal toca o dia a dia, um Mac mini sempre ligado hospeda a frota autônoma — com firewall para os agentes agirem sem expor suas credenciais, redes ou sistemas sensíveis.",
+    body1Post: " é uma arquitetura de duas máquinas: um MacBook principal toca o dia a dia, um Mac mini sempre ligado hospeda a frota autônoma — com firewall para limitar o que um agente pode alcançar se algo der errado.",
     caption: "Mesmo Wi-Fi — mas o mini está isolado no nível do SO. Os resultados saem por git; a gestão entra por SSH. O mini nunca alcança o principal.",
     body2: "Seis camadas defensivas — isolamento de rede, bloqueio do ecossistema, hardening de SSH, permissões graduais, fluxo de dados num só sentido, recuperação — mantêm o worker do lado certo da cerca. Custo total de uma frota 24/7: um Mac mini de ~US$600 uma vez, ~US$25/mês de operação.",
     closingPull: ["A autonomia é o motor; ", "a máxima liberdade criativa", " é o destino — os agentes confiáveis fazem o trabalho, você faz o que só você pode."],
@@ -2207,7 +2207,7 @@ const pt: Content = {
   },
   meta: {
     title: "The AIOS — IA como um time, não uma ferramenta",
-    description: "O sistema operacional de IA. Transforme a IA num time de colegas, governado pela sua intenção, capitalizando a cada sessão. Código aberto, GPL-2.0. Sem backend, sem telemetria — auditável antes de rodar.",
+    description: "O sistema operacional de IA. Transforme a IA num time de colegas, governado pela sua intenção, capitalizando a cada sessão. Código aberto, GPL-2.0. Arquivos na sua máquina, não na nossa — auditável antes de rodar.",
   },
 };
 
