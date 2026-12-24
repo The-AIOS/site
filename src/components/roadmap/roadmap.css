@@ -16,7 +16,7 @@ html[data-theme="light"] .rw { --hum: #945800; --coral: #c03621; --gov: #0068b3;
 .rw-s0 { --c: var(--hum); } .rw-s1 { --c: var(--coral); } .rw-s2 { --c: var(--gov); } .rw-s3 { --c: var(--trust); } .rw-s4 { --c: var(--ok); }
 
 /* the line of stops */
-.rw-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 1.5rem; background: color-mix(in srgb, var(--color-canvas) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.rw-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 1.5rem; background: color-mix(in srgb, var(--color-canvas) 97%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .rw-brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--color-ink); text-decoration: none; white-space: nowrap; }
 .rw-brand b { font-weight: 800; font-size: 0.875rem; letter-spacing: -0.02em; }
 .rw-stops { display: flex; align-items: center; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; }
@@ -90,7 +90,7 @@ html[data-theme="light"] .rw { --hum: #945800; --coral: #c03621; --gov: #0068b3;
 .rw-fold { display: none; }
 
 /* the coral rule closes the page */
-.rw-bar { position: sticky; bottom: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; padding: 0.4rem 1.5rem; border-bottom: 4px solid var(--color-accent); background: color-mix(in srgb, var(--color-canvas) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-ink-subtle); }
+.rw-bar { position: sticky; bottom: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; padding: 0.4rem 1.5rem; border-bottom: 4px solid var(--color-accent); background: color-mix(in srgb, var(--color-canvas) 97%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-ink-subtle); }
 .rw-links { display: flex; gap: 1.25rem; }
 .rw-links a { color: var(--color-ink-subtle); text-decoration: none; }
 .rw-links a:hover { color: var(--color-ink); text-decoration: underline; }
