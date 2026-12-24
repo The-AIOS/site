@@ -18,7 +18,7 @@ export default function Privacy() {
     <LegalPage
       title={TITLE}
       standfirst="Most privacy policies explain what a company does with the data it collects. This one says exactly what little we collect, and why we cannot see the rest."
-      updated="23 December 2026"
+      updated="24 December 2026"
     >
       <div className="callout">
         <p>

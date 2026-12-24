@@ -18,7 +18,7 @@ export default function Terms() {
     <LegalPage
       title={TITLE}
       standfirst="The AIOS is free software you run yourself. These terms are short because there is not much of a service to have terms about."
-      updated="23 December 2026"
+      updated="24 December 2026"
     >
       <div className="callout">
         <p>
