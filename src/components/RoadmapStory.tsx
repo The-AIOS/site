@@ -63,7 +63,7 @@ function CardBox({ c, dateLabel, onOpen }: { c: CardView; dateLabel?: string; on
 
 function ScenePlayer({ c }: { c: CardView }) {
   const s = c.scene;
-  const frames = s && "frames" in s ? s.frames : [];
+  const frames = s ? s.frames : [];
   const [i, setI] = useState(() => (reduced() ? Math.max(0, frames.length - 1) : 0));
   const [run, setRun] = useState(0);
   useEffect(() => {
@@ -73,9 +73,6 @@ function ScenePlayer({ c }: { c: CardView }) {
     return () => clearInterval(t);
   }, [frames.length, run]);
   if (!s) return null;
-  if ("pending" in s) {
-    return <div className="rs-scene rs-scene-pending">{UI.sceneLater}: {s.pending}</div>;
-  }
   return (
     <div className="rs-scene">
       <div className="rs-scene-stage">
@@ -118,12 +115,22 @@ function TryIt({ text }: { text: string }) {
   );
 }
 
+/** The phone's fold button, under an era or a month. */
+function Fold({ open, label, onClick }: { open: boolean; label: string; onClick: () => void }) {
+  return (
+    <button type="button" className="rs-fold" aria-expanded={open} onClick={onClick}>
+      {label} <span aria-hidden="true">{open ? "▴" : "▾"}</span>
+    </button>
+  );
+}
+
 /** What a step is called, for the buttons' "Go to {milestone}". */
 function nameOf(st: Step | undefined): string {
   if (!st) return "";
   if (st.kind === "era") return st.title;
   if (st.kind === "card") return st.card.title;
   if (st.kind === "shipment") return `${UI.shipment} ${pad(st.n)} · ${st.title}`;
+  if (st.kind === "month") return st.label;
   if (st.kind === "mark") return st.dateLabel;
   if (st.kind === "here") return HERE.eyebrow;
   return AHEAD.eyebrow;
@@ -141,6 +148,7 @@ export default function RoadmapStory({ steps, footnote }: { steps: Step[]; footn
   const [unfolded, setUnfolded] = useState<Set<string>>(() => new Set());
   useEffect(() => setJs(true), []);
   const folded = (era?: string) => js && era !== undefined && !unfolded.has(era);
+  const toggle = (id: string) => setUnfolded((u) => { const n = new Set(u); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   // The step a button or key last aimed at: during a smooth scroll the position lags, so the
   // next press counts from the target, not from where the track happens to be.
   const aim = useRef<{ k: number; t: number }>({ k: 0, t: 0 });
@@ -217,23 +225,24 @@ export default function RoadmapStory({ steps, footnote }: { steps: Step[]; footn
       >
         {steps.map((st) => {
           if (st.kind === "era") {
-            const open = !folded(st.id);
+            const open = st.byMonth || !folded(st.id);
             return (
               <li key={`era-${st.id}`} className={`rs-step rs-era${open ? "" : " rs-era-shut"}`}>
                 <span className="rs-era-months">{st.months}</span>
                 <h3 className="rs-era-title">{st.title}</h3>
                 <p className="rs-era-sub">{st.sub}</p>
                 {st.also && <p className={`rs-also${open ? "" : " rs-folded"}`}>{st.also}</p>}
-                {js && (
-                  <button
-                    type="button"
-                    className="rs-fold"
-                    aria-expanded={open}
-                    onClick={() => setUnfolded((u) => { const n = new Set(u); if (n.has(st.id)) n.delete(st.id); else n.add(st.id); return n; })}
-                  >
-                    {UI.fold(st.count, st.shipments)} <span aria-hidden="true">{open ? "▴" : "▾"}</span>
-                  </button>
-                )}
+                {js && !st.byMonth && <Fold open={open} label={UI.fold(st.count)} onClick={() => toggle(st.id)} />}
+              </li>
+            );
+          }
+          if (st.kind === "month") {
+            const open = !folded(st.id);
+            return (
+              <li key={st.id} className="rs-step rs-month">
+                <h3 className="rs-month-name">{st.label}</h3>
+                <p className="rs-month-count">{UI.fold(st.count, true)}</p>
+                {js && <Fold open={open} label={UI.fold(st.count, true)} onClick={() => toggle(st.id)} />}
               </li>
             );
           }

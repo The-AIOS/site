@@ -12,9 +12,9 @@
 export type Repo = "aios" | "aios-app" | "aios-glass";
 export type Rel = { repo: Repo; tag: string; date: string };
 /** A scene: a short sequence of the App's real screens (generic data, staged under the
- *  security recipe). `pending` marks a scene whose frames are still being staged. */
+ *  security recipe). A card without one opens to text only. */
 export type Frame = { src: string; w: number; h: number; alt: string };
-export type Scene = { frames: Frame[] } | { pending: string };
+export type Scene = { frames: Frame[] };
 
 export type Card = {
   id: string;
@@ -59,8 +59,8 @@ export const ERAS: Era[] = [
       {
         id: "e1-update",
         title: "Updates that apply themselves",
-        line: "One command brings the framework's changes and keeps every file you made your own.",
-        body: "The framework updates itself from one command. It applies what changed, and when a file of yours differs from the framework's it keeps yours and backs up what it replaced, rather than asking you to merge. Every release since has reached its operators this way.",
+        line: "One command brings the framework's changes. Your notes, your context and your own agents stay as they are.",
+        body: "The framework updates itself from one command. It applies what changed and never touches what you wrote. If you had changed one of the framework's own files, it saves your version before replacing it, rather than asking you to merge. Every release since has reached its operators this way.",
         tryIt: "/aios:update",
         rel: [a("v0.2.0", "2026-05-25")],
       },
@@ -109,7 +109,7 @@ export const ERAS: Era[] = [
     months: "August to September",
     title: "It measures itself.",
     sub: "Every fix ships with the test that catches it; judgement calls get ladders; every session proves it read your context.",
-    also: "Also: a session says what it will do in one line, then does it, and still stops before anything irreversible or yours to decide (v0.8.3, 23 Sep); a security audit for your own code (v0.8.4, 24 Sep); Opus 5.5 as the default engine (v0.8.0, 22 Sep).",
+    also: "Also: a session says what it will do in one line, then does it, and still stops before anything irreversible or yours to decide (v0.8.3, 23 Sep); a security audit for your own code (v0.8.4, 24 Sep); Opus 5.5 became the default engine (v0.8.0, 22 Sep).",
     cards: [
       {
         id: "e3-proof",
@@ -181,7 +181,7 @@ export const ERAS: Era[] = [
     months: "November",
     title: "It becomes a team.",
     sub: "The App becomes the cockpit; agents speak up as you type; one sentence launches a team; what leaves your machine, in writing.",
-    also: "Also: never stuck on a login screen, near a usage cap it switches between your accounts by itself (v0.8.14, 1 Nov); a weekly growth session that remembers last week's commitment (v0.8.13, 28 Oct); French and Greek (App 0.17.0, 22 Nov; App 0.13.0, 28 Oct); a home for operators on Discord (v0.8.13).",
+    also: "Also: with rotation on, it moves between your own Claude accounts near a usage cap, and never lands on a login screen (v0.8.14, 1 Nov); a weekly growth session that remembers last week's commitment (v0.8.13, 28 Oct); French and Greek (App 0.17.0, 22 Nov; App 0.13.0, 28 Oct); a home for operators on Discord (v0.8.13).",
     cards: [
       {
         id: "e5-team",
@@ -199,7 +199,6 @@ export const ERAS: Era[] = [
         body: "Ask about invoices, a contract or a deck in the middle of any session, and the agent that fits is suggested in one line, which the App shows as a card. It matches your request against your agents' names, aliases and keywords, stays quiet for small talk, slash commands, ties and the hat you already wear, and since December it matches by meaning, a mounted company's agents included, those worn only on your yes. A session named for its job, such as accountant-acme, wears that expertise from the start and says so in one line.",
         tryIt: "/aios:agent accountant",
         rel: [a("v0.8.19", "2026-11-17"), a("v0.8.18", "2026-11-14"), a("v0.8.24", "2026-12-12")],
-        scene: { pending: "the one-line agent suggestion appearing mid-session, shown as a card in the App" },
       },
       {
         id: "e5-cockpit",
@@ -224,7 +223,7 @@ export const ERAS: Era[] = [
 /** The shipments stretch: milestones from the data under these fixed words. */
 export const SHIPMENTS_ERA = {
   id: "era-shipments",
-  months: "From December",
+  months: "Since 30 November",
   title: "It ships in shipments.",
   sub: "One shipment is one release across every repository it touches. The shipped ones, then where we are, then what is next, in order.",
 };
@@ -246,7 +245,6 @@ export const SHIPMENT_CARDS: Record<number, Card> = {
     body: "The morning plan reads your Slack unreads from the last seven days beside your calendar and mail, and names a failure as one instead of reporting no unreads. Remote Control, which lets you steer a session from your phone, re-attaches by itself after a server drop, once per drop, and never after your own disconnect. And updating the App now brings the matching framework along, so one update keeps everything current.",
     tryIt: "/aios:today",
     rel: [a("v0.8.23", "2026-12-07"), app("v0.18.2", "2026-12-07")],
-    scene: { pending: "the morning plan with its Slack line" },
   },
   4: {
     id: "s04-model",
@@ -255,28 +253,34 @@ export const SHIPMENT_CARDS: Record<number, Card> = {
     body: "The financial modeler interviews you in plain language: customers, how each group arrives, what it pays, how long it stays, the team, the money. It writes a short business spec and builds the workbook from it: five years by month, the three statements, unit economics per channel, a dashboard, a test drive of which levers move cash. A Google Sheet when Google Workspace is connected, else an Excel file. Each month it sets the actuals beside the forecast, fixes the assumptions that were wrong, never the outputs, and shows how the forecast moved. The same shipment made the update ask before replacing what your scheduled jobs run.",
     tryIt: "Build me a financial model for my business.",
     rel: [a("v0.8.24", "2026-12-12")],
-    scene: { pending: "the financial modeler's first questions and the workbook it starts" },
   },
   5: {
     id: "s05-sends",
     title: "Nothing you send is lost",
     line: "Three messages to a busy session arrive, in order, when it is free. A session can show you a file in the App. The App and Glass decide the same things from one shared core.",
-    body: "Messages to a session that is working wait for its next pause and arrive together, each part saying who sent it and how long it waited. A session can open a file from your framework folder in the App's own viewer, read-only. If the App window's page stops, it comes back by itself and your terminals keep running. And the App and Glass now decide what the spawn inbox does with the same code, so a request is never carried out twice.",
+    body: "Messages to a session that is working wait for its next pause and arrive together, each part saying who sent it and how long it waited. A session can open a file from your framework folder in the App or Glass, read-only. If the App window's page stops, it comes back by itself and your terminals keep running. And the App and Glass now decide what the spawn inbox does with the same code, so a request is never carried out twice.",
     rel: [a("v0.8.25", "2026-12-16"), app("v0.20.0", "2026-12-16"), glass("v0.6.0", "2026-12-16")],
-    scene: { pending: "three messages to a busy session arriving in order" },
+  },
+  6: {
+    id: "s06-apart",
+    title: "Don't trust it? Open it apart.",
+    line: "A file or a project from someone you don't know opens in a protected session, while your others keep working. And when a session stops on its usage limit, the App moves on to your next Claude account.",
+    body: "In a protected session, commands have no internet, can't open the files where your connectors keep their keys, and can't change your AIOS. Your connectors are off there. Commands can still read your other files, and the session can't tell you that something is safe. Tested on a Mac, not yet on Linux, and not available on Windows. /aios:defenses shows how protected your AIOS is, and what more protection would change. When a session stops on Claude Code's usage limit and your rotation is on, the App switches to your next available account and tells each stopped session to continue, once. In the App and in Glass, a Remote Control reconnect that worked is no longer reported as failed.",
+    tryIt: "/aios:defenses",
+    rel: [a("v0.8.27", "2026-12-23"), app("v0.21.0", "2026-12-23"), glass("v0.7.0", "2026-12-23")],
   },
 };
 
 export const HERE = {
   eyebrow: "Where we are",
   h: "Here today: a team you can trust.",
-  sub: "macOS, Windows and Linux, self-updating.",
+  sub: "For macOS, Windows and Linux. On macOS and Windows the App updates itself; on Linux it offers the download.",
 };
 
 export const AHEAD = {
   eyebrow: "Where we're going",
   h: "Order is the promise.",
-  line: "These ship next, in this order. Each one is a milestone on GitHub you can open; dates stay internal until a shipment ships.",
+  line: "These ship next, in this order. Each one is a milestone on GitHub you can open.",
   link: "The whole roadmap, every item linked",
   // `/roadmap` once site#34 is live.
   href: "https://github.com/orgs/The-AIOS/projects/1",
@@ -296,7 +300,7 @@ export const MARKS = [
 ];
 // END GENERATED
 
-export const PEOPLE = (n: number) => `And ${n} people who contributed on GitHub.`;
+export const PEOPLE = (n: number) => `And ${n} contributors on GitHub.`;
 
 export const UI = {
   earlier: "Earlier",
@@ -313,7 +317,6 @@ export const UI = {
   track: "Milestones",
   shipment: "Shipment",
   shipped: "shipped",
-  sceneLater: "Scene being staged",
   // On a phone each era folds under its header; the button names what it opens.
   fold: (n: number, shipments?: boolean) => `${n} ${shipments ? (n === 1 ? "shipment" : "shipments") : n === 1 ? "card" : "cards"}`,
 };

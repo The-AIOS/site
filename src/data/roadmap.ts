@@ -1,7 +1,8 @@
 /* The roadmap story's model, built at build time from two inputs:
  *   - roadmap-story.ts: the words for the past (eras, cards), the fixed frames, the marks;
- *   - roadmap.public.json: the public build of the roadmap (vault 03 - export/the-aios/roadmap,
- *     build.py): the shipments, the release history since v0.1.0, the contributor count.
+ *   - roadmap.public.json: four keys of the roadmap's public build (public/roadmap.json from
+ *     build.py): when it was made, the shipments, the release history since v0.1.0 and the
+ *     contributor count. scripts/roadmap-data.py copies them; the items stay out.
  *
  * Nothing here is computed from today's date. A shipment moves from "ahead" to the shipped
  * stretch when the data says it shipped, and its story card (if any) appears with it.
@@ -10,7 +11,7 @@
  * anything this section renders. */
 
 import data from "./roadmap.public.json";
-import { day } from "./roadmap-format";
+import { day, month } from "./roadmap-format";
 import {
   ERAS, MARKS, PEOPLE, SHIPMENTS_ERA, SHIPMENT_CARDS, STORY_TOP,
   type Card, type Rel, type Repo, type Scene,
@@ -29,13 +30,14 @@ export type RelView = { label: string; date: string; url: string };
 export type CardView = { id: string; title: string; line: string; body: string; tryIt?: string; scene?: Scene; rels: RelView[]; date: string };
 type Dated = { date: string; dateLabel: string };
 export type Step = (
-  | { kind: "era"; id: string; months: string; title: string; sub: string; also?: string; count: number; shipments?: boolean }
+  | { kind: "era"; id: string; months: string; title: string; sub: string; also?: string; count: number; byMonth?: boolean }
+  | { kind: "month"; id: string; label: string; count: number }
   | ({ kind: "card"; card: CardView } & Dated)
   | ({ kind: "shipment"; n: number; title: string; value: string; versions: string[]; url?: string; card?: CardView } & Dated)
   | ({ kind: "mark"; id: string; text: string } & Dated)
   | { kind: "here"; versions: string[]; shipment: { n: number; title: string; date: string } | null; people: string | null }
   | { kind: "ahead"; items: { n: number; title: string; value: string; url?: string }[] }
-) & { /** The era a step belongs to, so a phone can fold it under the era's header. */ era?: string };
+) & { /** The era or month a step belongs to, so a phone can fold it under that header. */ era?: string };
 
 const LABEL: Record<Repo, (tag: string) => string> = {
   aios: (t) => t,
@@ -99,13 +101,21 @@ export function buildRoad(): { steps: Step[]; top: typeof STORY_TOP } {
   const shipped = SHIPMENTS.filter((s) => s.status === "shipped" && s.shipped_on);
   const ahead = SHIPMENTS.filter((s) => s.status !== "shipped");
 
-  steps.push({ kind: "era", ...SHIPMENTS_ERA, count: shipped.length, shipments: true });
+  // The shipped stretch grows by several a month, so each month heads its own.
+  const monthOf = (s: Shipment) => s.shipped_on!.slice(0, 7);
+  steps.push({ kind: "era", ...SHIPMENTS_ERA, count: shipped.length, byMonth: true });
+  shipped.sort((x, y) => x.shipped_on!.localeCompare(y.shipped_on!) || x.n - y.n);
+  let current = "";
   for (const s of shipped) {
+    if (monthOf(s) !== current) {
+      current = monthOf(s);
+      steps.push({ kind: "month", id: `month-${current}`, label: month(current), count: shipped.filter((x) => monthOf(x) === current).length });
+    }
     guard(`${s.title} ${s.value ?? ""}`, `Shipment ${s.n}`);
     const sc = SHIPMENT_CARDS[s.n];
     steps.push({
       kind: "shipment", n: s.n, title: s.title, value: s.value ?? "", versions: shipmentVersions(s), url: shipmentUrl(s),
-      ...(sc ? { card: card(sc) } : {}), era: SHIPMENTS_ERA.id, ...dated(s.shipped_on!),
+      ...(sc ? { card: card(sc) } : {}), era: `month-${current}`, ...dated(s.shipped_on!),
     });
   }
 

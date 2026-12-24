@@ -5,7 +5,7 @@ md, ts = sys.argv[1], sys.argv[2]
 text = open(md).read()
 J = lambda s: json.dumps(s, ensure_ascii=False)
 
-# Scenes: the App frames already staged for each card id (alt texts from the staging), or pending.
+# Scenes: the App frames already staged for each card id (alt texts from the staging), and the cards that open to text only.
 FR = {
  "download-setup": ("hill", 1484, 1420, "The AIOS App's setup: four steps, each checked as it finishes. Install what I need is done; Log in to Claude is next."),
  "c6-about-you": ("landing", 2264, 956, "The App's ABOUT YOU card, declared 5 and observed 9, with INTENT.md and USER.md under them; beside it the observed file preferences.md, updated today, open at two entries dated 2026-12-12."),
@@ -20,11 +20,10 @@ FR = {
 SCENES = {
  "e2-app": ["download-setup"], "e3-floor": ["c6-about-you"], "e4-context": ["c2-plan"], "e4-status": ["c1-home"],
  "e5-team": ["c5a-sentence", "c5b-proposal", "c5b-approve", "c5c-bakery-consultant"], "e5-cockpit": ["c3-lead-generator"],
- "e5-hookg": "the one-line agent suggestion appearing mid-session, shown as a card in the App",
- "s03-morning": "the morning plan with its Slack line",
- "s04-model": "the financial modeler's first questions and the workbook it starts",
- "s05-sends": "three messages to a busy session arriving in order",
 }
+# The copy asks for a scene here and none is staged yet: the card opens to text only. When its
+# frames are staged and signed, move the id to SCENES.
+TEXT_ONLY = {"e5-hookg", "s03-morning", "s04-model", "s05-sends"}
 REPO = {"aios": "a", "aios-app": "app", "aios-glass": "glass"}
 
 def fields(block):
@@ -45,9 +44,9 @@ def rels(s):
 def scene(cid, f):
     want = f.get("scene", "no").startswith("yes")
     sc = SCENES.get(cid)
+    if cid in TEXT_ONLY and want and not sc: return ""
     if want != bool(sc): sys.exit(f"{cid}: scene {f.get('scene')} but mapping {sc!r}")
     if not sc: return ""
-    if isinstance(sc, str): return f"\n        scene: {{ pending: {J(sc)} }},"
     fr = ", ".join(f'F({J(n)}, {FR[n][1]}, {FR[n][2]}, {J(FR[n][3])}{", " + J(FR[n][0]) if FR[n][0] != "landing" else ""})' for n in sc)
     return f"\n        scene: {{ frames: [{fr}] }},"
 
