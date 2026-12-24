@@ -1,4 +1,4 @@
-/* The roadmap story on the home page (#roadmap): the words for where we come from.
+/* The road at /roadmap: the words for where we come from.
  *
  * Source: aios-marketing's English final (vault 03 - export/the-aios/landing-roadmap/final-en.md,
  * 16 Dec 2026), keyed as it is: one id per era, card and mark. Every card names the release(s)
@@ -33,11 +33,14 @@ const a = (tag: string, date: string): Rel => ({ repo: "aios", tag, date });
 const app = (tag: string, date: string): Rel => ({ repo: "aios-app", tag, date });
 const glass = (tag: string, date: string): Rel => ({ repo: "aios-glass", tag, date });
 
-// BEGIN GENERATED from final-en.md by scripts/roadmap-story-gen.py; edit the copy there, not here.
-export const STORY_TOP = {
+// BEGIN GENERATED from final-en.md and home-section-04-and-page.md by scripts/roadmap-story-gen.py; edit the copy there, not here.
+export const PAGE = {
+  browserTitle: "Roadmap · The AIOS",
+  description: "What the AIOS has shipped since 21 May 2026, where it stands today, and what ships next, in order.",
   eyebrow: "The road",
-  h: "Every release since the first, and what ships next.",
-  intro: "The AIOS has shipped in the open since 21 May 2026: the framework, the App and Glass, each release on GitHub. Walk the road: what each stretch brought that you can use today, where it stands now, and what ships next, in order.",
+  h: "From the first release to what ships next.",
+  opening: "The AIOS has shipped in the open since 21 May 2026.",
+  intro: "Walk the road: what each stretch brought that you can use today, where it stands now, and what ships next, in order.",
   footnote: "Built by one founder to run his own work, in daily use since March 2026. Open source since 21 May 2026.",
 };
 
@@ -282,7 +285,6 @@ export const AHEAD = {
   h: "Order is the promise.",
   line: "These ship next, in this order. Each one is a milestone on GitHub you can open.",
   link: "The whole roadmap, every item linked",
-  // `/roadmap` once site#34 is live.
   href: "https://github.com/orgs/The-AIOS/projects/1",
 };
 

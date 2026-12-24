@@ -183,11 +183,6 @@
    "title": "Teams that report",
    "value": "A team shows its proposal, launch and reports as cards, led by one coordinator, and your main session gets a face.",
    "status": "planned",
-   "releases": {
-    "aios": "v0.8.28",
-    "app": "App 0.22.0",
-    "glass": "Glass 0.7.1"
-   },
    "milestones": {
     "aios": {
      "url": "https://github.com/The-AIOS/aios/milestone/13"
@@ -214,9 +209,6 @@
    "title": "Context that compounds",
    "value": "The learning rule is written down, and the first week teaches itself.",
    "status": "planned",
-   "releases": {
-    "aios": "v0.8.28"
-   },
    "milestones": {
     "aios": {
      "url": "https://github.com/The-AIOS/aios/milestone/14"
@@ -231,10 +223,6 @@
    "title": "Forum v1 begins",
    "value": "The identity seam and receipts log start the Forum's road into the App; the evals measure whether context compounds.",
    "status": "planned",
-   "releases": {
-    "aios": "v0.9.0",
-    "app": "App 0.22.0"
-   },
    "milestones": {
     "aios": {
      "url": "https://github.com/The-AIOS/aios/milestone/15"
@@ -252,11 +240,6 @@
    "title": "Measured",
    "value": "Evals per skill and command, the compounding test, and the maker kit's first package: measuring whether your context really compounds.",
    "status": "planned",
-   "releases": {
-    "aios": "v0.9.1",
-    "app": "App 0.22.1",
-    "glass": "Glass 0.6.2"
-   },
    "milestones": {
     "aios": {
      "url": "https://github.com/The-AIOS/aios/milestone/16"

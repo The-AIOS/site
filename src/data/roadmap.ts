@@ -8,12 +8,12 @@
  * stretch when the data says it shipped, and its story card (if any) appears with it.
  * The build fails, rather than show a wrong page, if a card cites a release that is not in
  * the history or gives it a different date, or if a money word or a private key reaches
- * anything this section renders. */
+ * anything the page renders. */
 
 import data from "./roadmap.public.json";
 import { day, month } from "./roadmap-format";
 import {
-  ERAS, MARKS, PEOPLE, SHIPMENTS_ERA, SHIPMENT_CARDS, STORY_TOP,
+  AHEAD, ERAS, HERE, MARKS, PAGE, PEOPLE, SHIPMENTS_ERA, SHIPMENT_CARDS,
   type Card, type Rel, type Repo, type Scene,
 } from "./roadmap-story";
 
@@ -28,16 +28,18 @@ const BY_TAG = new Map(RELEASES.map((r) => [`${r.repo}:${r.tag}`, r]));
 
 export type RelView = { label: string; date: string; url: string };
 export type CardView = { id: string; title: string; line: string; body: string; tryIt?: string; scene?: Scene; rels: RelView[]; date: string };
-type Dated = { date: string; dateLabel: string };
-export type Step = (
-  | { kind: "era"; id: string; months: string; title: string; sub: string; also?: string; count: number; byMonth?: boolean }
-  | { kind: "month"; id: string; label: string; count: number }
-  | ({ kind: "card"; card: CardView } & Dated)
-  | ({ kind: "shipment"; n: number; title: string; value: string; versions: string[]; url?: string; card?: CardView } & Dated)
-  | ({ kind: "mark"; id: string; text: string } & Dated)
+/** A dated thing on a screen, in date order: a story card, or a mark from outside the AIOS. */
+export type Entry = { date: string; dateLabel: string } & ({ kind: "card"; card: CardView } | { kind: "mark"; id: string; text: string }
+  | { kind: "shipment"; n: number; title: string; value: string; versions: string[]; url?: string; card?: CardView });
+/** One screen of the walk. `stage` is the stop it belongs to on the line across the top. */
+export type Panel = { id: string; stage: number } & (
+  | { kind: "cover" }
+  | { kind: "era"; title: string; sub: string; also?: string; entries: Entry[] }
+  | { kind: "month"; label: string; title?: string; sub?: string; count: number; entries: Entry[] }
   | { kind: "here"; versions: string[]; shipment: { n: number; title: string; date: string } | null; people: string | null }
   | { kind: "ahead"; items: { n: number; title: string; value: string; url?: string }[] }
-) & { /** The era or month a step belongs to, so a phone can fold it under that header. */ era?: string };
+);
+export type Stage = { label: string; href: string };
 
 const LABEL: Record<Repo, (tag: string) => string> = {
   aios: (t) => t,
@@ -86,65 +88,79 @@ function newest(): string[] {
   });
 }
 
-export function buildRoad(): { steps: Step[]; top: typeof STORY_TOP } {
-  const steps: Step[] = [];
-  const dated = (date: string): Dated => ({ date, dateLabel: "" });
+export function buildRoad(): { panels: Panel[]; stages: Stage[] } {
+  guard(Object.values(PAGE).join(" "), "the page's opening");
+  const panels: Panel[] = [{ kind: "cover", id: "start", stage: -1 }];
+  const stages: Stage[] = [];
+
+  const marks = MARKS.map((m) => {
+    guard(m.text, m.id);
+    return { kind: "mark" as const, id: m.id, text: m.text, date: m.date, dateLabel: "" };
+  });
+  const byDate = (x: Entry, y: Entry) => x.date.localeCompare(y.date);
+  /** The marks go on the screen of the month they happened in. */
+  const take = (has: (month: string) => boolean) => marks.filter((m) => has(m.date.slice(0, 7)));
+
+  const shipped = SHIPMENTS.filter((s) => s.status === "shipped" && s.shipped_on)
+    .sort((x, y) => x.shipped_on!.localeCompare(y.shipped_on!) || x.n - y.n);
+  const ahead = SHIPMENTS.filter((s) => s.status !== "shipped");
+  const monthOf = (s: Shipment) => s.shipped_on!.slice(0, 7);
 
   for (const era of ERAS) {
     guard([era.title, era.sub, era.also ?? ""].join(" "), era.id);
-    steps.push({ kind: "era", id: era.id, months: era.months, title: era.title, sub: era.sub, also: era.also, count: era.cards.length });
-    // Within an era the road runs by date: each card at its first release.
-    const cards = era.cards.map(card).sort((x, y) => x.date.localeCompare(y.date));
-    for (const c of cards) steps.push({ kind: "card", card: c, era: era.id, ...dated(c.date) });
-  }
-
-  const shipped = SHIPMENTS.filter((s) => s.status === "shipped" && s.shipped_on);
-  const ahead = SHIPMENTS.filter((s) => s.status !== "shipped");
-
-  // The shipped stretch grows by several a month, so each month heads its own.
-  const monthOf = (s: Shipment) => s.shipped_on!.slice(0, 7);
-  steps.push({ kind: "era", ...SHIPMENTS_ERA, count: shipped.length, byMonth: true });
-  shipped.sort((x, y) => x.shipped_on!.localeCompare(y.shipped_on!) || x.n - y.n);
-  let current = "";
-  for (const s of shipped) {
-    if (monthOf(s) !== current) {
-      current = monthOf(s);
-      steps.push({ kind: "month", id: `month-${current}`, label: month(current), count: shipped.filter((x) => monthOf(x) === current).length });
-    }
-    guard(`${s.title} ${s.value ?? ""}`, `Shipment ${s.n}`);
-    const sc = SHIPMENT_CARDS[s.n];
-    steps.push({
-      kind: "shipment", n: s.n, title: s.title, value: s.value ?? "", versions: shipmentVersions(s), url: shipmentUrl(s),
-      ...(sc ? { card: card(sc) } : {}), era: `month-${current}`, ...dated(s.shipped_on!),
+    const cards: Entry[] = era.cards.map(card).map((c) => ({ kind: "card", card: c, date: c.date, dateLabel: "" }));
+    const months = new Set(cards.map((c) => c.date.slice(0, 7)));
+    stages.push({ label: era.months, href: `#${era.id}` });
+    panels.push({
+      kind: "era", id: era.id, stage: stages.length - 1, title: era.title, sub: era.sub, also: era.also,
+      entries: [...cards, ...take((m) => months.has(m))].sort(byDate),
     });
   }
 
+  // The shipped stretch grows by several a month: one screen per month, the first with the stretch's title.
+  const months = [...new Set(shipped.map(monthOf))];
+  stages.push({ label: SHIPMENTS_ERA.months, href: `#month-${months[0]}` });
+  months.forEach((mo, i) => {
+    const own = shipped.filter((s) => monthOf(s) === mo);
+    const entries: Entry[] = own.map((s) => {
+      guard(`${s.title} ${s.value ?? ""}`, `Shipment ${s.n}`);
+      const sc = SHIPMENT_CARDS[s.n];
+      return {
+        kind: "shipment", n: s.n, title: s.title, value: s.value ?? "", versions: shipmentVersions(s), url: shipmentUrl(s),
+        ...(sc ? { card: card(sc) } : {}), date: s.shipped_on!, dateLabel: "",
+      };
+    });
+    const placed = panels.some((p) => p.kind === "era" && p.entries.some((e) => e.kind === "mark" && e.date.slice(0, 7) === mo));
+    panels.push({
+      kind: "month", id: `month-${mo}`, stage: stages.length - 1, label: month(mo), count: own.length,
+      ...(i === 0 ? { title: SHIPMENTS_ERA.title, sub: SHIPMENTS_ERA.sub } : {}),
+      entries: [...entries, ...(placed ? [] : take((m) => m === mo))].sort(byDate),
+    });
+  });
+
   const last = shipped.at(-1);
-  steps.push({
-    kind: "here", versions: newest(),
+  stages.push({ label: HERE.eyebrow, href: "#here" });
+  panels.push({
+    kind: "here", id: "here", stage: stages.length - 1, versions: newest(),
     shipment: last ? { n: last.n, title: last.title, date: last.shipped_on! } : null,
     people: CONTRIBUTORS > 0 ? PEOPLE(CONTRIBUTORS) : null,
   });
   for (const s of ahead) guard(`${s.title} ${s.value ?? ""}`, `Shipment ${s.n}`);
-  steps.push({ kind: "ahead", items: ahead.map((s) => ({ n: s.n, title: s.title, value: s.value ?? "", url: shipmentUrl(s) })) });
+  stages.push({ label: AHEAD.eyebrow, href: "#ahead" });
+  panels.push({
+    kind: "ahead", id: "ahead", stage: stages.length - 1,
+    items: ahead.map((s) => ({ n: s.n, title: s.title, value: s.value ?? "", url: shipmentUrl(s) })),
+  });
 
-  // The dated marks go on the road at their date: after the last dated step on or before it.
-  for (const m of MARKS) {
-    guard(m.text, m.id);
-    let at = -1;
-    steps.forEach((st, i) => { if ("date" in st && st.date <= m.date) at = i; });
-    const host = steps[at]?.era ?? (steps[at]?.kind === "era" ? (steps[at] as { id: string }).id : undefined);
-    steps.splice(at + 1, 0, { kind: "mark", id: m.id, text: m.text, era: host, ...dated(m.date) });
-  }
-
-  // Dates read "17 Nov", with the year on the first dated step and wherever the year changes.
+  // Dates read "17 Nov", with the year on the first one and wherever the year changes.
+  const entries = panels.flatMap((p) => ("entries" in p ? p.entries : []));
   let year = "";
-  for (const st of steps) {
-    if (!("date" in st)) continue;
-    const y = st.date.slice(0, 4);
-    st.dateLabel = day(st.date, y !== year);
+  for (const e of entries) {
+    const y = e.date.slice(0, 4);
+    e.dateLabel = day(e.date, y !== year);
     year = y;
   }
-
-  return { steps, top: STORY_TOP };
+  const lost = marks.filter((m) => !entries.some((e) => e.kind === "mark" && e.id === m.id));
+  if (lost.length) throw new Error(`roadmap story: no screen for ${lost.map((m) => m.id).join(", ")}`);
+  return { panels, stages };
 }

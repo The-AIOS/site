@@ -132,6 +132,8 @@ export type Content = {
        "wip" is being built in the open and you can watch · "planned" is decided but
        not yet being built. */
     items: (CardT & { ribbon?: string; tone?: "live" | "soon" | "wip" | "planned"; href?: string; cta?: string })[];
+    /* The link under the cards, to /roadmap. That page is only in English for now. */
+    more: string;
   };
   /* Act 5 — Manual: the Step 0 / Step 1 setup story. */
   setup: {
@@ -275,6 +277,7 @@ const nav = (labels: [string, string, string, string, string], learn: [string, s
       { href: "#manual", label: learn[0] },
       { href: `${prefix}/disruption-index`, label: learn[1] },
       { href: `${prefix}/standards`, label: learn[2] },
+      { href: "/roadmap", label: "Roadmap" },
       // Its own site, so it opens in a new tab. A product name: same in every language.
       { href: "https://forum.the-aios.com", label: "The Agentic Forum ↗", external: true },
     ],
@@ -352,6 +355,7 @@ const en: Content = {
       { e: "Sovereign engine", t: "An engine no one can switch off", b: "Open-weights models like GLM-5.2 now reach near-frontier quality you can download and run yourself — offline, air-gapped, on your own metal. The sovereign fallback stops being a downgrade." },
       { e: "Corporate controls", t: "Governed agents at company scale", b: "Encrypted-at-rest context, per-agent scoped read-grants, audit trails, and verifiable agent identity — INTENT as policy, cryptographically enforced. The admin layer for running a fleet inside an org.", ribbon: "planned", tone: "planned" },
     ],
+    more: "See the road so far, and what ships next →",
   },
   setup: {
     eyebrow: "Set it up",
@@ -1006,6 +1010,7 @@ const es: Content = {
       { e: "Motor soberano", t: "Un motor que nadie puede apagar", b: "Modelos de pesos abiertos como GLM-5.2 ya alcanzan calidad casi-frontera que puedes descargar y correr tú mismo — offline, aislado, en tu propio hardware. El respaldo soberano deja de ser un downgrade." },
       { e: "Controles corporativos", t: "Agentes gobernados a escala de empresa", b: "Contexto cifrado en reposo, permisos de lectura por agente, trazas de auditoría e identidad de agente verificable — INTENT como política, aplicada criptográficamente. La capa de administración para correr una flota dentro de una organización.", ribbon: "planeado", tone: "planned" },
     ],
+    more: "Ver el camino hasta hoy y lo que sigue (en inglés) →",
   },
   setup: {
     eyebrow: "Configúralo",
@@ -1644,6 +1649,7 @@ const pt: Content = {
       { e: "Motor soberano", t: "Um motor que ninguém pode desligar", b: "Modelos de pesos abertos como o GLM-5.2 já alcançam qualidade quase-fronteira que você pode baixar e rodar sozinho — offline, isolado, no seu próprio hardware. O fallback soberano deixa de ser um downgrade." },
       { e: "Controles corporativos", t: "Agentes governados em escala de empresa", b: "Contexto criptografado em repouso, permissões de leitura por agente, trilhas de auditoria e identidade de agente verificável — INTENT como política, aplicada criptograficamente. A camada de administração para rodar uma frota dentro de uma organização.", ribbon: "planejado", tone: "planned" },
     ],
+    more: "Ver o caminho até aqui e o que vem a seguir (em inglês) →",
   },
   setup: {
     eyebrow: "Configure",

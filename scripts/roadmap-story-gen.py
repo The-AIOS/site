@@ -1,8 +1,9 @@
 """Generate the data block of src/data/roadmap-story.ts from marketing's final-en.md.
-Usage: python3 scripts/roadmap-story-gen.py <final-en.md> src/data/roadmap-story.ts  (rewrites the GENERATED block in place)"""
+Usage: python3 scripts/roadmap-story-gen.py <final-en.md> <home-section-04-and-page.md> src/data/roadmap-story.ts  (rewrites the GENERATED block in place)"""
 import re, sys, json
-md, ts = sys.argv[1], sys.argv[2]
+md, page_md, ts = sys.argv[1:4]
 text = open(md).read()
+page = open(page_md).read()
 J = lambda s: json.dumps(s, ensure_ascii=False)
 
 # Scenes: the App frames already staged for each card id (alt texts from the staging), and the cards that open to text only.
@@ -60,8 +61,16 @@ def card(cid, f, ind="      "):
     return "\n".join(out)
 
 sec1 = fields(text[text.index("## 1. The section"):text.index("## 2.")])
-g = ["// BEGIN GENERATED from final-en.md by scripts/roadmap-story-gen.py; edit the copy there, not here.",
-     "export const STORY_TOP = {", f"  eyebrow: {J(sec1['eyebrow'])},", f"  h: {J(sec1['h'])},", f"  intro: {J(sec1['intro'])},", f"  footnote: {J(sec1['footnote'])},", "};", "",
+def opening(label):
+    m = re.search(rf"^- {re.escape(label)}: `(.+?)`", page, re.M)
+    return m.group(1) if m else sys.exit(f"no '{label}' in {page_md}")
+
+first = opening("Opening line")
+if not sec1["intro"].startswith(first.rstrip(".")): sys.exit("the intro no longer opens with the opening line")
+walk = sec1["intro"].split(". ", 1)[1]
+g = ["// BEGIN GENERATED from final-en.md and home-section-04-and-page.md by scripts/roadmap-story-gen.py; edit the copy there, not here.",
+     "export const PAGE = {", f"  browserTitle: {J(opening('Browser title'))},", f"  description: {J(opening('Description for search engines'))},",
+     f"  eyebrow: {J(sec1['eyebrow'])},", f"  h: {J(opening('Title'))},", f"  opening: {J(first)},", f"  intro: {J(walk)},", f"  footnote: {J(sec1['footnote'])},", "};", "",
      "export const ERAS: Era[] = ["]
 eras = blocks(r"^### (era-\d)\s*$")
 cards = {m.group(1): f for m, f in [(m, fields(b)) for m, b in blocks(r"^\*\*([a-z0-9-]+)\*\*.*$")]}
@@ -85,7 +94,7 @@ g.append("};")
 s3 = fields(text[text.index("## 3."):text.index("## 4.")]); s4 = fields(text[text.index("## 4."):text.index("## 5.")])
 g += ["", "export const HERE = {", f"  eyebrow: {J(s3['eyebrow'])},", f"  h: {J(s3['h'])},", f"  sub: {J(s3['sub'])},", "};", "",
       "export const AHEAD = {", f"  eyebrow: {J(s4['eyebrow'])},", f"  h: {J(s4['h'])},", f"  line: {J(s4['line'])},",
-      f"  link: {J(s4['link'].split(' →')[0])},", "  // `/roadmap` once site#34 is live.", '  href: "https://github.com/orgs/The-AIOS/projects/1",', "};", "",
+      f"  link: {J(s4['link'].split(' →')[0])},", '  href: "https://github.com/orgs/The-AIOS/projects/1",', "};", "",
       "export const MARKS = ["]
 for mid in ["mark-muse", "mark-duet"]:
     f = cards[mid]
