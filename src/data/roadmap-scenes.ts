@@ -6,9 +6,12 @@
 
 import type { Locale } from "@/messages";
 
-export type SceneId = "team" | "prospect" | "boards" | "hookg" | "cockpit" | "morning";
+export type SceneId = "team" | "prospect" | "boards" | "hookg" | "cockpit" | "morning" | TalkId | "sends" | "apart";
+/** Scenes told as a list of beats: who, and what. */
+export type TalkId = "framework" | "vault" | "setup" | "floor" | "status" | "model";
+export type Beat = [who: "you" | "aios" | "reads" | "state" | "row" | "time" | "result", text: string];
 /** The scene each card opens. */
-export const SCENE_OF: Record<string, SceneId> = { "e4-prospect": "prospect", "e5-team": "team", "e5-boards": "boards", "e5-hookg": "hookg", "e5-cockpit": "cockpit", "s03-morning": "morning" };
+export const SCENE_OF: Record<string, SceneId> = { "e4-prospect": "prospect", "e5-team": "team", "e5-boards": "boards", "e5-hookg": "hookg", "e5-cockpit": "cockpit", "s03-morning": "morning", "e0-framework": "framework", "e1-vault": "vault", "e2-app": "setup", "e3-floor": "floor", "e4-status": "status", "s04-model": "model", "s05-sends": "sends", "s06-apart": "apart" };
 /** The card whose scene plays on the stretch itself. */
 export const ON_STAGE: Record<string, string> = { "era-4": "e4-prospect", "era-5": "e5-team" };
 
@@ -23,6 +26,9 @@ export type SceneWords = {
   hookg: { ask: string; label: string; worn: string; off: string; draft: string; end: string };
   cockpit: { bar: string; to: string; ask: string; answer: string; next: string };
   morning: { ask: string; reads: [string, string, string, string]; ship: string; slack: string; end: string };
+  talk: Record<TalkId, Beat[]>;
+  sends: { busy: string; ask1: string; ask2: string; wait: string; from: string; msg1: string; msg2: string; answer: string; file: string };
+  apart: { open: string; hello: string; ask: string; file: string; found: string; nothing: string; others: string };
 };
 
 export const SCENE_WORDS: Record<Locale, SceneWords> = {
@@ -71,6 +77,83 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       slack: "Two things on Slack wait for you: who opens on Saturday, and the photos for the new menu.",
       end: "Saved as today's note",
     },
+    talk: {
+      framework: [
+        ["you", "I'm meeting our flour supplier tomorrow. What should I keep in mind?"],
+        ["reads", "CLAUDE.md"],
+        ["reads", "declared/about_business.md"],
+        ["reads", "observed/patterns.md"],
+        ["aios", "You told me the contract ends in March. And I've noticed that you say yes too fast when you haven't set a limit first. What's your limit this time?"],
+      ],
+      vault: [
+        ["time", "Evening"],
+        ["you", "/aios:close-day"],
+        ["aios", "Day closed. The new menu is done. The café's quote is still open, so it goes to tomorrow."],
+        ["result", "Noted: you like quotes on one page."],
+        ["time", "The next morning"],
+        ["you", "/aios:today"],
+        ["aios", "Today you ship one thing: the café's quote. Keep it to one page, the way you like them."],
+      ],
+      setup: [
+        ["state", "Install what I need"],
+        ["state", "Log in to Claude"],
+        ["state", "Log in to GitHub"],
+        ["state", "Set up my AIOS"],
+        ["aios", "In one paragraph: who are you, what do you do, what are you building?"],
+        ["you", "I run a neighborhood bakery with six people. Next year I want to open a second one."],
+        ["aios", "Thank you. I've written that down in your first context file, and every session will read it."],
+        ["result", "declared/about_me.md"],
+      ],
+      floor: [
+        ["time", "A new session starts"],
+        ["reads", "INTENT.md"],
+        ["reads", "observed/preferences.md"],
+        ["you", "Reply to the complaint about the cake that arrived late."],
+        ["reads", "declared/personal_voice.md"],
+        ["aios", "Here's a draft: short and warm, the way you write. I haven't sent it. Your trust contract says you read emails to customers first."],
+      ],
+      status: [
+        ["row", "website · working"],
+        ["row", "accountant · needs input"],
+        ["row", "suppliers · ready"],
+        ["aios", "One payment has no invoice. Should I write to the supplier?"],
+        ["you", "Yes, keep it short."],
+        ["state", "working"],
+        ["aios", "Hello, we're missing the invoice for last week's delivery. Could you send it to us? Thank you."],
+        ["state", "ready"],
+        ["state", "Copy last answer"],
+        ["result", "Last answer copied as plain text"],
+      ],
+      model: [
+        ["you", "Build me a financial model for my bakery."],
+        ["aios", "I've read your notes, so I'll ask only what's missing. How long do your bread subscribers stay?"],
+        ["you", "Half of them are gone after six months."],
+        ["aios", "That's about 11% leaving each month. I'll mark it as your estimate, until your first real month replaces it."],
+        ["time", "A few questions later"],
+        ["aios", "Your model is ready: five years, month by month. Cash is lowest in month nine. What moves it most is how long subscribers stay."],
+        ["result", "Financial model · Google Sheet"],
+      ],
+    },
+    sends: {
+      busy: "suppliers · working",
+      ask1: "Tell suppliers the flour comes on Thursday.",
+      ask2: "And that the café wants 40 croissants on Friday.",
+      wait: "2 messages wait until it is free",
+      from: "from lead",
+      msg1: "The flour comes on Thursday.",
+      msg2: "The café wants 40 croissants on Friday.",
+      answer: "Got both. Here is the week's plan with them in.",
+      file: "Read only: suppliers opened this.",
+    },
+    apart: {
+      open: "Open a protected session",
+      hello: "This is a protected session. Commands here have no internet, and I have no connectors. Commands can still read your other files. What do you want to open?",
+      ask: "This folder. Someone I don't know sent it to me.",
+      file: "website-template",
+      found: "It's a template for a website. I read a copy and ran nothing from it.",
+      nothing: "I found nothing that looks wrong. That doesn't prove it's safe.",
+      others: "Your other sessions kept working.",
+    },
   },
   es: {
     replay: "Repetir", skip: "Saltar", note: "Una ilustración con un negocio inventado, no una grabación. Tu AIOS responde con sus propias palabras.",
@@ -117,6 +200,83 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       slack: "En Slack te esperan dos cosas: quién abre el sábado y las fotos del menú nuevo.",
       end: "Guardado como la nota de hoy",
     },
+    talk: {
+      framework: [
+        ["you", "Mañana me reúno con nuestro proveedor de harina. ¿Qué debo tener presente?"],
+        ["reads", "CLAUDE.md"],
+        ["reads", "declared/about_business.md"],
+        ["reads", "observed/patterns.md"],
+        ["aios", "Me contaste que el contrato termina en marzo. Y he notado que dices que sí muy rápido cuando no te pusiste un límite antes. ¿Cuál es tu límite esta vez?"],
+      ],
+      vault: [
+        ["time", "Por la noche"],
+        ["you", "/aios:close-day"],
+        ["aios", "Día cerrado. El menú nuevo quedó listo. La cotización de la cafetería sigue pendiente, así que pasa a mañana."],
+        ["result", "Anotado: te gustan las cotizaciones de una página."],
+        ["time", "A la mañana siguiente"],
+        ["you", "/aios:today"],
+        ["aios", "Hoy sacas una cosa: la cotización de la cafetería. En una página, como te gustan."],
+      ],
+      setup: [
+        ["state", "Instalar lo que necesito"],
+        ["state", "Inicia sesión en Claude"],
+        ["state", "Inicia sesión en GitHub"],
+        ["state", "Configurar mi AIOS"],
+        ["aios", "En un párrafo: ¿quién eres, qué haces y qué estás construyendo?"],
+        ["you", "Tengo una panadería de barrio con seis personas. El próximo año quiero abrir otra."],
+        ["aios", "Gracias. Lo anoté en tu primer archivo de contexto, y cada sesión lo va a leer."],
+        ["result", "declared/about_me.md"],
+      ],
+      floor: [
+        ["time", "Empieza una sesión nueva"],
+        ["reads", "INTENT.md"],
+        ["reads", "observed/preferences.md"],
+        ["you", "Contesta la queja por el pastel que llegó tarde."],
+        ["reads", "declared/personal_voice.md"],
+        ["aios", "Aquí tienes un borrador: breve y cálido, como escribes tú. No lo envié. Tu contrato de confianza dice que tú lees primero los correos a clientes."],
+      ],
+      status: [
+        ["row", "website · trabajando"],
+        ["row", "accountant · necesita tu respuesta"],
+        ["row", "suppliers · listo"],
+        ["aios", "Un pago no tiene factura. ¿Le escribo al proveedor?"],
+        ["you", "Sí, que sea breve."],
+        ["state", "trabajando"],
+        ["aios", "Hola, nos falta la factura de la entrega de la semana pasada. ¿Nos la pueden enviar? Gracias."],
+        ["state", "listo"],
+        ["state", "Copiar la última respuesta"],
+        ["result", "Última respuesta copiada como texto simple"],
+      ],
+      model: [
+        ["you", "Hazme un modelo financiero para mi panadería."],
+        ["aios", "Ya leí tus notas, así que solo pregunto lo que falta. ¿Cuánto tiempo se quedan tus suscriptores de pan?"],
+        ["you", "La mitad ya no está a los seis meses."],
+        ["aios", "Eso es cerca del 11% que se va cada mes. Lo marco como estimación tuya, hasta que tu primer mes real la reemplace."],
+        ["time", "Unas preguntas después"],
+        ["aios", "Tu modelo está listo: cinco años, mes a mes. El mes nueve es el de menos caja. Lo que más la mueve es cuánto se quedan los suscriptores."],
+        ["result", "Modelo financiero · Hoja de Google"],
+      ],
+    },
+    sends: {
+      busy: "suppliers · trabajando",
+      ask1: "Dile a suppliers que la harina llega el jueves.",
+      ask2: "Y que la cafetería quiere 40 croissants el viernes.",
+      wait: "2 mensajes esperan a que se libere",
+      from: "de lead",
+      msg1: "La harina llega el jueves.",
+      msg2: "La cafetería quiere 40 croissants el viernes.",
+      answer: "Recibí los dos. Aquí está el plan de la semana, ya con ellos.",
+      file: "Sólo lectura: lo abrió suppliers.",
+    },
+    apart: {
+      open: "Abrir una sesión protegida",
+      hello: "Esta es una sesión protegida. Aquí los comandos no tienen internet y yo no tengo conectores. Los comandos sí pueden leer tus otros archivos. ¿Qué quieres abrir?",
+      ask: "Esta carpeta. Me la mandó alguien que no conozco.",
+      file: "website-template",
+      found: "Es una plantilla para un sitio web. Leí una copia y no ejecuté nada de ella.",
+      nothing: "No encontré nada que se vea mal. Eso no prueba que sea segura.",
+      others: "Tus otras sesiones siguieron trabajando.",
+    },
   },
   pt: {
     replay: "Repetir", skip: "Pular", note: "Uma ilustração com um negócio inventado, não uma gravação. O seu AIOS responde com as próprias palavras.",
@@ -162,6 +322,83 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       ship: "Hoje você entrega uma coisa: o orçamento da cafeteria, antes da sua degustação das 11h.",
       slack: "No Slack, duas coisas esperam você: quem abre no sábado e as fotos do cardápio novo.",
       end: "Salvo como a nota de hoje",
+    },
+    talk: {
+      framework: [
+        ["you", "Amanhã tenho reunião com o nosso fornecedor de farinha. O que devo ter em mente?"],
+        ["reads", "CLAUDE.md"],
+        ["reads", "declared/about_business.md"],
+        ["reads", "observed/patterns.md"],
+        ["aios", "Você me contou que o contrato termina em março. E notei que você diz sim rápido demais quando não definiu um limite antes. Qual é o seu limite desta vez?"],
+      ],
+      vault: [
+        ["time", "À noite"],
+        ["you", "/aios:close-day"],
+        ["aios", "Dia fechado. O cardápio novo ficou pronto. O orçamento da cafeteria continua pendente, então passa para amanhã."],
+        ["result", "Anotado: você gosta de orçamentos de uma página."],
+        ["time", "Na manhã seguinte"],
+        ["you", "/aios:today"],
+        ["aios", "Hoje você entrega uma coisa: o orçamento da cafeteria. Em uma página, do jeito que você gosta."],
+      ],
+      setup: [
+        ["state", "Instalar o que eu preciso"],
+        ["state", "Entrar no Claude"],
+        ["state", "Entrar no GitHub"],
+        ["state", "Configurar meu AIOS"],
+        ["aios", "Em um parágrafo: quem é você, o que faz e o que está construindo?"],
+        ["you", "Tenho uma padaria de bairro com seis pessoas. No ano que vem quero abrir outra."],
+        ["aios", "Certo. Anotei isso no seu primeiro arquivo de contexto, e cada sessão vai lê-lo."],
+        ["result", "declared/about_me.md"],
+      ],
+      floor: [
+        ["time", "Uma nova sessão começa"],
+        ["reads", "INTENT.md"],
+        ["reads", "observed/preferences.md"],
+        ["you", "Responda à reclamação do bolo que chegou atrasado."],
+        ["reads", "declared/personal_voice.md"],
+        ["aios", "Aqui está um rascunho: curto e caloroso, do jeito que você escreve. Não enviei. O seu contrato de confiança diz que você lê primeiro os e-mails para clientes."],
+      ],
+      status: [
+        ["row", "website · trabalhando"],
+        ["row", "accountant · precisa de resposta"],
+        ["row", "suppliers · pronto"],
+        ["aios", "Um pagamento está sem fatura. Escrevo ao fornecedor?"],
+        ["you", "Sim, seja breve."],
+        ["state", "trabalhando"],
+        ["aios", "Olá, falta a fatura da entrega da semana passada. Podem enviá-la para nós? Obrigado."],
+        ["state", "pronto"],
+        ["state", "Copiar a última resposta"],
+        ["result", "Última resposta copiada como texto simples"],
+      ],
+      model: [
+        ["you", "Faça um modelo financeiro para a minha padaria."],
+        ["aios", "Já li as suas notas, então só pergunto o que falta. Quanto tempo ficam os seus assinantes de pão?"],
+        ["you", "Metade já saiu depois de seis meses."],
+        ["aios", "Isso dá cerca de 11% saindo por mês. Marco como estimativa sua, até o seu primeiro mês real substituí-la."],
+        ["time", "Algumas perguntas depois"],
+        ["aios", "O seu modelo está pronto: cinco anos, mês a mês. O mês nove é o de menos caixa. O que mais mexe nele é quanto tempo os assinantes ficam."],
+        ["result", "Modelo financeiro · Planilha do Google"],
+      ],
+    },
+    sends: {
+      busy: "suppliers · trabalhando",
+      ask1: "Diga à suppliers que a farinha chega na quinta.",
+      ask2: "E que a cafeteria quer 40 croissants na sexta.",
+      wait: "2 mensagens esperam até ela ficar livre",
+      from: "de lead",
+      msg1: "A farinha chega na quinta.",
+      msg2: "A cafeteria quer 40 croissants na sexta.",
+      answer: "Recebi as duas. Aqui está o plano da semana, já com elas.",
+      file: "Somente leitura: suppliers abriu isto.",
+    },
+    apart: {
+      open: "Abrir uma sessão protegida",
+      hello: "Esta é uma sessão protegida. Aqui os comandos não têm internet e eu não tenho conectores. Os comandos ainda podem ler os seus outros arquivos. O que você quer abrir?",
+      ask: "Esta pasta. Quem me mandou foi alguém que não conheço.",
+      file: "website-template",
+      found: "É um modelo de site. Li uma cópia e não executei nada dela.",
+      nothing: "Não encontrei nada que pareça errado. Isso não prova que seja segura.",
+      others: "As suas outras sessões continuaram trabalhando.",
     },
   },
 };

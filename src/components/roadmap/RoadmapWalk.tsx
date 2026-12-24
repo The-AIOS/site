@@ -172,6 +172,8 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
   const opener = useRef<HTMLElement | null>(null);
   const [open, setOpen] = useState<CardView | null>(null);
   const shown = useRef<CardView | null>(null);
+  /** This scene starts from a button of the App, not from a request: its line to try comes after. */
+  const byButton = open?.live === "apart";
   const [at, setAt] = useState(0);
   // The screen a key, a button or a stop just opened: its content rises in, once.
   const [entered, setEntered] = useState<{ id: string; dir: number } | null>(null);
@@ -396,8 +398,9 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
             <h3 id="rw-d-title">{open.title}</h3>
             <p className="rw-d-line">{open.line}</p>
             {/* What you can ask, what happens when you do, and only then the detail. */}
-            {open.live && open.tryIt && <TryIt text={open.tryIt} />}
+            {open.live && open.tryIt && !byButton && <TryIt text={open.tryIt} />}
             {open.live && <Live key={open.id} id={open.live} words={words.scenes} />}
+            {open.tryIt && byButton && <TryIt text={open.tryIt} />}
             {open.body && <p>{open.body}</p>}
             {!open.live && open.scene && <ScenePlayer key={open.id} c={open} />}
             {!open.live && open.tryIt && <TryIt text={open.tryIt} />}

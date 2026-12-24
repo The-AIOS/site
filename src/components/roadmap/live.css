@@ -114,6 +114,41 @@
 .lv-day p { color: var(--color-ink-muted); } .lv-day .lv-ship { font-size: 0.9375rem; font-weight: 600; color: var(--color-ink); }
 @media (max-width: 560px) { .lv-reads { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+/* conversations told beat by beat */
+.lv-cmd { font-family: var(--font-mono); }
+.lv-slot > .lv-ai { width: fit-content; }
+.lv-files { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.lv-files li { display: flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.55rem; border: 1px solid var(--color-hairline); border-radius: 7px; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--color-ink-muted); }
+.lv-kept { align-self: center; display: flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.8rem; border: 1px solid var(--c); border-radius: 9px; background: color-mix(in srgb, var(--c) 8%, var(--color-surface-1)); font-weight: 600; }
+.lv-page { width: 1.1em; height: 1.1em; flex: 0 0 auto; fill: none; stroke: var(--c); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.lv-cash { display: block; width: 100%; height: 4.5rem; fill: color-mix(in srgb, var(--c) 45%, var(--color-surface-3)); }
+.lv-cash .low { fill: var(--c); }
+
+/* the App's four steps, and the list of sessions */
+.lv-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin: 0 0 0.3rem; padding: 0; list-style: none; }
+.lv-steps li { display: flex; align-items: center; gap: 0.55rem; padding: 0.4rem 0.6rem; border: 1px solid var(--color-hairline); border-radius: 9px; font-weight: 600; }
+.lv-n { position: relative; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; flex: 0 0 auto; border-radius: 50%; background: var(--color-surface-3); font-size: 0.6875rem; }
+.lv-n > i { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: var(--c); font-size: 0.75rem; }
+.lv-n .lv-tick { stroke: var(--color-canvas); }
+.lv-sessions li { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.5rem 0.65rem; border: 1px solid var(--color-hairline); border-radius: 10px; background: var(--color-surface-1); font-size: 0.75rem; }
+.lv-sessions b { font-family: var(--font-mono); font-weight: 600; }
+.lv-sessions small { display: flex; align-items: center; gap: 0.35rem; font-size: 0.6875rem; color: var(--color-ink-muted); }
+.lv-sessions i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #3fbf74; }
+.lv-sessions .lv-is-work i { background: #e0a030; }
+.lv-sessions .lv-is-wait { border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 14%, transparent); } .lv-sessions .lv-is-wait i { background: var(--color-accent); }
+.lv-copy span { display: inline-block; padding: 0.2rem 0.7rem; border: 1px solid var(--color-hairline); border-radius: 999px; font-size: 0.6875rem; color: var(--color-ink-muted); }
+@media (max-width: 560px) { .lv-steps { grid-template-columns: minmax(0, 1fr); } .lv-app.lv-app-list { flex-direction: column; } .lv-app-list .lv-side { border-top: 0; border-bottom: 1px solid var(--color-hairline); gap: 0.4rem; } }
+
+/* two sessions side by side, and a protected one */
+.lv-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .lv-pair > div + div { border-left: 1px solid var(--color-hairline); }
+.lv-busy { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: auto; } .lv-busy i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #3fbf74; } .lv-busy i.on { background: #e0a030; }
+.lv-msg { align-self: stretch; display: flex; flex-direction: column; padding: 0.4rem 0.7rem; border-left: 3px solid var(--c); border-radius: 4px 9px 9px 4px; background: color-mix(in srgb, var(--c) 8%, var(--color-surface-1)); }
+.lv-msg small { font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-ink-muted); }
+.lv-open { align-self: center; display: flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.9rem; border: 1px solid var(--c); border-radius: 999px; font-weight: 600; }
+.lv-given { align-self: flex-end; font-family: var(--font-mono); font-weight: 400; }
+.lv-strong { color: var(--color-ink); font-weight: 600; }
+@media (max-width: 560px) { .lv-pair { grid-template-columns: minmax(0, 1fr); } .lv-pair > div + div { border-left: 0; border-top: 1px solid var(--color-hairline); } }
+
 .lv-later { align-self: center; margin: 0.35rem 0; padding: 0.2rem 0.75rem; border-top: 1px solid var(--color-hairline); border-bottom: 1px solid var(--color-hairline); font-size: 0.75rem; color: var(--color-ink-subtle); text-align: center; }
 
 .lv figcaption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.5rem; font-size: 0.75rem; line-height: 1.4; color: var(--color-ink-subtle); }

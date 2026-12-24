@@ -8,8 +8,8 @@
  * clock: `at(1.2)` is a part that arrives 1.2 seconds in. The motion is CSS; only the typing and
  * the counting use a timer. */
 
-import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import type { SceneId, SceneWords } from "@/data/roadmap-scenes";
+import { Fragment, createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import type { Beat, SceneId, SceneWords, TalkId } from "@/data/roadmap-scenes";
 import "./live.css";
 
 type Mode = "still" | "armed" | "play";
@@ -253,18 +253,191 @@ function Morning({ w }: { w: SceneWords["morning"] }) {
   );
 }
 
-const SCENES: Record<SceneId, { seconds: number; draw: (w: SceneWords) => ReactNode }> = {
+/* ---------- Conversations told beat by beat ---------- */
+/** When each beat starts, and when the scene is over: a beat lasts as long as it takes to read. */
+function clock(beats: Beat[]): { starts: number[]; end: number } {
+  const lastAnswer = beats.map(([who]) => who).lastIndexOf("aios");
+  let t = 0.2;
+  const starts = beats.map(([who, text], i) => {
+    const from = t;
+    t += who === "you" ? 0.6 + typing(text) : who === "aios" ? (i === lastAnswer ? 1.5 + answering(text) : 0.6 + text.length / 95) : who === "reads" ? 0.5 : who === "time" ? 0.9 : 0.7;
+    return from;
+  });
+  return { starts, end: t + 0.5 };
+}
+const typing = (text: string) => Math.min(2, 0.35 + text.length * 0.025);
+const answering = (text: string) => text.length / 90;
+
+/** One beat. The last answer thinks and types; the ones before it just arrive. */
+function Said({ beat: [who, text], from, last = false }: { beat: Beat; from: number; last?: boolean }) {
+  if (who === "you") return <p className={`lv-me lv-a${text.startsWith("/") ? " lv-cmd" : ""}`} style={at(from)}><Type text={text} from={from + 0.25} seconds={typing(text)} /></p>;
+  if (who === "time") return <p className="lv-later lv-a" style={at(from)}>{text}</p>;
+  if (who === "result") return <p className="lv-kept lv-a" style={at(from)}><Page />{text}</p>;
+  if (!last) return <p className="lv-ai lv-a" style={at(from)}>{text}</p>;
+  return (
+    <div className="lv-slot">
+      <p className="lv-ai lv-a" style={at(from + 1)}><Type text={text} from={from + 1.05} seconds={answering(text)} /></p>
+      <p className="lv-think" style={at(from)} aria-hidden="true"><i /><i /><i /></p>
+    </div>
+  );
+}
+const Page = () => <svg className="lv-page" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6zM14 3.5v4h4M9 12.5h6M9 16h6" /></svg>;
+const Tick = ({ from }: { from: number }) => <svg className="lv-tick" viewBox="0 0 24 24" aria-hidden="true"><path className="lv-a" style={at(from)} d="M5 12.5l4.5 4.5L19 7.5" /></svg>;
+
+function Talk({ beats, under }: { beats: Beat[]; under?: (from: number) => ReactNode }) {
+  const { starts } = clock(beats);
+  const lastAnswer = beats.map(([who]) => who).lastIndexOf("aios");
+  return (
+    <>
+      <div className="lv-bar"><i /><i /><i /><span>my-aios</span></div>
+      <div className="lv-body">
+        {beats.map((beat, i) => {
+          if (beat[0] !== "reads") return <Fragment key={i}><Said beat={beat} from={starts[i]} last={i === lastAnswer} />{i === lastAnswer && under?.(starts[i] + 1.6)}</Fragment>;
+          if (beats[i - 1]?.[0] === "reads") return null;
+          const upTo = beats.findIndex(([who], k) => k > i && who !== "reads");
+          return <ul key={i} className="lv-files">{beats.slice(i, upTo).map(([, f], k) => <li key={f} className="lv-a" style={at(starts[i + k])}><Tick from={starts[i + k] + 0.35} />{f}</li>)}</ul>;
+        })}
+      </div>
+    </>
+  );
+}
+
+type Scene = { seconds: (w: SceneWords) => number; draw: (w: SceneWords) => ReactNode };
+function talks<T extends TalkId>(...ids: T[]) {
+  return Object.fromEntries(ids.map((id) => [id, { seconds: (w: SceneWords) => clock(w.talk[id]).end, draw: (w: SceneWords) => <Talk beats={w.talk[id]} /> }])) as Record<T, Scene>;
+}
+
+/** Five years of cash, a bar a month: down to month nine, then up. A shape, with no figures. */
+const CASH = Array.from({ length: 60 }, (_, m) => (m < 9 ? 50 - m * 5 : 10 + (m - 8) * 1.35));
+const Cash = ({ from }: { from: number }) => (
+  <svg className="lv-cash" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true">
+    {CASH.map((v, m) => <rect key={m} className={`lv-a${m === 8 ? " low" : ""}`} style={at(from + m * 0.018)} x={m * 5 + 0.75} y={84 - v} width={3.5} height={v} rx={1} />)}
+  </svg>
+);
+
+/* ---------- The App's four steps ---------- */
+function Setup({ beats }: { beats: Beat[] }) {
+  const steps = beats.filter(([who]) => who === "state"), rest = beats.slice(steps.length);
+  const { starts } = clock(rest), begin = OPENING;
+  return (
+    <>
+      <div className="lv-bar"><i /><i /><i /><span>AIOS App</span></div>
+      <div className="lv-body">
+        <ol className="lv-steps">
+          {steps.map(([, s], i) => <li key={s}><span className="lv-n"><b>{i + 1}</b><i className="lv-a" style={at(i < 3 ? 0.5 + i * STEP : begin + starts[rest.length - 1])}><Tick from={0} /></i></span>{s}</li>)}
+        </ol>
+        {rest.map((beat, i) => <Said key={i} beat={beat} from={begin + starts[i]} last={i === rest.length - 2} />)}
+      </div>
+    </>
+  );
+}
+const STEP = 0.7, OPENING = 0.4 + 3 * STEP;
+
+/* ---------- What each session is doing ---------- */
+function Status({ beats }: { beats: Beat[] }) {
+  const rows = beats.filter(([who]) => who === "row").map(([, t]) => t.split(" · "));
+  const [ask, yes, working, draft, ready, copy, copied] = beats.slice(rows.length);
+  const dot = (state: string) => (state === working[1] ? "work" : state === ready[1] ? "done" : "wait");
+  const row = (name: string, state: ReactNode, k: string) => <li key={name + k} className={`lv-is-${k}`}><b>{name}</b><small><i />{state}</small></li>;
+  return (
+    <>
+      <div className="lv-bar"><i /><i /><i /><span>AIOS App</span></div>
+      <div className="lv-app lv-app-list">
+        <ul className="lv-side lv-sessions">
+          {rows.map(([name, state]) => {
+            if (dot(state) !== "wait") return row(name, state, dot(state));
+            return <Turning key={name} first={row(name, state, "wait")} then={row(name, working[1], "work")} last={row(name, ready[1], "done")} />;
+          })}
+        </ul>
+        <div className="lv-body">
+          <p className="lv-ai lv-a" style={at(1)}>{ask[1]}</p>
+          <p className="lv-me lv-a" style={at(2.7)}><Type text={yes[1]} from={2.9} seconds={0.8} /></p>
+          <div className="lv-slot">
+            <p className="lv-ai lv-a" style={at(5.2)}><Type text={draft[1]} from={5.25} seconds={1.4} /></p>
+            <p className="lv-think" style={at(4.1)} aria-hidden="true"><i /><i /><i /></p>
+          </div>
+          <p className="lv-copy"><span className="lv-a" style={at(7.4)}>{copy[1]}</span></p>
+          <p className="lv-end lv-a" style={at(8.6)}>{copied[1]}</p>
+        </div>
+      </div>
+    </>
+  );
+}
+/** The row that asks: it gets its answer, works, and is ready. */
+function Turning({ first, then, last }: { first: ReactNode; then: ReactNode; last: ReactNode }) {
+  const answered = useSpan(4, 0.05), finished = useSpan(6.9, 0.05);
+  return <>{finished >= 1 ? last : answered >= 1 ? then : first}</>;
+}
+
+/* ---------- Two messages to a session that is busy ---------- */
+function Sends({ w, ready }: { w: SceneWords["sends"]; ready: string }) {
+  const [name, working] = w.busy.split(" · ");
+  return (
+    <div className="lv-pair">
+      <div>
+        <div className="lv-bar"><span className="lv-tab on">lead</span></div>
+        <div className="lv-body">
+          <p className="lv-me lv-a" style={at(0.1)}><Type text={w.ask1} from={0.3} seconds={1} /></p>
+          <p className="lv-me lv-a" style={at(1.7)}><Type text={w.ask2} from={1.9} seconds={1} /></p>
+          <p className="lv-later lv-a" style={at(3.3)}>{w.wait}</p>
+        </div>
+      </div>
+      <div>
+        <div className="lv-bar"><span className="lv-tab on">{name}</span><span className="lv-busy"><Until at={4.7} first={<><i className="on" />{working}</>} then={<><i />{ready}</>} /></span></div>
+        <div className="lv-body">
+          {[w.msg1, w.msg2].map((m, i) => <p key={m} className="lv-msg lv-a" style={at(4.9 + i * 0.45)}><small>{w.from}</small>{m}</p>)}
+          <div className="lv-slot">
+            <p className="lv-ai lv-a" style={at(6.8)}>{w.answer}</p>
+            <p className="lv-think" style={at(5.7)} aria-hidden="true"><i /><i /><i /></p>
+          </div>
+          <p className="lv-kept lv-a" style={at(8)}><Page />{w.file}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- A protected session ---------- */
+function Apart({ w }: { w: SceneWords["apart"] }) {
+  return (
+    <>
+      <div className="lv-bar"><i /><i /><i /><span>AIOS App</span></div>
+      <div className="lv-body">
+        <p className="lv-open lv-a" style={at(0.1)}><Shield />{w.open}</p>
+        <p className="lv-ai lv-a" style={at(1.1)}>{w.hello}</p>
+        <p className="lv-me lv-a" style={at(3.7)}><Type text={w.ask} from={3.9} seconds={1.1} /></p>
+        <p className="lv-kept lv-given lv-a" style={at(5.3)}><Page />{w.file}</p>
+        <div className="lv-slot">
+          <p className="lv-ai lv-a" style={at(6.8)}>{w.found}</p>
+          <p className="lv-think" style={at(5.7)} aria-hidden="true"><i /><i /><i /></p>
+        </div>
+        <p className="lv-ai lv-strong lv-a" style={at(8)}>{w.nothing}</p>
+        <p className="lv-end lv-a" style={at(9.6)}>{w.others}</p>
+      </div>
+    </>
+  );
+}
+const Shield = () => <svg className="lv-page" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 2.8v5.4c0 4.6-3.1 8-7.5 9.8-4.4-1.8-7.5-5.2-7.5-9.8V5.8z" /></svg>;
+
+const SCENES: Record<SceneId, { seconds: number | ((w: SceneWords) => number); draw: (w: SceneWords) => ReactNode }> = {
   team: { seconds: 11.2, draw: (w) => <Team w={w.team} /> },
   boards: { seconds: 9.6, draw: (w) => <Boards w={w.boards} /> },
   morning: { seconds: 9.2, draw: (w) => <Morning w={w.morning} /> },
   cockpit: { seconds: 9, draw: (w) => <Cockpit w={w.cockpit} /> },
   hookg: { seconds: 9.5, draw: (w) => <Hookg w={w.hookg} /> },
+  sends: { seconds: 9, draw: (w) => <Sends w={w.sends} ready={w.talk.status.filter(([who]) => who === "state")[1][1]} /> },
+  apart: { seconds: 10.4, draw: (w) => <Apart w={w.apart} /> },
+  ...talks("framework", "vault", "floor"),
+  setup: { seconds: (w) => OPENING + clock(w.talk.setup.filter(([who]) => who !== "state")).end, draw: (w) => <Setup beats={w.talk.setup} /> },
+  status: { seconds: 9.4, draw: (w) => <Status beats={w.talk.status} /> },
+  model: { seconds: (w) => clock(w.talk.model).end, draw: (w) => <Talk beats={w.talk.model} under={(from) => <Cash from={from} />} /> },
   prospect: { seconds: 11.4, draw: (w) => <Prospect w={w.prospect} /> },
 };
 
 /** `rest` stops it on its last frame, for when something else opens over it. */
 export function Live({ id, words, title, rest = false }: { id: SceneId; words: SceneWords; title?: string; rest?: boolean }) {
   const scene = SCENES[id];
+  const seconds = typeof scene.seconds === "number" ? scene.seconds : scene.seconds(words);
   const box = useRef<HTMLElement>(null);
   const [mode, setMode] = useState<Mode>("still");
   const [js, setJs] = useState(false);
@@ -288,9 +461,9 @@ export function Live({ id, words, title, rest = false }: { id: SceneId; words: S
   }, []);
   useEffect(() => {
     if (mode !== "play") return;
-    const end = setTimeout(() => setMode("still"), scene.seconds * PACE * 1000);
+    const end = setTimeout(() => setMode("still"), seconds * PACE * 1000);
     return () => clearTimeout(end);
-  }, [mode, scene.seconds]);
+  }, [mode, seconds]);
 
   useEffect(() => { if (rest) setMode((m) => (m === "play" ? "still" : m)); }, [rest]);
 

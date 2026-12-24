@@ -27,8 +27,8 @@
      "id": "e0-framework",
      "title": "The vault learns to brief an AI",
      "line": "Instructions every session reads, a first set of commands, and two kinds of knowledge kept apart: what you tell it and what it learns about you.",
-     "body": "In one day the vault gets the pieces the AIOS still stands on: a file of instructions that every session reads first, commands for the morning plan and the close of the day, and a folder for each kind of knowledge. It has been in daily use since that month. On 21 May 2026 the framework is taken out of the vault and published. The vault stays private.",
-     "tryIt": "What do you know about me so far, and what should I correct?",
+     "body": "In one day the vault gets the pieces the AIOS still stands on: instructions every session reads first, commands for the morning and the evening, and a folder for each kind of knowledge. It has been in daily use since that month. On 21 May 2026 the framework is taken out of the vault and published. The vault stays private.",
+     "tryIt": "I'm meeting [someone] tomorrow. What should I keep in mind?",
      "on": "2026-03-02"
     },
     {
@@ -51,7 +51,7 @@
      "id": "e1-vault",
      "title": "A vault that remembers",
      "line": "Your context in plain files you own, read by every session. A morning plan and a close of day that write back what they learned.",
-     "body": "Most people use AI with no context, so every session starts from zero. The AIOS keeps two kinds of knowledge about you in plain files: what you tell it, and what it learns working with you. Each session builds on the last. The first release shipped 24 commands, 28 agents in six bundles and 10 connectors.",
+     "body": "Most people use AI with no context, so every session starts from zero. Here each session builds on the last: what you tell it and what it learns stay in plain files you own. The first release shipped 24 commands, 28 agents and 10 connectors.",
      "tryIt": "Close my day.",
      "rel": [
       {
@@ -106,7 +106,7 @@
      "id": "e2-app",
      "title": "The App: four steps, no terminal",
      "line": "Install what you need, sign in to Claude, sign in to GitHub, set up your AIOS. A stranger reached a working, personalised AIOS unassisted.",
-     "body": "The first public App, on a Mac: download, open, drag it to Applications. Four steps, and the last one is a Claude session that builds your vault, wires your tools and interviews you about who you are and what you run. The next day it delivered its first update to itself. Linux followed on 12 August, Windows on 13 August, and the Windows download went on the site on 17 August.",
+     "body": "The first public App, on a Mac. The last of the four steps is a conversation: it builds your vault, connects your tools and asks who you are and what you run. The next day the App delivered its first update to itself. Linux followed on 12 August and Windows on 13 August.",
      "rel": [
       {
        "repo": "aios-app",
@@ -215,7 +215,7 @@
      "id": "e3-floor",
      "title": "Sessions that prove they read your context",
      "line": "Measured: workers had loaded anywhere from none of your context files to all of them, and nothing said so.",
-     "body": "Across 26 workers on a live vault, some had read nothing and still produced work under the operator's name; it read fluent, correct, and not theirs. Now every session begins with a floor: your index, every heading of your declared and observed context, the newest entries of every observed file in full, and your trust contract. Above the floor there are no tiers, only fit: the session opens what the work points at.",
+     "body": "Across 26 working sessions on a live vault, some had read nothing and still produced work under their operator's name: fluent, correct, and not theirs. Now every session starts from the same floor: your trust contract, an index of what it knows about you, and the newest things it learned. From there it opens what the work needs.",
      "tryIt": "Draft a reply to this, the way I write: [paste a message]",
      "rel": [
       {
@@ -300,7 +300,7 @@
      "id": "e4-status",
      "title": "Sessions say what they are doing",
      "line": "Working, waiting on you (and for what), or done, straight from Claude. Copy the last answer cleanly into a message or a mail.",
-     "body": "Every session in the App shows whether it is working, waiting on you and for exactly what, or done, and which skills and agents its latest turn used. Right-click a tab and copy its last answer as plain paragraphs, accents intact, ready to paste. The App opens in your Mac's light or dark appearance, and a message to a busy session waits for it, in order.",
+     "body": "Every session in the App shows whether it is working, waiting on you and for what, or done. Right-click a tab to copy its last answer as plain paragraphs, ready to paste. A message to a busy session waits for it, in order.",
      "rel": [
       {
        "repo": "aios-app",
@@ -323,7 +323,7 @@
      "id": "e4-prospect",
      "title": "What could you sell that you haven't named?",
      "line": "/aios:prospect reads your own notes for offerings you never put a name on; a lead agent then finds and scores who to offer them to. It never sends anything.",
-     "body": "Four independent lenses read your vault without seeing each other, a critic asks what they missed, and you get a short ranked menu with the evidence for each. Then a lead agent starts from an ideal-customer card it proposes for your yes, uses only the sources you have connected, never pitches a conversation already open in your pipeline, and scores each lead with cited evidence. Unknown stays unknown, and nothing is sent.",
+     "body": "Four readings of your notes work apart, and a fifth asks what they missed. You get a short list, with the evidence for each idea. Pick one, and an agent looks for people you could offer it to, only in the sources you have connected, and shows why each one scored as it did.",
      "tryIt": "What could I sell that I haven't named yet?",
      "rel": [
       {
@@ -346,7 +346,7 @@
      "id": "e5-team",
      "title": "Teams from one sentence",
      "line": "Describe a project; it proposes the roles, a model for each, a charter and exactly one chief of staff. Nothing starts until you say yes.",
-     "body": "Say what the project is in one sentence. The team composer writes a team plan into the project note: a short charter every member reads first, then one row per member with its agent, its model tier, whether it stays or does one job, what it owns, who it reports to and its first task. A check confirms the agents exist and there is exactly one chief of staff. Only after your yes does it open one session per member, together in one tab group of the App.",
+     "body": "The plan goes into your project's note: what the team is for, who is in it, what each one owns and their first task. Exactly one member leads. After your yes, each one opens in its own session, together in one tab group of the App.",
      "tryIt": "I want to [your project, in one sentence]. Put together a team for it.",
      "rel": [
       {
@@ -393,7 +393,7 @@
      "id": "e5-boards",
      "title": "Cards on your sidebar",
      "line": "Say what you want to keep in sight, and a session makes it a card on the App's sidebar: what's waiting on you, this week's orders, tomorrow's deliveries.",
-     "body": "A card can show anything your AIOS can read, laid out for a quick look. Ask for it to be refreshed every hour, or each time you close your day, and the App shows the new version within seconds. If the updates stop, the card dims and says since when. It is there to read, not to click: it runs no code and loads nothing from the internet. To change it or remove it, just ask. Cards show in the App, not in Glass.",
+     "body": "A card can show anything your AIOS can read. Ask for it to be refreshed every hour, or each time you close your day. If the updates stop, it dims and says since when. To change it or remove it, just ask. Cards show in the App, not in Glass.",
      "tryIt": "Put what's waiting on me on my sidebar.",
      "rel": [
       {
@@ -412,7 +412,7 @@
      "id": "e5-hookg",
      "title": "Agents speak up as you type",
      "line": "When your request clearly fits one of your specialists, that agent joins mid-session and says so in one line. Say no, and it steps back.",
-     "body": "Ask about invoices, a contract or a deck in the middle of any session, and the agent that fits joins with one line, which the App shows as a card. It matches your request against your agents' names, aliases and keywords, stays quiet for small talk, slash commands, ties and the hat you already wear, and since December it matches by meaning, a mounted company's agents included, those worn only on your yes. A session named for its job, such as accountant-acme, wears that expertise from the start and says so in one line.",
+     "body": "Ask about an invoice, a contract or a deck in any session, and the agent that knows the work joins. You don't need its name: it goes by what you mean. If two fit equally well, neither joins. An agent from a company's shared AIOS asks you first. And a session you name accountant starts with that expertise.",
      "tryIt": "A client hasn't paid their invoice. Help me write a reminder.",
      "rel": [
       {
@@ -452,7 +452,7 @@
      "id": "e5-cockpit",
      "title": "The App becomes the cockpit",
      "line": "A chat view over any session, for everyone the terminal kept out. On a Mac, session status in the menu bar, and a quick bar to ask from any app.",
-     "body": "An optional chat view sits over any Claude session: your messages as coral bubbles, Claude's reply plain, the suggested prompt one key away. On a Mac, session status sits in the menu bar, and a quick bar asks the AIOS from any app. Setup finishes on its own, listing each change before it makes it.",
+     "body": "The chat view sits over any Claude session, and the terminal is still there underneath. On a Mac, the menu bar shows what each session is doing, and a quick bar asks the AIOS from any app. Setup finishes on its own, listing each change before it makes it.",
      "tryIt": "What did I decide about [a topic]?",
      "rel": [
       {
@@ -527,7 +527,7 @@
    "id": "s03-morning",
    "title": "Your morning plan reads Slack",
    "line": "/aios:today builds the day from your calendar, your mail, your notes and your Slack unreads. Updating the App brings the matching framework along.",
-   "body": "The morning plan reads your Slack unreads from the last seven days beside your calendar and mail, and names a failure as one instead of reporting no unreads. Remote Control, which lets you steer a session from your phone, re-attaches by itself after a server drop, once per drop, and never after your own disconnect. And updating the App now brings the matching framework along, so one update keeps everything current.",
+   "body": "The plan reads your last seven days of Slack beside your calendar and mail, and says so if Slack can't be read. Remote Control, which lets you steer a session from your phone, reconnects by itself after a server drop. And updating the App now brings the matching framework along.",
    "tryIt": "Plan my day, and tell me what I missed on Slack.",
    "rel": [
     {
@@ -556,7 +556,7 @@
    "id": "s04-model",
    "title": "\"Build me a financial model\"",
    "line": "An agent builds the model with you from how your business works, then corrects it each month from your actuals.",
-   "body": "The financial modeler interviews you in plain language: customers, how each group arrives, what it pays, how long it stays, the team, the money. It writes a short business spec and builds the workbook from it: five years by month, the three statements, unit economics per channel, a dashboard, a test drive of which levers move cash. A Google Sheet when Google Workspace is connected, else an Excel file. Each month it sets the actuals beside the forecast, fixes the assumptions that were wrong, never the outputs, and shows how the forecast moved. The same shipment made the update ask before replacing what your scheduled jobs run.",
+   "body": "It asks in plain language about your customers, what they pay, how long they stay, the team and the money. Then it builds the workbook: five years by month, the three statements, and a test of what moves your cash. A Google Sheet when Google Workspace is connected, else an Excel file. Each month it sets what happened beside the forecast and corrects the assumptions, never the results. The same shipment made updates ask before they replace what your scheduled jobs run.",
    "tryIt": "Build me a financial model for my business.",
    "rel": [
     {
@@ -586,8 +586,8 @@
    "id": "s05-sends",
    "title": "Nothing you send is lost",
    "line": "Three messages to a busy session arrive, in order, when it is free. A session can show you a file in the App. The App and Glass decide the same things from one shared core.",
-   "body": "Messages to a session that is working wait until it is free and arrive in the order they were sent. Several from the same session arrive together, each part saying who sent it and how long it waited. A session can open a file from your framework folder in the App or Glass, read-only. If the App window's page stops, it comes back by itself and your terminals keep running. And the App and Glass now decide what the spawn inbox does with the same code, so a request is never carried out twice.",
-   "tryIt": "Open today's note here in the App.",
+   "body": "Messages to a session that is working wait until it is free. Several from the same session arrive together, each part saying who sent it and how long it waited. A session can open a file from your framework folder in the App or Glass, read-only. And if the App window's page stops, it comes back by itself and your terminals keep running.",
+   "tryIt": "Tell [another session] that [your message].",
    "rel": [
     {
      "repo": "aios",
@@ -626,7 +626,7 @@
    "id": "s06-apart",
    "title": "Don't trust it? Open it apart.",
    "line": "A file or a project from someone you don't know opens in a protected session, while your others keep working. And when a session stops on its usage limit, the App moves on to your next Claude account.",
-   "body": "In a protected session, commands have no internet, can't open the files where your connectors keep their keys, and can't change your AIOS. Your connectors are off there. Commands can still read your other files, and the session can't tell you that something is safe. Tested on a Mac, not yet on Linux, and not available on Windows. /aios:defenses shows how protected your AIOS is, and what more protection would change. When a session stops on Claude Code's usage limit and your rotation is on, the App switches to your next available account and tells each stopped session to continue, once. In the App and in Glass, a Remote Control reconnect that worked is no longer reported as failed.",
+   "body": "In a protected session, commands have no internet, can't open the files where your connectors keep their keys, and can't change your AIOS. Your connectors are off there. Commands can still read your other files, and the session can't tell you that something is safe. Tested on a Mac, not yet on Linux, and not available on Windows. Ask how protected your AIOS is, and it tells you what more protection would change. When a session stops on its usage limit and your rotation is on, the App switches to your next available account and tells each stopped session to continue, once.",
    "tryIt": "How protected is my AIOS?",
    "rel": [
     {
