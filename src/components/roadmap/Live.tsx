@@ -433,6 +433,118 @@ function Sends({ w, ready }: { w: SceneWords["sends"]; ready: string }) {
   );
 }
 
+/* ---------- A company, mounted ---------- */
+function Company({ w }: { w: SceneWords["company"] }) {
+  return (
+    <>
+      <div className="lv-bar"><i /><i /><i /><span>my-aios</span></div>
+      <div className="lv-app lv-app-list">
+        <div className="lv-side lv-shelf">
+          <small>{w.mine}</small>
+          <div className="lv-ghost" aria-hidden="true"><i /><i /></div>
+          <div className="lv-seat">
+            <div className="lv-mount lv-a" style={at(2)}>
+              <small>{w.theirs}</small>
+              <ul>{[w.file1, w.file2, w.file3].map((f, i) => <li key={f} className={`lv-a${i < 2 ? " lv-read" : ""}`} style={at(2.4 + i * 0.45, { "--hit": `${(7.5 + i * 0.4) * PACE}s` })}><Tick from={2.7 + i * 0.45} />{f}</li>)}</ul>
+            </div>
+          </div>
+        </div>
+        <div className="lv-body">
+          <p className="lv-me lv-a" style={at(0.1)}><Type text={w.ask} from={0.35} seconds={1.2} /></p>
+          <p className="lv-ai lv-a" style={at(4)}>{w.done}</p>
+          <p className="lv-me lv-a" style={at(6)}><Type text={w.ask2} from={6.2} seconds={0.9} /></p>
+          <div className="lv-slot">
+            <p className="lv-ai lv-a" style={at(8.5)}><Type text={w.answer} from={8.55} seconds={1.3} /></p>
+            <p className="lv-think" style={at(7.4)} aria-hidden="true"><i /><i /><i /></p>
+          </div>
+          <p className="lv-end lv-a" style={at(10.3)}>{w.end}</p>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/* ---------- A session that opens another ---------- */
+function Workers({ w, ready }: { w: SceneWords["workers"]; ready: string }) {
+  const [name, working] = w.busy.split(" · ");
+  const told = useSpan(6.8, 0.05) >= 1, closed = useSpan(11, 0.05) >= 1;
+  return (
+    <div className="lv-pair">
+      <div>
+        <div className="lv-bar"><span className="lv-tab on">lead</span></div>
+        <div className="lv-body">
+          <p className="lv-me lv-a" style={at(0.1)}><Type text={w.ask} from={0.3} seconds={1.8} /></p>
+          <p className="lv-msg lv-a" style={at(7)}><small>{w.from2}</small>{w.report}</p>
+          <p className="lv-ai lv-a" style={at(8.2)}>{w.answer}</p>
+          <p className="lv-me lv-a" style={at(10.3)}>{w.yes}</p>
+        </div>
+      </div>
+      <div className="lv-a" style={at(2.7)}>
+        <div className="lv-bar"><span className="lv-tab on">{name}</span><span className="lv-busy">{!closed && <><i className={told ? "" : "on"} />{told ? ready : working}</>}</span></div>
+        <div className="lv-body">
+          <p className="lv-msg lv-a" style={at(3.2)}><small>{w.from1}</small>{w.task}</p>
+          <div className="lv-slot">
+            <p className="lv-ai lv-a" style={at(5.4)}>{w.work}</p>
+            <p className="lv-think" style={at(4.3)} aria-hidden="true"><i /><i /><i /></p>
+          </div>
+          <p className="lv-later lv-a" style={at(11)}>{w.end}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- What reads as written by a machine ---------- */
+function Voice({ w }: { w: SceneWords["voice"] }) {
+  // The draft is one text; the marks and the line under its opening are laid on it.
+  const [, between] = w.draft.split(w.m1), [mid, after] = between.split(w.m2);
+  return (
+    <>
+      <div className="lv-bar"><i /><i /><i /><span>my-aios</span></div>
+      <div className="lv-body">
+        <p className="lv-me lv-a" style={at(0.1)}><Type text={w.ask} from={0.35} seconds={1.1} /></p>
+        <p className="lv-draft lv-a" style={at(1.7)}><span className="lv-cut" style={at(9)}><mark style={at(3.6)}>{w.m1}</mark>{mid}<mark style={at(4.1)}>{w.m2}</mark>{after[0]}</span>{after.slice(1)}</p>
+        <div className="lv-slot">
+          <p className="lv-ai lv-a" style={at(4.9)}>{w.found}</p>
+          <p className="lv-think" style={at(2.7)} aria-hidden="true"><i /><i /><i /></p>
+        </div>
+        <p className="lv-me lv-a" style={at(7.2)}><Type text={w.fix} from={7.4} seconds={1.4} /></p>
+        <p className="lv-end lv-a" style={at(9.7)}>{w.end}</p>
+      </div>
+    </>
+  );
+}
+
+/* ---------- Connect a service ---------- */
+function Connect({ w }: { w: SceneWords["connect"] }) {
+  // The App shows a connected service as a green dot: the word is for screen readers.
+  const row = (name: string, on: boolean) => <li className={on ? "" : "lv-is-wait"}><b>{name}</b>{on ? <small><i /><span className="sr-only">{w.on}</span></small> : <small>{w.key}</small>}</li>;
+  return (
+    <>
+      <div className="lv-bar"><i /><i /><i /><span>AIOS App</span></div>
+      <div className="lv-app lv-app-list">
+        <div className="lv-side lv-shelf">
+          <small>{w.card}</small>
+          <ul className="lv-sessions lv-conns">
+            {row("Slack", true)}
+            <Until at={7.8} first={row("Google Workspace", false)} then={row("Google Workspace", true)} />
+            <li className="lv-plug"><Until at={7.8} first={<span className="lv-open">{w.connect}</span>} then={<span className="lv-open lv-spent" aria-hidden="true">{w.connect}</span>} /></li>
+          </ul>
+        </div>
+        <div className="lv-body">
+          <p className="lv-later lv-a" style={at(1.3)}>{w.opening}</p>
+          <p className="lv-ai lv-a" style={at(2.4)}>{w.hello}</p>
+          <p className="lv-me lv-a" style={at(5)}><Type text={w.yes} from={5.2} seconds={0.8} /></p>
+          <div className="lv-slot">
+            <p className="lv-ai lv-a" style={at(7.8)}>{w.done}</p>
+            <p className="lv-think" style={at(6.5)} aria-hidden="true"><i /><i /><i /></p>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
 /* ---------- A protected session ---------- */
 function Apart({ w }: { w: SceneWords["apart"] }) {
   return (
@@ -463,6 +575,10 @@ const SCENES: Record<SceneId, { seconds: number | ((w: SceneWords) => number); d
   hookg: { seconds: 9.5, draw: (w) => <Hookg w={w.hookg} /> },
   own: { seconds: 11.6, draw: (w) => <Own w={w.own} /> },
   sends: { seconds: 9, draw: (w) => <Sends w={w.sends} ready={w.talk.status.filter(([who]) => who === "state")[1][1]} /> },
+  company: { seconds: 11, draw: (w) => <Company w={w.company} /> },
+  workers: { seconds: 11.7, draw: (w) => <Workers w={w.workers} ready={w.talk.status.filter(([who]) => who === "state")[1][1]} /> },
+  voice: { seconds: 10.4, draw: (w) => <Voice w={w.voice} /> },
+  connect: { seconds: 9.2, draw: (w) => <Connect w={w.connect} /> },
   apart: { seconds: 10.4, draw: (w) => <Apart w={w.apart} /> },
   ...talks("framework", "vault", "floor"),
   setup: { seconds: (w) => OPENING + clock(w.talk.setup.filter(([who]) => who !== "state")).end, draw: (w) => <Setup beats={w.talk.setup} /> },
@@ -477,12 +593,10 @@ export function Live({ id, words, title, rest = false }: { id: SceneId; words: S
   const seconds = typeof scene.seconds === "number" ? scene.seconds : scene.seconds(words);
   const box = useRef<HTMLElement>(null);
   const [mode, setMode] = useState<Mode>("still");
-  const [js, setJs] = useState(false);
 
   // It plays once, when most of it has been in view for a moment, and rests when it leaves. On a
   // phone its top is enough: a scene is about as tall as the window there.
   useEffect(() => {
-    setJs(true);
     const el = box.current;
     if (!el || reduced()) return;
     setMode("armed");
@@ -510,9 +624,9 @@ export function Live({ id, words, title, rest = false }: { id: SceneId; words: S
       <ModeOf.Provider value={mode}><div className="lv-win">{scene.draw(words)}</div></ModeOf.Provider>
       <figcaption>
         <span>{title && <b>{title}</b>}{words.note}</span>
-        {js && <button type="button" onClick={() => setMode(playing ? "still" : "play")}>{/* both labels hold the button's width; one shows */}
+        <button type="button" onClick={() => setMode(playing ? "still" : "play")}>{/* both labels hold the button's width; one shows */}
           <span className={playing ? "" : "off"}><i aria-hidden="true">»</i> {words.skip}</span><span className={playing ? "off" : ""}><i aria-hidden="true">↻</i> {words.replay}</span>
-        </button>}
+        </button>
       </figcaption>
     </figure>
   );

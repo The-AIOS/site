@@ -149,17 +149,18 @@
      "id": "e2-bus",
      "title": "Sessões que escrevem umas às outras",
      "line": "Uma sessão abre outra com nome, manda uma mensagem e a fecha, por uma pequena caixa de entrada que o Glass e, depois, o App atendem.",
-     "body": "A sessão que orquestra escreve um pedido curto, e o App ou o Glass abre uma sessão com nome, escreve em uma que já está aberta ou a fecha. São sessões próprias, visíveis na lista das que estão rodando, e a transcrição delas é mantida. Cada uma usa um modelo de acordo com o peso do seu trabalho.",
+     "body": "Uma sessão pode abrir outra, mandar trabalho para ela e fechá-la. Cada uma é uma sessão própria: você a vê na lista, e a conversa dela fica guardada.",
+     "tryIt": "Abra uma sessão para [fazer uma tarefa], e me avise quando terminar.",
      "rel": [
-      {
-       "repo": "aios",
-       "tag": "v0.4.0",
-       "date": "2026-07-25"
-      },
       {
        "repo": "aios-glass",
        "tag": "v0.4.3",
        "date": "2026-07-23"
+      },
+      {
+       "repo": "aios",
+       "tag": "v0.4.0",
+       "date": "2026-07-25"
       }
      ]
     },
@@ -167,7 +168,8 @@
      "id": "e2-company",
      "title": "Uma empresa, montada",
      "line": "Monte o contexto de uma empresa ao lado do seu, e abra um espaço compartilhado com alguém que colabora com você.",
-     "body": "O contexto de uma empresa vive no seu próprio repositório e é montado no seu vault com um comando; os agentes e modelos dela levam o próprio nome, então nunca se chocam com os seus. Um espaço de colaboração faz o mesmo com um projeto que você compartilha com alguém de fora.",
+     "body": "O contexto de uma empresa fica em um lugar próprio, e um só pedido o monta ao lado das suas notas. Os agentes e modelos dela ficam nas próprias pastas, então nunca se misturam com os seus. Um espaço compartilhado faz o mesmo com um projeto que você toca com alguém de fora.",
+     "tryIt": "Monte a minha empresa no meu vault.",
      "rel": [
       {
        "repo": "aios",
@@ -202,7 +204,8 @@
      "id": "e3-ladders",
      "title": "Quatro escadas",
      "line": "Que traços da sua escrita manter, que modelo do Claude gastar, quão contida está a sua máquina, o que construir primeiro.",
-     "body": "Quatro decisões que eram tomadas por intuição agora têm degraus em que você pode se localizar. Uma revisão de voz que aponta as construções de máquina no que sai com o seu nome, em comparação com o seu próprio jeito de escrever, e nunca reescreve. Quatro níveis de modelo, com cerca de 22 vezes de diferença de custo entre o mais alto e o mais baixo. Seis degraus de contenção, da instalação normal a uma montagem com duas máquinas, em que os baratos fazem quase todo o trabalho. E a ordem para construir um produto: a administração e os dados de exemplo antes do próprio produto.",
+     "body": "Cada uma transforma em passos uma escolha que se fazia por intuição. A revisão de voz marca as frases que soam a IA no que você vai publicar, e deixa a reescrita com você. As outras três ajudam a escolher um modelo do Claude, isolar a sua máquina e decidir o que construir primeiro em um produto.",
+     "tryIt": "Revise isto antes de eu publicar: [cole o seu texto]",
      "rel": [
       {
        "repo": "aios",
@@ -239,7 +242,8 @@
      "id": "e3-app",
      "title": "O App aprende com a instalação de um desconhecido",
      "line": "Um cartão de conexões com o estado real de cada uma; configuração em quatro passos claros, cada ação uma sessão guiada; dois terminais lado a lado.",
-     "body": "Quase tudo isso saiu de ver alguém instalar o AIOS em um Mac limpo e terminar sem abrir um terminal. Um cartão de Conexões mostra cada conector com o seu estado real: conectado, desajustado, falta uma chave, falta instalar. Cada ação da configuração é uma sessão do Claude já encaminhada, então nada deixa você diante de uma linha de comando. Dez dias depois, dois terminais lado a lado e uma aba de Novidades que se abre sozinha após atualizar, porque um app que se atualiza sozinho nunca mostra notas que só vivem em uma página da web.",
+     "body": "Um cartão mostra cada conector e o seu estado real. Conectar abre uma sessão que guia você, então você nunca fica a sós com um terminal. Dez dias depois vieram dois terminais lado a lado e uma aba de Novidades que se abre sozinha depois de atualizar.",
+     "tryIt": "Ajude-me a conectar [um serviço] ao meu AIOS.",
      "rel": [
       {
        "repo": "aios-app",
@@ -417,13 +421,13 @@
      "rel": [
       {
        "repo": "aios",
-       "tag": "v0.8.19",
-       "date": "2026-11-17"
+       "tag": "v0.8.18",
+       "date": "2026-11-14"
       },
       {
        "repo": "aios",
-       "tag": "v0.8.18",
-       "date": "2026-11-14"
+       "tag": "v0.8.19",
+       "date": "2026-11-17"
       },
       {
        "repo": "aios",
@@ -457,6 +461,11 @@
      "rel": [
       {
        "repo": "aios-app",
+       "tag": "v0.13.0",
+       "date": "2026-10-28"
+      },
+      {
+       "repo": "aios-app",
        "tag": "v0.14.0",
        "date": "2026-11-01"
       },
@@ -464,11 +473,6 @@
        "repo": "aios-app",
        "tag": "v0.15.0",
        "date": "2026-11-06"
-      },
-      {
-       "repo": "aios-app",
-       "tag": "v0.13.0",
-       "date": "2026-10-28"
       }
      ],
      "scene": {
@@ -585,7 +589,7 @@
   "5": {
    "id": "s05-sends",
    "title": "Nada do que você envia se perde",
-   "line": "Três mensagens para uma sessão ocupada chegam, em ordem, quando ela fica livre. Uma sessão pode mostrar um arquivo a você no App. O App e o Glass decidem o mesmo a partir de um núcleo compartilhado.",
+   "line": "As mensagens para uma sessão ocupada chegam, em ordem, quando ela fica livre. Uma sessão pode mostrar um arquivo a você no App. O App e o Glass decidem o mesmo a partir de um núcleo compartilhado.",
    "body": "As mensagens para uma sessão que está trabalhando esperam até ela ficar livre. Várias da mesma sessão chegam juntas, e cada parte diz quem a enviou e quanto esperou. Uma sessão pode abrir no App ou no Glass um arquivo da pasta do seu framework, só para leitura. E se a página da janela do App parar, ela volta sozinha e os seus terminais continuam rodando.",
    "tryIt": "Diga a [outra sessão] que [sua mensagem].",
    "rel": [

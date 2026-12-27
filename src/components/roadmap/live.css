@@ -147,6 +147,28 @@
 .lv-ideas { display: flex; flex-direction: column; gap: 0.35rem; }
 .lv-ideas li { padding: 0.35rem 0.7rem; border: 1px solid var(--color-hairline); border-radius: 9px; }
 
+/* a company's files land beside the person's own notes */
+.lv-shelf > small, .lv-mount small { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--color-ink-muted); }
+.lv-mount { display: flex; flex-direction: column; gap: 0.45rem; padding: 0.65rem 0.75rem; border: 1px solid var(--c); border-radius: 10px; background: color-mix(in srgb, var(--c) 9%, var(--color-surface-1)); }
+.lv-mount li { display: flex; align-items: center; gap: 0.4rem; margin: 0 -0.35rem; padding: 0.2rem 0.35rem; border-radius: 6px; font-family: var(--font-mono); font-size: 0.75rem; }
+.lv[data-mode="play"] .lv-mount .lv-read { animation: lv-pop 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.15) var(--at) both, lv-lit 1s ease-in-out var(--hit); }
+@keyframes lv-lit { 40% { background: color-mix(in srgb, var(--c) 38%, transparent); } }
+
+/* a draft with its marks, and its opening crossed out by its author */
+.lv-draft { padding: 0.75rem 0.9rem; border: 1px solid var(--color-hairline); border-left: 3px solid var(--c); border-radius: 10px; background: var(--color-surface-1); color: var(--color-ink); line-height: 1.7; }
+.lv-draft mark { margin: 0 -0.15rem; padding: 0.1rem 0.15rem; border-radius: 4px; color: inherit; background: color-mix(in srgb, var(--c) 28%, transparent); }
+.lv-cut { text-decoration: line-through; text-decoration-color: var(--c); text-decoration-thickness: 2px; }
+.lv[data-mode="armed"] .lv-draft mark { background: transparent; } .lv[data-mode="armed"] .lv-cut { text-decoration-color: transparent; }
+.lv[data-mode="play"] .lv-draft mark { animation: lv-marked 0.4s ease-out var(--at) backwards; } .lv[data-mode="play"] .lv-cut { animation: lv-crossed 0.4s ease-out var(--at) backwards; }
+@keyframes lv-marked { from { background: transparent; } } @keyframes lv-crossed { from { text-decoration-color: transparent; } }
+
+/* the App's connectors, and the one being connected */
+.lv-conns { display: flex; flex-direction: column; gap: 0.5rem; }
+.lv-conns li { flex-direction: row; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 2.25rem; }
+.lv-conns b { font-family: inherit; }
+.lv-conns .lv-plug { justify-content: flex-end; min-height: 0; padding: 0; border: 0; background: none; } .lv-plug .lv-open { padding: 0.15rem 0.7rem; font-size: 0.6875rem; } .lv-conns .lv-spent { visibility: hidden; }
+.lv[data-mode="play"] .lv-plug .lv-open { animation: lv-press 0.5s ease-in-out 0.5s both; }
+
 /* two sessions side by side, and a protected one */
 .lv-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .lv-pair > div + div { border-left: 1px solid var(--color-hairline); }
 .lv-busy { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: auto; } .lv-busy i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #3fbf74; } .lv-busy i.on { background: #e0a030; }

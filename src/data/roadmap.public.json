@@ -11,20 +11,6 @@
     "aios": "v0.8.21",
     "app": "App 0.18.0",
     "glass": "Glass 0.5.18"
-   },
-   "milestones": {
-    "aios": {
-     "url": "https://github.com/The-AIOS/aios/milestone/17"
-    },
-    "aios-app": {
-     "url": "https://github.com/The-AIOS/aios-app/milestone/16"
-    },
-    "aios-glass": {
-     "url": "https://github.com/The-AIOS/aios-glass/milestone/5"
-    },
-    "site": {
-     "url": "https://github.com/The-AIOS/site/milestone/7"
-    }
    }
   },
   {
@@ -37,26 +23,6 @@
     "aios": "v0.8.22",
     "app": "App 0.18.1",
     "glass": "Glass 0.5.19"
-   },
-   "milestones": {
-    "aios": {
-     "url": "https://github.com/The-AIOS/aios/milestone/8"
-    },
-    "aios-app": {
-     "url": "https://github.com/The-AIOS/aios-app/milestone/8"
-    },
-    "aios-glass": {
-     "url": "https://github.com/The-AIOS/aios-glass/milestone/3"
-    },
-    "site": {
-     "url": "https://github.com/The-AIOS/site/milestone/3"
-    },
-    "org": {
-     "url": "https://github.com/The-AIOS/org/milestone/1"
-    },
-    ".github": {
-     "url": "https://github.com/The-AIOS/.github/milestone/1"
-    }
    }
   },
   {
@@ -70,23 +36,6 @@
     "app": "App 0.18.2",
     "glass": "Glass 0.5.20",
     "surface-core": "@the-aios/surface-core 0.1.0"
-   },
-   "milestones": {
-    "aios": {
-     "url": "https://github.com/The-AIOS/aios/milestone/9"
-    },
-    "aios-app": {
-     "url": "https://github.com/The-AIOS/aios-app/milestone/9"
-    },
-    "aios-glass": {
-     "url": "https://github.com/The-AIOS/aios-glass/milestone/7"
-    },
-    "surface-core": {
-     "url": "https://github.com/The-AIOS/surface-core/milestone/1"
-    },
-    "site": {
-     "url": "https://github.com/The-AIOS/site/milestone/4"
-    }
    }
   },
   {
@@ -100,23 +49,6 @@
     "app": "App 0.18.3",
     "glass": "Glass 0.5.21",
     "site": "the-aios.com"
-   },
-   "milestones": {
-    "aios": {
-     "url": "https://github.com/The-AIOS/aios/milestone/10"
-    },
-    "aios-app": {
-     "url": "https://github.com/The-AIOS/aios-app/milestone/10"
-    },
-    "aios-glass": {
-     "url": "https://github.com/The-AIOS/aios-glass/milestone/8"
-    },
-    "site": {
-     "url": "https://github.com/The-AIOS/site/milestone/5"
-    },
-    "org": {
-     "url": "https://github.com/The-AIOS/org/milestone/2"
-    }
    }
   },
   {
@@ -129,23 +61,6 @@
     "aios": "v0.8.25",
     "app": "App 0.20.0",
     "glass": "Glass 0.6.0"
-   },
-   "milestones": {
-    "aios": {
-     "url": "https://github.com/The-AIOS/aios/milestone/11"
-    },
-    "aios-app": {
-     "url": "https://github.com/The-AIOS/aios-app/milestone/11"
-    },
-    "aios-glass": {
-     "url": "https://github.com/The-AIOS/aios-glass/milestone/6"
-    },
-    "surface-core": {
-     "url": "https://github.com/The-AIOS/surface-core/milestone/2"
-    },
-    "site": {
-     "url": "https://github.com/The-AIOS/site/milestone/8"
-    }
    }
   },
   {
@@ -159,95 +74,31 @@
     "app": "App 0.21.0",
     "glass": "Glass 0.7.0",
     "site": "the-aios.com"
-   },
-   "milestones": {
-    "aios": {
-     "url": "https://github.com/The-AIOS/aios/milestone/12"
-    },
-    "aios-app": {
-     "url": "https://github.com/The-AIOS/aios-app/milestone/12"
-    },
-    "aios-glass": {
-     "url": "https://github.com/The-AIOS/aios-glass/milestone/10"
-    },
-    "surface-core": {
-     "url": "https://github.com/The-AIOS/surface-core/milestone/3"
-    },
-    "site": {
-     "url": "https://github.com/The-AIOS/site/milestone/6"
-    }
    }
   },
   {
    "n": 7,
    "title": "Teams that report",
    "value": "A team shows its proposal, launch and reports as cards, led by one coordinator, and your main session gets a face.",
-   "status": "planned",
-   "milestones": {
-    "aios": {
-     "url": "https://github.com/The-AIOS/aios/milestone/13"
-    },
-    "aios-app": {
-     "url": "https://github.com/The-AIOS/aios-app/milestone/13"
-    },
-    "aios-glass": {
-     "url": "https://github.com/The-AIOS/aios-glass/milestone/4"
-    },
-    "surface-core": {
-     "url": "https://github.com/The-AIOS/surface-core/milestone/4"
-    },
-    "site": {
-     "url": "https://github.com/The-AIOS/site/milestone/9"
-    },
-    "org": {
-     "url": "https://github.com/The-AIOS/org/milestone/3"
-    }
-   }
+   "status": "planned"
   },
   {
    "n": 8,
    "title": "Context that compounds",
    "value": "The learning rule is written down, and the first week teaches itself.",
-   "status": "planned",
-   "milestones": {
-    "aios": {
-     "url": "https://github.com/The-AIOS/aios/milestone/14"
-    },
-    "aios-app": {
-     "url": "https://github.com/The-AIOS/aios-app/milestone/19"
-    }
-   }
+   "status": "planned"
   },
   {
    "n": 9,
    "title": "Forum v1 begins",
    "value": "The identity seam and receipts log start the Forum's road into the App; the evals measure whether context compounds.",
-   "status": "planned",
-   "milestones": {
-    "aios": {
-     "url": "https://github.com/The-AIOS/aios/milestone/15"
-    },
-    "aios-app": {
-     "url": "https://github.com/The-AIOS/aios-app/milestone/14"
-    },
-    "company-template": {
-     "url": "https://github.com/The-AIOS/company-template/milestone/1"
-    }
-   }
+   "status": "planned"
   },
   {
    "n": 10,
    "title": "Measured",
    "value": "Evals per skill and command, the compounding test, and the maker kit's first package: measuring whether your context really compounds.",
-   "status": "planned",
-   "milestones": {
-    "aios": {
-     "url": "https://github.com/The-AIOS/aios/milestone/16"
-    },
-    "aios-app": {
-     "url": "https://github.com/The-AIOS/aios-app/milestone/15"
-    }
-   }
+   "status": "planned"
   }
  ],
  "releases": [

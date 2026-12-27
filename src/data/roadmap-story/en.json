@@ -149,17 +149,18 @@
      "id": "e2-bus",
      "title": "Sessions that message each other",
      "line": "A session spawns a named worker, sends it a prompt, closes it, through a small inbox that Glass, and then the App, serve.",
-     "body": "An orchestrating session writes one small request, and the surface opens a named worker, types a prompt into a live one, or closes it. Workers are sessions of their own, visible in the running list, with their transcript kept. A worker takes a model by the weight of its work.",
+     "body": "One session can open another, send it work and close it. Each one is a session of its own: you see it in the list, and its conversation is kept.",
+     "tryIt": "Open a session to [do a task], and tell me when it's done.",
      "rel": [
-      {
-       "repo": "aios",
-       "tag": "v0.4.0",
-       "date": "2026-07-25"
-      },
       {
        "repo": "aios-glass",
        "tag": "v0.4.3",
        "date": "2026-07-23"
+      },
+      {
+       "repo": "aios",
+       "tag": "v0.4.0",
+       "date": "2026-07-25"
       }
      ]
     },
@@ -167,7 +168,8 @@
      "id": "e2-company",
      "title": "A company, mounted",
      "line": "Mount a company's context beside your own, and open a shared space with a collaborator.",
-     "body": "A company's context lives in its own repository and mounts into your vault with one command, its agents and templates namespaced so they never collide with yours. A collaboration space does the same for a project you share with someone outside.",
+     "body": "A company's context lives in a place of its own, and one request mounts it beside your notes. Its agents and templates stay in folders of their own, so they never mix with yours. A shared space does the same for a project with someone outside.",
+     "tryIt": "Mount my company in my vault.",
      "rel": [
       {
        "repo": "aios",
@@ -202,7 +204,8 @@
      "id": "e3-ladders",
      "title": "Four ladders",
      "line": "Which writing tells to keep, which Claude model to spend, how contained your machine is, what to build first.",
-     "body": "Four judgement calls that used to be made by feel got a rung you can locate yourself on. A voice gate that reports machine-written constructions in anything shipping in your name, against your own baseline, and never rewrites. Four model tiers, the top and bottom about 22 times apart in cost. Six containment rungs, from the default install to a two-machine build, with the cheap ones doing most of the work. And the build order for a product: admin tooling and seed data before the product itself.",
+     "body": "Each one turns a choice people made by feel into steps. The voice check marks the phrases that sound like AI in what you're about to publish, and leaves the rewriting to you. The other three help you choose a Claude model, isolate your machine, and decide what to build first in a product.",
+     "tryIt": "Check this before I post it: [paste your text]",
      "rel": [
       {
        "repo": "aios",
@@ -239,7 +242,8 @@
      "id": "e3-app",
      "title": "The App learns from a stranger's install",
      "line": "A connectors card with each one's real state; setup as four plain steps, every action a guided session; two terminals side by side.",
-     "body": "Watching someone install the AIOS on a clean Mac and finish without opening a terminal surfaced most of this. A Connectors card lists every connector with its real state: connected, drifted, needs a key, needs installing. Every setup action is a prompted Claude session, so nothing drops you at a shell prompt. Ten days later, two terminals side by side, and a What's New tab that opens itself after an update, because release notes that live only on a web page are notes an auto-updating app never shows you.",
+     "body": "A card lists every connector and its real state. Connect opens a session that walks you through it, so you're never alone at a terminal. Ten days later came two terminals side by side, and a What's New tab that opens by itself after an update.",
+     "tryIt": "Help me connect [a service] to my AIOS.",
      "rel": [
       {
        "repo": "aios-app",
@@ -417,13 +421,13 @@
      "rel": [
       {
        "repo": "aios",
-       "tag": "v0.8.19",
-       "date": "2026-11-17"
+       "tag": "v0.8.18",
+       "date": "2026-11-14"
       },
       {
        "repo": "aios",
-       "tag": "v0.8.18",
-       "date": "2026-11-14"
+       "tag": "v0.8.19",
+       "date": "2026-11-17"
       },
       {
        "repo": "aios",
@@ -457,6 +461,11 @@
      "rel": [
       {
        "repo": "aios-app",
+       "tag": "v0.13.0",
+       "date": "2026-10-28"
+      },
+      {
+       "repo": "aios-app",
        "tag": "v0.14.0",
        "date": "2026-11-01"
       },
@@ -464,11 +473,6 @@
        "repo": "aios-app",
        "tag": "v0.15.0",
        "date": "2026-11-06"
-      },
-      {
-       "repo": "aios-app",
-       "tag": "v0.13.0",
-       "date": "2026-10-28"
       }
      ],
      "scene": {
@@ -585,7 +589,7 @@
   "5": {
    "id": "s05-sends",
    "title": "Nothing you send is lost",
-   "line": "Three messages to a busy session arrive, in order, when it is free. A session can show you a file in the App. The App and Glass decide the same things from one shared core.",
+   "line": "Messages to a busy session arrive, in order, when it is free. A session can show you a file in the App. The App and Glass decide the same things from one shared core.",
    "body": "Messages to a session that is working wait until it is free. Several from the same session arrive together, each part saying who sent it and how long it waited. A session can open a file from your framework folder in the App or Glass, read-only. And if the App window's page stops, it comes back by itself and your terminals keep running.",
    "tryIt": "Tell [another session] that [your message].",
    "rel": [

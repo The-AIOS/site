@@ -19,7 +19,7 @@ import { ON_STAGE, SCENE_OF, SCENE_WORDS, type SceneId } from "./roadmap-scenes"
 import { STORIES, type Card, type Rel, type Repo, type Scene, type Story } from "./roadmap-story";
 
 type Release = { repo: string; tag: string; date: string; url: string; name: string; prerelease?: boolean };
-type Shipment = { n: number; title: string; value?: string; status?: string; shipped_on?: string; releases?: Record<string, string>; milestones?: Record<string, { url: string }> };
+type Shipment = { n: number; title: string; value?: string; status?: string; shipped_on?: string; releases?: Record<string, string> };
 
 const RAW = data as unknown as { generated: string; releases?: Release[]; shipments?: Shipment[]; contributors?: number };
 const LABEL: Record<Repo, (tag: string) => string> = {
@@ -46,14 +46,14 @@ export type RelView = { label: string; date: string; day: string; url: string };
 export type CardView = { id: string; title: string; line: string; body: string; tryIt?: string; scene?: Scene; live?: SceneId; rels: RelView[]; date: string };
 /** A dated thing on a screen, in date order: a story card, or a mark from outside the AIOS. */
 export type Entry = { date: string; dateLabel: string } & ({ kind: "card"; card: CardView } | { kind: "mark"; id: string; text: string }
-  | { kind: "shipment"; n: number; title: string; value: string; versions: string[]; url?: string; card?: CardView });
+  | { kind: "shipment"; n: number; title: string; value: string; versions: string[]; url: string; card?: CardView });
 /** One screen of the walk. `stage` is the stop it belongs to on the line across the top. */
 export type Panel = { id: string; stage: number } & (
   | { kind: "cover" }
   | { kind: "era"; title: string; sub: string; also?: string; entries: Entry[]; /** the card whose scene plays on the screen itself */ stageCard?: CardView }
   | { kind: "month"; label: string; title?: string; sub?: string; count: number; entries: Entry[] }
   | { kind: "here"; versions: string[]; shipment: string | null; people: string | null }
-  | { kind: "ahead"; items: { n: number; title: string; value: string; url?: string }[] }
+  | { kind: "ahead"; items: { n: number; title: string; value: string; url: string }[] }
 );
 export type Stage = { label: string; href: string };
 
@@ -95,9 +95,10 @@ function card(c: Card, t: Story, era?: string): CardView {
   return { id: c.id, title: c.title, line: c.line, body: c.body, tryIt: c.tryIt, scene: SCENE_OF[c.id] ? undefined : c.scene, live: SCENE_OF[c.id], rels, date: c.on ?? rels.map((r) => r.date).sort()[0] };
 }
 
-function shipmentUrl(s: Shipment): string | undefined {
-  const ms = s.milestones ?? {};
-  return (ms["aios"] ?? Object.values(ms)[0])?.url;
+/** The public board with only this shipment's items, from every repository. A milestone's own page shows one repository. */
+function shipmentUrl(n: number): string {
+  const s = SHIPMENTS.find((x) => x.n === n)!;
+  return `https://github.com/orgs/The-AIOS/projects/1?filterQuery=${encodeURIComponent(`milestone:"Shipment ${String(n).padStart(2, "0")} · ${s.title}"`)}`;
 }
 
 function shipmentVersions(s: Shipment): string[] {
@@ -166,7 +167,7 @@ export function buildRoad(locale: Locale): { panels: Panel[]; stages: Stage[] } 
       guard(`${s.title} ${s.value ?? ""}`, `Shipment ${s.n}`);
       const sc = t.shipmentCards[s.n];
       return {
-        kind: "shipment", n: s.n, title: s.title, value: s.value ?? "", versions: shipmentVersions(s), url: shipmentUrl(s),
+        kind: "shipment", n: s.n, title: s.title, value: s.value ?? "", versions: shipmentVersions(s), url: shipmentUrl(s.n),
         ...(sc ? { card: card(sc, t) } : {}), date: s.shipped_on!, dateLabel: "",
       };
     });
@@ -189,7 +190,7 @@ export function buildRoad(locale: Locale): { panels: Panel[]; stages: Stage[] } 
   stages.push({ label: t.ahead.eyebrow, href: "#ahead" });
   panels.push({
     kind: "ahead", id: "ahead", stage: stages.length - 1,
-    items: ahead.map((s) => ({ n: s.n, title: s.title, value: s.value ?? "", url: shipmentUrl(s) })),
+    items: ahead.map((s) => ({ n: s.n, title: s.title, value: s.value ?? "", url: shipmentUrl(s.n) })),
   });
 
   // Dates read "17 Nov", with the year on the first one and wherever the year changes.

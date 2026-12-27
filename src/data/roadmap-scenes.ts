@@ -6,12 +6,12 @@
 
 import type { Locale } from "@/messages";
 
-export type SceneId = "team" | "prospect" | "boards" | "hookg" | "cockpit" | "morning" | TalkId | "sends" | "apart" | "own";
+export type SceneId = "team" | "prospect" | "boards" | "hookg" | "cockpit" | "morning" | TalkId | "sends" | "apart" | "own" | "company" | "workers" | "voice" | "connect";
 /** Scenes told as a list of beats: who, and what. */
 export type TalkId = "framework" | "vault" | "setup" | "floor" | "status" | "model";
 export type Beat = [who: "you" | "aios" | "reads" | "state" | "row" | "time" | "result", text: string];
 /** The scene each card opens. */
-export const SCENE_OF: Record<string, SceneId> = { "e4-prospect": "prospect", "e5-team": "team", "e5-boards": "boards", "e5-hookg": "hookg", "e5-cockpit": "cockpit", "s03-morning": "morning", "e0-framework": "framework", "e1-vault": "vault", "e2-app": "setup", "e3-floor": "floor", "e4-status": "status", "s04-model": "model", "s05-sends": "sends", "s06-apart": "apart", "s07-own": "own" };
+export const SCENE_OF: Record<string, SceneId> = { "e4-prospect": "prospect", "e5-team": "team", "e5-boards": "boards", "e5-hookg": "hookg", "e5-cockpit": "cockpit", "s03-morning": "morning", "e0-framework": "framework", "e1-vault": "vault", "e2-app": "setup", "e3-floor": "floor", "e4-status": "status", "s04-model": "model", "s05-sends": "sends", "s06-apart": "apart", "s07-own": "own", "e2-company": "company", "e2-bus": "workers", "e3-ladders": "voice", "e3-app": "connect" };
 /** The card whose scene plays on the stretch itself. */
 export const ON_STAGE: Record<string, string> = { "era-4": "e4-prospect", "era-5": "e5-team" };
 
@@ -30,6 +30,10 @@ export type SceneWords = {
   sends: { busy: string; ask1: string; ask2: string; wait: string; from: string; msg1: string; msg2: string; answer: string; file: string };
   apart: { open: string; hello: string; ask: string; file: string; found: string; nothing: string; others: string };
   own: { button: string; ideas: string; idea1: string; idea2: string; idea3: string; pick: string; card: string; row1: string; row2: string; row3: string; at1: string; done: string; yes: string; later: string; row4: string; row5: string; at2: string };
+  company: { ask: string; mine: string; theirs: string; file1: string; file2: string; file3: string; done: string; ask2: string; answer: string; end: string };
+  workers: { ask: string; busy: string; from1: string; task: string; work: string; from2: string; report: string; answer: string; yes: string; end: string };
+  voice: { ask: string; draft: string; m1: string; m2: string; found: string; fix: string; end: string };
+  connect: { card: string; on: string; key: string; connect: string; opening: string; hello: string; yes: string; done: string };
 };
 
 export const SCENE_WORDS: Record<Locale, SceneWords> = {
@@ -174,6 +178,49 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       row5: "Order the new sign",
       at2: "updated 8:00",
     },
+    company: {
+      ask: "Mount the bakery in my vault.",
+      mine: "Your notes",
+      theirs: "The company's",
+      file1: "offerings.md",
+      file2: "voice.md",
+      file3: "agents/bakery",
+      done: "Mounted. What it sells, how it speaks and its agents now sit beside your notes.",
+      ask2: "Write a quote for the café.",
+      answer: "Here is the draft: the bakery's own products, in the bakery's voice.",
+      end: "Everyone who mounts it works from the same files",
+    },
+    workers: {
+      ask: "Open a session to compare three ovens, and tell me when it's done.",
+      busy: "ovens · working",
+      from1: "from lead",
+      task: "Compare three ovens: size, cost and delivery.",
+      work: "All three are on one page. I'm telling lead.",
+      from2: "from ovens",
+      report: "Done. The second one fits the kitchen and arrives first.",
+      answer: "The ovens are compared: the second one is your best fit. Shall I close that session?",
+      yes: "Yes.",
+      end: "Closed. Its conversation is kept.",
+    },
+    voice: {
+      ask: "Check this before I post it.",
+      draft: "Here's the thing: our new bread isn't just bread, it's a morning ritual. The dough rests for three days, and we bake it at five.",
+      m1: "Here's the thing:",
+      m2: "isn't just bread, it's a morning ritual",
+      found: "Two phrases here are ones AI writes often, both in your first sentence. I marked them and changed nothing.",
+      fix: "Then it starts here: \"The dough rests for three days.\"",
+      end: "You choose the words",
+    },
+    connect: {
+      card: "Connectors",
+      on: "connected",
+      key: "available",
+      connect: "Connect",
+      opening: "Opening a session to set up Google Workspace…",
+      hello: "Google needs a few clicks that only you can make. I'll give you each link and do the rest.",
+      yes: "Done. What's next?",
+      done: "It's connected, and I checked it. Start a new session to use it. The first time, Google asks you to sign in.",
+    },
   },
   es: {
     replay: "Repetir", skip: "Saltar", note: "Una ilustración con un negocio inventado, no una grabación. Tu AIOS responde con sus propias palabras.",
@@ -316,6 +363,49 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       row5: "Encargar el nuevo letrero",
       at2: "actualizada a las 8:00",
     },
+    company: {
+      ask: "Monta la panadería en mi vault.",
+      mine: "Tus notas",
+      theirs: "De la empresa",
+      file1: "offerings.md",
+      file2: "voice.md",
+      file3: "agents/bakery",
+      done: "Montada. Lo que vende, cómo habla y sus agentes ya están junto a tus notas.",
+      ask2: "Escribe una cotización para la cafetería.",
+      answer: "Aquí está el borrador: los productos de la panadería, con la voz de la panadería.",
+      end: "Todos los que la montan trabajan con los mismos archivos",
+    },
+    workers: {
+      ask: "Abre una sesión que compare tres hornos, y avísame cuando termine.",
+      busy: "ovens · trabajando",
+      from1: "de lead",
+      task: "Compara tres hornos: tamaño, costo y entrega.",
+      work: "Los tres están en una página. Le aviso a lead.",
+      from2: "de ovens",
+      report: "Listo. El segundo cabe en la cocina y llega primero.",
+      answer: "Los hornos ya están comparados: el segundo es el que mejor te queda. ¿Cierro esa sesión?",
+      yes: "Sí.",
+      end: "Cerrada. Su conversación se guarda.",
+    },
+    voice: {
+      ask: "Revisa esto antes de que lo publique.",
+      draft: "La verdad es esta: nuestro pan nuevo no es solo pan, es un ritual de la mañana. La masa reposa tres días, y lo horneamos a las cinco.",
+      m1: "La verdad es esta:",
+      m2: "no es solo pan, es un ritual de la mañana",
+      found: "Dos partes son de las que la IA escribe mucho, las dos en tu primera oración. Las marqué y no cambié nada.",
+      fix: "Entonces que empiece aquí: \"La masa reposa tres días\".",
+      end: "Tú eliges las palabras",
+    },
+    connect: {
+      card: "Conexiones",
+      on: "conectado",
+      key: "disponible",
+      connect: "Conectar",
+      opening: "Abriendo una sesión para configurar Google Workspace…",
+      hello: "Google pide unos clics que solo puedes hacer tú. Te doy cada enlace y yo hago lo demás.",
+      yes: "Listo. ¿Qué sigue?",
+      done: "Ya está conectado, y lo comprobé. Abre una sesión nueva para usarlo. La primera vez, Google te pide iniciar sesión.",
+    },
   },
   pt: {
     replay: "Repetir", skip: "Pular", note: "Uma ilustração com um negócio inventado, não uma gravação. O seu AIOS responde com as próprias palavras.",
@@ -457,6 +547,49 @@ export const SCENE_WORDS: Record<Locale, SceneWords> = {
       row4: "9h30 · Entrevista para o balcão",
       row5: "Encomendar a nova placa",
       at2: "atualizado às 8h",
+    },
+    company: {
+      ask: "Monte a padaria no meu vault.",
+      mine: "As suas notas",
+      theirs: "Da empresa",
+      file1: "offerings.md",
+      file2: "voice.md",
+      file3: "agents/bakery",
+      done: "Montada. O que ela vende, como ela fala e os agentes dela já estão ao lado das suas notas.",
+      ask2: "Escreva um orçamento para a cafeteria.",
+      answer: "Aqui está o rascunho: os produtos da padaria, na voz da padaria.",
+      end: "Todos que a montam trabalham com os mesmos arquivos",
+    },
+    workers: {
+      ask: "Abra uma sessão para comparar três fornos, e me avise quando terminar.",
+      busy: "ovens · trabalhando",
+      from1: "de lead",
+      task: "Compare três fornos: tamanho, custo e entrega.",
+      work: "Os três estão em uma página. Vou avisar a sessão lead.",
+      from2: "de ovens",
+      report: "Pronto. O segundo cabe na cozinha e chega primeiro.",
+      answer: "Os fornos já estão comparados: o segundo é o que melhor serve para você. Fecho essa sessão?",
+      yes: "Sim.",
+      end: "Fechada. A conversa dela fica guardada.",
+    },
+    voice: {
+      ask: "Revise isto antes de eu publicar.",
+      draft: "A verdade é esta: o nosso pão novo não é só pão, é um ritual da manhã. A massa descansa três dias, e assamos às cinco.",
+      m1: "A verdade é esta:",
+      m2: "não é só pão, é um ritual da manhã",
+      found: "Dois trechos são dos que a IA escreve muito, os dois na sua primeira frase. Marquei os dois e não mudei nada.",
+      fix: "Então que comece aqui: \"A massa descansa três dias\".",
+      end: "Você escolhe as palavras",
+    },
+    connect: {
+      card: "Conexões",
+      on: "conectado",
+      key: "disponível",
+      connect: "Conectar",
+      opening: "Abrindo uma sessão para configurar Google Workspace…",
+      hello: "O Google pede alguns cliques que só você pode fazer. Eu passo cada link e faço o resto.",
+      yes: "Pronto. O que vem agora?",
+      done: "Já está conectado, e eu verifiquei. Abra uma sessão nova para usá-lo. Na primeira vez, o Google pede que você entre na conta.",
     },
   },
 };

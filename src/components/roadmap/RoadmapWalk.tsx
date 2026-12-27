@@ -9,7 +9,7 @@
  * End work anywhere on it, the wheel and a trackpad are never taken over, a screen taller than
  * the window scrolls with the page, and every stop is a link. Every word is server-rendered;
  * each card is a <details> that opens in place without scripts, and with scripts opens a
- * dialog with its scene. On a phone the road runs down the page and each stretch folds. With
+ * dialog with its scene. On a phone the road runs down the page, every stretch open, and a button folds each one. With
  * reduced motion nothing moves by itself. */
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -155,7 +155,7 @@ function EntryBox({ e, onOpen }: { e: Entry; onOpen: (c: CardView) => void }) {
   return (
     <li className="rw-ship">
       <span className="rw-date"><b>{UI.shipment} {pad(e.n)}</b> · {UI.shipped} {e.dateLabel}</span>
-      <h3>{e.url ? <a href={e.url} target="_blank" rel="noreferrer">{e.title}</a> : e.title}</h3>
+      <h3><a href={e.url} target="_blank" rel="noreferrer">{e.title}</a></h3>
       <p>{e.value}</p>
       {e.versions.length > 0 && <span className="rw-rel">{e.versions.join(" · ")}</span>}
       {e.card && <CardBox c={e.card} nested onOpen={onOpen} />}
@@ -174,15 +174,16 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
   const [open, setOpen] = useState<CardView | null>(null);
   const shown = useRef<CardView | null>(null);
   /** This scene starts from a button of the App, not from a request: its line to try comes after. */
-  const byButton = open?.live === "apart" || open?.live === "own";
+  const byButton = !!open?.live && ["apart", "own", "connect"].includes(open.live);
   const [at, setAt] = useState(0);
   // The screen a key, a button or a stop just opened: its content rises in, once.
   const [entered, setEntered] = useState<{ id: string; dir: number } | null>(null);
-  // On a phone each stretch folds under its title. Without scripts nothing folds.
+  // On a phone a stretch starts open and its button folds it. The button is in the HTML from the
+  // start, so nothing moves when the scripts arrive; without scripts the CSS hides it.
   const [js, setJs] = useState(false);
-  const [unfolded, setUnfolded] = useState<Set<string>>(() => new Set());
+  const [folded, setFolded] = useState<Set<string>>(() => new Set());
   useEffect(() => setJs(true), []);
-  const toggle = (id: string) => setUnfolded((u) => { const n = new Set(u); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const toggle = (id: string) => setFolded((u) => { const n = new Set(u); if (n.has(id)) n.delete(id); else n.add(id); return n; });
 
   /** The screen in view: across on a computer, down the page on a phone. */
   const where = useCallback(() => {
@@ -290,7 +291,7 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
             {p.items.map((s) => (
               <li key={s.n}>
                 <span className="rw-date"><b>{UI.shipment} {pad(s.n)}</b></span>
-                <h3>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a> : s.title}</h3>
+                <h3><a href={s.url} target="_blank" rel="noreferrer">{s.title}</a></h3>
                 <p>{s.value}</p>
               </li>
             ))}
@@ -299,7 +300,7 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
         </>
       );
     }
-    const shut = js && !unfolded.has(p.id);
+    const shut = folded.has(p.id);
     const month = p.kind === "month";
     const stageCard = p.kind === "era" ? p.stageCard : undefined;
     const count = month ? p.count : p.entries.filter((e) => e.kind === "card").length;
@@ -311,11 +312,9 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
         <Node />
         <div className={stageCard ? "rw-duo" : "rw-solo"}>
         {stageCard?.live && <Live id={stageCard.live} words={words.scenes} title={stageCard.title} rest={!!open} />}
-        {js && (
-          <button type="button" className="rw-fold" aria-expanded={!shut} onClick={() => toggle(p.id)}>
-            {fill(`{n} ${UI.fold[(count === 1 ? 2 : 0) + (month ? 1 : 0)]}`, { n: count })} <span aria-hidden="true">{shut ? "▾" : "▴"}</span>
-          </button>
-        )}
+        <button type="button" className="rw-fold" aria-expanded={!shut} onClick={() => toggle(p.id)}>
+          {fill(`{n} ${UI.fold[(count === 1 ? 2 : 0) + (month ? 1 : 0)]}`, { n: count })} <span aria-hidden="true">{shut ? "▾" : "▴"}</span>
+        </button>
         <ol className={`rw-grid rw-n${p.entries.length}${shut ? " rw-shut" : ""}`}>
           {p.entries.filter((e) => !stageCard || e.kind !== "mark").map((e) => <EntryBox key={e.kind === "card" ? e.card.id : e.kind === "mark" ? e.id : e.n} e={e} onOpen={openCard} />)}
         </ol>
