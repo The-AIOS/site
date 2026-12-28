@@ -697,6 +697,8 @@ export default function HomePage({ locale = "en" }: { m?: unknown; locale?: Loca
               })}
             </Reveal>
 
+            {/* The road itself is its own page, in English for now. */}
+            <a className="rm-link" href={locale === "en" ? "/roadmap" : `/${locale}/roadmap`}>{c.roadmap.more}</a>
           </div>
         </section>
 
