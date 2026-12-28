@@ -86,7 +86,7 @@ const BEFORE_RELEASES = "era-0";
 const FIRST_RELEASE = RELEASES.map((r) => r.date).sort()[0];
 
 function card(c: Card, t: Story, era?: string): CardView {
-  guard([c.title, c.line, c.body, c.tryIt ?? "", ...(c.scene?.frames ?? []).map((f) => f.alt)].join(" "), `card ${c.id}`);
+  guard([c.title, c.line, c.body, c.tryIt ?? "", c.scene?.alt ?? ""].join(" "), `card ${c.id}`);
   const rels = (c.rel ?? []).map((r) => rel(r, `card ${c.id}`, t));
   if (era === BEFORE_RELEASES) {
     if (rels.length || !c.on) throw new Error(`roadmap story: card ${c.id} is before the first release: it needs a day and cites none`);

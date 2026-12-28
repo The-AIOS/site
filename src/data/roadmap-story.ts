@@ -15,9 +15,8 @@ import pt from "./roadmap-story/pt.json";
 export type Repo = "aios" | "aios-app" | "aios-glass";
 /** `date` is "open" for a release that is not out yet: previews show it, the live build refuses it. */
 export type Rel = { repo: Repo; tag: string; date: string };
-/** A scene: a short sequence of the App's real screens, with made-up data. A card without one opens to text. */
-export type Frame = { src: string; w: number; h: number; alt: string };
-export type Scene = { frames: Frame[] };
+/** One of the App's real screens, with made-up data. A card without one has a live scene, or opens to text. */
+export type Scene = { src: string; w: number; h: number; alt: string };
 export type Card = {
   id: string; title: string; line: string; body: string; tryIt?: string; scene?: Scene;
   rel?: Rel[];
@@ -32,7 +31,7 @@ export type Words = {
   ahead: { eyebrow: string; h: string; line: string; link: string; href: string };
   /** The coloured words of each title, by screen. */
   accent: Record<string, string>;
-  ui: Record<"start" | "today" | "earlier" | "later" | "count" | "open" | "close" | "tryIt" | "copy" | "copied" | "play" | "releaseNotes"
+  ui: Record<"start" | "today" | "earlier" | "later" | "count" | "open" | "close" | "tryIt" | "copy" | "copied" | "releaseNotes"
     | "goTo" | "track" | "shipment" | "shipped" | "privacy" | "terms" | "madeUp", string> & { /** cards, shipments, card, shipment */ fold: string[] };
 };
 /** What the page needs in the browser: the words, and those of the live scenes. */

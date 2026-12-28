@@ -9,26 +9,8 @@ import glob, json, os, re, sys
 src, out = sys.argv[1:3]
 read = lambda n: open(os.path.join(src, n), encoding="utf-8").read()
 
-# The App's staged pictures: folder, size, and the English text (es and pt carry theirs in § 7).
-FR = {
- "download-setup": ("hill", 1484, 1420, "The AIOS App's setup: four steps, each checked as it finishes. Install what I need is done; Log in to Claude is next."),
- "c6-about-you": ("landing", 2264, 956, "The App's ABOUT YOU card, declared 5 and observed 9, with INTENT.md and USER.md under them; beside it the observed file preferences.md, updated today, open at two entries dated 2026-12-12."),
- "c2-plan": ("landing", 1312, 1184, "Today's plan, written by the plan session: what is due, what is overdue, the two calls that matter, and the cash line the accountant updated."),
- "c1-home": ("landing", 1408, 1722, "The AIOS App: today's plan open in the editor, and below it three sessions running as tabs, accountant, lawyer and writer, the accountant reporting the new cash figure."),
- "c5a-sentence": ("landing", 1240, 454, "The App's Ask AIOS box with the sentence typed: I want to open a small bakery. It goes to a new session named bakery-launch."),
- "c5b-proposal": ("landing", 1660, 550, "The session's proposal: three sessions, bakery-consultant, bakery-finance and bakery-market, with what each one owns. Nothing has started."),
- "c5b-approve": ("landing", 1670, 530, "The owner replies Approve, and the session starts its first action."),
- "c5c-bakery-consultant": ("landing", 880, 1550, "The bakery-consultant session's first result: four weeks to a go or no-go on a lease, one line per week."),
- "c3-lead-generator": ("landing", 880, 1300, "The lead-generator session leaving four names to call this week, with the reason for each."),
- "e5-hookg-ask": ("landing", 1240, 824, None), "e5-hookg-card": ("landing", 1240, 996, None), "s03-morning": ("landing", 1220, 1520, None),
- "s04-model-known": ("landing", 1240, 1340, None), "s04-model-ask": ("landing", 1240, 540, None),
- "s05-sends-1": ("landing", 1240, 988, None), "s05-sends-2": ("landing", 1240, 1284, None),
-}
-SCENES = {
- "e2-app": ["download-setup"], "e3-floor": ["c6-about-you"], "e4-context": ["c2-plan"], "e4-status": ["c1-home"],
- "e5-team": ["c5a-sentence", "c5b-proposal", "c5b-approve", "c5c-bakery-consultant"], "e5-cockpit": ["c3-lead-generator"],
- "e5-hookg": ["e5-hookg-ask", "e5-hookg-card"], "s03-morning": ["s03-morning"], "s04-model": ["s04-model-known", "s04-model-ask"], "s05-sends": ["s05-sends-1", "s05-sends-2"],
-}
+# The cards that show a screen of the App: folder, name, size, and the English text (es and pt carry theirs in § 7).
+SCENES = {"e4-context": ("landing", "c2-plan", 1312, 1184, "Today's plan, written by the plan session: what is due, what is overdue, the two calls that matter, and the cash line the accountant updated.")}
 EN = {
  "privacy": "Privacy", "terms": "Terms", "monthYear": "{month} {year}",
  "long": "January February March April May June July August September October November December".split(),
@@ -36,7 +18,7 @@ EN = {
  "accent": {"start": "what ships next", "era-0": "is born", "era-1": "published", "era-2": "more than one session", "era-3": "measures itself",
             "era-4": "knowing you", "era-5": "a team", "shipments": "shipments", "here": "a team you can trust", "ahead": "in order"},
 }
-UI = "start today earlier later count open close tryIt copy copied play releaseNotes goTo track shipment shipped privacy terms madeUp".split()
+UI = "start today earlier later count open close tryIt copy copied releaseNotes goTo track shipment shipped privacy terms madeUp".split()
 
 def fields(block):
     return {m.group(1): m.group(2).strip() for m in re.finditer(r"^- `([a-z]+)`[^:`]*: (.+)$", block, re.M)}
@@ -76,8 +58,7 @@ def story(lang):
         ui = {m.group(1): m.group(2).strip() for m in re.finditer(r"`(\w+)` ([^`(·]+)", line)} | {k: EN[k] for k in ("privacy", "terms")}
         fold = line[line.index("`fold`"):line.index("(the button under")]
         long, short, month_year, accent = EN["long"], EN["short"], EN["monthYear"], EN["accent"]
-        # The seven newest texts are marketing's to edit in one place.
-        alts = {k: v[3] for k, v in FR.items() if v[3]} | {r[1].strip("`"): r[2] for r in table(read("picture-texts-2026-12-24.md"))[1:]}
+        alts = {v[1]: v[4] for v in SCENES.values()}
     else:
         s6, s7 = section(text, "## 6.", "## 7."), section(text, "## 7.", "## 8.")
         two = {r[0].strip("`"): r[1] for r in table(s6) if len(r) == 2}
@@ -96,8 +77,8 @@ def story(lang):
     def rels(s):
         r = re.findall(r"(aios-app|aios-glass|aios) (v[\d.]+) \((\d{4}-\d{2}-\d{2}|open)\)", s)
         return [{"repo": a, "tag": b, "date": c} for a, b, c in r] if r else die(f"no release in {s!r}")
-    def frame(n):
-        folder, w, h, _ = FR[n]
+    def picture(cid):
+        folder, n, w, h, _ = SCENES[cid]
         return {"src": f"/{folder}/{n}.webp", "w": w, "h": h, "alt": alts.get(n) or die(f"no text for the picture {n}")}
     def card(cid):
         f = cards[cid]; c = {"id": cid, "title": f["title"], "line": f["line"], "body": f["body"]}
@@ -108,7 +89,7 @@ def story(lang):
         else: die(f"{cid} has neither releases nor a date")
         want = f.get("scene", "no").split()[0].rstrip(",;.") == "yes"
         if want != (cid in SCENES): die(f"{cid}: scene is {f.get('scene')!r}, but the pictures say otherwise")
-        if want: c["scene"] = {"frames": [frame(n) for n in SCENES[cid]]}
+        if want: c["scene"] = picture(cid)
         return c
 
     sec1 = fields(section(text, "## 1.", "## 2."))
@@ -140,7 +121,7 @@ all_ = {l: story(l) for l in ("en", "es", "pt")}
 # The three pages must tell the same road: same cards, releases, dates, commands and pictures.
 # A "Try it" in plain words is translated; a /command or a line with an address is not.
 same = lambda t: t if t is None or t.startswith("/") or "https://" in t else "(a sentence)"
-shape = lambda s: json.dumps([[(c["id"], c.get("rel"), c.get("on"), same(c.get("tryIt")), [f["src"] for f in c.get("scene", {}).get("frames", [])]) for c in cs]
+shape = lambda s: json.dumps([[(c["id"], c.get("rel"), c.get("on"), same(c.get("tryIt")), c.get("scene", {}).get("src")) for c in cs]
                               for cs in [e["cards"] for e in s["eras"]] + [list(s["shipmentCards"].values())]] + [list(s["shipmentCards"]), [(m["id"], m["date"]) for m in s["marks"]], sorted(s["accent"])])
 for l in ("es", "pt"):
     if shape(all_[l]) != shape(all_["en"]): sys.exit(f"final-{l}.md tells a different road from final-en.md (cards, releases, dates, commands or pictures)")

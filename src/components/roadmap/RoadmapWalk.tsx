@@ -89,40 +89,16 @@ function CardBox({ c, eyebrow, nested, onOpen }: { c: CardView; eyebrow?: string
   );
 }
 
-function ScenePlayer({ c }: { c: CardView }) {
+/** A screen of the App, for a card with no live scene. */
+function Picture({ c }: { c: CardView }) {
   const UI = useUI();
-  const s = c.scene;
-  const frames = s ? s.frames : [];
-  const [i, setI] = useState(() => (reduced() ? Math.max(0, frames.length - 1) : 0));
-  const [run, setRun] = useState(0);
-  useEffect(() => {
-    if (frames.length < 2 || reduced()) return;
-    setI(0);
-    const t = setInterval(() => setI((x) => (x + 1 < frames.length ? x + 1 : x)), 2600);
-    return () => clearInterval(t);
-  }, [frames.length, run]);
-  if (!s) return null;
+  if (!c.scene) return null;
+  const { src, w, h, alt } = c.scene;
   return (
     <figure className="rw-fig">
-    <div className="rw-scene">
-      <div className="rw-scene-stage">
-        {frames.map((f, k) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={f.src} src={f.src} width={f.w} height={f.h} alt={k === i ? f.alt : ""} aria-hidden={k !== i} className={k === i ? "on" : ""} loading="lazy" />
-        ))}
-      </div>
-      {frames.length > 1 && (
-        <div className="rw-scene-ctl">
-          <span className="rw-scene-dots" aria-hidden="true">{frames.map((f, k) => <i key={f.src} className={k === i ? "on" : ""} />)}</span>
-          {reduced() ? (
-            <button type="button" onClick={() => setI((x) => (x + 1) % frames.length)}>{UI.play} ›</button>
-          ) : (
-            <button type="button" onClick={() => setRun((r) => r + 1)}>{UI.play}</button>
-          )}
-        </div>
-      )}
-    </div>
-    <figcaption>{UI.madeUp}</figcaption>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} width={w} height={h} alt={alt} loading="lazy" />
+      <figcaption>{UI.madeUp}</figcaption>
     </figure>
   );
 }
@@ -403,7 +379,7 @@ export default function RoadmapWalk({ locale, paths, words, panels, stages }: {
             {open.live && <Live key={open.id} id={open.live} words={words.scenes} />}
             {open.tryIt && byButton && <TryIt text={open.tryIt} />}
             {open.body && <p>{open.body}</p>}
-            {!open.live && open.scene && <ScenePlayer key={open.id} c={open} />}
+            {!open.live && <Picture c={open} />}
             {!open.live && open.tryIt && <TryIt text={open.tryIt} />}
             {open.live && open.rels.length > 0 && <Rels rels={open.rels} />}
           </div>

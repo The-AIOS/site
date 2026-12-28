@@ -133,17 +133,7 @@
        "tag": "v0.8.7",
        "date": "2026-08-17"
       }
-     ],
-     "scene": {
-      "frames": [
-       {
-        "src": "/hill/download-setup.webp",
-        "w": 1484,
-        "h": 1420,
-        "alt": "The AIOS App's setup: four steps, each checked as it finishes. Install what I need is done; Log in to Claude is next."
-       }
-      ]
-     }
+     ]
     },
     {
      "id": "e2-bus",
@@ -226,17 +216,7 @@
        "tag": "v0.7.1",
        "date": "2026-09-13"
       }
-     ],
-     "scene": {
-      "frames": [
-       {
-        "src": "/landing/c6-about-you.webp",
-        "w": 2264,
-        "h": 956,
-        "alt": "The App's ABOUT YOU card, declared 5 and observed 9, with INTENT.md and USER.md under them; beside it the observed file preferences.md, updated today, open at two entries dated 2026-12-12."
-       }
-      ]
-     }
+     ]
     },
     {
      "id": "e3-app",
@@ -290,14 +270,10 @@
       }
      ],
      "scene": {
-      "frames": [
-       {
-        "src": "/landing/c2-plan.webp",
-        "w": 1312,
-        "h": 1184,
-        "alt": "Today's plan, written by the plan session: what is due, what is overdue, the two calls that matter, and the cash line the accountant updated."
-       }
-      ]
+      "src": "/landing/c2-plan.webp",
+      "w": 1312,
+      "h": 1184,
+      "alt": "Today's plan, written by the plan session: what is due, what is overdue, the two calls that matter, and the cash line the accountant updated."
      }
     },
     {
@@ -311,17 +287,7 @@
        "tag": "v0.11.0",
        "date": "2026-10-12"
       }
-     ],
-     "scene": {
-      "frames": [
-       {
-        "src": "/landing/c1-home.webp",
-        "w": 1408,
-        "h": 1722,
-        "alt": "The AIOS App: today's plan open in the editor, and below it three sessions running as tabs, accountant, lawyer and writer, the accountant reporting the new cash figure."
-       }
-      ]
-     }
+     ]
     },
     {
      "id": "e4-prospect",
@@ -363,35 +329,7 @@
        "tag": "v0.16.0",
        "date": "2026-11-17"
       }
-     ],
-     "scene": {
-      "frames": [
-       {
-        "src": "/landing/c5a-sentence.webp",
-        "w": 1240,
-        "h": 454,
-        "alt": "The App's Ask AIOS box with the sentence typed: I want to open a small bakery. It goes to a new session named bakery-launch."
-       },
-       {
-        "src": "/landing/c5b-proposal.webp",
-        "w": 1660,
-        "h": 550,
-        "alt": "The session's proposal: three sessions, bakery-consultant, bakery-finance and bakery-market, with what each one owns. Nothing has started."
-       },
-       {
-        "src": "/landing/c5b-approve.webp",
-        "w": 1670,
-        "h": 530,
-        "alt": "The owner replies Approve, and the session starts its first action."
-       },
-       {
-        "src": "/landing/c5c-bakery-consultant.webp",
-        "w": 880,
-        "h": 1550,
-        "alt": "The bakery-consultant session's first result: four weeks to a go or no-go on a lease, one line per week."
-       }
-      ]
-     }
+     ]
     },
     {
      "id": "e5-boards",
@@ -434,23 +372,7 @@
        "tag": "v0.8.24",
        "date": "2026-12-12"
       }
-     ],
-     "scene": {
-      "frames": [
-       {
-        "src": "/landing/e5-hookg-ask.webp",
-        "w": 1240,
-        "h": 824,
-        "alt": "In the middle of a session, the owner asks which invoices are overdue; the session answers with a table of four."
-       },
-       {
-        "src": "/landing/e5-hookg-card.webp",
-        "w": 1240,
-        "h": 996,
-        "alt": "Under the same answer, a card: Suggested agent, invoice-tracker, overdue client invoices. The session is wearing it; the other two buttons are Open as its own session and Take it off."
-       }
-      ]
-     }
+     ]
     },
     {
      "id": "e5-cockpit",
@@ -474,17 +396,7 @@
        "tag": "v0.15.0",
        "date": "2026-11-06"
       }
-     ],
-     "scene": {
-      "frames": [
-       {
-        "src": "/landing/c3-lead-generator.webp",
-        "w": 880,
-        "h": 1300,
-        "alt": "The lead-generator session leaving four names to call this week, with the reason for each."
-       }
-      ]
-     }
+     ]
     },
     {
      "id": "e5-security",
@@ -544,17 +456,7 @@
      "tag": "v0.18.2",
      "date": "2026-12-07"
     }
-   ],
-   "scene": {
-    "frames": [
-     {
-      "src": "/landing/s03-morning.webp",
-      "w": 1220,
-      "h": 1520,
-      "alt": "A morning plan written by /aios:today: today's calendar, a Slack triage table with who wrote, what they need and by when, the mail that needs an answer, and the one thing to ship today."
-     }
-    ]
-   }
+   ]
   },
   "4": {
    "id": "s04-model",
@@ -568,23 +470,7 @@
      "tag": "v0.8.24",
      "date": "2026-12-12"
     }
-   ],
-   "scene": {
-    "frames": [
-     {
-      "src": "/landing/s04-model-known.webp",
-      "w": 1240,
-      "h": 1340,
-      "alt": "The financial-modeler agent shows what it already understood from the owner's notes: a table of figures, each with how solid it is."
-     },
-     {
-      "src": "/landing/s04-model-ask.webp",
-      "w": 1240,
-      "h": 540,
-      "alt": "Then it asks its first three questions about the business, and says rough answers are fine."
-     }
-    ]
-   }
+   ]
   },
   "5": {
    "id": "s05-sends",
@@ -608,23 +494,7 @@
      "tag": "v0.6.0",
      "date": "2026-12-16"
     }
-   ],
-   "scene": {
-    "frames": [
-     {
-      "src": "/landing/s05-sends-1.webp",
-      "w": 1240,
-      "h": 988,
-      "alt": "A message from the lawyer session reaches the calle-luna session, which answers it."
-     },
-     {
-      "src": "/landing/s05-sends-2.webp",
-      "w": 1240,
-      "h": 1284,
-      "alt": "The accountant's and the writer's messages follow, in the order they were sent, each one marked with who sent it."
-     }
-    ]
-   }
+   ]
   },
   "6": {
    "id": "s06-apart",
@@ -654,23 +524,23 @@
    "id": "s07-own",
    "title": "A card of your own, and a face",
    "line": "Press Add your own card, and a session brings ideas from your notes and makes it with you. Teams show their plan, their launch and each report as cards too.",
-   "body": "Your main session can have an animated face that shows what it is doing. A new team has a lead that hands out the work and leaves the doing to its members, and you see each report as it comes in and who is still missing. Today's tasks for agents start with one click. A message from another session waits until you have sent what you are typing. The cards and the face show in the App, not in Glass.",
+   "body": "Your main session can have an animated face that shows what it is doing. A new team has a lead that hands out the work and leaves the doing to its members, and you see each report as it comes in and who is still missing. You choose which of today's tasks go to agents, and start them together. A message from another session waits until you have sent what you are typing. The cards and the face show in the App, not in Glass.",
    "tryIt": "Give my AIOS a face.",
    "rel": [
     {
      "repo": "aios",
      "tag": "v0.8.28",
-     "date": "open"
+     "date": "2026-12-28"
     },
     {
      "repo": "aios-app",
      "tag": "v0.22.0",
-     "date": "open"
+     "date": "2026-12-28"
     },
     {
      "repo": "aios-glass",
      "tag": "v0.7.1",
-     "date": "open"
+     "date": "2026-12-28"
     }
    ]
   }
@@ -683,7 +553,7 @@
  "ahead": {
   "eyebrow": "Where we're going",
   "h": "What ships next, in order.",
-  "line": "Each one is a milestone on GitHub you can open.",
+  "line": "Open any of them to see what's in it, on GitHub.",
   "link": "The whole roadmap, every item linked",
   "href": "https://github.com/orgs/The-AIOS/projects/1"
  },
@@ -723,7 +593,6 @@
   "tryIt": "Try it",
   "copy": "Copy",
   "copied": "Copied",
-  "play": "Play",
   "releaseNotes": "Release notes",
   "goTo": "Go to {milestone}",
   "track": "Milestones",

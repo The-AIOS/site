@@ -161,15 +161,7 @@ html[data-theme="light"] .rw { --dawn: #0b6e78; --hum: #945800; --coral: #c03621
 
 .rw-fig { margin: 0; }
 .rw-fig figcaption { margin-top: 0.4rem; font-size: 0.75rem; line-height: 1.45; color: var(--color-ink-subtle); }
-.rw-scene { border: 1px solid var(--color-hairline); border-radius: 12px; overflow: hidden; background: var(--color-canvas); }
-.rw-scene-stage { position: relative; display: grid; }
-.rw-scene-stage img { grid-area: 1 / 1; width: 100%; height: auto; max-height: 52vh; object-fit: contain; object-position: top center; opacity: 0; transition: opacity 0.5s ease; }
-.rw-scene-stage img.on { opacity: 1; }
-.rw-scene-ctl { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0.75rem; border-top: 1px solid var(--color-hairline); }
-.rw-scene-dots { display: flex; gap: 0.35rem; }
-.rw-scene-dots i { width: 0.45rem; height: 0.45rem; border-radius: 999px; background: var(--color-hairline); }
-.rw-scene-dots i.on { background: var(--color-accent); }
-.rw-scene-ctl button { font-family: var(--font-mono); font-size: 0.75rem; background: none; border: 1px solid var(--color-hairline); color: var(--color-ink); border-radius: 999px; padding: 0.2rem 0.7rem; cursor: pointer; }
+.rw-fig img { display: block; width: 100%; height: auto; max-height: 52vh; object-fit: contain; object-position: top center; border: 1px solid var(--color-hairline); border-radius: 12px; background: var(--color-canvas); }
 
 .rw-d-live .rw-rels { margin-top: 0.25rem; }
 .rw-d-live .rw-try { padding: 0.75rem; border: 1px solid var(--c); border-radius: 12px; background: color-mix(in srgb, var(--c) 8%, transparent); }
@@ -241,7 +233,6 @@ html[data-theme="light"] .rw { --dawn: #0b6e78; --hum: #945800; --coral: #c03621
   .rw-bar { position: static; }
   .rw-ctl { display: none; }
   .rw-dialog { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; border-radius: 0; }
-  .rw-scene-stage img { max-height: 60vh; }
+  .rw-fig img { max-height: 60vh; }
 }
 @media (scripting: none) { .rw-fold, .lv figcaption button { display: none; } }
-@media (prefers-reduced-motion: reduce) { .rw-scene-stage img { transition: none; } }

@@ -133,17 +133,7 @@
        "tag": "v0.8.7",
        "date": "2026-08-17"
       }
-     ],
-     "scene": {
-      "frames": [
-       {
-        "src": "/hill/download-setup.webp",
-        "w": 1484,
-        "h": 1420,
-        "alt": "A configuração do App: quatro passos, cada um verificado ao terminar. \"Install what I need\" está pronto; o próximo é \"Log in to Claude\"."
-       }
-      ]
-     }
+     ]
     },
     {
      "id": "e2-bus",
@@ -226,17 +216,7 @@
        "tag": "v0.7.1",
        "date": "2026-09-13"
       }
-     ],
-     "scene": {
-      "frames": [
-       {
-        "src": "/landing/c6-about-you.webp",
-        "w": 2264,
-        "h": 956,
-        "alt": "O cartão ABOUT YOU do App, com 5 arquivos declarados e 9 observados, e INTENT.md e USER.md abaixo; ao lado, o arquivo observado preferences.md, atualizado hoje, aberto em duas entradas com data 2026-12-12."
-       }
-      ]
-     }
+     ]
     },
     {
      "id": "e3-app",
@@ -290,14 +270,10 @@
       }
      ],
      "scene": {
-      "frames": [
-       {
-        "src": "/landing/c2-plan.webp",
-        "w": 1312,
-        "h": 1184,
-        "alt": "O plano de hoje, escrito pela sessão do plano: o que vence, o que está atrasado, as duas ligações que importam e a linha de caixa que o contador atualizou."
-       }
-      ]
+      "src": "/landing/c2-plan.webp",
+      "w": 1312,
+      "h": 1184,
+      "alt": "O plano de hoje, escrito pela sessão do plano: o que vence, o que está atrasado, as duas ligações que importam e a linha de caixa que o contador atualizou."
      }
     },
     {
@@ -311,17 +287,7 @@
        "tag": "v0.11.0",
        "date": "2026-10-12"
       }
-     ],
-     "scene": {
-      "frames": [
-       {
-        "src": "/landing/c1-home.webp",
-        "w": 1408,
-        "h": 1722,
-        "alt": "O App: o plano de hoje aberto no editor e, abaixo, três sessões em abas, accountant, lawyer e writer; a primeira informa o novo número do caixa."
-       }
-      ]
-     }
+     ]
     },
     {
      "id": "e4-prospect",
@@ -363,35 +329,7 @@
        "tag": "v0.16.0",
        "date": "2026-11-17"
       }
-     ],
-     "scene": {
-      "frames": [
-       {
-        "src": "/landing/c5a-sentence.webp",
-        "w": 1240,
-        "h": 454,
-        "alt": "A caixa Ask AIOS do App com a frase escrita, em inglês: quero abrir uma pequena padaria. Ela vai para uma sessão nova chamada bakery-launch."
-       },
-       {
-        "src": "/landing/c5b-proposal.webp",
-        "w": 1660,
-        "h": 550,
-        "alt": "A proposta da sessão: três sessões, bakery-consultant, bakery-finance e bakery-market, com o que cabe a cada uma. Nada começou."
-       },
-       {
-        "src": "/landing/c5b-approve.webp",
-        "w": 1670,
-        "h": 530,
-        "alt": "A pessoa responde Approve, e a sessão começa a primeira ação."
-       },
-       {
-        "src": "/landing/c5c-bakery-consultant.webp",
-        "w": 880,
-        "h": 1550,
-        "alt": "O primeiro resultado da sessão bakery-consultant: quatro semanas para decidir se o ponto é alugado ou não, uma linha por semana."
-       }
-      ]
-     }
+     ]
     },
     {
      "id": "e5-boards",
@@ -434,23 +372,7 @@
        "tag": "v0.8.24",
        "date": "2026-12-12"
       }
-     ],
-     "scene": {
-      "frames": [
-       {
-        "src": "/landing/e5-hookg-ask.webp",
-        "w": 1240,
-        "h": 824,
-        "alt": "No meio de uma sessão, a dona pergunta quais faturas estão vencidas; a sessão responde com uma tabela de quatro."
-       },
-       {
-        "src": "/landing/e5-hookg-card.webp",
-        "w": 1240,
-        "h": 996,
-        "alt": "Abaixo da mesma resposta, um cartão: Suggested agent, invoice-tracker, faturas de clientes vencidas. A sessão já está usando esse agente; os outros dois botões o abrem em sua própria sessão ou o retiram."
-       }
-      ]
-     }
+     ]
     },
     {
      "id": "e5-cockpit",
@@ -474,17 +396,7 @@
        "tag": "v0.15.0",
        "date": "2026-11-06"
       }
-     ],
-     "scene": {
-      "frames": [
-       {
-        "src": "/landing/c3-lead-generator.webp",
-        "w": 880,
-        "h": 1300,
-        "alt": "A sessão lead-generator deixa quatro nomes para ligar esta semana, com o motivo de cada um."
-       }
-      ]
-     }
+     ]
     },
     {
      "id": "e5-security",
@@ -544,17 +456,7 @@
      "tag": "v0.18.2",
      "date": "2026-12-07"
     }
-   ],
-   "scene": {
-    "frames": [
-     {
-      "src": "/landing/s03-morning.webp",
-      "w": 1220,
-      "h": 1520,
-      "alt": "Um plano da manhã escrito por /aios:today: o calendário de hoje, uma tabela do Slack com quem escreveu, do que precisa e para quando, o e-mail que espera resposta, e a única coisa a entregar hoje."
-     }
-    ]
-   }
+   ]
   },
   "4": {
    "id": "s04-model",
@@ -568,23 +470,7 @@
      "tag": "v0.8.24",
      "date": "2026-12-12"
     }
-   ],
-   "scene": {
-    "frames": [
-     {
-      "src": "/landing/s04-model-known.webp",
-      "w": 1240,
-      "h": 1340,
-      "alt": "O agente financial-modeler mostra o que já entendeu das notas da dona: uma tabela de números, cada um com o quanto é firme."
-     },
-     {
-      "src": "/landing/s04-model-ask.webp",
-      "w": 1240,
-      "h": 540,
-      "alt": "Depois ele faz as três primeiras perguntas sobre o negócio, e diz que respostas aproximadas servem."
-     }
-    ]
-   }
+   ]
   },
   "5": {
    "id": "s05-sends",
@@ -608,23 +494,7 @@
      "tag": "v0.6.0",
      "date": "2026-12-16"
     }
-   ],
-   "scene": {
-    "frames": [
-     {
-      "src": "/landing/s05-sends-1.webp",
-      "w": 1240,
-      "h": 988,
-      "alt": "Uma mensagem da sessão lawyer chega à sessão calle-luna, que a responde."
-     },
-     {
-      "src": "/landing/s05-sends-2.webp",
-      "w": 1240,
-      "h": 1284,
-      "alt": "Seguem as mensagens de accountant e de writer, na ordem em que foram enviadas, cada uma com o nome de quem a enviou."
-     }
-    ]
-   }
+   ]
   },
   "6": {
    "id": "s06-apart",
@@ -654,23 +524,23 @@
    "id": "s07-own",
    "title": "Um cartão seu, e um rosto",
    "line": "Clique em Adicione seu próprio cartão, e uma sessão traz ideias das suas notas e o faz com você. Os times também mostram o plano, o lançamento e cada relatório como cartões.",
-   "body": "A sua sessão principal pode ter um rosto animado que mostra o que ela está fazendo. Um time novo tem quem o coordene: distribui o trabalho e deixa que os outros o façam. Você vê cada relatório quando chega e quem ainda falta. As tarefas de hoje para agentes começam com um clique. Uma mensagem de outra sessão espera até você enviar o que está escrevendo. Os cartões e o rosto aparecem no App, não no Glass.",
+   "body": "A sua sessão principal pode ter um rosto animado que mostra o que ela está fazendo. Um time novo tem quem o coordene: distribui o trabalho e deixa que os outros o façam. Você vê cada relatório quando chega e quem ainda falta. Você escolhe quais tarefas de hoje vão para os agentes e as inicia juntas. Uma mensagem de outra sessão espera até você enviar o que está escrevendo. Os cartões e o rosto aparecem no App, não no Glass.",
    "tryIt": "Dê um rosto ao meu AIOS.",
    "rel": [
     {
      "repo": "aios",
      "tag": "v0.8.28",
-     "date": "open"
+     "date": "2026-12-28"
     },
     {
      "repo": "aios-app",
      "tag": "v0.22.0",
-     "date": "open"
+     "date": "2026-12-28"
     },
     {
      "repo": "aios-glass",
      "tag": "v0.7.1",
-     "date": "open"
+     "date": "2026-12-28"
     }
    ]
   }
@@ -683,7 +553,7 @@
  "ahead": {
   "eyebrow": "Para onde vamos",
   "h": "O que vem a seguir, em ordem.",
-  "line": "Cada entrega é um milestone no GitHub que você pode abrir.",
+  "line": "Abra qualquer uma para ver no GitHub o que ela inclui.",
   "link": "O roadmap completo, com cada item linkado (em inglês)",
   "href": "https://github.com/orgs/The-AIOS/projects/1"
  },
@@ -723,7 +593,6 @@
   "tryIt": "Experimente",
   "copy": "Copiar",
   "copied": "Copiado",
-  "play": "Reproduzir",
   "releaseNotes": "Notas da versão",
   "goTo": "Ir para: {milestone}",
   "track": "Etapas",

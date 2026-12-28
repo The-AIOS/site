@@ -80,7 +80,14 @@
    "n": 7,
    "title": "Teams that report",
    "value": "A team shows its proposal, launch and reports as cards, led by one coordinator, and your main session gets a face.",
-   "status": "planned"
+   "status": "shipped",
+   "shipped_on": "2026-12-28",
+   "releases": {
+    "aios": "v0.8.28",
+    "app": "App 0.22.0",
+    "glass": "Glass 0.7.1",
+    "site": "the-aios.com"
+   }
   },
   {
    "n": 8,
@@ -1189,6 +1196,33 @@
    "date": "2026-12-23",
    "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.7.0",
    "name": "AIOS Glass v0.7.0",
+   "prerelease": false
+  },
+  {
+   "repo": "aios",
+   "lane": "aios",
+   "tag": "v0.8.28",
+   "date": "2026-12-28",
+   "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.28",
+   "name": "v0.8.28",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-app",
+   "lane": "app",
+   "tag": "v0.22.0",
+   "date": "2026-12-28",
+   "url": "https://github.com/The-AIOS/aios-app/releases/tag/v0.22.0",
+   "name": "AIOS v0.22.0",
+   "prerelease": false
+  },
+  {
+   "repo": "aios-glass",
+   "lane": "glass",
+   "tag": "v0.7.1",
+   "date": "2026-12-28",
+   "url": "https://github.com/The-AIOS/aios-glass/releases/tag/v0.7.1",
+   "name": "AIOS Glass v0.7.1",
    "prerelease": false
   }
  ],

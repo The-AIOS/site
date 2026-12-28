@@ -157,7 +157,7 @@
 /* a draft with its marks, and its opening crossed out by its author */
 .lv-draft { padding: 0.75rem 0.9rem; border: 1px solid var(--color-hairline); border-left: 3px solid var(--c); border-radius: 10px; background: var(--color-surface-1); color: var(--color-ink); line-height: 1.7; }
 .lv-draft mark { margin: 0 -0.15rem; padding: 0.1rem 0.15rem; border-radius: 4px; color: inherit; background: color-mix(in srgb, var(--c) 28%, transparent); }
-.lv-cut { text-decoration: line-through; text-decoration-color: var(--c); text-decoration-thickness: 2px; }
+.lv-cut { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--c) 65%, transparent); text-decoration-thickness: 1px; }
 .lv[data-mode="armed"] .lv-draft mark { background: transparent; } .lv[data-mode="armed"] .lv-cut { text-decoration-color: transparent; }
 .lv[data-mode="play"] .lv-draft mark { animation: lv-marked 0.4s ease-out var(--at) backwards; } .lv[data-mode="play"] .lv-cut { animation: lv-crossed 0.4s ease-out var(--at) backwards; }
 @keyframes lv-marked { from { background: transparent; } } @keyframes lv-crossed { from { text-decoration-color: transparent; } }
