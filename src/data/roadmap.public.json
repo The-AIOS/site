@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T20:04:30Z",
+ "generated": "2026-12-29T20:12:13Z",
  "shipments": [
   {
    "n": 1,
@@ -128,7 +128,7 @@
   {
    "n": 14,
    "title": "Always on",
-   "value": "A service we run, so your AIOS keeps working when your computer is off.",
+   "value": "A paid service we run, so your AIOS keeps working when your computer is off.",
    "status": "planned"
   },
   {
