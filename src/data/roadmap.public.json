@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T20:00:27Z",
+ "generated": "2026-12-29T20:04:30Z",
  "shipments": [
   {
    "n": 1,
@@ -92,7 +92,7 @@
   {
    "n": 8,
    "title": "The first week",
-   "value": "We watch new people set up the AIOS and use it for a week, then fix where they get stuck.",
+   "value": "Getting started is easier: a tip a day in your first week, and every warning says what to do and who does it.",
    "status": "planned"
   },
   {
@@ -104,31 +104,31 @@
   {
    "n": 10,
    "title": "A second engine",
-   "value": "A whole session can run on an engine that isn't Claude, in beta.",
+   "value": "A whole session can run on an engine that isn't Claude, in beta, and the AIOS picks the model for each task.",
    "status": "planned"
   },
   {
    "n": 11,
    "title": "One account",
-   "value": "One account for everything the AIOS runs for you.",
+   "value": "One account for the services we run for you. The AIOS on your computer works without one.",
    "status": "planned"
   },
   {
    "n": 12,
    "title": "From your phone",
-   "value": "See and answer your sessions from iPhone and Android.",
+   "value": "See your sessions from iPhone and Android, and then answer them.",
    "status": "planned"
   },
   {
    "n": 13,
    "title": "Pro opens",
-   "value": "The first paid service: the phone, and the Forum when it's ready.",
+   "value": "The first paid service: your sessions on your phone, and the Forum when it's ready. What you have today stays free and open.",
    "status": "planned"
   },
   {
    "n": 14,
    "title": "Always on",
-   "value": "Your AIOS keeps working when your computer is off.",
+   "value": "A service we run, so your AIOS keeps working when your computer is off.",
    "status": "planned"
   },
   {
@@ -140,7 +140,7 @@
   {
    "n": 16,
    "title": "Measured",
-   "value": "Does the AIOS get better as it knows you? We measure it.",
+   "value": "Does the AIOS get better as it gets to know you? We test it on real tasks.",
    "status": "planned"
   }
  ],

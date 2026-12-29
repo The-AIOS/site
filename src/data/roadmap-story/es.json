@@ -699,10 +699,10 @@
   "8": {
    "en": {
     "title": "The first week",
-    "value": "We watch new people set up the AIOS and use it for a week, then fix where they get stuck."
+    "value": "Getting started is easier: a tip a day in your first week, and every warning says what to do and who does it."
    },
    "title": "La primera semana",
-   "value": "Acompañamos a personas nuevas mientras configuran el AIOS y lo usan una semana, y luego arreglamos lo que las detuvo."
+   "value": "Empezar es más fácil: un consejo al día en tu primera semana, y cada aviso dice qué hacer y a quién le toca."
   },
   "9": {
    "en": {
@@ -715,42 +715,42 @@
   "10": {
    "en": {
     "title": "A second engine",
-    "value": "A whole session can run on an engine that isn't Claude, in beta."
+    "value": "A whole session can run on an engine that isn't Claude, in beta, and the AIOS picks the model for each task."
    },
    "title": "Un segundo motor",
-   "value": "Una sesión completa puede correr en un motor que no sea Claude, en beta."
+   "value": "Una sesión completa puede correr en un motor que no sea Claude, en beta, y el AIOS elige el modelo para cada tarea."
   },
   "11": {
    "en": {
     "title": "One account",
-    "value": "One account for everything the AIOS runs for you."
+    "value": "One account for the services we run for you. The AIOS on your computer works without one."
    },
    "title": "Una sola cuenta",
-   "value": "Una cuenta para todo lo que el AIOS opera por ti."
+   "value": "Una cuenta para los servicios que operamos por ti. El AIOS de tu computadora funciona sin ella."
   },
   "12": {
    "en": {
     "title": "From your phone",
-    "value": "See and answer your sessions from iPhone and Android."
+    "value": "See your sessions from iPhone and Android, and then answer them."
    },
    "title": "Desde tu teléfono",
-   "value": "Mira tus sesiones y respóndeles desde iPhone y Android."
+   "value": "Mira tus sesiones desde iPhone y Android, y después respóndeles."
   },
   "13": {
    "en": {
     "title": "Pro opens",
-    "value": "The first paid service: the phone, and the Forum when it's ready."
+    "value": "The first paid service: your sessions on your phone, and the Forum when it's ready. What you have today stays free and open."
    },
    "title": "Llega Pro",
-   "value": "El primer servicio de pago: el teléfono, y el Forum cuando esté listo."
+   "value": "El primer servicio de pago: tus sesiones en el teléfono, y el Forum cuando esté listo. Lo que tienes hoy sigue siendo gratis y abierto."
   },
   "14": {
    "en": {
     "title": "Always on",
-    "value": "Your AIOS keeps working when your computer is off."
+    "value": "A service we run, so your AIOS keeps working when your computer is off."
    },
    "title": "Siempre encendido",
-   "value": "Tu AIOS sigue trabajando aunque tu computadora esté apagada."
+   "value": "Un servicio que operamos nosotros, para que tu AIOS siga trabajando aunque tu computadora esté apagada."
   },
   "15": {
    "en": {
@@ -763,10 +763,10 @@
   "16": {
    "en": {
     "title": "Measured",
-    "value": "Does the AIOS get better as it knows you? We measure it."
+    "value": "Does the AIOS get better as it gets to know you? We test it on real tasks."
    },
    "title": "Medido",
-   "value": "¿El AIOS mejora a medida que te conoce? Lo medimos."
+   "value": "¿El AIOS mejora a medida que te conoce? Lo probamos con tareas reales."
   }
  }
 }
