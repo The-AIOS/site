@@ -160,7 +160,7 @@ export default function Privacy() {
         whether there is a new version of itself, and the App, AIOS Glass and two of the framework&rsquo;s commands (<code>/aios:today</code> and{" "}
         <code>/aios:close-day</code>) ask GitHub whether there is a new version of the framework. (Glass itself updates through your editor.) Those requests go to GitHub and carry nothing from your vault.
         If you mounted a company from a repository, the same check goes to that repository&rsquo;s host. Of the requests
-        to GitHub we see only GitHub&rsquo;s own totals, such as how many times a release file was downloaded. AIOS Glass also loads its fonts from
+        to GitHub we see only GitHub&rsquo;s own totals, such as how many times a release file was downloaded. Versions of AIOS Glass before 0.7.2 also load their fonts from
         Google Fonts, so Google sees your IP address. Some pages the AIOS makes or opens in your browser load fonts
         from Google Fonts, or a script or a logo from another site. That site sees your IP address and your
         browser; nothing from your vault goes with the request. Setup and some tools also download packages from
