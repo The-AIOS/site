@@ -702,7 +702,7 @@
     "value": "We watch new people set up the AIOS and use it for a week, then fix where they get stuck."
    },
    "title": "La primera semana",
-   "value": "Vemos a personas nuevas configurar el AIOS y usarlo una semana, y arreglamos donde se atoran."
+   "value": "Acompañamos a personas nuevas mientras configuran el AIOS y lo usan una semana, y luego arreglamos lo que las detuvo."
   },
   "9": {
    "en": {
@@ -718,7 +718,7 @@
     "value": "A whole session can run on an engine that isn't Claude, in beta."
    },
    "title": "Un segundo motor",
-   "value": "Una sesión completa puede correr en un motor que no es Claude, en beta."
+   "value": "Una sesión completa puede correr en un motor que no sea Claude, en beta."
   },
   "11": {
    "en": {
@@ -734,25 +734,33 @@
     "value": "See and answer your sessions from iPhone and Android."
    },
    "title": "Desde tu teléfono",
-   "value": "Ve y responde tus sesiones desde iPhone y Android."
+   "value": "Mira tus sesiones y respóndeles desde iPhone y Android."
   },
   "13": {
    "en": {
     "title": "Pro opens",
     "value": "The first paid service: the phone, and the Forum when it's ready."
    },
-   "title": "Abre Pro",
+   "title": "Llega Pro",
    "value": "El primer servicio de pago: el teléfono, y el Forum cuando esté listo."
   },
   "14": {
    "en": {
+    "title": "Always on",
+    "value": "Your AIOS keeps working when your computer is off."
+   },
+   "title": "Siempre encendido",
+   "value": "Tu AIOS sigue trabajando aunque tu computadora esté apagada."
+  },
+  "15": {
+   "en": {
     "title": "The marketplace opens small",
     "value": "A few services and packages, chosen by hand."
    },
-   "title": "El marketplace abre en pequeño",
+   "title": "El marketplace empieza en pequeño",
    "value": "Unos cuantos servicios y paquetes, elegidos a mano."
   },
-  "15": {
+  "16": {
    "en": {
     "title": "Measured",
     "value": "Does the AIOS get better as it knows you? We measure it."

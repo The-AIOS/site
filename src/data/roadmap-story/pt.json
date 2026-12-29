@@ -702,7 +702,7 @@
     "value": "We watch new people set up the AIOS and use it for a week, then fix where they get stuck."
    },
    "title": "A primeira semana",
-   "value": "Acompanhamos pessoas novas configurando o AIOS e usando-o por uma semana, e corrigimos onde elas travam."
+   "value": "Acompanhamos pessoas novas enquanto configuram o AIOS e o usam por uma semana, e depois corrigimos o que as travou."
   },
   "9": {
    "en": {
@@ -718,7 +718,7 @@
     "value": "A whole session can run on an engine that isn't Claude, in beta."
    },
    "title": "Um segundo motor",
-   "value": "Uma sessão inteira pode rodar em um motor que não é o Claude, em beta."
+   "value": "Uma sessão inteira pode rodar em um motor que não seja o Claude, em beta."
   },
   "11": {
    "en": {
@@ -734,31 +734,39 @@
     "value": "See and answer your sessions from iPhone and Android."
    },
    "title": "Do seu celular",
-   "value": "Veja e responda às suas sessões no iPhone e no Android."
+   "value": "Veja as suas sessões e responda a elas pelo iPhone e pelo Android."
   },
   "13": {
    "en": {
     "title": "Pro opens",
     "value": "The first paid service: the phone, and the Forum when it's ready."
    },
-   "title": "O Pro abre",
+   "title": "Chega o Pro",
    "value": "O primeiro serviço pago: o celular, e o Forum quando estiver pronto."
   },
   "14": {
    "en": {
+    "title": "Always on",
+    "value": "Your AIOS keeps working when your computer is off."
+   },
+   "title": "Sempre ligado",
+   "value": "O seu AIOS continua trabalhando mesmo com o computador desligado."
+  },
+  "15": {
+   "en": {
     "title": "The marketplace opens small",
     "value": "A few services and packages, chosen by hand."
    },
-   "title": "O marketplace abre pequeno",
+   "title": "O marketplace começa pequeno",
    "value": "Alguns serviços e pacotes, escolhidos a dedo."
   },
-  "15": {
+  "16": {
    "en": {
     "title": "Measured",
     "value": "Does the AIOS get better as it knows you? We measure it."
    },
    "title": "Medido",
-   "value": "O AIOS melhora conforme conhece você? Nós medimos."
+   "value": "O AIOS melhora à medida que conhece você? Nós medimos."
   }
  }
 }
