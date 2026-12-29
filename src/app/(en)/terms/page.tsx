@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
+import { share } from "@/app/siteMetadata";
 import "../legal.css";
 
 const TITLE = "Terms of Service";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: `${TITLE} — The AIOS`,
   description: DESCRIPTION,
   alternates: { canonical: "https://www.the-aios.com/terms" },
-  openGraph: { title: `${TITLE} — The AIOS`, description: DESCRIPTION, url: "https://www.the-aios.com/terms" },
+  ...share({ title: `${TITLE} — The AIOS`, description: DESCRIPTION, url: "https://www.the-aios.com/terms" }),
 };
 
 export default function Terms() {

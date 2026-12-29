@@ -15,6 +15,7 @@
  * English in every locale. */
 
 import type { Metadata } from "next";
+import { share } from "@/app/siteMetadata";
 import type { Locale } from "@/messages";
 
 export type RungId = "base" | "harness" | "memory" | "interface" | "compound" | "yours" | "team" | "summit" | "build";
@@ -1411,6 +1412,6 @@ export function skillsMetadata(locale: Locale): Metadata {
         "pt-BR": "https://www.the-aios.com/pt/climb",
       },
     },
-    openGraph: { title, description, url, type: "website", images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "The AIOS" }] },
+    ...share({ title, description, url }),
   };
 }
