@@ -35,7 +35,8 @@ export default function Privacy() {
           One caveat belongs up here rather than buried: the AIOS ships an <strong>optional</strong> script
           that can call a model from another vendor. It stays inert until it finds an API key
           of yours, and it still sends us nothing — but once enabled it does send your content to that
-          vendor. Details below.
+          vendor. Once you set them up, three optional add-ons also send what you give them to Google.
+          Details below.
         </p>
       </div>
 
@@ -159,7 +160,7 @@ export default function Privacy() {
         whether there is a new version of itself, and the App, AIOS Glass and two of the framework&rsquo;s commands (<code>/aios:today</code> and{" "}
         <code>/aios:close-day</code>) ask GitHub whether there is a new version of the framework. (Glass itself updates through your editor.) Those requests go to GitHub and carry nothing from your vault.
         If you mounted a company from a repository, the same check goes to that repository&rsquo;s host. Of the requests
-        to GitHub we see only GitHub&rsquo;s own totals, such as how many times a release file was downloaded. AIOS Glass also loads its fonts from
+        to GitHub we see only GitHub&rsquo;s own totals, such as how many times a release file was downloaded. Versions of AIOS Glass before 0.7.2 also load their fonts from
         Google Fonts, so Google sees your IP address. Some pages the AIOS makes or opens in your browser load fonts
         from Google Fonts, or a script or a logo from another site. That site sees your IP address and your
         browser; nothing from your vault goes with the request. Setup and some tools also download packages from
@@ -199,7 +200,8 @@ export default function Privacy() {
         once; if you close it any other way, they stay. We keep the username, so nobody else can take
         it, and messages you sent stay in their rooms. The status of a suspended or revoked credential
         is erased within two days after that credential expires; if it has no known expiry date, it
-        stays. The server&rsquo;s hosting provider keeps daily backups of the whole server for about a
+        stays. The server that runs the Forum and the weekly count is in the United States.
+        The server&rsquo;s hosting provider keeps daily backups of the whole server for about a
         week, so anything deleted from it, the records named next included, can remain in a backup that
         much longer.
         For each signed-in device, the Forum keeps its name, last IP address and app until the device
