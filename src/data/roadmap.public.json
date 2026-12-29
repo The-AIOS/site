@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T10:55:34Z",
+ "generated": "2026-12-29T19:47:56Z",
  "shipments": [
   {
    "n": 1,
@@ -91,20 +91,50 @@
   },
   {
    "n": 8,
-   "title": "Context that compounds",
-   "value": "The learning rule is written down, and the first week teaches itself.",
+   "title": "The first week",
+   "value": "We watch new people set up the AIOS and use it for a week, then fix where they get stuck.",
    "status": "planned"
   },
   {
    "n": 9,
-   "title": "Forum v1 begins",
-   "value": "The identity seam and receipts log start the Forum's road into the App; the evals measure whether context compounds.",
+   "title": "Other models lend a hand",
+   "value": "Other models help your team with some tasks, and the morning plan can write itself at an hour you choose.",
    "status": "planned"
   },
   {
    "n": 10,
+   "title": "A second engine",
+   "value": "A whole session can run on an engine that isn't Claude, in beta.",
+   "status": "planned"
+  },
+  {
+   "n": 11,
+   "title": "One account",
+   "value": "One account for everything the AIOS runs for you.",
+   "status": "planned"
+  },
+  {
+   "n": 12,
+   "title": "From your phone",
+   "value": "See and answer your sessions from iPhone and Android.",
+   "status": "planned"
+  },
+  {
+   "n": 13,
+   "title": "Pro opens",
+   "value": "The first paid service: the phone, and the Forum when it's ready.",
+   "status": "planned"
+  },
+  {
+   "n": 14,
+   "title": "The marketplace opens small",
+   "value": "A few services and packages, chosen by hand.",
+   "status": "planned"
+  },
+  {
+   "n": 15,
    "title": "Measured",
-   "value": "Evals per skill and command, the compounding test, and the maker kit's first package: measuring whether your context really compounds.",
+   "value": "Does the AIOS get better as it knows you? We measure it.",
    "status": "planned"
   }
  ],
@@ -1204,7 +1234,7 @@
    "tag": "v0.8.28",
    "date": "2026-12-28",
    "url": "https://github.com/The-AIOS/aios/releases/tag/v0.8.28",
-   "name": "v0.8.28",
+   "name": "v0.8.28: Give your AIOS a face, make a card of your own, and see your team's plan, launch and reports as cards",
    "prerelease": false
   },
   {

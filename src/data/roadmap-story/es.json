@@ -698,27 +698,67 @@
   },
   "8": {
    "en": {
-    "title": "Context that compounds",
-    "value": "The learning rule is written down, and the first week teaches itself."
+    "title": "The first week",
+    "value": "We watch new people set up the AIOS and use it for a week, then fix where they get stuck."
    },
-   "title": "Contexto que se acumula",
-   "value": "La regla de aprendizaje queda por escrito, y la primera semana se enseña sola."
+   "title": "La primera semana",
+   "value": "Vemos a personas nuevas configurar el AIOS y usarlo una semana, y arreglamos donde se atoran."
   },
   "9": {
    "en": {
-    "title": "Forum v1 begins",
-    "value": "The identity seam and receipts log start the Forum's road into the App; the evals measure whether context compounds."
+    "title": "Other models lend a hand",
+    "value": "Other models help your team with some tasks, and the morning plan can write itself at an hour you choose."
    },
-   "title": "Empieza Forum v1",
-   "value": "La capa de identidad y el registro de recibos abren el camino del Forum hacia la App; las evaluaciones miden si el contexto se acumula."
+   "title": "Otros modelos echan una mano",
+   "value": "Otros modelos ayudan a tu equipo con algunas tareas, y el plan de la mañana puede escribirse solo a la hora que elijas."
   },
   "10": {
    "en": {
+    "title": "A second engine",
+    "value": "A whole session can run on an engine that isn't Claude, in beta."
+   },
+   "title": "Un segundo motor",
+   "value": "Una sesión completa puede correr en un motor que no es Claude, en beta."
+  },
+  "11": {
+   "en": {
+    "title": "One account",
+    "value": "One account for everything the AIOS runs for you."
+   },
+   "title": "Una sola cuenta",
+   "value": "Una cuenta para todo lo que el AIOS opera por ti."
+  },
+  "12": {
+   "en": {
+    "title": "From your phone",
+    "value": "See and answer your sessions from iPhone and Android."
+   },
+   "title": "Desde tu teléfono",
+   "value": "Ve y responde tus sesiones desde iPhone y Android."
+  },
+  "13": {
+   "en": {
+    "title": "Pro opens",
+    "value": "The first paid service: the phone, and the Forum when it's ready."
+   },
+   "title": "Abre Pro",
+   "value": "El primer servicio de pago: el teléfono, y el Forum cuando esté listo."
+  },
+  "14": {
+   "en": {
+    "title": "The marketplace opens small",
+    "value": "A few services and packages, chosen by hand."
+   },
+   "title": "El marketplace abre en pequeño",
+   "value": "Unos cuantos servicios y paquetes, elegidos a mano."
+  },
+  "15": {
+   "en": {
     "title": "Measured",
-    "value": "Evals per skill and command, the compounding test, and the maker kit's first package: measuring whether your context really compounds."
+    "value": "Does the AIOS get better as it knows you? We measure it."
    },
    "title": "Medido",
-   "value": "Evaluaciones por skill y por comando, la prueba de acumulación y el primer paquete del kit para creadores: medir si tu contexto de verdad se acumula."
+   "value": "¿El AIOS mejora a medida que te conoce? Lo medimos."
   }
  }
 }
