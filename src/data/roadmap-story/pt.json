@@ -698,27 +698,75 @@
   },
   "8": {
    "en": {
-    "title": "Context that compounds",
-    "value": "The learning rule is written down, and the first week teaches itself."
+    "title": "The first week",
+    "value": "Getting started is easier: a tip a day in your first week, and every warning says what to do and who does it."
    },
-   "title": "Contexto que se acumula",
-   "value": "A regra de aprendizado fica por escrito, e a primeira semana se ensina sozinha."
+   "title": "A primeira semana",
+   "value": "Começar fica mais fácil: uma dica por dia na sua primeira semana, e cada aviso diz o que fazer e quem deve fazer."
   },
   "9": {
    "en": {
-    "title": "Forum v1 begins",
-    "value": "The identity seam and receipts log start the Forum's road into the App; the evals measure whether context compounds."
+    "title": "Other models lend a hand",
+    "value": "Other models help your team with some tasks, and the morning plan can write itself at an hour you choose."
    },
-   "title": "Começa o Forum v1",
-   "value": "A camada de identidade e o registro de recibos abrem o caminho do Forum até o App; as avaliações medem se o contexto se acumula."
+   "title": "Outros modelos dão uma mão",
+   "value": "Outros modelos ajudam o seu time em algumas tarefas, e o plano da manhã pode se escrever sozinho na hora que você escolher."
   },
   "10": {
    "en": {
+    "title": "A second engine",
+    "value": "A whole session can run on an engine that isn't Claude, in beta, and the AIOS picks the model for each task."
+   },
+   "title": "Um segundo motor",
+   "value": "Uma sessão inteira pode rodar em um motor que não seja o Claude, em beta, e o AIOS escolhe o modelo para cada tarefa."
+  },
+  "11": {
+   "en": {
+    "title": "One account",
+    "value": "One account for the services we run for you. The AIOS on your computer works without one."
+   },
+   "title": "Uma só conta",
+   "value": "Uma conta para os serviços que operamos para você. O AIOS no seu computador funciona sem ela."
+  },
+  "12": {
+   "en": {
+    "title": "From your phone",
+    "value": "See your sessions from iPhone and Android, and then answer them."
+   },
+   "title": "Do seu celular",
+   "value": "Veja as suas sessões pelo iPhone e pelo Android, e depois responda a elas."
+  },
+  "13": {
+   "en": {
+    "title": "Pro opens",
+    "value": "The first paid service: your sessions on your phone, and the Forum when it's ready. What you have today stays free and open."
+   },
+   "title": "Chega o Pro",
+   "value": "O primeiro serviço pago: as suas sessões no celular, e o Forum quando estiver pronto. O que você tem hoje continua gratuito e aberto."
+  },
+  "14": {
+   "en": {
+    "title": "Always on",
+    "value": "A paid service we run, so your AIOS keeps working when your computer is off."
+   },
+   "title": "Sempre ligado",
+   "value": "Um serviço pago que nós operamos, para que o seu AIOS continue trabalhando mesmo com o computador desligado."
+  },
+  "15": {
+   "en": {
+    "title": "The marketplace opens small",
+    "value": "A few services and packages, chosen by hand."
+   },
+   "title": "O marketplace começa pequeno",
+   "value": "Alguns serviços e pacotes, escolhidos a dedo."
+  },
+  "16": {
+   "en": {
     "title": "Measured",
-    "value": "Evals per skill and command, the compounding test, and the maker kit's first package: measuring whether your context really compounds."
+    "value": "Does the AIOS get better as it gets to know you? We test it on real tasks."
    },
    "title": "Medido",
-   "value": "Avaliações por skill e por comando, o teste de acumulação e o primeiro pacote do kit para criadores: medir se o seu contexto de fato se acumula."
+   "value": "O AIOS melhora à medida que conhece você? Nós testamos com tarefas reais."
   }
  }
 }

@@ -15,6 +15,8 @@
 .pf-quotes blockquote { margin: 0; padding-left: 0.875rem; border-left: 2px solid var(--color-accent); font-family: var(--font-display); font-style: italic; font-size: 1rem; line-height: 1.4; letter-spacing: -0.01em; color: var(--color-ink); }
 .pf-quotes blockquote::first-letter { color: var(--color-accent-text); }
 @media (max-width: 700px) { .pf-quotes { grid-template-columns: 1fr; } }
+/* on a phone the label goes under the number, with the whole width */
+@media (max-width: 520px) { .pf-num { flex-direction: column; align-items: flex-start; gap: 0.5rem; } .pf-l { max-width: none; } }
 
 /* 01 · you direct, the system writes */
 .sw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1rem 2rem; align-items: baseline; margin: -1.5rem 0 3rem; padding: 1.25rem 0 0; border-top: 1px solid var(--color-hairline); }
