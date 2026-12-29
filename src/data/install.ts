@@ -16,6 +16,7 @@
  * locale fails the build. */
 
 import type { Metadata } from "next";
+import { share } from "@/app/siteMetadata";
 import type { Locale } from "@/messages";
 
 type Need = { t: string; b: string };
@@ -198,6 +199,6 @@ export function installMetadata(locale: Locale): Metadata {
         "pt-BR": "https://www.the-aios.com/pt/install",
       },
     },
-    openGraph: { title, description, url, type: "website", images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "The AIOS" }] },
+    ...share({ title, description, url }),
   };
 }

@@ -3,6 +3,7 @@ import RoadmapWalk from "./RoadmapWalk";
 import { buildRoad } from "@/data/roadmap";
 import { SCENE_WORDS } from "@/data/roadmap-scenes";
 import { STORIES } from "@/data/roadmap-story";
+import { share } from "@/app/siteMetadata";
 import type { Locale } from "@/messages";
 
 /* /roadmap, /es/roadmap, /pt/roadmap: one page, three sets of words, built from the story and the
@@ -18,9 +19,7 @@ export function roadmapMetadata(locale: Locale): Metadata {
     title,
     description,
     alternates: { canonical: url, languages: { en: ABS + PATHS.en, es: ABS + PATHS.es, "pt-BR": ABS + PATHS.pt, "x-default": ABS + PATHS.en } },
-    // A page's own share details replace the site's, picture included, so they are written whole.
-    openGraph: { title, description, url, type: "website", images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "The AIOS" }] },
-    twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
+    ...share({ title, description, url }),
   };
 }
 

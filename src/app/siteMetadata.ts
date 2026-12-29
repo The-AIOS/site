@@ -26,3 +26,13 @@ export const BASE_METADATA: Metadata = {
       "The AI Operating System framework. Personal context substrate that compounds across sessions.",
   },
 };
+
+/** What a shared link to a page shows: its own title and description, with the site's picture.
+ *  A page that sets `openGraph` replaces the defaults above whole, picture included, so every page
+ *  takes both from here. The build stops on a page without them (scripts/share-check.mjs). */
+export function share({ title, description, url }: { title: string; description: string; url: string }): Pick<Metadata, "openGraph" | "twitter"> {
+  return {
+    openGraph: { title, description, url, type: "website", images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "The AIOS" }] },
+    twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
+  };
+}
