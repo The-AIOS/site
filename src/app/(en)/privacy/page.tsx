@@ -35,7 +35,8 @@ export default function Privacy() {
           One caveat belongs up here rather than buried: the AIOS ships an <strong>optional</strong> script
           that can call a model from another vendor. It stays inert until it finds an API key
           of yours, and it still sends us nothing — but once enabled it does send your content to that
-          vendor. Details below.
+          vendor. Once you set them up, three optional add-ons also send what you give them to Google.
+          Details below.
         </p>
       </div>
 
@@ -199,7 +200,8 @@ export default function Privacy() {
         once; if you close it any other way, they stay. We keep the username, so nobody else can take
         it, and messages you sent stay in their rooms. The status of a suspended or revoked credential
         is erased within two days after that credential expires; if it has no known expiry date, it
-        stays. The server&rsquo;s hosting provider keeps daily backups of the whole server for about a
+        stays. The server that runs the Forum and the weekly count is in the United States.
+        The server&rsquo;s hosting provider keeps daily backups of the whole server for about a
         week, so anything deleted from it, the records named next included, can remain in a backup that
         much longer.
         For each signed-in device, the Forum keeps its name, last IP address and app until the device
